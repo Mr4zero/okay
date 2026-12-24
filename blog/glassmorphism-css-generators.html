@@ -14,11 +14,11 @@
   <meta property="og:title" content="Free Glassmorphism CSS Generators and Code Snippets | Omiro Blog" />
   <meta property="og:description" content="Free glassmorphism CSS generators explained, plus copy-ready glass card, navbar and dark glass snippets with fallbacks and performance rules that work." />
   <meta property="og:url" content="https://omiro.site.je/blog/glassmorphism-css-generators.html" />
-  <meta property="og:image" content="https://omiro.site.je/blog-covers/glassmorphism-css-generators-thumb-v2.webp" />
+  <meta property="og:image" content="https://omiro.site.je/blog-thumbs/glassmorphism-css-generators-thumb-v2.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Free Glassmorphism CSS Generators and Code Snippets | Omiro Blog" />
   <meta name="twitter:description" content="Free glassmorphism CSS generators explained, plus copy-ready glass card, navbar and dark glass snippets with fallbacks and performance rules that work." />
-  <meta name="twitter:image" content="https://omiro.site.je/blog-covers/glassmorphism-css-generators-thumb-v2.webp" />
+  <meta name="twitter:image" content="https://omiro.site.je/blog-thumbs/glassmorphism-css-generators-thumb-v2.webp" />
   <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
   <link rel="icon" href="/omiro-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui4" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui2"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Free Glassmorphism CSS Generators and Code Snippets", "description": "Free glassmorphism CSS generators explained, plus copy-ready glass card, navbar and dark glass snippets with fallbacks and performance rules that work.", "image": "https://omiro.site.je/blog-covers/glassmorphism-css-generators-thumb-v2.webp", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/glassmorphism-css-generators.html"}, "articleSection": "Free Resources", "wordCount": 1155}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Free Glassmorphism CSS Generators and Code Snippets", "description": "Free glassmorphism CSS generators explained, plus copy-ready glass card, navbar and dark glass snippets with fallbacks and performance rules that work.", "image": "https://omiro.site.je/blog-thumbs/glassmorphism-css-generators-thumb-v2.webp", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/glassmorphism-css-generators.html"}, "articleSection": "Free Resources", "wordCount": 1155}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What CSS properties make glassmorphism?", "acceptedAnswer": {"@type": "Answer", "text": "Five ingredients: a semi-transparent rgba background, backdrop-filter blur (often with saturate) to frost what is behind the panel, a light semi-transparent border, border-radius, and a soft shadow. Generators simply provide sliders for those values."}}, {"@type": "Question", "name": "Why does my glass panel look invisible or unreadable?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the background opacity is too low for what sits behind it, or backdrop-filter is unsupported and no fallback exists. Raise the tint opacity, add an @supports fallback with a near-solid background, and test text contrast over the busiest part of the page."}}, {"@type": "Question", "name": "Does backdrop-filter work in all browsers?", "acceptedAnswer": {"@type": "Answer", "text": "Modern Chrome, Edge, Safari and Firefox support it, though Safari historically needed the -webkit- prefix. Always include the prefixed line and a solid-background fallback so older browsers still show readable panels."}}, {"@type": "Question", "name": "Why does glassmorphism make my page laggy?", "acceptedAnswer": {"@type": "Answer", "text": "Backdrop blur forces the browser to repaint the area behind each panel while scrolling. Many large blurred elements, especially nested ones, overwhelm mid-range phones. Reserve real blur for the header, menus and modals, and fake card glass with translucent gradients."}}, {"@type": "Question", "name": "What background works best behind glass panels?", "acceptedAnswer": {"@type": "Answer", "text": "Soft pastel gradients or gently blurred imagery keep contrast predictable. Busy photographs and high-contrast patterns fight the text. If you must use a photo, raise panel opacity and add a subtle dark or light scrim behind text areas."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Free Glassmorphism CSS Generators and Code Snippets", "item": "https://omiro.site.je/blog/glassmorphism-css-generators.html"}]}</script>
 </head>
@@ -56,7 +56,7 @@
           <span>By Omiro</span><span aria-hidden="true">·</span>
           <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
         <h1>Free Glassmorphism CSS Generators and Code Snippets</h1>
-        <figure class="post-cover"><img src="/blog-covers/glassmorphism-css-generators-thumb-v2.webp" alt="Free Glassmorphism CSS Generators and Code Snippets — Omiro guide" width="960" height="600"></figure>
+        <figure class="post-cover"><img src="/blog-thumbs/glassmorphism-css-generators-thumb-v2.webp" alt="Free Glassmorphism CSS Generators and Code Snippets — Omiro guide" width="960" height="600"></figure>
         <div class="post-body">
           <p class="post-intro">A glassmorphism CSS generator is a small tool with sliders for blur, transparency, border and shadow that outputs a frosted-glass snippet: a semi-transparent background, backdrop-filter blur, a light border and a soft shadow. Generators are great for exploring values quickly, but the snippet is only the start. This guide explains what each property does, gives copy-ready glass card, navbar and dark-glass code, and covers the fallbacks, contrast and performance rules generators do not warn you about.</p>
 <h2>What a glass generator actually outputs</h2>
@@ -155,7 +155,7 @@
         <h2>More from the Omiro blog</h2>
         <div class="blog-grid blog-grid-2"><article class="blog-card">
           <a class="blog-card-cover" href="/blog/liquid-glass-vs-glassmorphism.html" aria-label="Read: Liquid Glass vs Glassmorphism: What&#x27;s the Difference?">
-            <img src="/blog-covers/liquid-glass-vs-glassmorphism-thumb-v2.webp" alt="Liquid Glass vs Glassmorphism: What&#x27;s the Difference? — Omiro guide" loading="lazy" width="1200" height="630">
+            <img src="/blog-thumbs/liquid-glass-vs-glassmorphism-thumb-v2.webp" alt="Liquid Glass vs Glassmorphism: What&#x27;s the Difference? — Omiro guide" loading="lazy" width="1200" height="630">
           </a>
           <div class="blog-card-body">
             <p class="blog-meta"><span class="blog-tag">UI Design</span>
@@ -166,7 +166,7 @@
           </div>
         </article><article class="blog-card">
           <a class="blog-card-cover" href="/blog/css-backdrop-filter-guide.html" aria-label="Read: CSS backdrop-filter: Complete Beginner Guide with Examples">
-            <img src="/blog-covers/css-backdrop-filter-guide-thumb-v2.webp" alt="CSS backdrop-filter: Complete Beginner Guide with Examples — Omiro guide" loading="lazy" width="1200" height="630">
+            <img src="/blog-thumbs/css-backdrop-filter-guide-thumb-v2.webp" alt="CSS backdrop-filter: Complete Beginner Guide with Examples — Omiro guide" loading="lazy" width="1200" height="630">
           </a>
           <div class="blog-card-body">
             <p class="blog-meta"><span class="blog-tag">Web Development</span>
