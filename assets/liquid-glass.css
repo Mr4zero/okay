@@ -1308,3 +1308,11 @@ footer{gap:12px 16px}
 .home-faq .faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
 .home-faq .faq-list details{margin-bottom:0}
 @media (max-width:860px){.home-faq .faq-list{grid-template-columns:minmax(0,1fr)}}
+
+/* ui9 fix: homepage FAQ full-width (bundle .faq grid made eyebrow/h2/list columns) */
+.home-faq{display:block;width:100%;max-width:none;text-align:left}
+.home-faq .eyebrow,.home-faq h2{text-align:left;margin-left:0}
+.home-faq .faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;width:100%}
+.home-faq .faq-list details{margin-bottom:0;min-width:0}
+.home-faq .faq-list summary{min-height:44px}
+@media (max-width:860px){.home-faq .faq-list{grid-template-columns:minmax(0,1fr)}}

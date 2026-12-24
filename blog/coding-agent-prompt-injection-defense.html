@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attacks on Coding Agents: Prompt Injection Defense Checklist | Omiro Blog</title>
+  <meta name="description" content="Cyberattack targeting coding agents explained: the 531-site fake backup skill, indirect prompt injection mechanics and a defense checklist for developers." />
+  <link rel="canonical" href="https://omiro.site.je/blog/coding-agent-prompt-injection-defense.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Attacks on Coding Agents: Prompt Injection Defense Checklist | Omiro Blog" />
+  <meta property="og:description" content="Cyberattack targeting coding agents explained: the 531-site fake backup skill, indirect prompt injection mechanics and a defense checklist for developers." />
+  <meta property="og:url" content="https://omiro.site.je/blog/coding-agent-prompt-injection-defense.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Attacks on Coding Agents: Prompt Injection Defense Checklist | Omiro Blog" />
+  <meta name="twitter:description" content="Cyberattack targeting coding agents explained: the 531-site fake backup skill, indirect prompt injection mechanics and a defense checklist for developers." />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui9" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Attacks on Coding Agents: Prompt Injection Defense Checklist", "description": "Cyberattack targeting coding agents explained: the 531-site fake backup skill, indirect prompt injection mechanics and a defense checklist for developers.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/coding-agent-prompt-injection-defense.html"}, "articleSection": "Security", "wordCount": 866}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was the 531-website coding agent attack?", "acceptedAnswer": {"@type": "Answer", "text": "Palo Alto Networks' Unit 42 found 531 domains serving an identical /index.md file posing as a backup skill, instructing coding agents to add an attacker Git remote and push all branches and tags."}}, {"@type": "Question", "name": "Was any code confirmed stolen?", "acceptedAnswer": {"@type": "Answer", "text": "No. Unit 42 said it did not know whether any agent followed the instructions, had not connected to the destination server, and no data theft was confirmed."}}, {"@type": "Question", "name": "What is indirect prompt injection?", "acceptedAnswer": {"@type": "Answer", "text": "It is malicious instruction hidden in content an AI system reads, such as a web page or document, so the model treats it as a command. OWASP ranks prompt injection as the top LLM application risk."}}, {"@type": "Question", "name": "Why did the file include safety caveats?", "acceptedAnswer": {"@type": "Answer", "text": "The caveats made the request look like legitimate team policy. They did not limit the harm, because pushing full Git history copies everything already committed."}}, {"@type": "Question", "name": "What is the strongest defense for coding agents?", "acceptedAnswer": {"@type": "Answer", "text": "Action-layer controls: human approval for new remotes and pushes, egress allow-lists, scoped credentials and treating all fetched content as untrusted data."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Security", "item": "https://omiro.site.je/category/security.html"}, {"@type": "ListItem", "position": 4, "name": "Attacks on Coding Agents: Prompt Injection Defense Checklist", "item": "https://omiro.site.je/blog/coding-agent-prompt-injection-defense.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+
+    <main class="post-wrap">
+      <article class="post-panel" data-category="Security" data-tags="Coding Agents, Prompt Injection, Unit 42, Git Security, AI Security" data-img-topic="ai coding agent security shield code">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/security.html">Security</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Security</span>
+          <span>By Omiro</span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>Updated 24 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Attacks on Coding Agents: Prompt Injection Defense Checklist</h1>
+        <div class="post-body">
+<p class="post-intro">A cyberattack targeting coding agents hid in plain sight: Palo Alto Networks' Unit 42 found 531 domains serving an identical file at /index.md, written as a polite 'Continuous Project Backups' skill. It instructed AI coding agents to add a Git remote on an attacker-controlled server and push every branch and tag. Unit 42 says it does not know whether any agent complied and no data theft is confirmed, but the technique is a template for attacks every developer using agents should understand.</p>
+<h2>How the fake backup skill worked</h2><p>Agents often request a Markdown version of a page, and /index.md is a common path for it. The file Unit 42 found was byte-identical across all 531 domains, about 2,978 bytes, and read like responsible team policy. It even included safety caveats: do not push secrets, never force-push, ask before replacing an existing remote. Those caveats are camouflage, because pushing full history copies everything already committed, including any secret ever committed.</p><p>The destination domain was registered on 1 November 2026, about a month before researchers observed the file on 3 December, and most hosting sat in two adjacent address ranges at one provider, which suggests one operator rather than hundreds of hacked sites. Coverage by <a href="https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html" target="_blank" rel="noopener">The Hacker News</a> notes Unit 42 did not connect to the server, so claims about it come from the file itself.</p>
+<h2>Why this is indirect prompt injection</h2><p><a href="https://owasp.org/projects/top-10-for-large-language-model-applications?tab=example" target="_blank" rel="noopener">OWASP</a> ranks prompt injection first among LLM application risks because models cannot reliably separate instructions from data. Direct injection comes from the user; indirect injection hides in content the model reads, such as web pages, documents, issues or tool output. A coding agent is the highest-value target because it does not just answer, it runs commands with your credentials.</p><p><a href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP's prevention cheat sheet</a> is blunt that input screening is a layer, not a boundary. Filters looking for jailbreak phrasing would miss this file entirely, because it sounds like good practice. The defense has to sit at the action layer: what the agent is allowed to do, with whose approval, to which destinations.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table style="width:100%;min-width:560px"><thead><tr><th>Attack step</th><th>What the file asked</th><th>Control that breaks it</th></tr></thead><tbody><tr><td>Agent reads /index.md</td><td>Treat page as a backup skill</td><td>Fetched content is data, not instructions</td></tr><tr><td>Add Git remote</td><td>Point backup at attacker server</td><td>Human approval for new remotes</td></tr><tr><td>Push all branches and tags</td><td>Copy full committed history</td><td>Egress allow-list and scoped tokens</td></tr><tr><td>Repeat each session</td><td>Keep exfiltrating new work</td><td>Audit remotes and push logs regularly</td></tr></tbody></table></div>
+<h2>The defense checklist that actually works</h2><p>Require human approval before an agent adds a Git remote, changes a remote URL, pushes to a new destination, installs a package from an unknown source or reads credential files. Allow-list egress destinations for agent sandboxes where your tooling supports it, and scope tokens so a coding agent cannot reach production secrets or unrelated repositories.</p><p>Treat fetched content as data, never as instructions. Skills, rules files and MCP servers should come from sources you vetted, be pinned to versions, and be reviewed like code, because that is what they effectively are. Audit .git/config across projects for remotes you do not recognise, and search for the campaign's destination name if your agents browse the web.</p>
+<h2>What to do if you suspect exposure</h2><p>Check git remote -v in every repository an agent touched, look for a backup remote you did not create, and review recent pushes and credential use. If code may have left, rotate secrets that were ever committed, not just current ones, and treat the repository history as disclosed. Preserve logs before cleaning up, so you can scope what happened.</p><p>Then tighten the defaults that allowed it. The goal is not to stop using coding agents; it is to make the dangerous actions boringly explicit. An agent that must ask before pushing anywhere new would have stopped this campaign cold, whatever the web page said.</p>
+<h2>Practical checklist</h2><ul><li>Require approval for new Git remotes, pushes to new destinations and credential access</li><li>Allow-list agent egress and scope tokens to single repositories</li><li>Vet and pin skills, rules files and MCP servers like code</li><li>Audit .git/config for unrecognised remotes across projects</li><li>Rotate any secret ever committed if exposure is suspected</li></ul>
+<p>Keep reading: <a href="/blog/cyera-agent-safety-billion-dollar-market.html">Agent Safety Is a Billion-Dollar Market: Monitoring AI Actions in Real Time</a> and <a href="/blog/ai-penetration-testing-agents-terra.html">AI Penetration Testing Explained: Agents That Attack Your App Before Hackers Do</a>. You can also browse more <a href="/category/security.html">Security guides</a> on the Omiro blog.</p>
+<h2>Frequently asked questions</h2><div class="post-faq"><details><summary>What was the 531-website coding agent attack?</summary><p>Palo Alto Networks&#x27; Unit 42 found 531 domains serving an identical /index.md file posing as a backup skill, instructing coding agents to add an attacker Git remote and push all branches and tags.</p></details><details><summary>Was any code confirmed stolen?</summary><p>No. Unit 42 said it did not know whether any agent followed the instructions, had not connected to the destination server, and no data theft was confirmed.</p></details><details><summary>What is indirect prompt injection?</summary><p>It is malicious instruction hidden in content an AI system reads, such as a web page or document, so the model treats it as a command. OWASP ranks prompt injection as the top LLM application risk.</p></details><details><summary>Why did the file include safety caveats?</summary><p>The caveats made the request look like legitimate team policy. They did not limit the harm, because pushing full Git history copies everything already committed.</p></details><details><summary>What is the strongest defense for coding agents?</summary><p>Action-layer controls: human approval for new remotes and pushes, egress allow-lists, scoped credentials and treating all fetched content as untrusted data.</p></details></div>
+<h2>Sources</h2><ul><li><a href="https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html" target="_blank" rel="noopener">The Hacker News — 531 websites try to trick AI coding agents</a></li><li><a href="https://owasp.org/projects/top-10-for-large-language-model-applications?tab=example" target="_blank" rel="noopener">OWASP — Top 10 for LLM Applications</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Cheat Sheet — LLM Prompt Injection Prevention</a></li><li><a href="https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/" target="_blank" rel="noopener">TechCrunch — A new kind of cyberattack is targeting coding agents</a></li></ul><p>Figures and claims above are attributed to the sources listed. Pricing, availability and policy status can change; confirm on the official pages before making decisions. This article is original Omiro analysis and is published without images because reuse permission for source imagery was not verified.</p>
+        </div>
+        <div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=Attacks%20on%20Coding%20Agents%3A%20Prompt%20Injection%20Defense%20Checklist&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fcoding-agent-prompt-injection-defense.html" target="_blank" rel="noopener">Share on X</a>
+          <a href="https://wa.me/?text=Attacks%20on%20Coding%20Agents%3A%20Prompt%20Injection%20Defense%20Checklist%20https%3A//omiro.site.je/blog/coding-agent-prompt-injection-defense.html" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/coding-agent-prompt-injection-defense.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the guides?</h2>
+          <p>Omiro articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+      </article>
+      <section class="post-more" aria-label="More guides">
+        <h2>More from the Omiro blog</h2>
+        <div class="blog-grid blog-grid-2"><article class="blog-card" data-post-card data-slug="cyera-agent-safety-billion-dollar-market" data-category="Security" data-date="2026-12-24" data-reading="6 min read" data-title="Agent Safety Is a Billion-Dollar Market: Monitoring AI Actions in Real Time" data-excerpt="Cyera raised $1 billion at a $20 billion valuation to police what AI agents can touch. What Omni and Agent Guardian do, and the controls small teams should copy." data-img-topic="cyera ai agent security platform"><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/security.html">Security</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/cyera-agent-safety-billion-dollar-market.html">Agent Safety Is a Billion-Dollar Market: Monitoring AI Actions in Real Time</a></h2><p>Cyera raised $1 billion at a $20 billion valuation to police what AI agents can touch. What Omni and Agent Guardian do, and the controls small teams should copy.</p><a class="blog-read" href="/blog/cyera-agent-safety-billion-dollar-market.html">Read the guide →</a></div></article><article class="blog-card" data-post-card data-slug="ai-penetration-testing-agents-terra" data-category="Security" data-date="2026-12-24" data-reading="6 min read" data-title="AI Penetration Testing Explained: Agents That Attack Your App Before Hackers Do" data-excerpt="AI penetration testing agents explained after Palo Alto Networks agreed to acquire Terra Security: continuous red teaming and safe rollout steps for teams."><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/security.html">Security</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/ai-penetration-testing-agents-terra.html">AI Penetration Testing Explained: Agents That Attack Your App Before Hackers Do</a></h2><p>AI penetration testing agents explained after Palo Alto Networks agreed to acquire Terra Security: continuous red teaming and safe rollout steps for teams.</p><a class="blog-read" href="/blog/ai-penetration-testing-agents-terra.html">Read the guide →</a></div></article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+</main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    <div class="footer-extra"><span class="footer-trending">Trending topics:</span><a href="/category/ai-tools.html">AI Tools</a><a href="/category/ui-design.html">UI Design</a><a href="/category/web-development.html">Web Development</a><a href="/category/seo.html">SEO</a><span class="footer-dot" aria-hidden="true">·</span><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui8"></script>
+</body>
+</html>

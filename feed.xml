@@ -6,7 +6,87 @@
     <atom:link href="https://omiro.site.je/feed.xml" rel="self" type="application/rss+xml" />
     <description>Omiro is a tech publication covering AI, startups, apps, security, gadgets and web development — original analysis and practical guides for builders.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 18:00:00 +0500</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 22:30:00 +0500</lastBuildDate>
+        <item>
+      <title>Agent Safety Is a Billion-Dollar Market: Monitoring AI Actions in Real Time</title>
+      <link>https://omiro.site.je/blog/cyera-agent-safety-billion-dollar-market.html</link>
+      <guid>https://omiro.site.je/blog/cyera-agent-safety-billion-dollar-market.html</guid>
+      <description>Cyera raised $1 billion at a $20 billion valuation to police what AI agents can touch. What Omni and Agent Guardian do, and the controls small teams should copy.</description>
+      <category>Security</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+        <item>
+      <title>Higgsfield AI Video Business: Growth Playbook for Creative Tools</title>
+      <link>https://omiro.site.je/blog/higgsfield-ai-video-business-growth.html</link>
+      <guid>https://omiro.site.je/blog/higgsfield-ai-video-business-growth.html</guid>
+      <description>Higgsfield says it passed a $1.5 billion annualized revenue run rate with business customers driving growth. The creative-tool playbook behind the numbers.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+        <item>
+      <title>AI Image and Video in Every App: Creator Tools or Slop Machines?</title>
+      <link>https://omiro.site.je/blog/meta-muse-image-video-creator-tools.html</link>
+      <guid>https://omiro.site.je/blog/meta-muse-image-video-creator-tools.html</guid>
+      <description>Meta put Muse Video 2 and Image 2 into Muse, Instagram, WhatsApp and its developer API. Clip limits, API prices, watermarking and the slop question.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+        <item>
+      <title>$7.4B Crypto Theft Record: Wallet Security Basics That Actually Matter</title>
+      <link>https://omiro.site.je/blog/crypto-theft-record-wallet-security.html</link>
+      <guid>https://omiro.site.je/blog/crypto-theft-record-wallet-security.html</guid>
+      <description>TRM Labs attributes $7.4 billion of 2026 crypto theft to North Korea-linked hackers; Chainalysis counts over $10 billion stolen overall. What to fix first.</description>
+      <category>Crypto/Fintech</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+        <item>
+      <title>Attacks on Coding Agents: Prompt Injection Defense Checklist</title>
+      <link>https://omiro.site.je/blog/coding-agent-prompt-injection-defense.html</link>
+      <guid>https://omiro.site.je/blog/coding-agent-prompt-injection-defense.html</guid>
+      <description>531 websites served a fake backup skill telling coding agents to push entire Git histories to a stranger&#x27;s server. No confirmed theft, and a clear defense list.</description>
+      <category>Security</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+        <item>
+      <title>The Agent Busywork Problem: More Agents, Not More Output</title>
+      <link>https://omiro.site.je/blog/ai-agent-busywork-problem-productivity.html</link>
+      <guid>https://omiro.site.je/blog/ai-agent-busywork-problem-productivity.html</guid>
+      <description>Anthropic&#x27;s own data shows agent teams generating permission paperwork and release systems for trivial tasks. Team scaling factors, and how to measure real output.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+        <item>
+      <title>Claude Widgets: Mini-Apps Without the App Store</title>
+      <link>https://omiro.site.je/blog/claude-widgets-ios-android-mini-apps.html</link>
+      <guid>https://omiro.site.je/blog/claude-widgets-ios-android-mini-apps.html</guid>
+      <description>Claude can now build your home-screen widgets from a chat description on iOS and Android. Plans, limits, privacy checks and why mini-apps skip the app store.</description>
+      <category>Apps</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+        <item>
+      <title>App Store Group Subscriptions: New Pricing Playbook for Indie Devs</title>
+      <link>https://omiro.site.je/blog/app-store-group-subscriptions-indie-developers.html</link>
+      <guid>https://omiro.site.je/blog/app-store-group-subscriptions-indie-developers.html</guid>
+      <description>Apple now lets one person buy up to 100 subscription seats in a single purchase. Seat rules, volume tiers, invitation options and the edge cases to design for.</description>
+      <category>Apple</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+        <item>
+      <title>Can Ads Pay for Free AI Tools? The Inference Economics Test</title>
+      <link>https://omiro.site.je/blog/freebuff-ads-free-ai-tools-economics.html</link>
+      <guid>https://omiro.site.je/blog/freebuff-ads-free-ai-tools-economics.html</guid>
+      <description>Freebuff raised $15 million betting ads can fund free AI coding, chat and assistant tools. Its reported revenue mix, inference maths and the trust questions.</description>
+      <category>Startups</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+        <item>
+      <title>WhatsApp Must Allow Rival AI Agents: Platform Openness Rules</title>
+      <link>https://omiro.site.je/blog/whatsapp-rival-ai-agents-cma-order.html</link>
+      <guid>https://omiro.site.je/blog/whatsapp-rival-ai-agents-cma-order.html</guid>
+      <description>The UK CMA ordered Meta to let rival AI agents back onto WhatsApp for UK users while it investigates. Interim measures, no infringement finding, builder lessons.</description>
+      <category>Policy</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
         <item>
       <title>Lovable Native Mobile Apps: Vibe Coding Goes iOS and Android</title>
       <link>https://omiro.site.je/blog/lovable-native-mobile-apps-vibe-coding.html</link>
