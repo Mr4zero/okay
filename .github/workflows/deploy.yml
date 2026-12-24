@@ -41,9 +41,11 @@ jobs:
             README.md
             reference-covers/**
             resource-covers/**
+            blog-covers/**
 
       - name: Upload changed files to InfinityFree htdocs via FTP (retry)
         if: failure()
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -61,3 +63,4 @@ jobs:
             README.md
             reference-covers/**
             resource-covers/**
+            blog-covers/**
