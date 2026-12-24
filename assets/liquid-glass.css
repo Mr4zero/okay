@@ -1538,3 +1538,11 @@ a.blog-tag{min-height:40px;align-items:center;padding-top:8px;padding-bottom:8px
   .whatsapp-cta{display:flex;width:100%;padding:14px 20px;font-size:14.5px}
   .whatsapp-cta-green{font-size:16px}
 }
+
+/* Need something built cards: topic icons in pastel glass badges */
+.request-icon{width:54px;height:54px;border-radius:50%}
+.request-icon svg{width:27px;height:27px;display:block}
+.request-icon-blue{color:#1d4f9e;background:radial-gradient(60px 40px at 30% 15%,rgba(255,255,255,.9),transparent 65%),linear-gradient(140deg,rgba(191,219,254,.95),rgba(147,197,253,.9));border-color:rgba(255,255,255,.9);box-shadow:0 12px 24px rgba(59,110,200,.28),inset 0 1px 0 #fff}
+.request-icon-violet{color:#5b34a8;background:radial-gradient(60px 40px at 30% 15%,rgba(255,255,255,.9),transparent 65%),linear-gradient(140deg,rgba(221,214,254,.95),rgba(196,181,253,.9));border-color:rgba(255,255,255,.9);box-shadow:0 12px 24px rgba(124,92,214,.30),inset 0 1px 0 #fff}
+.request-icon-peach{color:#8a4a12;background:radial-gradient(60px 40px at 30% 15%,rgba(255,255,255,.9),transparent 65%),linear-gradient(140deg,rgba(254,215,170,.97),rgba(253,186,176,.94));border-color:rgba(255,255,255,.9);box-shadow:0 12px 24px rgba(217,130,70,.30),inset 0 1px 0 #fff}
+.app.dark .request-icon-blue,.app.dark .request-icon-violet,.app.dark .request-icon-peach{border-color:rgba(255,255,255,.55)}
