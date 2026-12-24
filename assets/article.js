@@ -68,7 +68,7 @@
     var box = document.createElement("aside");
     box.className = "author-box";
     box.innerHTML =
-      '<video class="author-logo-anim" autoplay muted playsinline preload="auto" poster="/omiro-logo.png" width="96" height="96" aria-label="Omiro logo animation"><source src="/omiro-logo-animation.webm" type="video/webm"><img src="/omiro-logo.png" alt="Omiro logo" width="96" height="96"></video>' +
+      '<video class="author-logo-anim" autoplay muted playsinline preload="auto" poster="/omiro-logo.png" width="64" height="64" aria-label="Omiro logo animation"><source src="/omiro-logo-animation.webm" type="video/webm"><img src="/omiro-logo.png" alt="Omiro logo" width="64" height="64"></video>' +
       '<div><p class="author-box-name">Written by <a href="/author/omiro.html">Omiro</a></p>' +
       "<p>Omiro is a tech publication covering AI, startups, apps, security, gadgets, design, web development and SEO, with original analysis written for builders, designers and founders. " +
       "Sources are linked and limits stated plainly.</p>" +

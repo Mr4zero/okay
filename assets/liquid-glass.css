@@ -1551,8 +1551,8 @@ a.blog-tag{min-height:40px;align-items:center;padding-top:8px;padding-bottom:8px
 /* Small logo with breathing room on every side: the video frame is tightly
    cropped, so inner padding keeps the mark fully visible, never cut. */
 .author-box{align-items:center;gap:20px;overflow:visible}
-.author-box .author-logo-anim{width:96px;height:96px;flex:0 0 auto;display:block;
-  box-sizing:border-box;padding:10px;object-fit:contain;overflow:visible;background:transparent}
+.author-box .author-logo-anim{width:64px;height:64px;min-width:64px;max-width:64px;min-height:64px;max-height:64px;flex:0 0 64px;display:block;
+  box-sizing:border-box;padding:8px;object-fit:contain;overflow:visible;background:transparent}
 .author-avatar-anim{width:160px;height:160px;box-sizing:border-box;padding:14px;
   object-fit:contain;overflow:visible;background:transparent}
 @media (max-width:700px){
@@ -1560,7 +1560,7 @@ a.blog-tag{min-height:40px;align-items:center;padding-top:8px;padding-bottom:8px
 }
 @media (max-width:560px){
   .author-box{flex-direction:row;align-items:flex-start;text-align:left;gap:14px;padding:20px}
-  .author-box .author-logo-anim{width:80px;height:80px;padding:8px;margin:0}
+  .author-box .author-logo-anim{width:56px;height:56px;min-width:56px;max-width:56px;min-height:56px;max-height:56px;flex-basis:56px;padding:7px;margin:0}
 }
 
 /* ===== FINAL typography + contrast system (standing rule, 2026-12-25) =====
@@ -1591,3 +1591,15 @@ a{color:var(--lg-blue)}
 .app.dark .blog-read,.app.dark .post-author-link,.app.dark .author-box-name a,.app.dark .author-box-links a{color:#a9ccff}
 .eyebrow{color:#0b4fae !important}
 .app.dark .eyebrow{color:#a9ccff !important}
+
+
+/* header logo breathing room (2026-12-25) */
+/* The logo artwork fills its frame edge-to-edge, so keep transparent
+   padding inside the image box and clear space inside the brand pill.
+   Desktop: 32px image box, 28px visible logo. Mobile: 30px box, 26px logo. */
+.topbar .brand{padding:6px 14px 6px 8px;gap:8px;overflow:visible}
+.topbar .brand img{width:32px;height:32px;min-width:32px;max-width:32px;min-height:32px;max-height:32px;flex:0 0 32px;box-sizing:border-box;padding:2px;object-fit:contain;overflow:visible;background:transparent;border-radius:8px !important}
+@media (max-width:560px){
+  .topbar .brand{padding:5px 12px 5px 7px;gap:7px}
+  .topbar .brand img{width:30px;height:30px;min-width:30px;max-width:30px;min-height:30px;max-height:30px;flex-basis:30px;padding:2px}
+}
