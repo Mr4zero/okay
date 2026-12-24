@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content Planner — Omiro Admin (local tool)</title>
+  <meta name="description" content="Local Omiro content planner: kanban board from Idea to Published plus publishing checklists. Data stays in this browser." />
+  <link rel="canonical" href="https://omiro.site.je/admin.html" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Content Planner — Omiro Admin (local tool)" />
+  <meta property="og:description" content="Local Omiro content planner: kanban board from Idea to Published plus publishing checklists. Data stays in this browser." />
+  <meta property="og:url" content="https://omiro.site.je/admin.html" />
+  <meta property="og:image" content="https://omiro.site.je/blog-covers/ai-agents-explained-thumb-v2.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Content Planner — Omiro Admin (local tool)" />
+  <meta name="twitter:description" content="Local Omiro content planner: kanban board from Idea to Published plus publishing checklists. Data stays in this browser." />
+  <meta name="twitter:image" content="https://omiro.site.je/blog-covers/ai-agents-explained-thumb-v2.webp" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui4" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/resources.html">Resources</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/blog.html">Blog</a>
+        <a href="https://instagram.com/omiro.pk" target="_blank" rel="noreferrer">Follow</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+    <main class="blog-wrap">
+      <section class="blog-hero admin-hero">
+        <p class="eyebrow">OMIRO ADMIN · LOCAL TOOL</p>
+        <h1>Content <span>planner</span></h1>
+        <p class="blog-hero-lead">Plan topics from idea to published. Honest note: this is a local planner —
+           cards are saved only in this browser (localStorage), nothing is uploaded, and actual publishing
+           is done by mimi through GitHub. Roman Urdu: ye board sirf isi browser mein save hota hai,
+           publish mimi GitHub se karti hai.</p>
+      </section>
+      <section class="news-section planner" aria-label="Content planner board">
+        <form class="planner-form" id="plannerForm">
+          <input type="text" id="pfTitle" placeholder="Post title / topic *" required>
+          <input type="text" id="pfKeyword" placeholder="Target keyword">
+          <select id="pfCategory" aria-label="Category">
+            <option>UI Design</option><option>Web Development</option><option>AI Tools</option><option>UX Design</option><option>AI Coding</option><option>Free Resources</option><option>AI Agents</option><option>SEO</option><option>SEO &amp; AI Search</option><option>SEO &amp; Analytics</option><option>Conversion UX</option>
+          </select>
+          <select id="pfStatus" aria-label="Status">
+            <option>Idea</option><option>Research</option><option>Writing</option>
+            <option>Review</option><option>Scheduled</option><option>Published</option><option>Update</option>
+          </select>
+          <input type="text" id="pfNote" placeholder="Note (source, angle, date…)">
+          <button type="submit" class="request-btn">Add card</button>
+        </form>
+        <div class="planner-board" id="plannerBoard"></div>
+        <p class="planner-note">Move cards with ◀ ▶ · Edit renames · ✕ deletes. Data key:
+           <code>omiro-planner-v1</code> in localStorage. Clearing browser data clears the board.</p>
+      </section>
+      <section class="news-section help-section" aria-label="Publishing help checklists">
+        <div class="news-head"><div><p class="eyebrow">HELP</p><h2>Publishing checklists</h2><p class="news-note">Simple steps for every post, in English with a Roman Urdu note.</p></div></div>
+        <details class="help-item"><summary>1. Topic research — <span>Find topics people are actually searching for.</span></summary><ul class="help-checks"><li><label><input type="checkbox"> Check Google Trends (Pakistan, India, US + UK/CA/AU/DE/SG) for rising tech topics</label></li><li><label><input type="checkbox"> Check Search Console queries: impressions with low clicks = improve or expand</label></li><li><label><input type="checkbox"> Read TechCrunch and official product blogs for launches worth explaining</label></li><li><label><input type="checkbox"> Watch designer/developer communities (Reddit, X, Indie Hackers, Product Hunt) for repeated questions</label></li><li><label><input type="checkbox"> Score each idea 1-5: search demand, Omiro fit, evergreen value, competition, effort — publish high scorers first</label></li><li><label><input type="checkbox"> Filter hard: only AI tools/coding, UI/UX, web dev, SEO, free resources — ignore celebrity/sports/politics trends</label></li></ul><p class="help-urdu">Roman Urdu: Trend sirf tab lo jab Omiro ke topic se match kare. Har idea ko 1-5 score do, sab se zyada score wala pehle publish karo.</p></details><details class="help-item"><summary>2. Keyword research — <span>One clear search intent per post.</span></summary><ul class="help-checks"><li><label><input type="checkbox"> Pick a long-tail keyword a beginner would type, not a broad word like &quot;AI&quot;</label></li><li><label><input type="checkbox"> Check the search results page: what format ranks — guide, list, comparison, checklist?</label></li><li><label><input type="checkbox"> Write the title for humans first, keyword natural inside it</label></li><li><label><input type="checkbox"> Plan internal links before writing: 2 related blog posts + 1 free resource</label></li><li><label><input type="checkbox"> Never invent search volume numbers — use relative signals only</label></li></ul><p class="help-urdu">Roman Urdu: Ek post = ek keyword = ek intent. Search volume ke jhoote number kabhi mat likho.</p></details><details class="help-item"><summary>3. Competitor check — <span>See what exists, then be more useful.</span></summary><ul class="help-checks"><li><label><input type="checkbox"> Open the top 3-5 ranking pages for your keyword</label></li><li><label><input type="checkbox"> Note what they cover, what they miss, and where they are outdated</label></li><li><label><input type="checkbox"> Add what they lack: checklist, examples, honest limits, free resource pairing</label></li><li><label><input type="checkbox"> Never copy text, headlines, images or structure — original angle always</label></li></ul><p class="help-urdu">Roman Urdu: Competitor ko dekho seekhne ke liye, copy karne ke liye nahi. Jo wo miss kar rahe hain wahi tumhari value hai.</p></details><details class="help-item"><summary>4. Writing &amp; publishing — <span>The Omiro publishing sequence.</span></summary><ul class="help-checks"><li><label><input type="checkbox"> Direct-answer intro first: answer the question in the opening lines (helps AI search cite you)</label></li><li><label><input type="checkbox"> Clear H2/H3 subheadings, short paragraphs, examples or code where useful</label></li><li><label><input type="checkbox"> Fact-check against primary sources; no invented prices, specs or test claims</label></li><li><label><input type="checkbox"> Add FAQ section (4-5 real questions), sources links, internal links, coffee CTA</label></li><li><label><input type="checkbox"> Generate the topic-matched thumbnail, write alt text, set category and tags</label></li><li><label><input type="checkbox"> Publish, then verify live: article page + homepage Latest + blog archive, images and links</label></li><li><label><input type="checkbox"> Update sitemap and RSS; log the post in the planner as Published</label></li></ul><p class="help-urdu">Roman Urdu: Publish karna kaafi nahi — live article, homepage aur blog page teeno par check karo, phir complete kaho.</p></details><details class="help-item"><summary>5. SEO / AEO / GEO checklist — <span>Make it findable by Google and AI search.</span></summary><ul class="help-checks"><li><label><input type="checkbox"> Title, meta description (150-160 chars), clean slug, canonical URL</label></li><li><label><input type="checkbox"> Open Graph + Twitter cards, Article + FAQ + Breadcrumb schema</label></li><li><label><input type="checkbox"> One H1, descriptive headings, meaningful image alt text</label></li><li><label><input type="checkbox"> Internal links with natural anchor text; external links to primary sources</label></li><li><label><input type="checkbox"> Fast, mobile-first layout; no heavy blur; readable contrast</label></li><li><label><input type="checkbox"> Answer questions directly (AEO) and structure facts clearly so AI engines can cite them (GEO)</label></li><li><label><input type="checkbox"> Submit sitemap in Search Console; watch impressions, then improve — rankings are never guaranteed</label></li></ul><p class="help-urdu">Roman Urdu: SEO ka matlab hai saaf structure aur sach content. Ranking ki guarantee koi nahi de sakta, jo de wo jhoot bol raha hai.</p></details>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Design. Develop. Create.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    <div class="footer-extra"><span class="footer-trending">Trending topics:</span><a href="/category/ai-tools.html">AI Tools</a><a href="/category/ui-design.html">UI Design</a><a href="/category/web-development.html">Web Development</a><a href="/category/seo.html">SEO</a><span class="footer-dot" aria-hidden="true">·</span><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) { app.classList.toggle("dark", dark); label.textContent = dark ? "Light" : "Dark"; }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var COLS = ["Idea", "Research", "Writing", "Review", "Scheduled", "Published", "Update"];
+      var KEY = "omiro-planner-v1";
+      var board = document.getElementById("plannerBoard");
+      function load() {
+        try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; }
+      }
+      var cards = load();
+      if (!cards) {
+        cards = [
+          { id: Date.now() + 1, title: "Example: Best free AI image tools compared", keyword: "best free ai image tools", category: "AI Tools", status: "Idea", note: "Score demand/fit first" },
+          { id: Date.now() + 2, title: "Example: CSS container queries beginner guide", keyword: "css container queries", category: "Web Development", status: "Research", note: "Check MDN + ranking pages" },
+          { id: Date.now() + 3, title: "Example: Refresh Liquid Glass guide screenshots", keyword: "liquid glass ui", category: "UI Design", status: "Update", note: "Check Search Console first" }
+        ];
+        save();
+      }
+      function save() { try { localStorage.setItem(KEY, JSON.stringify(cards)); } catch (e) {} }
+      function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+      function render() {
+        board.innerHTML = COLS.map(function (col) {
+          var inCol = cards.filter(function (c) { return c.status === col; });
+          return '<div class="planner-col"><h3>' + col + ' <span>' + inCol.length + '</span></h3>' +
+            inCol.map(function (c) {
+              return '<article class="planner-card" data-id="' + c.id + '">' +
+                '<strong>' + esc(c.title) + '</strong>' +
+                (c.keyword ? '<span class="planner-kw">🔑 ' + esc(c.keyword) + '</span>' : '') +
+                '<span class="planner-cat">' + esc(c.category) + '</span>' +
+                (c.note ? '<p>' + esc(c.note) + '</p>' : '') +
+                '<div class="planner-actions">' +
+                '<button type="button" data-act="left" aria-label="Move left">◀</button>' +
+                '<button type="button" data-act="right" aria-label="Move right">▶</button>' +
+                '<button type="button" data-act="edit">Edit</button>' +
+                '<button type="button" data-act="del" aria-label="Delete">✕</button></div></article>';
+            }).join("") + '</div>';
+        }).join("");
+      }
+      board.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-act]"); if (!btn) return;
+        var id = Number(btn.closest(".planner-card").getAttribute("data-id"));
+        var card = cards.filter(function (c) { return c.id === id; })[0]; if (!card) return;
+        var i = COLS.indexOf(card.status);
+        if (btn.dataset.act === "left" && i > 0) card.status = COLS[i - 1];
+        if (btn.dataset.act === "right" && i < COLS.length - 1) card.status = COLS[i + 1];
+        if (btn.dataset.act === "edit") {
+          var t = prompt("Post title / topic", card.title); if (t) card.title = t;
+          var k = prompt("Target keyword", card.keyword || ""); if (k !== null) card.keyword = k;
+          var n = prompt("Note", card.note || ""); if (n !== null) card.note = n;
+        }
+        if (btn.dataset.act === "del") {
+          if (!confirm("Delete this card?")) return;
+          cards = cards.filter(function (c) { return c.id !== id; });
+        }
+        save(); render();
+      });
+      document.getElementById("plannerForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        cards.push({ id: Date.now(),
+          title: document.getElementById("pfTitle").value.trim(),
+          keyword: document.getElementById("pfKeyword").value.trim(),
+          category: document.getElementById("pfCategory").value,
+          status: document.getElementById("pfStatus").value,
+          note: document.getElementById("pfNote").value.trim() });
+        save(); render(); e.target.reset();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Omiro Blog — Design, AI and Web Guides</title>
+    <link>https://omiro.site.je/blog.html</link>
+    <atom:link href="https://omiro.site.je/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Practical UI/UX, AI tools, web development and SEO guides from Omiro, with free resources to build from.</description>
+    <language>en</language>
+    <lastBuildDate>Thu, 24 Dec 2026 18:00:00 +0500</lastBuildDate>
+    <item>
+      <title>AI Agents Explained: How They Work and How to Build Your First One</title>
+      <link>https://omiro.site.je/blog/ai-agents-explained.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/ai-agents-explained.html</guid>
+      <description>What an AI agent actually is, how its plan-act-observe loop works, where agents help designers and developers, and how to build a first one with guardrails.</description>
+      <category>AI Agents</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Best Free AI Coding Tools for Beginners in 2026</title>
+      <link>https://omiro.site.je/blog/best-free-ai-coding-tools.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/best-free-ai-coding-tools.html</guid>
+      <description>AI IDEs, chat assistants, code completion and design-to-code tools compared by the job you have, plus the review and security habits beginners need from day one.</description>
+      <category>AI Coding</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Mobile-First Design: A Practical Checklist for Beginners</title>
+      <link>https://omiro.site.je/blog/mobile-first-design-checklist.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/mobile-first-design-checklist.html</guid>
+      <description>Design for the smallest screen first and everything gets clearer: viewports, touch targets, type, navigation, forms, images, performance and a testing routine.</description>
+      <category>UI Design</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>JavaScript Form Validation: A Beginner-Friendly Guide</title>
+      <link>https://omiro.site.je/blog/javascript-form-validation-guide.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/javascript-form-validation-guide.html</guid>
+      <description>Validate on submit and as people type, show inline errors screen readers announce, use built-in constraints first, and never skip server-side validation.</description>
+      <category>Web Development</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Technical SEO Checklist for Static Websites</title>
+      <link>https://omiro.site.je/blog/technical-seo-checklist-static-websites.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/technical-seo-checklist-static-websites.html</guid>
+      <description>Crawlability, indexing, sitemap and robots, canonicals, schema, speed, mobile and internal links: the technical checks static sites need before content can rank.</description>
+      <category>SEO</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>15 Free Figma Resources Every UI Designer Should Bookmark</title>
+      <link>https://omiro.site.je/blog/free-figma-resources.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/free-figma-resources.html</guid>
+      <description>UI kits, icon libraries, illustration sets, mockups and plugins that save hours every week, plus the license checks to run before using them in client work.</description>
+      <category>Free Resources</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>HTML Forms Best Practices: Inputs, Labels and Validation</title>
+      <link>https://omiro.site.je/blog/html-forms-best-practices.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/html-forms-best-practices.html</guid>
+      <description>Labels people can tap, input types that open the right keyboard, validation that helps instead of scolding, and error messages screen readers announce.</description>
+      <category>Web Development</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AEO and GEO Explained: How to Get Cited by AI Search</title>
+      <link>https://omiro.site.je/blog/aeo-geo-ai-search-optimization.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/aeo-geo-ai-search-optimization.html</guid>
+      <description>How answer engines and generative search choose which pages to cite, and the practical structure, schema and trust work that earns those citations.</description>
+      <category>SEO &amp; AI Search</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Free Glassmorphism CSS Generators and Code Snippets</title>
+      <link>https://omiro.site.je/blog/glassmorphism-css-generators.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/glassmorphism-css-generators.html</guid>
+      <description>What glass generators actually produce, copy-ready glass card and navbar snippets, fallbacks for older browsers, and the contrast rules that keep text readable.</description>
+      <category>Free Resources</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Best Free AI Logo Generators Compared</title>
+      <link>https://omiro.site.je/blog/best-free-ai-logo-generators.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/best-free-ai-logo-generators.html</guid>
+      <description>Logo generators compared by output quality, file formats and what free really includes, plus the trademark and small-size checks before you commit to a mark.</description>
+      <category>AI Tools</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Liquid Glass vs Glassmorphism: What's the Difference?</title>
+      <link>https://omiro.site.je/blog/liquid-glass-vs-glassmorphism.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/liquid-glass-vs-glassmorphism.html</guid>
+      <description>Both styles use translucent glass, but they behave very differently. Refraction, edge highlights, motion and readability compared, with guidance on choosing each.</description>
+      <category>UI Design</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>CSS backdrop-filter: Complete Beginner Guide with Examples</title>
+      <link>https://omiro.site.je/blog/css-backdrop-filter-guide.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/css-backdrop-filter-guide.html</guid>
+      <description>Blur, saturate and brightness behind any panel, with copy-ready examples, fallbacks for older browsers and the performance rules that keep scrolling smooth.</description>
+      <category>Web Development</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Vibe Coding Explained: How to Build a Website with AI</title>
+      <link>https://omiro.site.je/blog/vibe-coding-explained.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/vibe-coding-explained.html</guid>
+      <description>What vibe coding really means, a step-by-step workflow from idea to published site, and the testing habits that separate a demo from a website you can ship.</description>
+      <category>AI Coding</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>How to Add Google Analytics 4 to Any Website</title>
+      <link>https://omiro.site.je/blog/add-google-analytics-4-to-website.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/add-google-analytics-4-to-website.html</guid>
+      <description>Create a GA4 property, find your Measurement ID, place the gtag snippet correctly and verify visits in Realtime, plus the mistakes that silently break tracking.</description>
+      <category>SEO &amp; Analytics</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Best Free AI Website Builders Compared</title>
+      <link>https://omiro.site.je/blog/best-free-ai-website-builders.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/best-free-ai-website-builders.html</guid>
+      <description>Framer, Wix AI, Hostinger AI, Durable and v0 compared by the job you actually have, with honest notes on free plans, custom domains and what you can export.</description>
+      <category>AI Tools</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Dark Mode Design: Rules for Readable, Beautiful Interfaces</title>
+      <link>https://omiro.site.je/blog/dark-mode-design-best-practices.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/dark-mode-design-best-practices.html</guid>
+      <description>Why pure black fails, how to layer dark surfaces, keep contrast comfortable and adapt brand colours, so your dark theme is designed rather than inverted.</description>
+      <category>UI Design</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Best Free AI UI Design Tools in 2026</title>
+      <link>https://omiro.site.je/blog/best-free-ai-ui-design-tools.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/best-free-ai-ui-design-tools.html</guid>
+      <description>Prompt-to-UI generators, Figma AI, design-to-code and image tools compared by job, with honest notes on what free tiers are actually good for.</description>
+      <category>AI Tools</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Liquid Glass UI: A Complete Design Guide</title>
+      <link>https://omiro.site.je/blog/liquid-glass-ui-design-guide.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/liquid-glass-ui-design-guide.html</guid>
+      <description>What Liquid Glass actually is, how its layers, highlights and soft color work, and the rules that keep it readable and fast on the web.</description>
+      <category>UI Design</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>OTP Verification Screen Design: Best Practices</title>
+      <link>https://omiro.site.je/blog/otp-verification-screen-design.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/otp-verification-screen-design.html</guid>
+      <description>The small details that decide whether users complete verification or abandon it: input behavior, auto-fill, resend timing, errors and accessibility.</description>
+      <category>UX Design</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>File Upload UX: Patterns That Actually Work</title>
+      <link>https://omiro.site.je/blog/file-upload-ux-patterns.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/file-upload-ux-patterns.html</guid>
+      <description>Drag and drop is only the beginning. Progress, previews, validation and error recovery are what make uploads feel effortless instead of fragile.</description>
+      <category>UX Design</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Password Strength Meter UX Guide</title>
+      <link>https://omiro.site.je/blog/password-strength-meter-ux.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/password-strength-meter-ux.html</guid>
+      <description>Strength meters often frustrate more than they protect. Here is how to give live, honest feedback that leads users to a strong password quickly.</description>
+      <category>UX Design</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Signup Form Design Tips for Higher Conversions</title>
+      <link>https://omiro.site.je/blog/signup-form-design-tips.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/signup-form-design-tips.html</guid>
+      <description>Every field you remove and every error you prevent is conversion gained. Practical signup form patterns, from first field to the verify step.</description>
+      <category>Conversion UX</category>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+    </item>
+  </channel>
+</rss>

@@ -176,12 +176,89 @@
 
   /* ---------- homepage latest blog, synced from /blog.html ----------
      blog.html is the single source of truth: the homepage fetches it,
-     takes the newest 6 cards (thumbnail, title, excerpt, category,
-     date, reading time, link) and renders them in the same card
-     design. Publish a post on blog.html and it appears here
-     automatically — no separate homepage list to maintain. */
-  var homeBlogCardsHTML = null;
+     reads the newest 6 posts from [data-post-card] elements (deduped
+     by data-slug, so featured/side/headline/popular repeats on the
+     blog page cannot break sync) and renders a featured layout:
+     1 large featured story + 2 side stories + headlines list.
+     Publish a post on blog.html and it appears here automatically. */
+  var homeBlogHTML = null;
   var homeBlogFetching = false;
+  function escHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function catSlug(cat) {
+    return String(cat || "").toLowerCase().replace(/&/g, " ")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  function postMetaHTML(p) {
+    return '<p class="blog-meta"><a class="blog-tag" href="/category/' + catSlug(p.category) + '.html">' +
+      escHtml(p.category) + '</a><time datetime="' + escHtml(p.date) + '">' + escHtml(p.dateText) +
+      '</time><span aria-hidden="true">·</span><span>' + escHtml(p.reading) + "</span></p>";
+  }
+  function buildHomeBlogHTML(posts) {
+    if (!posts.length) return "";
+    var f = posts[0];
+    var side = posts.slice(1, 3);
+    var headlines = posts.slice(3, 6);
+    var html =
+      '<div class="featured-layout home-featured">' +
+      '<article class="featured-story">' +
+        '<a class="featured-cover" href="' + escHtml(f.url) + '" aria-label="Read: ' + escHtml(f.title) + '">' +
+        '<img src="' + escHtml(f.img) + '" alt="' + escHtml(f.alt) + '" width="1200" height="630"></a>' +
+        '<div class="featured-body">' + postMetaHTML(f) +
+        '<h3><a href="' + escHtml(f.url) + '">' + escHtml(f.title) + "</a></h3>" +
+        "<p>" + escHtml(f.excerpt) + "</p>" +
+        '<a class="blog-read" href="' + escHtml(f.url) + '">Read the guide →</a></div></article>' +
+      '<div class="side-stories">' + side.map(function (p) {
+        return '<article class="side-story">' +
+          '<a class="side-story-cover" href="' + escHtml(p.url) + '">' +
+          '<img src="' + escHtml(p.img) + '" alt="' + escHtml(p.alt) + '" loading="lazy" width="1200" height="630"></a>' +
+          "<div>" + postMetaHTML(p) +
+          '<h3><a href="' + escHtml(p.url) + '">' + escHtml(p.title) + "</a></h3>" +
+          "<p>" + escHtml(p.excerpt) + "</p></div></article>";
+      }).join("") + "</div>" +
+      '<aside class="headlines-panel" aria-label="Top headlines"><h3>Top Headlines</h3>' +
+      '<ol class="headlines-list">' + headlines.map(function (p) {
+        return "<li>" +
+          '<a class="headline-cat" href="/category/' + catSlug(p.category) + '.html">' + escHtml(p.category) + "</a>" +
+          '<a class="headline-title" href="' + escHtml(p.url) + '">' + escHtml(p.title) + "</a>" +
+          '<span class="headline-meta">' + escHtml(p.dateText) + " · " + escHtml(p.reading) + "</span></li>";
+      }).join("") + "</ol>" +
+      '<a class="blog-read headlines-all" href="/blog.html">View all articles →</a></aside>' +
+      "</div>";
+    return html;
+  }
+  function parseBlogPosts(doc) {
+    var nodes = doc.querySelectorAll("[data-post-card]");
+    var seen = {};
+    var posts = [];
+    for (var i = 0; i < nodes.length && posts.length < 6; i++) {
+      var el = nodes[i];
+      var slug = el.getAttribute("data-slug");
+      if (!slug || seen[slug]) continue;
+      seen[slug] = true;
+      var titleEl = el.querySelector("h2 a, h3 a, .headline-title");
+      var imgEl = el.querySelector("img");
+      var excerptEl = el.querySelector(".blog-card-body > p:not(.blog-meta), .featured-body > p:not(.blog-meta), .side-story > div > p:not(.blog-meta)");
+      var timeEl = el.querySelector("time");
+      posts.push({
+        slug: slug,
+        url: "/blog/" + slug + ".html",
+        title: el.getAttribute("data-title") || (titleEl ? titleEl.textContent.trim() : slug),
+        excerpt: el.getAttribute("data-excerpt") ||
+          (excerptEl && !excerptEl.classList.contains("blog-meta") ? excerptEl.textContent.trim() : ""),
+        img: el.getAttribute("data-img") || (imgEl ? imgEl.getAttribute("src") : ""),
+        alt: el.getAttribute("data-alt") || (imgEl ? imgEl.getAttribute("alt") : ""),
+        category: el.getAttribute("data-category") || "",
+        date: el.getAttribute("data-date") || (timeEl ? timeEl.getAttribute("datetime") : ""),
+        dateText: timeEl ? timeEl.textContent.trim() : (el.getAttribute("data-date") || ""),
+        reading: el.getAttribute("data-reading") || ""
+      });
+    }
+    return posts;
+  }
   function injectLatestBlog() {
     if (location.pathname !== "/" && location.pathname !== "/index.html") return;
     if (document.querySelector(".home-blog")) return;
@@ -189,7 +266,7 @@
     var footer = document.querySelector("footer");
     var anchor = faq || footer;
     if (!anchor || !anchor.parentNode) return;
-    if (homeBlogCardsHTML) {
+    if (homeBlogHTML) {
       var section = document.createElement("section");
       section.className = "home-blog";
       section.setAttribute("aria-label", "Latest blog posts");
@@ -199,7 +276,7 @@
           '<h2>Latest guides &amp; articles</h2>' +
           '<p class="home-blog-lead">Fresh UI/UX, AI tools, web development and SEO guides from Omiro — updated automatically with every new post.</p>' +
         '</div><a class="home-blog-all" href="/blog.html">View all articles →</a></div>' +
-        '<div class="blog-grid">' + homeBlogCardsHTML + '</div>';
+        homeBlogHTML;
       anchor.parentNode.insertBefore(section, anchor);
       return;
     }
@@ -211,16 +288,9 @@
         homeBlogFetching = false;
         if (!html) return;
         var doc = new DOMParser().parseFromString(html, "text/html");
-        var cards = doc.querySelectorAll(".blog-grid .blog-card");
-        var picked = [];
-        for (var i = 0; i < cards.length && picked.length < 6; i++) {
-          var clone = cards[i].cloneNode(true);
-          var img = clone.querySelector("img");
-          if (img) img.setAttribute("loading", "lazy");
-          picked.push(clone.outerHTML);
-        }
-        if (!picked.length) return;
-        homeBlogCardsHTML = picked.join("");
+        var posts = parseBlogPosts(doc);
+        if (!posts.length) return;
+        homeBlogHTML = buildHomeBlogHTML(posts);
         injectLatestBlog();
       })
       .catch(function () { homeBlogFetching = false; });

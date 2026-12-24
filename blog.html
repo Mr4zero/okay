@@ -19,12 +19,13 @@
   <meta name="twitter:title" content="Blog — UI &amp; UX Design Guides | Omiro" />
   <meta name="twitter:description" content="UI and UX design guides from Omiro: Liquid Glass, OTP screens, file upload, password strength and signup forms, with free resources to build from. Read free." />
   <meta name="twitter:image" content="https://omiro.site.je/blog-covers/ai-agents-explained-thumb-v2.webp" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
   <link rel="icon" href="/omiro-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui4" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui2"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Omiro Blog", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://omiro.site.je/blog/ai-agents-explained.html", "name": "AI Agents Explained: How They Work and How to Build Your First One"}, {"@type": "ListItem", "position": 2, "url": "https://omiro.site.je/blog/best-free-ai-coding-tools.html", "name": "Best Free AI Coding Tools for Beginners in 2026"}, {"@type": "ListItem", "position": 3, "url": "https://omiro.site.je/blog/mobile-first-design-checklist.html", "name": "Mobile-First Design: A Practical Checklist for Beginners"}, {"@type": "ListItem", "position": 4, "url": "https://omiro.site.je/blog/javascript-form-validation-guide.html", "name": "JavaScript Form Validation: A Beginner-Friendly Guide"}, {"@type": "ListItem", "position": 5, "url": "https://omiro.site.je/blog/technical-seo-checklist-static-websites.html", "name": "Technical SEO Checklist for Static Websites"}, {"@type": "ListItem", "position": 6, "url": "https://omiro.site.je/blog/free-figma-resources.html", "name": "15 Free Figma Resources Every UI Designer Should Bookmark"}, {"@type": "ListItem", "position": 7, "url": "https://omiro.site.je/blog/html-forms-best-practices.html", "name": "HTML Forms Best Practices: Inputs, Labels and Validation"}, {"@type": "ListItem", "position": 8, "url": "https://omiro.site.je/blog/aeo-geo-ai-search-optimization.html", "name": "AEO and GEO Explained: How to Get Cited by AI Search"}, {"@type": "ListItem", "position": 9, "url": "https://omiro.site.je/blog/glassmorphism-css-generators.html", "name": "Free Glassmorphism CSS Generators and Code Snippets"}, {"@type": "ListItem", "position": 10, "url": "https://omiro.site.je/blog/best-free-ai-logo-generators.html", "name": "Best Free AI Logo Generators Compared"}, {"@type": "ListItem", "position": 11, "url": "https://omiro.site.je/blog/liquid-glass-vs-glassmorphism.html", "name": "Liquid Glass vs Glassmorphism: What's the Difference?"}, {"@type": "ListItem", "position": 12, "url": "https://omiro.site.je/blog/css-backdrop-filter-guide.html", "name": "CSS backdrop-filter: Complete Beginner Guide with Examples"}, {"@type": "ListItem", "position": 13, "url": "https://omiro.site.je/blog/vibe-coding-explained.html", "name": "Vibe Coding Explained: How to Build a Website with AI"}, {"@type": "ListItem", "position": 14, "url": "https://omiro.site.je/blog/add-google-analytics-4-to-website.html", "name": "How to Add Google Analytics 4 to Any Website"}, {"@type": "ListItem", "position": 15, "url": "https://omiro.site.je/blog/best-free-ai-website-builders.html", "name": "Best Free AI Website Builders Compared"}, {"@type": "ListItem", "position": 16, "url": "https://omiro.site.je/blog/dark-mode-design-best-practices.html", "name": "Dark Mode Design: Rules for Readable, Beautiful Interfaces"}, {"@type": "ListItem", "position": 17, "url": "https://omiro.site.je/blog/best-free-ai-ui-design-tools.html", "name": "Best Free AI UI Design Tools in 2026"}, {"@type": "ListItem", "position": 18, "url": "https://omiro.site.je/blog/liquid-glass-ui-design-guide.html", "name": "Liquid Glass UI: A Complete Design Guide"}, {"@type": "ListItem", "position": 19, "url": "https://omiro.site.je/blog/otp-verification-screen-design.html", "name": "OTP Verification Screen Design: Best Practices"}, {"@type": "ListItem", "position": 20, "url": "https://omiro.site.je/blog/file-upload-ux-patterns.html", "name": "File Upload UX: Patterns That Actually Work"}, {"@type": "ListItem", "position": 21, "url": "https://omiro.site.je/blog/password-strength-meter-ux.html", "name": "Password Strength Meter UX Guide"}, {"@type": "ListItem", "position": 22, "url": "https://omiro.site.je/blog/signup-form-design-tips.html", "name": "Signup Form Design Tips for Higher Conversions"}]}</script>
@@ -44,281 +45,323 @@
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
     </header>
-
     <main class="blog-wrap">
       <section class="blog-hero">
         <p class="eyebrow">OMIRO BLOG</p>
         <h1>Design guides that <span>ship</span></h1>
-        <p class="blog-hero-lead">Practical UI and UX guides from the Omiro studio: the patterns behind our free
-           resources, explained clearly enough to apply today. New guides join the library as resources grow.</p>
+        <p class="blog-hero-lead">Practical UI/UX, AI tools, web development and SEO guides from Omiro:
+           the patterns behind our free resources, explained clearly enough to apply today.</p>
       </section>
-      <section class="blog-grid" aria-label="Blog posts">
-        <article class="blog-card">
-          <a class="blog-card-cover" href="/blog/ai-agents-explained.html" aria-label="Read: AI Agents Explained: How They Work and How to Build Your First One">
-            <img src="/blog-covers/ai-agents-explained-thumb-v2.webp" alt="AI Agents Explained: How They Work and How to Build Your First One — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">AI Agents</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-            <h2><a href="/blog/ai-agents-explained.html">AI Agents Explained: How They Work and How to Build Your First One</a></h2>
-            <p>What an AI agent actually is, how its plan-act-observe loop works, where agents help designers and developers, and how to build a first one with guardrails.</p>
-            <a class="blog-read" href="/blog/ai-agents-explained.html">Read the guide →</a>
-          </div>
-        </article>
-        <article class="blog-card">
-          <a class="blog-card-cover" href="/blog/best-free-ai-coding-tools.html" aria-label="Read: Best Free AI Coding Tools for Beginners in 2026">
-            <img src="/blog-covers/best-free-ai-coding-tools-thumb-v2.webp" alt="Best Free AI Coding Tools for Beginners in 2026 — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">AI Coding</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-            <h2><a href="/blog/best-free-ai-coding-tools.html">Best Free AI Coding Tools for Beginners in 2026</a></h2>
-            <p>AI IDEs, chat assistants, code completion and design-to-code tools compared by the job you have, plus the review and security habits beginners need from day one.</p>
-            <a class="blog-read" href="/blog/best-free-ai-coding-tools.html">Read the guide →</a>
-          </div>
-        </article>
-        <article class="blog-card">
-          <a class="blog-card-cover" href="/blog/mobile-first-design-checklist.html" aria-label="Read: Mobile-First Design: A Practical Checklist for Beginners">
-            <img src="/blog-covers/mobile-first-design-checklist-thumb-v2.webp" alt="Mobile-First Design: A Practical Checklist for Beginners — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">UI Design</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-            <h2><a href="/blog/mobile-first-design-checklist.html">Mobile-First Design: A Practical Checklist for Beginners</a></h2>
-            <p>Design for the smallest screen first and everything gets clearer: viewports, touch targets, type, navigation, forms, images, performance and a testing routine.</p>
-            <a class="blog-read" href="/blog/mobile-first-design-checklist.html">Read the guide →</a>
-          </div>
-        </article>
-        <article class="blog-card">
-          <a class="blog-card-cover" href="/blog/javascript-form-validation-guide.html" aria-label="Read: JavaScript Form Validation: A Beginner-Friendly Guide">
-            <img src="/blog-covers/javascript-form-validation-guide-thumb-v2.webp" alt="JavaScript Form Validation: A Beginner-Friendly Guide — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">Web Development</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-            <h2><a href="/blog/javascript-form-validation-guide.html">JavaScript Form Validation: A Beginner-Friendly Guide</a></h2>
-            <p>Validate on submit and as people type, show inline errors screen readers announce, use built-in constraints first, and never skip server-side validation.</p>
-            <a class="blog-read" href="/blog/javascript-form-validation-guide.html">Read the guide →</a>
-          </div>
-        </article>
-        <article class="blog-card">
-          <a class="blog-card-cover" href="/blog/technical-seo-checklist-static-websites.html" aria-label="Read: Technical SEO Checklist for Static Websites">
-            <img src="/blog-covers/technical-seo-checklist-static-websites-thumb-v2.webp" alt="Technical SEO Checklist for Static Websites — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">SEO</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-            <h2><a href="/blog/technical-seo-checklist-static-websites.html">Technical SEO Checklist for Static Websites</a></h2>
-            <p>Crawlability, indexing, sitemap and robots, canonicals, schema, speed, mobile and internal links: the technical checks static sites need before content can rank.</p>
-            <a class="blog-read" href="/blog/technical-seo-checklist-static-websites.html">Read the guide →</a>
-          </div>
-        </article>
-        <article class="blog-card">
-          <a class="blog-card-cover" href="/blog/free-figma-resources.html" aria-label="Read: 15 Free Figma Resources Every UI Designer Should Bookmark">
-            <img src="/blog-covers/free-figma-resources-thumb-v2.webp" alt="15 Free Figma Resources Every UI Designer Should Bookmark — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">Free Resources</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-            <h2><a href="/blog/free-figma-resources.html">15 Free Figma Resources Every UI Designer Should Bookmark</a></h2>
-            <p>UI kits, icon libraries, illustration sets, mockups and plugins that save hours every week, plus the license checks to run before using them in client work.</p>
-            <a class="blog-read" href="/blog/free-figma-resources.html">Read the guide →</a>
-          </div>
-        </article>
-        <article class="blog-card">
-          <a class="blog-card-cover" href="/blog/html-forms-best-practices.html" aria-label="Read: HTML Forms Best Practices: Inputs, Labels and Validation">
-            <img src="/blog-covers/html-forms-best-practices-thumb-v2.webp" alt="HTML Forms Best Practices: Inputs, Labels and Validation — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">Web Development</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-            <h2><a href="/blog/html-forms-best-practices.html">HTML Forms Best Practices: Inputs, Labels and Validation</a></h2>
-            <p>Labels people can tap, input types that open the right keyboard, validation that helps instead of scolding, and error messages screen readers announce.</p>
-            <a class="blog-read" href="/blog/html-forms-best-practices.html">Read the guide →</a>
-          </div>
-        </article>
-        <article class="blog-card">
-          <a class="blog-card-cover" href="/blog/aeo-geo-ai-search-optimization.html" aria-label="Read: AEO and GEO Explained: How to Get Cited by AI Search">
-            <img src="/blog-covers/aeo-geo-ai-search-optimization-thumb-v2.webp" alt="AEO and GEO Explained: How to Get Cited by AI Search — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">SEO & AI Search</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-            <h2><a href="/blog/aeo-geo-ai-search-optimization.html">AEO and GEO Explained: How to Get Cited by AI Search</a></h2>
-            <p>How answer engines and generative search choose which pages to cite, and the practical structure, schema and trust work that earns those citations.</p>
-            <a class="blog-read" href="/blog/aeo-geo-ai-search-optimization.html">Read the guide →</a>
-          </div>
-        </article>
-        <article class="blog-card">
-          <a class="blog-card-cover" href="/blog/glassmorphism-css-generators.html" aria-label="Read: Free Glassmorphism CSS Generators and Code Snippets">
-            <img src="/blog-covers/glassmorphism-css-generators-thumb-v2.webp" alt="Free Glassmorphism CSS Generators and Code Snippets — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">Free Resources</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-            <h2><a href="/blog/glassmorphism-css-generators.html">Free Glassmorphism CSS Generators and Code Snippets</a></h2>
-            <p>What glass generators actually produce, copy-ready glass card and navbar snippets, fallbacks for older browsers, and the contrast rules that keep text readable.</p>
-            <a class="blog-read" href="/blog/glassmorphism-css-generators.html">Read the guide →</a>
-          </div>
-        </article>
-        <article class="blog-card">
-          <a class="blog-card-cover" href="/blog/best-free-ai-logo-generators.html" aria-label="Read: Best Free AI Logo Generators Compared">
-            <img src="/blog-covers/best-free-ai-logo-generators-thumb-v2.webp" alt="Best Free AI Logo Generators Compared — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">AI Tools</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-            <h2><a href="/blog/best-free-ai-logo-generators.html">Best Free AI Logo Generators Compared</a></h2>
-            <p>Logo generators compared by output quality, file formats and what free really includes, plus the trademark and small-size checks before you commit to a mark.</p>
-            <a class="blog-read" href="/blog/best-free-ai-logo-generators.html">Read the guide →</a>
-          </div>
-        </article>
-        <article class="blog-card">
-          <a class="blog-card-cover" href="/blog/liquid-glass-vs-glassmorphism.html" aria-label="Read: Liquid Glass vs Glassmorphism: What&#x27;s the Difference?">
-            <img src="/blog-covers/liquid-glass-vs-glassmorphism-thumb-v2.webp" alt="Liquid Glass vs Glassmorphism: What&#x27;s the Difference? — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">UI Design</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-            <h2><a href="/blog/liquid-glass-vs-glassmorphism.html">Liquid Glass vs Glassmorphism: What&#x27;s the Difference?</a></h2>
-            <p>Both styles use translucent glass, but they behave very differently. Refraction, edge highlights, motion and readability compared, with guidance on choosing each.</p>
-            <a class="blog-read" href="/blog/liquid-glass-vs-glassmorphism.html">Read the guide →</a>
-          </div>
-        </article>
-        <article class="blog-card">
-          <a class="blog-card-cover" href="/blog/css-backdrop-filter-guide.html" aria-label="Read: CSS backdrop-filter: Complete Beginner Guide with Examples">
-            <img src="/blog-covers/css-backdrop-filter-guide-thumb-v2.webp" alt="CSS backdrop-filter: Complete Beginner Guide with Examples — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">Web Development</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-            <h2><a href="/blog/css-backdrop-filter-guide.html">CSS backdrop-filter: Complete Beginner Guide with Examples</a></h2>
-            <p>Blur, saturate and brightness behind any panel, with copy-ready examples, fallbacks for older browsers and the performance rules that keep scrolling smooth.</p>
-            <a class="blog-read" href="/blog/css-backdrop-filter-guide.html">Read the guide →</a>
-          </div>
-        </article>
-        <article class="blog-card">
-          <a class="blog-card-cover" href="/blog/vibe-coding-explained.html" aria-label="Read: Vibe Coding Explained: How to Build a Website with AI">
-            <img src="/blog-covers/vibe-coding-explained-thumb-v2.webp" alt="Vibe Coding Explained: How to Build a Website with AI — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">AI Coding</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-            <h2><a href="/blog/vibe-coding-explained.html">Vibe Coding Explained: How to Build a Website with AI</a></h2>
-            <p>What vibe coding really means, a step-by-step workflow from idea to published site, and the testing habits that separate a demo from a website you can ship.</p>
-            <a class="blog-read" href="/blog/vibe-coding-explained.html">Read the guide →</a>
-          </div>
-        </article>
-        <article class="blog-card">
-          <a class="blog-card-cover" href="/blog/add-google-analytics-4-to-website.html" aria-label="Read: How to Add Google Analytics 4 to Any Website">
-            <img src="/blog-covers/add-google-analytics-4-to-website-thumb-v2.webp" alt="How to Add Google Analytics 4 to Any Website — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">SEO & Analytics</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-            <h2><a href="/blog/add-google-analytics-4-to-website.html">How to Add Google Analytics 4 to Any Website</a></h2>
-            <p>Create a GA4 property, find your Measurement ID, place the gtag snippet correctly and verify visits in Realtime, plus the mistakes that silently break tracking.</p>
-            <a class="blog-read" href="/blog/add-google-analytics-4-to-website.html">Read the guide →</a>
-          </div>
-        </article>
-        <article class="blog-card">
-          <a class="blog-card-cover" href="/blog/best-free-ai-website-builders.html" aria-label="Read: Best Free AI Website Builders Compared">
-            <img src="/blog-covers/best-free-ai-website-builders-thumb-v2.webp" alt="Best Free AI Website Builders Compared — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">AI Tools</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-            <h2><a href="/blog/best-free-ai-website-builders.html">Best Free AI Website Builders Compared</a></h2>
-            <p>Framer, Wix AI, Hostinger AI, Durable and v0 compared by the job you actually have, with honest notes on free plans, custom domains and what you can export.</p>
-            <a class="blog-read" href="/blog/best-free-ai-website-builders.html">Read the guide →</a>
-          </div>
-        </article>
-        <article class="blog-card">
-          <a class="blog-card-cover" href="/blog/dark-mode-design-best-practices.html" aria-label="Read: Dark Mode Design: Rules for Readable, Beautiful Interfaces">
-            <img src="/blog-covers/dark-mode-design-best-practices-thumb-v2.webp" alt="Dark Mode Design: Rules for Readable, Beautiful Interfaces — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">UI Design</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-            <h2><a href="/blog/dark-mode-design-best-practices.html">Dark Mode Design: Rules for Readable, Beautiful Interfaces</a></h2>
-            <p>Why pure black fails, how to layer dark surfaces, keep contrast comfortable and adapt brand colours, so your dark theme is designed rather than inverted.</p>
-            <a class="blog-read" href="/blog/dark-mode-design-best-practices.html">Read the guide →</a>
-          </div>
-        </article>
-        <article class="blog-card">
-          <a class="blog-card-cover" href="/blog/best-free-ai-ui-design-tools.html" aria-label="Read: Best Free AI UI Design Tools in 2026">
-            <img src="/blog-covers/best-free-ai-ui-design-tools-thumb-v2.webp" alt="Best Free AI UI Design Tools in 2026 — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">AI Tools</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-            <h2><a href="/blog/best-free-ai-ui-design-tools.html">Best Free AI UI Design Tools in 2026</a></h2>
-            <p>Prompt-to-UI generators, Figma AI, design-to-code and image tools compared by job, with honest notes on what free tiers are actually good for.</p>
-            <a class="blog-read" href="/blog/best-free-ai-ui-design-tools.html">Read the guide →</a>
-          </div>
-        </article>
-        <article class="blog-card">
-          <a class="blog-card-cover" href="/blog/liquid-glass-ui-design-guide.html" aria-label="Read: Liquid Glass UI: A Complete Design Guide">
-            <img src="/blog-covers/liquid-glass-ui-design-guide-thumb-v2.webp" alt="Liquid Glass UI: A Complete Design Guide — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">UI Design</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-            <h2><a href="/blog/liquid-glass-ui-design-guide.html">Liquid Glass UI: A Complete Design Guide</a></h2>
-            <p>What Liquid Glass actually is, how its layers, highlights and soft color work, and the rules that keep it readable and fast on the web.</p>
-            <a class="blog-read" href="/blog/liquid-glass-ui-design-guide.html">Read the guide →</a>
-          </div>
-        </article><article class="blog-card">
-          <a class="blog-card-cover" href="/blog/otp-verification-screen-design.html" aria-label="Read: OTP Verification Screen Design: Best Practices">
-            <img src="/blog-covers/otp-verification-screen-design-thumb-v2.webp" alt="OTP Verification Screen Design: Best Practices — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">UX Design</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
-            <h2><a href="/blog/otp-verification-screen-design.html">OTP Verification Screen Design: Best Practices</a></h2>
-            <p>The small details that decide whether users complete verification or abandon it: input behavior, auto-fill, resend timing, errors and accessibility.</p>
-            <a class="blog-read" href="/blog/otp-verification-screen-design.html">Read the guide →</a>
-          </div>
-        </article><article class="blog-card">
-          <a class="blog-card-cover" href="/blog/file-upload-ux-patterns.html" aria-label="Read: File Upload UX: Patterns That Actually Work">
-            <img src="/blog-covers/file-upload-ux-patterns-thumb-v2.webp" alt="File Upload UX: Patterns That Actually Work — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">UX Design</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
-            <h2><a href="/blog/file-upload-ux-patterns.html">File Upload UX: Patterns That Actually Work</a></h2>
-            <p>Drag and drop is only the beginning. Progress, previews, validation and error recovery are what make uploads feel effortless instead of fragile.</p>
-            <a class="blog-read" href="/blog/file-upload-ux-patterns.html">Read the guide →</a>
-          </div>
-        </article><article class="blog-card">
-          <a class="blog-card-cover" href="/blog/password-strength-meter-ux.html" aria-label="Read: Password Strength Meter UX Guide">
-            <img src="/blog-covers/password-strength-meter-ux-thumb-v2.webp" alt="Password Strength Meter UX Guide — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">UX Design</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
-            <h2><a href="/blog/password-strength-meter-ux.html">Password Strength Meter UX Guide</a></h2>
-            <p>Strength meters often frustrate more than they protect. Here is how to give live, honest feedback that leads users to a strong password quickly.</p>
-            <a class="blog-read" href="/blog/password-strength-meter-ux.html">Read the guide →</a>
-          </div>
-        </article><article class="blog-card">
-          <a class="blog-card-cover" href="/blog/signup-form-design-tips.html" aria-label="Read: Signup Form Design Tips for Higher Conversions">
-            <img src="/blog-covers/signup-form-design-tips-thumb-v2.webp" alt="Signup Form Design Tips for Higher Conversions — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
-          <div class="blog-card-body">
-            <p class="blog-meta"><span class="blog-tag">Conversion UX</span>
-              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
-            <h2><a href="/blog/signup-form-design-tips.html">Signup Form Design Tips for Higher Conversions</a></h2>
-            <p>Every field you remove and every error you prevent is conversion gained. Practical signup form patterns, from first field to the verify step.</p>
-            <a class="blog-read" href="/blog/signup-form-design-tips.html">Read the guide →</a>
-          </div>
-        </article>
+      <nav class="cat-bar" aria-label="Blog categories"><a class="cat-pill is-active" href="/blog.html" aria-current="page">All</a><a class="cat-pill" href="/category/ui-design.html">UI Design <span>4</span></a><a class="cat-pill" href="/category/web-development.html">Web Development <span>3</span></a><a class="cat-pill" href="/category/ai-tools.html">AI Tools <span>3</span></a><a class="cat-pill" href="/category/ux-design.html">UX Design <span>3</span></a><a class="cat-pill" href="/category/ai-coding.html">AI Coding <span>2</span></a><a class="cat-pill" href="/category/free-resources.html">Free Resources <span>2</span></a><a class="cat-pill" href="/category/ai-agents.html">AI Agents <span>1</span></a><a class="cat-pill" href="/category/seo.html">SEO <span>1</span></a><a class="cat-pill" href="/category/seo-ai-search.html">SEO &amp; AI Search <span>1</span></a><a class="cat-pill" href="/category/seo-analytics.html">SEO &amp; Analytics <span>1</span></a><a class="cat-pill" href="/category/conversion-ux.html">Conversion UX <span>1</span></a></nav>
+      <section class="news-section featured-section" aria-label="Featured stories">
+        <div class="news-head"><div><p class="eyebrow">FEATURED</p><h2>Top stories today</h2></div></div>
+        <div class="featured-layout">
+          <article class="featured-story" data-post-card data-slug="ai-agents-explained" data-category="AI Agents" data-date="2026-12-24" data-reading="6 min read"><a class="featured-cover" href="/blog/ai-agents-explained.html" aria-label="Read: AI Agents Explained: How They Work and How to Build Your First One"><img src="/blog-covers/ai-agents-explained-thumb-v2.webp" alt="AI Agents Explained: How They Work and How to Build Your First One — Omiro guide" width="1200" height="630"></a><div class="featured-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-agents.html">AI Agents</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/ai-agents-explained.html">AI Agents Explained: How They Work and How to Build Your First One</a></h2><p>What an AI agent actually is, how its plan-act-observe loop works, where agents help designers and developers, and how to build a first one with guardrails.</p><a class="blog-read" href="/blog/ai-agents-explained.html">Read the guide →</a></div></article>
+          <div class="side-stories"><article class="side-story" data-post-card data-slug="best-free-ai-coding-tools" data-category="AI Coding" data-date="2026-12-24" data-reading="6 min read"><a class="side-story-cover" href="/blog/best-free-ai-coding-tools.html"><img src="/blog-covers/best-free-ai-coding-tools-thumb-v2.webp" alt="Best Free AI Coding Tools for Beginners in 2026 — Omiro guide" loading="lazy" width="1200" height="630"></a><div><p class="blog-meta"><a class="blog-tag" href="/category/ai-coding.html">AI Coding</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h3><a href="/blog/best-free-ai-coding-tools.html">Best Free AI Coding Tools for Beginners in 2026</a></h3><p>AI IDEs, chat assistants, code completion and design-to-code tools compared by the job you have, plus the review and security habits beginners need from day one.</p></div></article><article class="side-story" data-post-card data-slug="mobile-first-design-checklist" data-category="UI Design" data-date="2026-12-24" data-reading="6 min read"><a class="side-story-cover" href="/blog/mobile-first-design-checklist.html"><img src="/blog-covers/mobile-first-design-checklist-thumb-v2.webp" alt="Mobile-First Design: A Practical Checklist for Beginners — Omiro guide" loading="lazy" width="1200" height="630"></a><div><p class="blog-meta"><a class="blog-tag" href="/category/ui-design.html">UI Design</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h3><a href="/blog/mobile-first-design-checklist.html">Mobile-First Design: A Practical Checklist for Beginners</a></h3><p>Design for the smallest screen first and everything gets clearer: viewports, touch targets, type, navigation, forms, images, performance and a testing routine.</p></div></article></div>
+          <aside class="headlines-panel" aria-label="Top headlines">
+            <h3>Top Headlines</h3>
+            <ol class="headlines-list"><li data-post-card data-slug="javascript-form-validation-guide" data-title="JavaScript Form Validation: A Beginner-Friendly Guide" data-excerpt="Validate on submit and as people type, show inline errors screen readers announce, use built-in constraints first, and never skip server-side validation." data-img="/blog-covers/javascript-form-validation-guide-thumb-v2.webp" data-alt="JavaScript Form Validation: A Beginner-Friendly Guide — Omiro guide" data-category="Web Development" data-date="2026-12-24" data-reading="6 min read"><a class="headline-cat" href="/category/web-development.html">Web Development</a><a class="headline-title" href="/blog/javascript-form-validation-guide.html">JavaScript Form Validation: A Beginner-Friendly Guide</a><span class="headline-meta">24 December 2026 · 6 min read</span></li><li data-post-card data-slug="technical-seo-checklist-static-websites" data-title="Technical SEO Checklist for Static Websites" data-excerpt="Crawlability, indexing, sitemap and robots, canonicals, schema, speed, mobile and internal links: the technical checks static sites need before content can rank." data-img="/blog-covers/technical-seo-checklist-static-websites-thumb-v2.webp" data-alt="Technical SEO Checklist for Static Websites — Omiro guide" data-category="SEO" data-date="2026-12-24" data-reading="6 min read"><a class="headline-cat" href="/category/seo.html">SEO</a><a class="headline-title" href="/blog/technical-seo-checklist-static-websites.html">Technical SEO Checklist for Static Websites</a><span class="headline-meta">24 December 2026 · 6 min read</span></li><li data-post-card data-slug="free-figma-resources" data-title="15 Free Figma Resources Every UI Designer Should Bookmark" data-excerpt="UI kits, icon libraries, illustration sets, mockups and plugins that save hours every week, plus the license checks to run before using them in client work." data-img="/blog-covers/free-figma-resources-thumb-v2.webp" data-alt="15 Free Figma Resources Every UI Designer Should Bookmark — Omiro guide" data-category="Free Resources" data-date="2026-12-24" data-reading="6 min read"><a class="headline-cat" href="/category/free-resources.html">Free Resources</a><a class="headline-title" href="/blog/free-figma-resources.html">15 Free Figma Resources Every UI Designer Should Bookmark</a><span class="headline-meta">24 December 2026 · 6 min read</span></li><li data-post-card data-slug="html-forms-best-practices" data-title="HTML Forms Best Practices: Inputs, Labels and Validation" data-excerpt="Labels people can tap, input types that open the right keyboard, validation that helps instead of scolding, and error messages screen readers announce." data-img="/blog-covers/html-forms-best-practices-thumb-v2.webp" data-alt="HTML Forms Best Practices: Inputs, Labels and Validation — Omiro guide" data-category="Web Development" data-date="2026-12-24" data-reading="6 min read"><a class="headline-cat" href="/category/web-development.html">Web Development</a><a class="headline-title" href="/blog/html-forms-best-practices.html">HTML Forms Best Practices: Inputs, Labels and Validation</a><span class="headline-meta">24 December 2026 · 6 min read</span></li><li data-post-card data-slug="aeo-geo-ai-search-optimization" data-title="AEO and GEO Explained: How to Get Cited by AI Search" data-excerpt="How answer engines and generative search choose which pages to cite, and the practical structure, schema and trust work that earns those citations." data-img="/blog-covers/aeo-geo-ai-search-optimization-thumb-v2.webp" data-alt="AEO and GEO Explained: How to Get Cited by AI Search — Omiro guide" data-category="SEO &amp; AI Search" data-date="2026-12-24" data-reading="6 min read"><a class="headline-cat" href="/category/seo-ai-search.html">SEO &amp; AI Search</a><a class="headline-title" href="/blog/aeo-geo-ai-search-optimization.html">AEO and GEO Explained: How to Get Cited by AI Search</a><span class="headline-meta">24 December 2026 · 6 min read</span></li></ol>
+          </aside>
+        </div>
+      </section>
+      <section class="news-section" aria-label="Latest news">
+        <div class="news-head"><div><p class="eyebrow">LATEST NEWS</p><h2>Latest guides</h2></div></div>
+        <div class="blog-grid"><article class="blog-card " data-post-card data-slug="glassmorphism-css-generators" data-category="Free Resources" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/glassmorphism-css-generators.html" aria-label="Read: Free Glassmorphism CSS Generators and Code Snippets"><img src="/blog-covers/glassmorphism-css-generators-thumb-v2.webp" alt="Free Glassmorphism CSS Generators and Code Snippets — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/free-resources.html">Free Resources</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/glassmorphism-css-generators.html">Free Glassmorphism CSS Generators and Code Snippets</a></h2>
+    <p>What glass generators actually produce, copy-ready glass card and navbar snippets, fallbacks for older browsers, and the contrast rules that keep text readable.</p>
+    <a class="blog-read" href="/blog/glassmorphism-css-generators.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="best-free-ai-logo-generators" data-category="AI Tools" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/best-free-ai-logo-generators.html" aria-label="Read: Best Free AI Logo Generators Compared"><img src="/blog-covers/best-free-ai-logo-generators-thumb-v2.webp" alt="Best Free AI Logo Generators Compared — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ai-tools.html">AI Tools</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/best-free-ai-logo-generators.html">Best Free AI Logo Generators Compared</a></h2>
+    <p>Logo generators compared by output quality, file formats and what free really includes, plus the trademark and small-size checks before you commit to a mark.</p>
+    <a class="blog-read" href="/blog/best-free-ai-logo-generators.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="liquid-glass-vs-glassmorphism" data-category="UI Design" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/liquid-glass-vs-glassmorphism.html" aria-label="Read: Liquid Glass vs Glassmorphism: What&#x27;s the Difference?"><img src="/blog-covers/liquid-glass-vs-glassmorphism-thumb-v2.webp" alt="Liquid Glass vs Glassmorphism: What&#x27;s the Difference? — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ui-design.html">UI Design</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/liquid-glass-vs-glassmorphism.html">Liquid Glass vs Glassmorphism: What&#x27;s the Difference?</a></h2>
+    <p>Both styles use translucent glass, but they behave very differently. Refraction, edge highlights, motion and readability compared, with guidance on choosing each.</p>
+    <a class="blog-read" href="/blog/liquid-glass-vs-glassmorphism.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="css-backdrop-filter-guide" data-category="Web Development" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/css-backdrop-filter-guide.html" aria-label="Read: CSS backdrop-filter: Complete Beginner Guide with Examples"><img src="/blog-covers/css-backdrop-filter-guide-thumb-v2.webp" alt="CSS backdrop-filter: Complete Beginner Guide with Examples — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/web-development.html">Web Development</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/css-backdrop-filter-guide.html">CSS backdrop-filter: Complete Beginner Guide with Examples</a></h2>
+    <p>Blur, saturate and brightness behind any panel, with copy-ready examples, fallbacks for older browsers and the performance rules that keep scrolling smooth.</p>
+    <a class="blog-read" href="/blog/css-backdrop-filter-guide.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="vibe-coding-explained" data-category="AI Coding" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/vibe-coding-explained.html" aria-label="Read: Vibe Coding Explained: How to Build a Website with AI"><img src="/blog-covers/vibe-coding-explained-thumb-v2.webp" alt="Vibe Coding Explained: How to Build a Website with AI — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ai-coding.html">AI Coding</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/vibe-coding-explained.html">Vibe Coding Explained: How to Build a Website with AI</a></h2>
+    <p>What vibe coding really means, a step-by-step workflow from idea to published site, and the testing habits that separate a demo from a website you can ship.</p>
+    <a class="blog-read" href="/blog/vibe-coding-explained.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="add-google-analytics-4-to-website" data-category="SEO &amp; Analytics" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/add-google-analytics-4-to-website.html" aria-label="Read: How to Add Google Analytics 4 to Any Website"><img src="/blog-covers/add-google-analytics-4-to-website-thumb-v2.webp" alt="How to Add Google Analytics 4 to Any Website — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/seo-analytics.html">SEO &amp; Analytics</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/add-google-analytics-4-to-website.html">How to Add Google Analytics 4 to Any Website</a></h2>
+    <p>Create a GA4 property, find your Measurement ID, place the gtag snippet correctly and verify visits in Realtime, plus the mistakes that silently break tracking.</p>
+    <a class="blog-read" href="/blog/add-google-analytics-4-to-website.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="best-free-ai-website-builders" data-category="AI Tools" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/best-free-ai-website-builders.html" aria-label="Read: Best Free AI Website Builders Compared"><img src="/blog-covers/best-free-ai-website-builders-thumb-v2.webp" alt="Best Free AI Website Builders Compared — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ai-tools.html">AI Tools</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/best-free-ai-website-builders.html">Best Free AI Website Builders Compared</a></h2>
+    <p>Framer, Wix AI, Hostinger AI, Durable and v0 compared by the job you actually have, with honest notes on free plans, custom domains and what you can export.</p>
+    <a class="blog-read" href="/blog/best-free-ai-website-builders.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="dark-mode-design-best-practices" data-category="UI Design" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/dark-mode-design-best-practices.html" aria-label="Read: Dark Mode Design: Rules for Readable, Beautiful Interfaces"><img src="/blog-covers/dark-mode-design-best-practices-thumb-v2.webp" alt="Dark Mode Design: Rules for Readable, Beautiful Interfaces — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ui-design.html">UI Design</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/dark-mode-design-best-practices.html">Dark Mode Design: Rules for Readable, Beautiful Interfaces</a></h2>
+    <p>Why pure black fails, how to layer dark surfaces, keep contrast comfortable and adapt brand colours, so your dark theme is designed rather than inverted.</p>
+    <a class="blog-read" href="/blog/dark-mode-design-best-practices.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="best-free-ai-ui-design-tools" data-category="AI Tools" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/best-free-ai-ui-design-tools.html" aria-label="Read: Best Free AI UI Design Tools in 2026"><img src="/blog-covers/best-free-ai-ui-design-tools-thumb-v2.webp" alt="Best Free AI UI Design Tools in 2026 — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ai-tools.html">AI Tools</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/best-free-ai-ui-design-tools.html">Best Free AI UI Design Tools in 2026</a></h2>
+    <p>Prompt-to-UI generators, Figma AI, design-to-code and image tools compared by job, with honest notes on what free tiers are actually good for.</p>
+    <a class="blog-read" href="/blog/best-free-ai-ui-design-tools.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="liquid-glass-ui-design-guide" data-category="UI Design" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/liquid-glass-ui-design-guide.html" aria-label="Read: Liquid Glass UI: A Complete Design Guide"><img src="/blog-covers/liquid-glass-ui-design-guide-thumb-v2.webp" alt="Liquid Glass UI: A Complete Design Guide — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ui-design.html">UI Design</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/liquid-glass-ui-design-guide.html">Liquid Glass UI: A Complete Design Guide</a></h2>
+    <p>What Liquid Glass actually is, how its layers, highlights and soft color work, and the rules that keep it readable and fast on the web.</p>
+    <a class="blog-read" href="/blog/liquid-glass-ui-design-guide.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="otp-verification-screen-design" data-category="UX Design" data-date="2026-12-24" data-reading="5 min read">
+  <a class="blog-card-cover" href="/blog/otp-verification-screen-design.html" aria-label="Read: OTP Verification Screen Design: Best Practices"><img src="/blog-covers/otp-verification-screen-design-thumb-v2.webp" alt="OTP Verification Screen Design: Best Practices — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ux-design.html">UX Design</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
+    <h2><a href="/blog/otp-verification-screen-design.html">OTP Verification Screen Design: Best Practices</a></h2>
+    <p>The small details that decide whether users complete verification or abandon it: input behavior, auto-fill, resend timing, errors and accessibility.</p>
+    <a class="blog-read" href="/blog/otp-verification-screen-design.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="file-upload-ux-patterns" data-category="UX Design" data-date="2026-12-24" data-reading="5 min read">
+  <a class="blog-card-cover" href="/blog/file-upload-ux-patterns.html" aria-label="Read: File Upload UX: Patterns That Actually Work"><img src="/blog-covers/file-upload-ux-patterns-thumb-v2.webp" alt="File Upload UX: Patterns That Actually Work — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ux-design.html">UX Design</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
+    <h2><a href="/blog/file-upload-ux-patterns.html">File Upload UX: Patterns That Actually Work</a></h2>
+    <p>Drag and drop is only the beginning. Progress, previews, validation and error recovery are what make uploads feel effortless instead of fragile.</p>
+    <a class="blog-read" href="/blog/file-upload-ux-patterns.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="password-strength-meter-ux" data-category="UX Design" data-date="2026-12-24" data-reading="5 min read">
+  <a class="blog-card-cover" href="/blog/password-strength-meter-ux.html" aria-label="Read: Password Strength Meter UX Guide"><img src="/blog-covers/password-strength-meter-ux-thumb-v2.webp" alt="Password Strength Meter UX Guide — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ux-design.html">UX Design</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
+    <h2><a href="/blog/password-strength-meter-ux.html">Password Strength Meter UX Guide</a></h2>
+    <p>Strength meters often frustrate more than they protect. Here is how to give live, honest feedback that leads users to a strong password quickly.</p>
+    <a class="blog-read" href="/blog/password-strength-meter-ux.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="signup-form-design-tips" data-category="Conversion UX" data-date="2026-12-24" data-reading="5 min read">
+  <a class="blog-card-cover" href="/blog/signup-form-design-tips.html" aria-label="Read: Signup Form Design Tips for Higher Conversions"><img src="/blog-covers/signup-form-design-tips-thumb-v2.webp" alt="Signup Form Design Tips for Higher Conversions — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/conversion-ux.html">Conversion UX</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
+    <h2><a href="/blog/signup-form-design-tips.html">Signup Form Design Tips for Higher Conversions</a></h2>
+    <p>Every field you remove and every error you prevent is conversion gained. Practical signup form patterns, from first field to the verify step.</p>
+    <a class="blog-read" href="/blog/signup-form-design-tips.html">Read the guide →</a>
+  </div>
+</article></div>
+      </section>
+      <section class="news-section" aria-label="Popular guides">
+        <div class="news-head"><div><p class="eyebrow">EDITOR PICKS</p><h2>Popular guides</h2><p class="news-note">Evergreen guides our editors keep recommending — picked by hand, not by traffic claims.</p></div></div>
+        <div class="blog-grid blog-grid-popular"><article class="blog-card " data-post-card data-slug="liquid-glass-ui-design-guide" data-category="UI Design" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/liquid-glass-ui-design-guide.html" aria-label="Read: Liquid Glass UI: A Complete Design Guide"><img src="/blog-covers/liquid-glass-ui-design-guide-thumb-v2.webp" alt="Liquid Glass UI: A Complete Design Guide — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ui-design.html">UI Design</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/liquid-glass-ui-design-guide.html">Liquid Glass UI: A Complete Design Guide</a></h2>
+    <p>What Liquid Glass actually is, how its layers, highlights and soft color work, and the rules that keep it readable and fast on the web.</p>
+    <a class="blog-read" href="/blog/liquid-glass-ui-design-guide.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="best-free-ai-ui-design-tools" data-category="AI Tools" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/best-free-ai-ui-design-tools.html" aria-label="Read: Best Free AI UI Design Tools in 2026"><img src="/blog-covers/best-free-ai-ui-design-tools-thumb-v2.webp" alt="Best Free AI UI Design Tools in 2026 — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ai-tools.html">AI Tools</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/best-free-ai-ui-design-tools.html">Best Free AI UI Design Tools in 2026</a></h2>
+    <p>Prompt-to-UI generators, Figma AI, design-to-code and image tools compared by job, with honest notes on what free tiers are actually good for.</p>
+    <a class="blog-read" href="/blog/best-free-ai-ui-design-tools.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="otp-verification-screen-design" data-category="UX Design" data-date="2026-12-24" data-reading="5 min read">
+  <a class="blog-card-cover" href="/blog/otp-verification-screen-design.html" aria-label="Read: OTP Verification Screen Design: Best Practices"><img src="/blog-covers/otp-verification-screen-design-thumb-v2.webp" alt="OTP Verification Screen Design: Best Practices — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ux-design.html">UX Design</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
+    <h2><a href="/blog/otp-verification-screen-design.html">OTP Verification Screen Design: Best Practices</a></h2>
+    <p>The small details that decide whether users complete verification or abandon it: input behavior, auto-fill, resend timing, errors and accessibility.</p>
+    <a class="blog-read" href="/blog/otp-verification-screen-design.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="signup-form-design-tips" data-category="Conversion UX" data-date="2026-12-24" data-reading="5 min read">
+  <a class="blog-card-cover" href="/blog/signup-form-design-tips.html" aria-label="Read: Signup Form Design Tips for Higher Conversions"><img src="/blog-covers/signup-form-design-tips-thumb-v2.webp" alt="Signup Form Design Tips for Higher Conversions — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/conversion-ux.html">Conversion UX</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
+    <h2><a href="/blog/signup-form-design-tips.html">Signup Form Design Tips for Higher Conversions</a></h2>
+    <p>Every field you remove and every error you prevent is conversion gained. Practical signup form patterns, from first field to the verify step.</p>
+    <a class="blog-read" href="/blog/signup-form-design-tips.html">Read the guide →</a>
+  </div>
+</article></div>
+      </section>
+      <section class="news-section" aria-label="AI Tools guides"><div class="news-head"><div><p class="eyebrow">CATEGORY</p><h2>AI Tools</h2></div><a class="news-more" href="/category/ai-tools.html">See more AI Tools →</a></div><div class="blog-grid"><article class="blog-card " data-post-card data-slug="best-free-ai-logo-generators" data-category="AI Tools" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/best-free-ai-logo-generators.html" aria-label="Read: Best Free AI Logo Generators Compared"><img src="/blog-covers/best-free-ai-logo-generators-thumb-v2.webp" alt="Best Free AI Logo Generators Compared — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ai-tools.html">AI Tools</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/best-free-ai-logo-generators.html">Best Free AI Logo Generators Compared</a></h2>
+    <p>Logo generators compared by output quality, file formats and what free really includes, plus the trademark and small-size checks before you commit to a mark.</p>
+    <a class="blog-read" href="/blog/best-free-ai-logo-generators.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="best-free-ai-website-builders" data-category="AI Tools" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/best-free-ai-website-builders.html" aria-label="Read: Best Free AI Website Builders Compared"><img src="/blog-covers/best-free-ai-website-builders-thumb-v2.webp" alt="Best Free AI Website Builders Compared — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ai-tools.html">AI Tools</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/best-free-ai-website-builders.html">Best Free AI Website Builders Compared</a></h2>
+    <p>Framer, Wix AI, Hostinger AI, Durable and v0 compared by the job you actually have, with honest notes on free plans, custom domains and what you can export.</p>
+    <a class="blog-read" href="/blog/best-free-ai-website-builders.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="best-free-ai-ui-design-tools" data-category="AI Tools" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/best-free-ai-ui-design-tools.html" aria-label="Read: Best Free AI UI Design Tools in 2026"><img src="/blog-covers/best-free-ai-ui-design-tools-thumb-v2.webp" alt="Best Free AI UI Design Tools in 2026 — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ai-tools.html">AI Tools</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/best-free-ai-ui-design-tools.html">Best Free AI UI Design Tools in 2026</a></h2>
+    <p>Prompt-to-UI generators, Figma AI, design-to-code and image tools compared by job, with honest notes on what free tiers are actually good for.</p>
+    <a class="blog-read" href="/blog/best-free-ai-ui-design-tools.html">Read the guide →</a>
+  </div>
+</article></div></section><section class="news-section" aria-label="UI Design guides"><div class="news-head"><div><p class="eyebrow">CATEGORY</p><h2>UI Design</h2></div><a class="news-more" href="/category/ui-design.html">See more UI Design →</a></div><div class="blog-grid"><article class="blog-card " data-post-card data-slug="mobile-first-design-checklist" data-category="UI Design" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/mobile-first-design-checklist.html" aria-label="Read: Mobile-First Design: A Practical Checklist for Beginners"><img src="/blog-covers/mobile-first-design-checklist-thumb-v2.webp" alt="Mobile-First Design: A Practical Checklist for Beginners — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ui-design.html">UI Design</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/mobile-first-design-checklist.html">Mobile-First Design: A Practical Checklist for Beginners</a></h2>
+    <p>Design for the smallest screen first and everything gets clearer: viewports, touch targets, type, navigation, forms, images, performance and a testing routine.</p>
+    <a class="blog-read" href="/blog/mobile-first-design-checklist.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="liquid-glass-vs-glassmorphism" data-category="UI Design" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/liquid-glass-vs-glassmorphism.html" aria-label="Read: Liquid Glass vs Glassmorphism: What&#x27;s the Difference?"><img src="/blog-covers/liquid-glass-vs-glassmorphism-thumb-v2.webp" alt="Liquid Glass vs Glassmorphism: What&#x27;s the Difference? — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ui-design.html">UI Design</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/liquid-glass-vs-glassmorphism.html">Liquid Glass vs Glassmorphism: What&#x27;s the Difference?</a></h2>
+    <p>Both styles use translucent glass, but they behave very differently. Refraction, edge highlights, motion and readability compared, with guidance on choosing each.</p>
+    <a class="blog-read" href="/blog/liquid-glass-vs-glassmorphism.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="dark-mode-design-best-practices" data-category="UI Design" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/dark-mode-design-best-practices.html" aria-label="Read: Dark Mode Design: Rules for Readable, Beautiful Interfaces"><img src="/blog-covers/dark-mode-design-best-practices-thumb-v2.webp" alt="Dark Mode Design: Rules for Readable, Beautiful Interfaces — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ui-design.html">UI Design</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/dark-mode-design-best-practices.html">Dark Mode Design: Rules for Readable, Beautiful Interfaces</a></h2>
+    <p>Why pure black fails, how to layer dark surfaces, keep contrast comfortable and adapt brand colours, so your dark theme is designed rather than inverted.</p>
+    <a class="blog-read" href="/blog/dark-mode-design-best-practices.html">Read the guide →</a>
+  </div>
+</article></div></section><section class="news-section" aria-label="Web Development guides"><div class="news-head"><div><p class="eyebrow">CATEGORY</p><h2>Web Development</h2></div><a class="news-more" href="/category/web-development.html">See more Web Development →</a></div><div class="blog-grid"><article class="blog-card " data-post-card data-slug="javascript-form-validation-guide" data-category="Web Development" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/javascript-form-validation-guide.html" aria-label="Read: JavaScript Form Validation: A Beginner-Friendly Guide"><img src="/blog-covers/javascript-form-validation-guide-thumb-v2.webp" alt="JavaScript Form Validation: A Beginner-Friendly Guide — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/web-development.html">Web Development</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/javascript-form-validation-guide.html">JavaScript Form Validation: A Beginner-Friendly Guide</a></h2>
+    <p>Validate on submit and as people type, show inline errors screen readers announce, use built-in constraints first, and never skip server-side validation.</p>
+    <a class="blog-read" href="/blog/javascript-form-validation-guide.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="html-forms-best-practices" data-category="Web Development" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/html-forms-best-practices.html" aria-label="Read: HTML Forms Best Practices: Inputs, Labels and Validation"><img src="/blog-covers/html-forms-best-practices-thumb-v2.webp" alt="HTML Forms Best Practices: Inputs, Labels and Validation — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/web-development.html">Web Development</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/html-forms-best-practices.html">HTML Forms Best Practices: Inputs, Labels and Validation</a></h2>
+    <p>Labels people can tap, input types that open the right keyboard, validation that helps instead of scolding, and error messages screen readers announce.</p>
+    <a class="blog-read" href="/blog/html-forms-best-practices.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="css-backdrop-filter-guide" data-category="Web Development" data-date="2026-12-24" data-reading="6 min read">
+  <a class="blog-card-cover" href="/blog/css-backdrop-filter-guide.html" aria-label="Read: CSS backdrop-filter: Complete Beginner Guide with Examples"><img src="/blog-covers/css-backdrop-filter-guide-thumb-v2.webp" alt="CSS backdrop-filter: Complete Beginner Guide with Examples — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/web-development.html">Web Development</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+    <h2><a href="/blog/css-backdrop-filter-guide.html">CSS backdrop-filter: Complete Beginner Guide with Examples</a></h2>
+    <p>Blur, saturate and brightness behind any panel, with copy-ready examples, fallbacks for older browsers and the performance rules that keep scrolling smooth.</p>
+    <a class="blog-read" href="/blog/css-backdrop-filter-guide.html">Read the guide →</a>
+  </div>
+</article></div></section><section class="news-section" aria-label="UX Design guides"><div class="news-head"><div><p class="eyebrow">CATEGORY</p><h2>UX Design</h2></div><a class="news-more" href="/category/ux-design.html">See more UX Design →</a></div><div class="blog-grid"><article class="blog-card " data-post-card data-slug="otp-verification-screen-design" data-category="UX Design" data-date="2026-12-24" data-reading="5 min read">
+  <a class="blog-card-cover" href="/blog/otp-verification-screen-design.html" aria-label="Read: OTP Verification Screen Design: Best Practices"><img src="/blog-covers/otp-verification-screen-design-thumb-v2.webp" alt="OTP Verification Screen Design: Best Practices — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ux-design.html">UX Design</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
+    <h2><a href="/blog/otp-verification-screen-design.html">OTP Verification Screen Design: Best Practices</a></h2>
+    <p>The small details that decide whether users complete verification or abandon it: input behavior, auto-fill, resend timing, errors and accessibility.</p>
+    <a class="blog-read" href="/blog/otp-verification-screen-design.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="file-upload-ux-patterns" data-category="UX Design" data-date="2026-12-24" data-reading="5 min read">
+  <a class="blog-card-cover" href="/blog/file-upload-ux-patterns.html" aria-label="Read: File Upload UX: Patterns That Actually Work"><img src="/blog-covers/file-upload-ux-patterns-thumb-v2.webp" alt="File Upload UX: Patterns That Actually Work — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ux-design.html">UX Design</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
+    <h2><a href="/blog/file-upload-ux-patterns.html">File Upload UX: Patterns That Actually Work</a></h2>
+    <p>Drag and drop is only the beginning. Progress, previews, validation and error recovery are what make uploads feel effortless instead of fragile.</p>
+    <a class="blog-read" href="/blog/file-upload-ux-patterns.html">Read the guide →</a>
+  </div>
+</article><article class="blog-card " data-post-card data-slug="password-strength-meter-ux" data-category="UX Design" data-date="2026-12-24" data-reading="5 min read">
+  <a class="blog-card-cover" href="/blog/password-strength-meter-ux.html" aria-label="Read: Password Strength Meter UX Guide"><img src="/blog-covers/password-strength-meter-ux-thumb-v2.webp" alt="Password Strength Meter UX Guide — Omiro guide" loading="lazy" width="1200" height="630"></a>
+  <div class="blog-card-body">
+    <p class="blog-meta"><a class="blog-tag" href="/category/ux-design.html">UX Design</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
+    <h2><a href="/blog/password-strength-meter-ux.html">Password Strength Meter UX Guide</a></h2>
+    <p>Strength meters often frustrate more than they protect. Here is how to give live, honest feedback that leads users to a strong password quickly.</p>
+    <a class="blog-read" href="/blog/password-strength-meter-ux.html">Read the guide →</a>
+  </div>
+</article></div></section>
+      <section class="news-section inbrief" aria-label="In brief">
+        <div class="news-head"><div><p class="eyebrow">IN BRIEF</p><h2>The short version</h2></div></div>
+        <ul class="inbrief-list"><li><a href="/blog/ai-agents-explained.html"><strong>AI Agents Explained: How They Work and How to Build Your First One</strong></a><span>What an AI agent actually is, how its plan-act-observe loop works, where agents help designers and…</span></li><li><a href="/blog/best-free-ai-coding-tools.html"><strong>Best Free AI Coding Tools for Beginners in 2026</strong></a><span>AI IDEs, chat assistants, code completion and design-to-code tools compared by the job you have, plus the…</span></li><li><a href="/blog/mobile-first-design-checklist.html"><strong>Mobile-First Design: A Practical Checklist for Beginners</strong></a><span>Design for the smallest screen first and everything gets clearer: viewports, touch targets, type, navigation,…</span></li><li><a href="/blog/javascript-form-validation-guide.html"><strong>JavaScript Form Validation: A Beginner-Friendly Guide</strong></a><span>Validate on submit and as people type, show inline errors screen readers announce, use built-in constraints…</span></li><li><a href="/blog/technical-seo-checklist-static-websites.html"><strong>Technical SEO Checklist for Static Websites</strong></a><span>Crawlability, indexing, sitemap and robots, canonicals, schema, speed, mobile and internal links: the…</span></li></ul>
+      </section>
+      <section class="news-section newsletter" aria-label="Newsletter signup">
+        <div class="newsletter-copy">
+          <p class="eyebrow">OMIRO NEWSLETTER</p>
+          <h2>New guides, straight to your inbox</h2>
+          <p>Pick your topics and send us a quick email — we will add you to the list for new
+             guides and free resources. No spam, unsubscribe any time by replying.</p>
+          <p class="newsletter-note">Honest note: there is no signup backend yet, so the button opens
+             your email app with everything pre-filled. Just press send.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <label class="newsletter-email">Your email
+            <input type="email" id="newsletterEmail" placeholder="you@example.com" autocomplete="email" required>
+          </label>
+          <fieldset class="newsletter-topics">
+            <legend>Topics you want</legend>
+            <label><input type="checkbox" name="topic" value="AI Tools" checked> AI Tools</label>
+            <label><input type="checkbox" name="topic" value="UI Design" checked> UI Design</label>
+            <label><input type="checkbox" name="topic" value="Web Development"> Web Development</label>
+            <label><input type="checkbox" name="topic" value="SEO"> SEO</label>
+          </fieldset>
+          <button type="submit" class="request-btn">Subscribe by email →</button>
+        </form>
+      </section>
+      <section class="news-section services" aria-label="Omiro services">
+        <div class="news-head"><div><p class="eyebrow">WORK WITH OMIRO</p><h2>Need something built?</h2></div></div>
+        <div class="request-grid services-grid">
+          <article class="request-card"><div class="request-icon" aria-hidden="true">✦</div>
+            <h3>Request a free resource</h3>
+            <p>Tell us the screen or component you need and we may add it to the free library.</p>
+            <a class="request-btn" href="mailto:omiro.pk@aol.com?subject=Request%20a%20free%20resource">Request a resource</a></article>
+          <article class="request-card"><div class="request-icon" aria-hidden="true">◆</div>
+            <h3>Build with Omiro</h3>
+            <p>Websites and interfaces designed in the Omiro Liquid Glass style, built to ship.</p>
+            <a class="request-btn" href="mailto:omiro.pk@aol.com?subject=Build%20with%20Omiro">Start a project</a></article>
+          <article class="request-card"><div class="request-icon" aria-hidden="true">☕</div>
+            <h3>Support free guides</h3>
+            <p>If a guide saved you time, a small coffee helps Omiro keep everything free.</p>
+            <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></article>
+        </div>
       </section>
       <section class="blog-cta">
         <h2>Looking for ready-made screens?</h2>
         <p>Every guide here pairs with a free resource in the Omiro library. Download, adapt and ship.</p>
         <div class="blog-cta-actions">
-          <a class="request-btn" href="/#explore">Browse free resources</a>
+          <a class="request-btn" href="/resources.html">Browse free resources</a>
           <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
         </div>
       </section>
@@ -330,6 +373,7 @@
       <a href="/blog.html">Blog</a>
       <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
       <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    <div class="footer-extra"><span class="footer-trending">Trending topics:</span><a href="/category/ai-tools.html">AI Tools</a><a href="/category/ui-design.html">UI Design</a><a href="/category/web-development.html">Web Development</a><a href="/category/seo.html">SEO</a><span class="footer-dot" aria-hidden="true">·</span><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
     </footer>
   </div>
   <script>
@@ -372,6 +416,24 @@
             navigator.clipboard.writeText(url).then(done).catch(done);
           } else { done(); }
         });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var form = document.getElementById("newsletterForm");
+      if (!form) return;
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = document.getElementById("newsletterEmail").value.trim();
+        var topics = Array.prototype.slice.call(form.querySelectorAll('input[name="topic"]:checked'))
+          .map(function (c) { return c.value; });
+        var subject = "Subscribe to Omiro newsletter";
+        var body = "Hi Omiro,\n\nPlease subscribe " + email + " to the Omiro newsletter.\n" +
+          "Topics: " + (topics.length ? topics.join(", ") : "All topics") + "\n\nThanks!";
+        window.location.href = "mailto:omiro.pk@aol.com?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(body);
+        if (window.omiroTrack) window.omiroTrack("newsletter_signup", { topics: topics.join(",") });
       });
     })();
   </script>
