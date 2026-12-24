@@ -5,16 +5,21 @@ RedirectMatch 301 ^/resources/.* /blog.html
 # Things article renamed (old slug returned 403 on server)
 RedirectMatch 301 ^/blog/things-mcp-chatgpt-claude\.html$ /blog/things-app-mcp-chatgpt-claude.html
 
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ index.html [L]
-</IfModule>
+# Proper 404 (static site: unknown URLs must not soft-404 as homepage 200)
+ErrorDocument 404 /404.html
 
 # Always serve the newest HTML/JS/CSS after an upload (no stale cache)
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|js|css)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
+</IfModule>
+
+# Security headers (Screaming Frog audit 2026-12-24)
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' https: data:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' mailto:"
 </IfModule>

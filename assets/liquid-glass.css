@@ -1422,3 +1422,7 @@ h1,h2,h3,p,li,a{overflow-wrap:break-word}
   .blog-meta{gap:6px;font-size:11.5px}
   footer{padding:16px 10px !important;gap:8px}
 }
+
+/* ui11: newsletter subscribe contrast (white on deeper gradient) + support bank title */
+.newsletter-form .request-btn{background:linear-gradient(135deg,#1450b4,#4b32b8 60%,#93307c);color:#fff !important;min-height:48px;align-items:center}
+.coffee-bank-title{font:800 19px Manrope,sans-serif;letter-spacing:-.01em;margin:20px 0 12px;text-align:left}
