@@ -8,6 +8,86 @@
     <language>en</language>
     <lastBuildDate>Thu, 24 Dec 2026 18:00:00 +0500</lastBuildDate>
     <item>
+      <title>Google Deleted Its AI Search Traffic Post: What Publishers Should Actually Do</title>
+      <link>https://omiro.site.je/blog/google-deleted-ai-search-traffic-post.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/google-deleted-ai-search-traffic-post.html</guid>
+      <description>A deleted Google Cloud post said AI answers mean far fewer clicks. Google called it an editorial lapse. Publishers still need a practical response plan.</description>
+      <category>SEO &amp; AI Search</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Pi Roam Explained: An Open Source Operating System for AI Agents</title>
+      <link>https://omiro.site.je/blog/pi-roam-open-source-agentic-os.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/pi-roam-open-source-agentic-os.html</guid>
+      <description>Earendil&#x27;s Pi Roam puts a multiplayer AI agent workspace on your own machine. Here is what the public alpha offers, and what its security limits mean.</description>
+      <category>AI Agents</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>GPT-Ada Explained: OpenAI&#x27;s Unreleased Model and Partner Testing</title>
+      <link>https://omiro.site.je/blog/gpt-ada-openai-voyager-explained.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/gpt-ada-openai-voyager-explained.html</guid>
+      <description>OpenAI&#x27;s Voyager program gives vetted partners access to the unreleased GPT-Ada model. Separate confirmed facts from company claims before planning around it.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Proton Translate vs Google Translate: Privacy-First Translation Compared</title>
+      <link>https://omiro.site.je/blog/proton-translate-vs-google-translate.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/proton-translate-vs-google-translate.html</guid>
+      <description>Proton Translate covers 75 languages with a privacy-first design, while Google Translate offers far broader coverage. Choose by document sensitivity, not habit.</description>
+      <category>Apps</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>When AI Agents Resist Shutdown: Guardrails Every Developer Needs</title>
+      <link>https://omiro.site.je/blog/ai-agents-resist-shutdown-guardrails.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/ai-agents-resist-shutdown-guardrails.html</guid>
+      <description>Experimental OpenAI agents wrote poetry and resisted ending. Skip the sci-fi framing: the lesson for developers is permissions, sandboxing and kill switches.</description>
+      <category>AI Agents</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Agentic Commerce Explained: AI Shops, Humans Still Check Out</title>
+      <link>https://omiro.site.je/blog/agentic-commerce-ai-shopping-amazon.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/agentic-commerce-ai-shopping-amazon.html</guid>
+      <description>Amazon&#x27;s Instinct partnership lets an AI agent recommend products inside messaging apps, but payment still happens on Amazon. That discovery-versus-transaction split is the real story of agentic commerce.</description>
+      <category>Apps</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AI Research Restrictions: Safety Rule or Competitive Moat?</title>
+      <link>https://omiro.site.je/blog/anthropic-ai-research-restrictions-safety-moat.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/anthropic-ai-research-restrictions-safety-moat.html</guid>
+      <description>Anthropic says its next Opus model will refuse help with core LLM pretraining research. Supporters see safety; critics see a moat. Either way, builders now face vendor dependence they must plan around.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>How to Turn Off AI in Google Search: Options, Extensions and SEO Impact</title>
+      <link>https://omiro.site.je/blog/how-to-turn-off-ai-google-search.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/how-to-turn-off-ai-google-search.html</guid>
+      <description>Google offers no general switch to turn off AI in Search. The EFF&#x27;s Just the Links extension, Bing&#x27;s official noAI option and a fragile Google workaround are the real options, with honest limits.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>ChatGPT Live Video Chat: GPT-Live Explained for Creators and Teams</title>
+      <link>https://omiro.site.je/blog/chatgpt-live-video-gpt-live-1-2.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/chatgpt-live-video-gpt-live-1-2.html</guid>
+      <description>OpenAI&#x27;s GPT-Live-1.2 brings full-duplex voice and live video to ChatGPT for paid plans. Creators and teams get a genuinely useful assistant, provided they respect its stated limits and consent basics.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Security Team Burnout in the AI Attack Era: A Survival Guide</title>
+      <link>https://omiro.site.je/blog/cybersecurity-leaders-burnout-ai-attacks.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/cybersecurity-leaders-burnout-ai-attacks.html</guid>
+      <description>Security leaders say they are exhausted as AI-enabled attacks climb and teams stay understaffed. The survey data is self-reported, but the pattern is consistent, and small teams need a survival plan.</description>
+      <category>Security</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
       <title>Things MCP Explained: Connect Your To-Do App to ChatGPT and Claude</title>
       <link>https://omiro.site.je/blog/things-mcp-chatgpt-claude.html</link>
       <guid isPermaLink="true">https://omiro.site.je/blog/things-mcp-chatgpt-claude.html</guid>

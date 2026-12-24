@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Team Burnout in the AI Attack Era: A Survival Guide | Omiro Blog</title>
+  <meta name="description" content="Cybersecurity leaders report burnout as AI attacks rise: ISC2 and Proofpoint survey data, what it means for small teams, and a triage and on-call checklist." />
+  <link rel="canonical" href="https://omiro.site.je/blog/cybersecurity-leaders-burnout-ai-attacks.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Security Team Burnout in the AI Attack Era: A Survival Guide | Omiro Blog" />
+  <meta property="og:description" content="Cybersecurity leaders report burnout as AI attacks rise: ISC2 and Proofpoint survey data, what it means for small teams, and a triage and on-call checklist." />
+  <meta property="og:url" content="https://omiro.site.je/blog/cybersecurity-leaders-burnout-ai-attacks.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Security Team Burnout in the AI Attack Era: A Survival Guide | Omiro Blog" />
+  <meta name="twitter:description" content="Cybersecurity leaders report burnout as AI attacks rise: ISC2 and Proofpoint survey data, what it means for small teams, and a triage and on-call checklist." />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui8" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Security Team Burnout in the AI Attack Era: A Survival Guide", "description": "Things app MCP support explained: connect Things 3.26 to ChatGPT and Claude with local or cloud servers, what each can access, and the privacy checks first.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/cybersecurity-leaders-burnout-ai-attacks.html"}, "articleSection": "Security", "wordCount": 763}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How stressed are cybersecurity leaders?", "acceptedAnswer": {"@type": "Answer", "text": "ISC2's December survey of 17,332 people found 77 percent reporting moderate or high stress and 63 percent saying their teams are understaffed. Figures are self-reported."}}, {"@type": "Question", "name": "What did CISOs tell Proofpoint?", "acceptedAnswer": {"@type": "Answer", "text": "In Proofpoint's survey of 1,600 CISOs, 77 percent called expectations excessive and 79 percent said AI responsibilities grew without resources. It is a vendor survey, so read it with that caveat."}}, {"@type": "Question", "name": "Are AI-enabled attacks really rising?", "acceptedAnswer": {"@type": "Answer", "text": "CrowdStrike reported a 91-fold increase in AI-enabled intrusions from July to November. Classification methods vary, but leaders interviewed by TechCrunch described the same pressure."}}, {"@type": "Question", "name": "How long do incident responders work?", "acceptedAnswer": {"@type": "Answer", "text": "Responders were estimated to work up to 80 hours a week during major incidents, a pace that accelerates burnout and attrition in already understaffed teams."}}, {"@type": "Question", "name": "What should a small security team do first?", "acceptedAnswer": {"@type": "Answer", "text": "Triage ruthlessly: automate low-severity alert handling, write runbooks for common incidents, rotate on-call fairly and measure workload per person so leadership sees the risk clearly."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Security", "item": "https://omiro.site.je/category/security.html"}, {"@type": "ListItem", "position": 4, "name": "Security Team Burnout in the AI Attack Era: A Survival Guide", "item": "https://omiro.site.je/blog/cybersecurity-leaders-burnout-ai-attacks.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+
+    <main class="post-wrap">
+      <article class="post-panel" data-category="Security" data-tags="cybersecurity, burnout, AI attacks, CISO, security teams">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/security.html">Security</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Security</span>
+          <span>By Omiro</span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>Updated 24 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Security Team Burnout in the AI Attack Era: A Survival Guide</h1>
+        <div class="post-body">
+<p class="post-intro">The people defending companies from AI-powered attacks are running out of energy. TechCrunch interviewed nearly a dozen cybersecurity leaders who described feeling exhausted and overwhelmed, most speaking anonymously. Surveys back up the mood. For small teams without a deep bench, burnout is not a wellness topic; it is an operational risk.</p>
+<h2>What the surveys actually say</h2><p>An ISC2 survey in December covering 17,332 respondents found 77 percent reporting moderate or high stress, and 63 percent saying their teams are understaffed. Those are self-reported figures, but the sample is large enough that the direction is hard to dismiss as a few unhappy voices.</p><p>A Proofpoint survey of 1,600 CISOs found 77 percent calling expectations excessive and 79 percent saying AI-related responsibilities grew without matching resources. Proofpoint sells security products, so treat it as a vendor survey, yet it aligns with what leaders told TechCrunch directly and anonymously.</p>
+<h2>Why AI attacks make the job heavier</h2><p>CrowdStrike reported a 91-fold increase in AI-enabled intrusions between July and November. Even allowing for how such activity is classified, the message is that attackers are automating faster than defenders can hire. More attempts, arriving around the clock, land on teams that were already short-staffed.</p><p>Incident responders were estimated to work up to 80 hours a week during major events. That pace cannot be a staffing plan. When the same few people absorb every surge, mistakes rise, people quit, and the next incident starts with an even thinner team. Burnout compounds like technical debt.</p>
+<h2>Triage first: a small team&#x27;s survival order</h2><p>Start by ranking what truly needs a human. Automate or batch low-severity alerts, write runbooks for the five incidents you actually see, and pre-agree who can approve containment actions at 3 a.m. Triage is not lowering standards; it is spending scarce attention where damage is real.</p><p>Automation should remove toil, not judgement. Let tools collect evidence, enrich alerts and open tickets, while humans decide on shutdowns, disclosures and customer communication. Every automated step should have an owner who reviews its failures, otherwise silent automation becomes another incident waiting to happen.</p>
+<h2>On-call rules that protect people and the company</h2><p>Rotate on-call fairly, cap consecutive nights, and give real recovery time after major incidents instead of praise alone. If one person is the only responder for a critical system, that is a documented business risk, and leadership should hear it in those terms, with a hiring or outsourcing option attached.</p><p>Finally, measure workload like you measure threats: alert volume per person, after-hours pages, and time to recovery. The surveys show stress is widespread, but your own numbers make the case locally. A rested team with clear triage will outperform an exhausted team with better tools. Leaders should also normalise saying no: declining low-value projects, deferring cosmetic compliance work, and escalating unrealistic deadlines are security decisions, not attitude problems. Protecting the team&#x27;s capacity is protecting the company&#x27;s ability to respond when a real attack arrives at the worst possible hour. Small, consistent protections beat occasional heroic efforts, because attackers do not schedule around your team&#x27;s exhaustion, holidays or vacancies. Treat rest, rotation and realistic expectations as part of the security control set, reviewed with the same seriousness as patching and backups, because the humans operating those controls are the layer attackers ultimately try to exhaust and outlast.</p>
+<table><thead><tr><th>Signal</th><th>Reported figure</th><th>Caveat</th></tr></thead><tbody><tr><td>ISC2 stress levels</td><td>77% moderate or high stress; 63% understaffed</td><td>Self-reported, 17,332 respondents</td></tr><tr><td>Proofpoint CISO survey</td><td>77% excessive expectations; 79% AI duties grew</td><td>Vendor survey of 1,600 CISOs</td></tr><tr><td>AI-enabled intrusions</td><td>91-fold rise, July to November</td><td>As reported by CrowdStrike</td></tr></tbody></table>
+<h2>Practical checklist</h2><ul><li>Rank alerts so only real damage pages a human at night.</li><li>Write runbooks for your five most common incidents.</li><li>Automate evidence collection, keep humans on final decisions.</li><li>Cap consecutive on-call nights and schedule recovery time.</li><li>Track pages per person and report workload to leadership.</li></ul>
+<p>Keep reading: <a href="/blog/ai-hacking-surge-website-security-checklist.html">AI Hacking Is Surging: A Website Security Checklist for Small Teams</a> and <a href="/blog/ai-penetration-testing-agents-terra.html">AI Penetration Testing Explained: Agents That Attack Your App Before Hackers Do</a>. You can also browse more <a href="/category/security.html">Security guides</a> on the Omiro blog.</p>
+<h2>Frequently asked questions</h2><div class="post-faq"><details><summary>How stressed are cybersecurity leaders?</summary><p>ISC2&#x27;s December survey of 17,332 people found 77 percent reporting moderate or high stress and 63 percent saying their teams are understaffed. Figures are self-reported.</p></details><details><summary>What did CISOs tell Proofpoint?</summary><p>In Proofpoint&#x27;s survey of 1,600 CISOs, 77 percent called expectations excessive and 79 percent said AI responsibilities grew without resources. It is a vendor survey, so read it with that caveat.</p></details><details><summary>Are AI-enabled attacks really rising?</summary><p>CrowdStrike reported a 91-fold increase in AI-enabled intrusions from July to November. Classification methods vary, but leaders interviewed by TechCrunch described the same pressure.</p></details><details><summary>How long do incident responders work?</summary><p>Responders were estimated to work up to 80 hours a week during major incidents, a pace that accelerates burnout and attrition in already understaffed teams.</p></details><details><summary>What should a small security team do first?</summary><p>Triage ruthlessly: automate low-severity alert handling, write runbooks for common incidents, rotate on-call fairly and measure workload per person so leadership sees the risk clearly.</p></details></div>
+<h2>Sources</h2><ul><li><a href="https://techcrunch.com/2026/12/18/cybersecurity-leaders-are-not-alright/" target="_blank" rel="noreferrer">TechCrunch: Cybersecurity leaders are not alright</a></li><li><a href="https://techamerica.ai/security/cybersecurity-leadership-burnout-ai-threats-2027" target="_blank" rel="noreferrer">TechAmerica: Cybersecurity leadership burnout and AI threats</a></li></ul><p>Figures and claims above are attributed to the sources listed. Pricing, availability and policy status can change; confirm on the official pages before making decisions. This article is original Omiro analysis and is published without images because reuse permission for source imagery was not verified.</p>
+        </div>
+        <div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=Security%20Team%20Burnout%20in%20the%20AI%20Attack%20Era%3A%20A%20Survival%20Guide&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fcybersecurity-leaders-burnout-ai-attacks.html" target="_blank" rel="noreferrer">Share on X</a>
+          <a href="https://wa.me/?text=Security%20Team%20Burnout%20in%20the%20AI%20Attack%20Era%3A%20A%20Survival%20Guide%20https%3A//omiro.site.je/blog/cybersecurity-leaders-burnout-ai-attacks.html" target="_blank" rel="noreferrer">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/cybersecurity-leaders-burnout-ai-attacks.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the guides?</h2>
+          <p>Omiro articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+      </article>
+      <section class="post-more" aria-label="More guides">
+        <h2>More from the Omiro blog</h2>
+        <div class="blog-grid blog-grid-2"><article class="blog-card " data-post-card data-slug="ai-hacking-surge-website-security-checklist" data-category="Security" data-date="2026-12-24" data-reading="5 min read"><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/security.html">Security</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/ai-hacking-surge-website-security-checklist.html">AI Hacking Is Surging: A Website Security Checklist for Small Teams</a></h2><p>Cloudflare says incident response calls jumped 3,000% since 1 December as AI hacking tools adapt in seconds. The checklist small teams should run this week.</p><a class="blog-read" href="/blog/ai-hacking-surge-website-security-checklist.html">Read the guide →</a></div></article><article class="blog-card " data-post-card data-slug="ai-penetration-testing-agents-terra" data-category="Security" data-date="2026-12-24" data-reading="6 min read"><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/security.html">Security</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/ai-penetration-testing-agents-terra.html">AI Penetration Testing Explained: Agents That Attack Your App Before Hackers Do</a></h2><p>Palo Alto Networks is acquiring Terra Security for agentic offensive security. How AI penetration testing agents work and how small teams should adopt them safely.</p><a class="blog-read" href="/blog/ai-penetration-testing-agents-terra.html">Read the guide →</a></div></article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+</main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    <div class="footer-extra"><span class="footer-trending">Trending topics:</span><a href="/category/ai-tools.html">AI Tools</a><a href="/category/ui-design.html">UI Design</a><a href="/category/web-development.html">Web Development</a><a href="/category/seo.html">SEO</a><span class="footer-dot" aria-hidden="true">·</span><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui8"></script>
+</body>
+</html>

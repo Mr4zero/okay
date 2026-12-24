@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pi Roam Explained: An Open Source Operating System for AI Agents | Omiro Blog</title>
+  <meta name="description" content="Pi Roam is an open source agentic OS from Earendil in public alpha. We explain self-hosting, roles, plugins, security limits and who should try it now." />
+  <link rel="canonical" href="https://omiro.site.je/blog/pi-roam-open-source-agentic-os.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Pi Roam Explained: An Open Source Operating System for AI Agents | Omiro Blog" />
+  <meta property="og:description" content="Pi Roam is an open source agentic OS from Earendil in public alpha. We explain self-hosting, roles, plugins, security limits and who should try it now." />
+  <meta property="og:url" content="https://omiro.site.je/blog/pi-roam-open-source-agentic-os.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Pi Roam Explained: An Open Source Operating System for AI Agents | Omiro Blog" />
+  <meta name="twitter:description" content="Pi Roam is an open source agentic OS from Earendil in public alpha. We explain self-hosting, roles, plugins, security limits and who should try it now." />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui8" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Pi Roam Explained: An Open Source Operating System for AI Agents", "description": "Things app MCP support explained: connect Things 3.26 to ChatGPT and Claude with local or cloud servers, what each can access, and the privacy checks first.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/pi-roam-open-source-agentic-os.html"}, "articleSection": "AI Agents", "wordCount": 906}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Pi Roam free to use?", "acceptedAnswer": {"@type": "Answer", "text": "It is open source under the MIT licence and in public alpha, with Radius roaming reported as free during alpha. Your own machine, time and any model costs still apply."}}, {"@type": "Question", "name": "Who makes Pi Roam?", "acceptedAnswer": {"@type": "Answer", "text": "Earendil, a Vienna-based company, released it in public alpha on 21 December 2026 after a reported $25 million seed round from USV, Accel and Balderton."}}, {"@type": "Question", "name": "Can a team use Pi Roam together?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, multiplayer access with roles from Viewers to Admins is a headline feature, which helps separate watching and commenting from powerful actions."}}, {"@type": "Question", "name": "What is Pi Roam's biggest alpha limitation?", "acceptedAnswer": {"@type": "Answer", "text": "Reports note no built-in sandboxing, so a mistaken or manipulated agent may reach whatever your account can reach. Trial it in isolation with narrow access."}}, {"@type": "Question", "name": "Should I replace my cloud agents with Pi Roam now?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet for production work. Treat the alpha as a controlled experiment, and only expand access after security, backups and role discipline are proven."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "AI Agents", "item": "https://omiro.site.je/category/ai-agents.html"}, {"@type": "ListItem", "position": 4, "name": "Pi Roam Explained: An Open Source Operating System for AI Agents", "item": "https://omiro.site.je/blog/pi-roam-open-source-agentic-os.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+
+    <main class="post-wrap">
+      <article class="post-panel" data-category="AI Agents" data-tags="pi roam, earendil, open source ai agents, agentic os, self-hosting, ai agents">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/ai-agents.html">AI Agents</a></nav>
+        <p class="blog-meta"><span class="blog-tag">AI Agents</span>
+          <span>By Omiro</span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>Updated 24 December 2026</span><span aria-hidden="true">·</span><span>6 min read</span></p>
+        <h1>Pi Roam Explained: An Open Source Operating System for AI Agents</h1>
+        <div class="post-body">
+<p class="post-intro">Most AI agents today live inside someone else&#x27;s cloud, behind someone else&#x27;s account, permissions, and pricing page. Pi Roam, released in public alpha by the Vienna-based company Earendil on 21 December 2026, proposes the opposite arrangement: an open source operating system for agents that you self-host on your own machine and open in a browser on desktop or phone. It is appealing for teams wanting control, and it is also an alpha. The right question is not whether Pi Roam replaces mature cloud agent platforms today. It is whether its self-hosted, multiplayer, plugin-based model solves a problem your team actually has, at a security cost you understand.</p>
+<h2>What Pi Roam is, in plain terms</h2><p>Pi Roam is described as an open source agentic operating system, released under the MIT licence in public alpha. Instead of sending every task to a vendor&#x27;s hosted agent, you run a server on your own machine and connect to it through a browser, whether you are at a desktop or on a phone. The agent workspace therefore sits closer to your files, tools, and network, which is precisely both the attraction and the risk.</p><p>Earendil announced the alpha alongside a reported $25 million seed round from USV, Accel, and Balderton. Funding does not prove the product works, but suggests resources to develop it. Pi Roam is built on Pi Durable, which the company&#x27;s CEO claims sees 2.4 million weekly downloads; treat that figure as a company claim rather than an independently verified measure of adoption.</p>
+<h2>Multiplayer roles, plugins, and roaming</h2><p>The feature that separates Pi Roam from a single-user agent script is multiplayer access with roles ranging from Viewers to Admins. In principle, a team can watch an agent work, share a workspace, and reserve powerful actions for people with higher privileges. Reading and commenting should not automatically grant the right to run commands or change configuration.</p><p>Plugins extend what agents can do, and a feature called Radius provides roaming, reported as free during the alpha. Plugins are also where trust decisions multiply, because every extension is another piece of code with its own permissions and update path. Before installing one, check who maintains it, what it can access, and whether you can remove it cleanly. Windows support is reported as experimental, so Windows users should expect rough edges rather than a polished daily driver.</p>
+<h2>Self-hosted agents versus cloud agents</h2><p>Self-hosting buys control. Your server, your machine, your network rules, and open source code you can inspect under the MIT licence. For a developer experimenting with internal tools, or a small team uncomfortable sending work into a third-party agent cloud, that control is real. It also means updates, backups, uptime, authentication, and incident response become your job, not a vendor&#x27;s status page.</p><p>Cloud agents buy convenience and, usually, a security team. The provider patches infrastructure, manages identity, and absorbs operational failures. The trade is dependence: pricing can change, features can move, and your workflows live inside another company&#x27;s product. Neither model is automatically safer. A well-run cloud service can beat a neglected home server, while a carefully isolated self-hosted setup can beat a cloud account with overly broad permissions.</p>
+<h2>The security checklist before you try the alpha</h2><p>Reports note that Pi Roam has no built-in sandboxing in this alpha, which is the single most important limitation to understand. Sandboxing is what confines an agent that reads a malicious instruction, installs a bad plugin, or simply makes a mistake. Without it, assume an agent with access to your machine could affect anything your user account can reach, and design your trial accordingly.</p><p>Run the alpha on a spare machine or an isolated environment, not the laptop holding your passwords, client files, and production keys. Give agents the narrowest folder and tool access that still lets you learn, keep Admin roles for one or two people, review plugins before installing them, and keep backups you have actually tested. If the trial proves useful, revisit the setup before connecting anything that matters.</p>
+<table><thead><tr><th>Choice</th><th>You gain</th><th>You take on</th></tr></thead><tbody><tr><td>Pi Roam self-hosted</td><td>Control, MIT code, your own machine</td><td>Updates, backups, security and uptime</td></tr><tr><td>Cloud agent platform</td><td>Convenience and managed infrastructure</td><td>Vendor dependence and data leaving your network</td></tr><tr><td>Alpha trial setup</td><td>Learning with limited blast radius</td><td>Isolated machine, narrow access, tested backups</td></tr></tbody></table>
+<h2>Practical checklist</h2><ul><li>Install the alpha on a spare or isolated machine, not your main work laptop</li><li>Assign Viewer roles by default and keep Admin access to one or two people</li><li>Review every plugin&#x27;s maintainer, permissions and removal path before installing</li><li>Treat the lack of built-in sandboxing as a hard limit on what agents may touch</li><li>Expect experimental behaviour on Windows and keep tested backups of the workspace</li></ul>
+<p>Keep reading: <a href="/blog/ai-agents-explained.html">AI Agents Explained: How They Work and How to Build Your First One</a> and <a href="/blog/anthropic-43000-ai-agents-lessons.html">43,000 AI Agents Inside Anthropic: Lessons for Small Teams</a>. You can also browse more <a href="/category/ai-agents.html">AI Agents guides</a> on the Omiro blog.</p>
+<h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Is Pi Roam free to use?</summary><p>It is open source under the MIT licence and in public alpha, with Radius roaming reported as free during alpha. Your own machine, time and any model costs still apply.</p></details><details><summary>Who makes Pi Roam?</summary><p>Earendil, a Vienna-based company, released it in public alpha on 21 December 2026 after a reported $25 million seed round from USV, Accel and Balderton.</p></details><details><summary>Can a team use Pi Roam together?</summary><p>Yes, multiplayer access with roles from Viewers to Admins is a headline feature, which helps separate watching and commenting from powerful actions.</p></details><details><summary>What is Pi Roam&#x27;s biggest alpha limitation?</summary><p>Reports note no built-in sandboxing, so a mistaken or manipulated agent may reach whatever your account can reach. Trial it in isolation with narrow access.</p></details><details><summary>Should I replace my cloud agents with Pi Roam now?</summary><p>Not yet for production work. Treat the alpha as a controlled experiment, and only expand access after security, backups and role discipline are proven.</p></details></div>
+<h2>Sources</h2><ul><li><a href="https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/" target="_blank" rel="noreferrer">TechCrunch</a></li><li><a href="https://www.nextfor.ai/news/earendil-pi-roam-open-source-agents" target="_blank" rel="noreferrer">NextFor</a></li></ul><p>Figures and claims above are attributed to the sources listed. Pricing, availability and policy status can change; confirm on the official pages before making decisions. This article is original Omiro analysis and is published without images because reuse permission for source imagery was not verified.</p>
+        </div>
+        <div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=Pi%20Roam%20Explained%3A%20An%20Open%20Source%20Operating%20System%20for%20AI%20Agents&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fpi-roam-open-source-agentic-os.html" target="_blank" rel="noreferrer">Share on X</a>
+          <a href="https://wa.me/?text=Pi%20Roam%20Explained%3A%20An%20Open%20Source%20Operating%20System%20for%20AI%20Agents%20https%3A//omiro.site.je/blog/pi-roam-open-source-agentic-os.html" target="_blank" rel="noreferrer">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/pi-roam-open-source-agentic-os.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the guides?</h2>
+          <p>Omiro articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+      </article>
+      <section class="post-more" aria-label="More guides">
+        <h2>More from the Omiro blog</h2>
+        <div class="blog-grid blog-grid-2"><article class="blog-card " data-post-card data-slug="ai-agents-explained" data-category="AI Agents" data-date="2026-12-24" data-reading="6 min read"><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-agents.html">AI Agents</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/ai-agents-explained.html">AI Agents Explained: How They Work and How to Build Your First One</a></h2><p>What an AI agent actually is, how its plan-act-observe loop works, where agents help designers and developers, and how to build a first one with guardrails.</p><a class="blog-read" href="/blog/ai-agents-explained.html">Read the guide →</a></div></article><article class="blog-card " data-post-card data-slug="anthropic-43000-ai-agents-lessons" data-category="AI Agents" data-date="2026-12-24" data-reading="6 min read"><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-agents.html">AI Agents</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/anthropic-43000-ai-agents-lessons.html">43,000 AI Agents Inside Anthropic: Lessons for Small Teams</a></h2><p>TechCrunch reported tens of thousands of agents working inside Anthropic. The useful lesson is not the number, it is the control system small teams should copy.</p><a class="blog-read" href="/blog/anthropic-43000-ai-agents-lessons.html">Read the guide →</a></div></article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+</main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    <div class="footer-extra"><span class="footer-trending">Trending topics:</span><a href="/category/ai-tools.html">AI Tools</a><a href="/category/ui-design.html">UI Design</a><a href="/category/web-development.html">Web Development</a><a href="/category/seo.html">SEO</a><span class="footer-dot" aria-hidden="true">·</span><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui8"></script>
+</body>
+</html>

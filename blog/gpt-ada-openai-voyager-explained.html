@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPT-Ada Explained: OpenAI&#x27;s Unreleased Model and Partner Testing | Omiro Blog</title>
+  <meta name="description" content="GPT-Ada is OpenAI&#x27;s unreleased model, offered to vetted partners through Voyager. What is known, what is only claimed, and what builders should do meanwhile." />
+  <link rel="canonical" href="https://omiro.site.je/blog/gpt-ada-openai-voyager-explained.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="GPT-Ada Explained: OpenAI&#x27;s Unreleased Model and Partner Testing | Omiro Blog" />
+  <meta property="og:description" content="GPT-Ada is OpenAI&#x27;s unreleased model, offered to vetted partners through Voyager. What is known, what is only claimed, and what builders should do meanwhile." />
+  <meta property="og:url" content="https://omiro.site.je/blog/gpt-ada-openai-voyager-explained.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="GPT-Ada Explained: OpenAI&#x27;s Unreleased Model and Partner Testing | Omiro Blog" />
+  <meta name="twitter:description" content="GPT-Ada is OpenAI&#x27;s unreleased model, offered to vetted partners through Voyager. What is known, what is only claimed, and what builders should do meanwhile." />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui8" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "GPT-Ada Explained: OpenAI&#x27;s Unreleased Model and Partner Testing", "description": "Things app MCP support explained: connect Things 3.26 to ChatGPT and Claude with local or cloud servers, what each can access, and the privacy checks first.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/gpt-ada-openai-voyager-explained.html"}, "articleSection": "AI", "wordCount": 876}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I sign up to use GPT-Ada?", "acceptedAnswer": {"@type": "Answer", "text": "No public signup has been announced. Voyager is invite-only for vetted partners, with no public price or release date established."}}, {"@type": "Question", "name": "Why is it called GPT-Ada?", "acceptedAnswer": {"@type": "Answer", "text": "The model is named after Ada Lovelace, the nineteenth-century mathematician widely regarded as an early pioneer of computing."}}, {"@type": "Question", "name": "What is the RISC-V claim about?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI claims GPT-Ada produced RISC-V core designs averaging an estimated five times reference throughput in simulation. That is a company claim, not independent proof."}}, {"@type": "Question", "name": "Which partners are reportedly involved?", "acceptedAnswer": {"@type": "Answer", "text": "AMD, Shopify, Higgsfield, Epic and Diode have been reported among the partners, though the complete list and each partner's access are not publicly established."}}, {"@type": "Question", "name": "What should builders do while waiting?", "acceptedAnswer": {"@type": "Answer", "text": "Stay model-agnostic, build evaluations from real tasks, and avoid promising customers capability that has no public price, date or access terms."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "AI", "item": "https://omiro.site.je/category/ai.html"}, {"@type": "ListItem", "position": 4, "name": "GPT-Ada Explained: OpenAI&#x27;s Unreleased Model and Partner Testing", "item": "https://omiro.site.je/blog/gpt-ada-openai-voyager-explained.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+
+    <main class="post-wrap">
+      <article class="post-panel" data-category="AI" data-tags="gpt-ada, openai, voyager, ai models, codex, partner testing">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/ai.html">AI</a></nav>
+        <p class="blog-meta"><span class="blog-tag">AI</span>
+          <span>By Omiro</span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>Updated 24 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>GPT-Ada Explained: OpenAI&#x27;s Unreleased Model and Partner Testing</h1>
+        <div class="post-body">
+<p class="post-intro">OpenAI has a powerful new model that you cannot use, cannot price, and cannot put on a roadmap date. On 21 December, the company announced Voyager, an invite-only program that gives vetted partners access to an unreleased model called GPT-Ada, named after Ada Lovelace. For builders, announcements like this create a familiar problem: the capability claims are large, the access is restricted, and the evidence available to outsiders is mostly testimonials from selected partners. None of that makes GPT-Ada unimportant. It does mean the sensible response is to separate what is established from what is claimed, and to keep building products that do not depend on a model with no public price or release date.</p>
+<h2>What Voyager and GPT-Ada actually are</h2><p>Voyager is the access program; GPT-Ada is the model. OpenAI announced Voyager on 21 December as invite-only, limited to vetted partners rather than open signup. Reported access routes include Codex, the API, and partner platforms, which suggests OpenAI wants the model tested inside real engineering and product workflows, not only in a chat window.</p><p>There is no public price and no public release date. That absence is information in itself: any budget, launch plan, or customer promise that assumes GPT-Ada availability is speculation. Partners reported to be involved include AMD, Shopify, Higgsfield, Epic, and Diode, a mix that hints at hardware, commerce, media, games, and engineering use cases, though the full partner list and each partner&#x27;s exact access have not been established publicly.</p>
+<h2>The claims, and how much weight to give them</h2><p>OpenAI claims GPT-Ada produced RISC-V core designs with an average estimated five times the reference throughput in simulation. Read that sentence carefully. It is a company claim, about estimated performance, measured in simulation, against a reference design. Simulation results can be genuinely impressive and still change when a design meets fabrication, power limits, and real workloads. The claim deserves attention, not uncritical repetition as a proven fivefold hardware breakthrough.</p><p>The same caution applies to partner testimonials. Selected partners in an invite-only program are not independent reviewers; they were chosen, they may benefit from early access, and their public comments are part of a launch. Testimonials can tell you what kinds of tasks partners tried. They cannot tell you failure rates, costs, latency, or how the model compares with alternatives on your workload. Only reproducible evaluation on your own tasks can do that.</p>
+<h2>Safety ratings are part of the story</h2><p>OpenAI&#x27;s reported safety assessment rates GPT-Ada at Critical for cyber capability and High for biology, chemistry, and self-improvement related risk. Whatever one thinks of a company&#x27;s internal rating scale, publishing elevated ratings alongside restricted access signals that capability and misuse potential are being treated as linked. Invite-only distribution is, in part, a control mechanism: fewer users, known identities, and monitored use while the model is evaluated.</p><p>For everyone outside the program, the practical implication is to expect staged access rather than a sudden public launch, if public access comes at all. It also means capability headlines should be read together with the restrictions. A model powerful enough to require vetting is not simply a faster chatbot, and planning should not assume its strongest abilities will be available without conditions.</p>
+<h2>Two-tier AI access, and what builders should do meanwhile</h2><p>Voyager is another sign of two-tier AI access: a small group of vetted partners works with frontier capability while everyone else builds on public models. That gap can become a competitive advantage for insiders, especially in fields like chip design where a better model compounds quickly. It can also distort public debate, because outsiders argue about claims they cannot test.</p><p>Builders outside the room still have good options. Keep your architecture model-agnostic, with prompts, tools, and evaluations separated from any single provider. Build an evaluation set from your real tasks so that when a new model becomes available, you can measure it in days rather than trusting launch quotes. Negotiate flexibility into vendor contracts, avoid promising customers unreleased capability, and invest in the data, workflow, and distribution advantages that survive any model release.</p>
+<table><thead><tr><th>Question</th><th>Established</th><th>Still unknown</th></tr></thead><tbody><tr><td>Who can use GPT-Ada?</td><td>Invite-only vetted Voyager partners</td><td>Public access, price and release date</td></tr><tr><td>How is it accessed?</td><td>Reported Codex, API and partner platforms</td><td>Limits, costs and general availability terms</td></tr><tr><td>How capable is it?</td><td>OpenAI claims and partner testimonials</td><td>Independent benchmarks on real workloads</td></tr></tbody></table>
+<h2>Practical checklist</h2><ul><li>Do not put GPT-Ada in a customer roadmap without a public price or date</li><li>Keep prompts, tools and evaluations portable across model providers</li><li>Build an evaluation set from your real tasks before new models arrive</li><li>Read partner testimonials as launch material, not independent reviews</li><li>Watch safety ratings and access conditions, not only capability headlines</li></ul>
+<p>Keep reading: <a href="/blog/claude-opus-5-6-vs-sonnet-5-6.html">Claude Opus 5.6 vs Sonnet 5.6: Which One Should Developers Use?</a> and <a href="/blog/glm-5-4-open-weights-explained.html">GLM-5.4 Open Weights Explained: Can You Actually Run It?</a>. You can also browse more <a href="/category/ai.html">AI guides</a> on the Omiro blog.</p>
+<h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Can I sign up to use GPT-Ada?</summary><p>No public signup has been announced. Voyager is invite-only for vetted partners, with no public price or release date established.</p></details><details><summary>Why is it called GPT-Ada?</summary><p>The model is named after Ada Lovelace, the nineteenth-century mathematician widely regarded as an early pioneer of computing.</p></details><details><summary>What is the RISC-V claim about?</summary><p>OpenAI claims GPT-Ada produced RISC-V core designs averaging an estimated five times reference throughput in simulation. That is a company claim, not independent proof.</p></details><details><summary>Which partners are reportedly involved?</summary><p>AMD, Shopify, Higgsfield, Epic and Diode have been reported among the partners, though the complete list and each partner&#x27;s access are not publicly established.</p></details><details><summary>What should builders do while waiting?</summary><p>Stay model-agnostic, build evaluations from real tasks, and avoid promising customers capability that has no public price, date or access terms.</p></details></div>
+<h2>Sources</h2><ul><li><a href="https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/" target="_blank" rel="noreferrer">TechCrunch</a></li><li><a href="https://siliconpost.tech/articles/openai-voyager-gpt-ada-select-partners/" target="_blank" rel="noreferrer">SiliconPost</a></li></ul><p>Figures and claims above are attributed to the sources listed. Pricing, availability and policy status can change; confirm on the official pages before making decisions. This article is original Omiro analysis and is published without images because reuse permission for source imagery was not verified.</p>
+        </div>
+        <div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=GPT-Ada%20Explained%3A%20OpenAI%27s%20Unreleased%20Model%20and%20Partner%20Testing&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fgpt-ada-openai-voyager-explained.html" target="_blank" rel="noreferrer">Share on X</a>
+          <a href="https://wa.me/?text=GPT-Ada%20Explained%3A%20OpenAI%27s%20Unreleased%20Model%20and%20Partner%20Testing%20https%3A//omiro.site.je/blog/gpt-ada-openai-voyager-explained.html" target="_blank" rel="noreferrer">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/gpt-ada-openai-voyager-explained.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the guides?</h2>
+          <p>Omiro articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+      </article>
+      <section class="post-more" aria-label="More guides">
+        <h2>More from the Omiro blog</h2>
+        <div class="blog-grid blog-grid-2"><article class="blog-card " data-post-card data-slug="claude-opus-5-6-vs-sonnet-5-6" data-category="AI Coding" data-date="2026-12-24" data-reading="6 min read"><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-coding.html">AI Coding</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/claude-opus-5-6-vs-sonnet-5-6.html">Claude Opus 5.6 vs Sonnet 5.6: Which One Should Developers Use?</a></h2><p>Anthropic launched two Claude 5.6 models on the same day. Here is how developers should split work between Opus and Sonnet without wasting budget.</p><a class="blog-read" href="/blog/claude-opus-5-6-vs-sonnet-5-6.html">Read the guide →</a></div></article><article class="blog-card " data-post-card data-slug="glm-5-4-open-weights-explained" data-category="AI Tools" data-date="2026-12-24" data-reading="6 min read"><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-tools.html">AI Tools</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/glm-5-4-open-weights-explained.html">GLM-5.4 Open Weights Explained: Can You Actually Run It?</a></h2><p>Z.ai published GLM-5.4 weights on Hugging Face, but open weights does not mean laptop-friendly. Size, hardware, license and API costs explained honestly.</p><a class="blog-read" href="/blog/glm-5-4-open-weights-explained.html">Read the guide →</a></div></article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+</main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    <div class="footer-extra"><span class="footer-trending">Trending topics:</span><a href="/category/ai-tools.html">AI Tools</a><a href="/category/ui-design.html">UI Design</a><a href="/category/web-development.html">Web Development</a><a href="/category/seo.html">SEO</a><span class="footer-dot" aria-hidden="true">·</span><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui8"></script>
+</body>
+</html>
