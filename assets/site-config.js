@@ -3,5 +3,5 @@
    ID likhte hi poori website par analytics chal jayega:
    har page view, har button/link click, popup, copy aur scroll depth. */
 window.OMIRO_CONFIG = {
-  GA4_MEASUREMENT_ID: ""
+  GA4_MEASUREMENT_ID: "G-KKTQZVBRSW"
 };

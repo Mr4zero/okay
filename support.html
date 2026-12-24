@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=blog1" />
   <script src="/assets/site-config.js?v=final3"></script>
   <script defer src="/assets/analytics.js?v=final3"></script>
   <style>
@@ -23,13 +23,15 @@
   <div class="app" id="app">
     <header class="topbar support-topbar">
       <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
-      <nav class="nav">
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
         <a href="/#explore">Resources</a>
         <a href="/#faq">FAQ</a>
+        <a href="/blog.html">Blog</a>
         <a href="https://instagram.com/omiro.pk" target="_blank" rel="noreferrer">Follow</a>
         <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
         <a class="coffee-button" href="/support.html">☕ Coffee</a>
       </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
     </header>
 
@@ -62,6 +64,7 @@
       <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
       <span>© 2026 Omiro.pk. Design. Develop. Create.</span>
       <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
       <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
       <a class="coffee-button" href="/support.html">☕ Coffee</a>
     </footer>
@@ -81,6 +84,18 @@
         localStorage.setItem("omiro-theme", dark ? "dark" : "light");
         apply(dark);
       });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
       document.querySelectorAll(".coffee-copy").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var text = btn.getAttribute("data-copy");

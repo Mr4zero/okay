@@ -675,3 +675,112 @@ body:has(.app.dark) .coffee-copy{color:#cfe2ff !important;
   background:radial-gradient(220px 120px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.75),transparent 65%),
     linear-gradient(135deg,rgba(255,214,165,.97),rgba(255,183,140,.94) 55%,rgba(244,164,183,.92)) !important;
 }
+
+/* ---------- Blog (listing + posts) ----------
+   Same Liquid Glass material, no extra backdrop-blur layers:
+   translucent gradients + bright borders + soft shadows only. */
+.blog-wrap,.post-wrap{position:relative;z-index:1;width:min(1240px,calc(100% - 28px));margin:0 auto}
+.blog-hero,.blog-card,.post-panel,.blog-cta,.post-resource,.post-coffee,.post-faq details{
+  background:linear-gradient(150deg,rgba(255,255,255,.66),rgba(255,255,255,.34));
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 #fff,0 18px 40px rgba(31,58,120,.13);
+}
+.app.dark .blog-hero,.app.dark .blog-card,.app.dark .post-panel,.app.dark .blog-cta,
+.app.dark .post-resource,.app.dark .post-coffee,.app.dark .post-faq details{
+  background:linear-gradient(150deg,rgba(70,92,142,.38),rgba(44,60,102,.30));
+  border-color:rgba(255,255,255,.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 40px rgba(0,0,0,.30);
+}
+.blog-hero{margin-top:26px;border-radius:44px;padding:clamp(40px,6vw,64px) 24px;text-align:center}
+.blog-hero h1{font:800 clamp(36px,5.4vw,58px)/1.08 Manrope,sans-serif;letter-spacing:-.03em;margin:10px 0 14px}
+.blog-hero h1 span{background:linear-gradient(95deg,#3b82c4,#7c6cc9 52%,#c06aa8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.app.dark .blog-hero h1 span{background:linear-gradient(95deg,#8fc0f2,#bdaef0 52%,#efa8cf);-webkit-background-clip:text;background-clip:text}
+.blog-hero-lead{max-width:680px;margin:0 auto;font-size:15.5px;line-height:1.75;color:var(--lg-muted)}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.blog-grid-2{grid-template-columns:repeat(2,1fr);max-width:880px;margin-left:auto;margin-right:auto}
+.blog-card{border-radius:32px;overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .35s var(--lg-spring),box-shadow .25s ease}
+.blog-card:hover{transform:translateY(-4px)}
+.blog-card-cover{display:block;line-height:0}
+.blog-card-cover img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.blog-card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.blog-card-body h2{font:800 20px/1.3 Manrope,sans-serif;letter-spacing:-.015em;margin:0}
+.blog-card-body h2 a{color:inherit;text-decoration:none}
+.blog-card-body>p{font-size:13.5px;line-height:1.65;color:var(--lg-muted);margin:0;flex:1}
+.blog-read{font-size:13px;font-weight:700;color:#145fc4;text-decoration:none}
+.app.dark .blog-read{color:#a9ccff}
+.blog-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--lg-muted);margin:0}
+.blog-tag{display:inline-flex;padding:5px 11px;border-radius:999px;font-size:10.5px;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;color:#145fc4;
+  background:linear-gradient(135deg,rgba(140,190,255,.35),rgba(200,180,250,.32));
+  border:1px solid rgba(255,255,255,.8)}
+.app.dark .blog-tag{color:#cfe2ff;background:linear-gradient(135deg,rgba(110,150,230,.35),rgba(150,130,220,.30));
+  border-color:rgba(255,255,255,.35)}
+.blog-cta{margin-top:22px;border-radius:36px;padding:36px 24px;text-align:center}
+.blog-cta h2,.post-more>h2{font:800 clamp(24px,3.4vw,32px)/1.15 Manrope,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.blog-cta p{max-width:560px;margin:0 auto;color:var(--lg-muted);font-size:14.5px;line-height:1.7}
+.blog-cta-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}
+.blog-cta-actions .coffee-button{padding:11px 20px;font-size:12.5px}
+
+/* single post */
+.post-panel{max-width:880px;margin:26px auto 0;border-radius:44px;padding:clamp(26px,5vw,54px)}
+.post-crumb{font-size:13px;color:var(--lg-muted);margin-bottom:18px}
+.post-crumb a{color:#145fc4;font-weight:600;text-decoration:none}
+.app.dark .post-crumb a{color:#a9ccff}
+.post-panel h1{font:800 clamp(32px,4.6vw,48px)/1.12 Manrope,sans-serif;letter-spacing:-.03em;margin:14px 0 20px}
+.post-cover{margin:0 0 28px;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 18px 40px rgba(31,58,120,.18);line-height:0}
+.app.dark .post-cover{border-color:rgba(255,255,255,.3)}
+.post-cover img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post-body{font-size:16.5px;line-height:1.8;color:var(--lg-text)}
+.post-body p{margin:0 0 18px}
+.post-body .post-intro{font-size:18px;line-height:1.75}
+.post-body h2{font:800 27px/1.25 Manrope,sans-serif;letter-spacing:-.02em;margin:38px 0 12px}
+.post-body h3{font:800 20px/1.3 Manrope,sans-serif;margin:28px 0 8px}
+.post-body ul{margin:0 0 18px;padding-left:22px}
+.post-body li{margin:6px 0}
+.post-body a{color:#145fc4;font-weight:600;text-underline-offset:3px}
+.app.dark .post-body a{color:#a9ccff}
+.post-body code{background:rgba(120,150,210,.20);padding:2px 7px;border-radius:8px;font-size:.92em;word-break:break-word}
+.app.dark .post-body code{background:rgba(140,170,235,.22)}
+.post-faq details{border-radius:20px;padding:16px 20px;margin:10px 0}
+.post-faq summary{cursor:pointer;font:700 15.5px Manrope,sans-serif;color:var(--lg-text)}
+.post-faq details p{margin:12px 0 2px;font-size:15px;line-height:1.7;opacity:.9}
+.post-resource{display:flex;align-items:center;justify-content:space-between;gap:20px;
+  border-radius:30px;padding:26px;margin-top:32px}
+.post-resource h2,.post-coffee h2{font:800 22px Manrope,sans-serif;margin:0 0 8px}
+.post-resource p,.post-coffee p{margin:0;color:var(--lg-muted);font-size:14px;line-height:1.65}
+.post-resource .request-btn{flex-shrink:0}
+.post-share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px;font-size:13px}
+.post-share>span{font-weight:700;margin-right:2px}
+.post-share a,.post-share button{display:inline-flex;border-radius:999px;padding:9px 16px;font-weight:700;
+  font-size:12.5px;text-decoration:none;color:#0b1730;cursor:pointer;font-family:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,.6));
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 20px rgba(31,58,120,.14);
+  transition:transform .3s var(--lg-spring)}
+.post-share a:hover,.post-share button:hover{transform:translateY(-1px) scale(1.03)}
+.app.dark .post-share a,.app.dark .post-share button{color:#f4f8ff;
+  background:linear-gradient(135deg,rgba(84,108,162,.75),rgba(54,72,118,.68));
+  border-color:rgba(255,255,255,.38)}
+.post-coffee{border-radius:30px;padding:30px 26px;margin-top:22px;text-align:center}
+.post-coffee .coffee-cup{margin-top:0}
+.post-coffee p{max-width:520px;margin:0 auto 18px}
+.post-coffee .coffee-button{padding:12px 22px;font-size:12.5px}
+.post-more{margin-top:40px}
+.post-more>h2{text-align:center}
+.post-all{text-align:center;margin:22px 0 0}
+.post-all a{font-weight:700;color:#145fc4;text-decoration:none}
+.app.dark .post-all a{color:#a9ccff}
+
+/* header room for the Blog link */
+@media (max-width:1120px){.nav{gap:4px}.nav a{padding:8px 10px;font-size:12.5px}}
+@media (max-width:900px){.nav a{padding:8px 8px}.theme-toggle{padding:8px 10px}}
+@media (max-width:980px){.blog-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){
+  .blog-wrap,.post-wrap{width:calc(100% - 16px)}
+  .blog-grid,.blog-grid-2{grid-template-columns:1fr}
+  .blog-hero{border-radius:30px;margin-top:16px}
+  .post-panel{border-radius:30px;padding:24px 18px;margin-top:16px}
+  .post-body{font-size:16px}
+  .post-resource{flex-direction:column;align-items:flex-start}
+}

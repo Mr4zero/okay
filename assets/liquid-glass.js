@@ -9,8 +9,9 @@
   "use strict";
   var SUPPORT_HREF = "mailto:omiro.pk@aol.com?subject=Support%20Omiro";
   var COFFEE_HREF = "/support.html";
+  var BLOG_HREF = "/blog.html";
   var POPUP_EVERY_MS = 2 * 60 * 1000;
-  var GLASS_SELECTOR = ".topbar,.hero,.catalog,.card,.upload-panel,.faq,footer,.search,.guide-modal,.coffee-card,button,.nav a,.support-button,.coffee-button";
+  var GLASS_SELECTOR = ".topbar,.hero,.catalog,.card,.upload-panel,.faq,footer,.search,.guide-modal,.coffee-card,.blog-card,.blog-hero,.post-panel,button,.nav a,.support-button,.coffee-button";
 
   function track(name, params) {
     if (window.omiroTrack) window.omiroTrack(name, params || {});
@@ -26,7 +27,17 @@
   }
 
   function injectButtons() {
+    /* Blog goes before Support so the order stays:
+       Resources, FAQ, Follow, Blog, Support, Coffee */
+    function addBlog(container) {
+      if (!container || container.querySelector("[data-lg-blog]")) return;
+      var blog = makeButton("", BLOG_HREF, "Blog", "data-lg-blog");
+      var support = container.querySelector("[data-lg-support]");
+      if (support) container.insertBefore(blog, support);
+      else container.appendChild(blog);
+    }
     var nav = document.querySelector(".topbar .nav");
+    addBlog(nav);
     if (nav && !nav.querySelector("[data-lg-support]")) {
       nav.appendChild(makeButton("support-button", SUPPORT_HREF, "Support", "data-lg-support"));
     }
@@ -36,6 +47,7 @@
       nav.appendChild(coffee);
     }
     var footer = document.querySelector("footer");
+    addBlog(footer);
     if (footer && !footer.querySelector("[data-lg-support]")) {
       footer.appendChild(makeButton("support-button", SUPPORT_HREF, "Support", "data-lg-support"));
     }
