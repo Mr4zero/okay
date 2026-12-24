@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical SEO Checklist for Static Websites | Omiro Blog</title>
+  <meta name="description" content="A technical SEO checklist for static websites: crawling, indexing, sitemap, robots, canonicals, schema, Core Web Vitals, mobile checks and Search Console." />
+  <link rel="canonical" href="https://omiro.site.je/blog/technical-seo-checklist-static-websites.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Technical SEO Checklist for Static Websites | Omiro Blog" />
+  <meta property="og:description" content="A technical SEO checklist for static websites: crawling, indexing, sitemap, robots, canonicals, schema, Core Web Vitals, mobile checks and Search Console." />
+  <meta property="og:url" content="https://omiro.site.je/blog/technical-seo-checklist-static-websites.html" />
+  <meta property="og:image" content="https://omiro.site.je/blog-covers/glass-admin-control-room-v2.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Technical SEO Checklist for Static Websites | Omiro Blog" />
+  <meta name="twitter:description" content="A technical SEO checklist for static websites: crawling, indexing, sitemap, robots, canonicals, schema, Core Web Vitals, mobile checks and Search Console." />
+  <meta name="twitter:image" content="https://omiro.site.je/blog-covers/glass-admin-control-room-v2.webp" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui3" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Technical SEO Checklist for Static Websites", "description": "A technical SEO checklist for static websites: crawling, indexing, sitemap, robots, canonicals, schema, Core Web Vitals, mobile checks and Search Console.", "image": "https://omiro.site.je/blog-covers/glass-admin-control-room-v2.webp", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/technical-seo-checklist-static-websites.html"}, "articleSection": "SEO", "wordCount": 1080}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do static websites need technical SEO if they are already fast?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Speed helps, but search engines still need crawlable links, correct canonicals, an accurate sitemap, indexable templates and clear structure. Small configuration mistakes can hide fast pages completely."}}, {"@type": "Question", "name": "What should a static site robots.txt contain?", "acceptedAnswer": {"@type": "Answer", "text": "It should allow important content, block only private or useless paths, and reference the XML sitemap. Read it carefully after edits, because one wrong disallow rule can remove a whole section from search results."}}, {"@type": "Question", "name": "How often should I update my sitemap?", "acceptedAnswer": {"@type": "Answer", "text": "Update it whenever pages are published, removed or moved, with canonical URLs and honest last-modified dates. Then confirm in Search Console that the sitemap is read successfully and coverage matches expectations."}}, {"@type": "Question", "name": "Why do canonical URLs matter on a small site?", "acceptedAnswer": {"@type": "Answer", "text": "Duplicate versions appear through trailing slashes, parameters and copied pages even on small sites. A clear canonical tells search engines which version to index and consolidates signals instead of splitting them."}}, {"@type": "Question", "name": "What technical SEO should I check after publishing a post?", "acceptedAnswer": {"@type": "Answer", "text": "Open the live URL, verify title, meta description, canonical, schema, images and internal links, confirm it appears in the archive and sitemap, and check it on mobile. Then watch Search Console for indexing and impressions."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Technical SEO Checklist for Static Websites", "item": "https://omiro.site.je/blog/technical-seo-checklist-static-websites.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/#explore">Resources</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/blog.html">Blog</a>
+        <a href="https://instagram.com/omiro.pk" target="_blank" rel="noreferrer">Follow</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+
+    <main class="post-wrap">
+      <article class="post-panel">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <span>SEO</span></nav>
+        <p class="blog-meta"><span class="blog-tag">SEO</span>
+          <span>By Omiro</span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+        <h1>Technical SEO Checklist for Static Websites</h1>
+        <figure class="post-cover"><img src="/blog-covers/glass-admin-control-room-v2.webp" alt="Glass control room dashboard representing technical SEO checks, indexing, sitemap and site health monitoring" width="960" height="600"></figure>
+        <div class="post-body">
+          <p class="post-intro">Technical SEO for a static website is mostly about removing obstacles: search engines must be able to crawl every important page, understand which URL is canonical, index the right version, and load it fast on a phone. Static sites start with real advantages — plain HTML, no database, predictable URLs — but small mistakes like a blocked folder in robots.txt, duplicate trailing-slash versions or a stale sitemap can quietly hide good content. This checklist walks through crawling, indexing, sitemap, canonicals, schema, speed, mobile and internal linking in a practical order.</p>
+
+<h2>Crawlability: can search engines reach every page?</h2>
+<p>Start with robots.txt. It should allow the pages you want indexed, block only genuinely private or useless paths, and point to your sitemap. A single wrong disallow rule can remove a whole section from search, so read the file as if you were the crawler. Then check that important pages are linked from somewhere crawlable: a page that exists only in the sitemap is a page your own site does not believe in.</p>
+<p>Static hosting adds one more check: confirm the server returns the real page for each URL, not a soft error page with a success status. Test old URLs, trailing slash variants and case differences, and make sure missing pages return a proper not-found response.</p>
+
+<h2>Indexability: the right pages, one canonical version</h2>
+<p>Every indexable page should declare its canonical URL, and internal links, sitemap entries and social metadata should agree with it. Duplicate versions creep in through trailing slashes, query parameters, print views and staging copies. Pick one version, canonicalize to it, and redirect the others where your host allows.</p>
+<p>Check meta robots tags just as carefully. A noindex left over from development is a classic silent killer. Search your templates for noindex and confirm each one is intentional. Title tags and meta descriptions should be unique per page, because duplicates make indexing decisions harder and search results less clickable.</p>
+
+<h2>Sitemap and internal linking structure</h2>
+<p>Your XML sitemap should list canonical, indexable URLs only, with accurate last-modified dates. Update it whenever pages are published or removed, and submit it in Google Search Console and Bing Webmaster Tools so both engines see the same structure. A sitemap is a hint, not a guarantee, which is why internal linking matters more.</p>
+<p>Build a clear hierarchy: homepage to section pages, section pages to articles, articles to related articles and resources. Use descriptive anchor text that tells readers and crawlers what the target page is about. When you publish something new, link to it from relevant older pages as well as listing it in the archive, so authority and discovery flow to it immediately.</p>
+
+<h2>Structured data and metadata that match the page</h2>
+<p>Add Article or BlogPosting schema to posts, FAQ schema where real questions are answered on the page, and BreadcrumbList schema that matches your visible breadcrumbs. Open Graph and Twitter metadata should use the same title, description and image as the page itself. Structured data must describe what visitors can actually see; invented ratings, authors or dates risk penalties and erode trust.</p>
+<p>This structured clarity also helps AI search systems understand and cite your pages, which is the practical core of the approach in our <a href="/blog/aeo-geo-ai-search-optimization.html">AEO and GEO guide</a>. Validate schema with a testing tool after template changes, not just once at launch.</p>
+
+<h2>Speed, Core Web Vitals and mobile</h2>
+<p>Static pages should be fast, so protect that advantage. Compress and correctly size images, set width and height to prevent layout shift, limit font weights, defer non-critical scripts, and avoid heavy visual effects that make scrolling jank on mid-range phones. Test with PageSpeed Insights and on a real device with a throttled connection, because lab scores alone hide real-world delays.</p>
+<p>Mobile usability is part of technical health: readable text without zooming, tappable targets, no horizontal overflow and content that does not hide behind sticky elements. Google indexes the mobile version, so the phone experience is the version that counts.</p>
+
+<h2>Measure: Search Console and Analytics together</h2>
+<p>Connect Google Search Console to see indexing status, queries, impressions and coverage problems, and Google Analytics 4 to see what visitors do after arriving. Our <a href="/blog/add-google-analytics-4-to-website.html">GA4 setup guide</a> covers installation and verification. Review both regularly: pages with impressions but few clicks may need better titles, pages dropping out of the index need investigation, and crawl errors should be fixed at the template level so they do not return.</p>
+<p>Finally, re-run this checklist after every significant change: new section, template edit, hosting move or URL change. Technical SEO is not a launch task. It is the maintenance habit that keeps good content discoverable month after month.</p>
+
+<h2>A simple monthly technical SEO routine</h2>
+<p>Once a month, spend thirty focused minutes on maintenance. In Search Console, review indexing coverage, sitemap status, Core Web Vitals and any manual action or security warnings. Check your highest-impression pages for title and description improvements, look for queries where you rank just below the first page, and confirm new content from the month is indexed and internally linked. Run a quick broken-link check, open the homepage and newest article on a phone, and verify analytics is still recording. Log what you changed and why. This small routine catches silent problems early, when they are cheap to fix, instead of after traffic has already dropped.</p>
+          <h2>Frequently asked questions</h2>
+          <div class="post-faq"><details><summary>Do static websites need technical SEO if they are already fast?</summary><p>Yes. Speed helps, but search engines still need crawlable links, correct canonicals, an accurate sitemap, indexable templates and clear structure. Small configuration mistakes can hide fast pages completely.</p></details><details><summary>What should a static site robots.txt contain?</summary><p>It should allow important content, block only private or useless paths, and reference the XML sitemap. Read it carefully after edits, because one wrong disallow rule can remove a whole section from search results.</p></details><details><summary>How often should I update my sitemap?</summary><p>Update it whenever pages are published, removed or moved, with canonical URLs and honest last-modified dates. Then confirm in Search Console that the sitemap is read successfully and coverage matches expectations.</p></details><details><summary>Why do canonical URLs matter on a small site?</summary><p>Duplicate versions appear through trailing slashes, parameters and copied pages even on small sites. A clear canonical tells search engines which version to index and consolidates signals instead of splitting them.</p></details><details><summary>What technical SEO should I check after publishing a post?</summary><p>Open the live URL, verify title, meta description, canonical, schema, images and internal links, confirm it appears in the archive and sitemap, and check it on mobile. Then watch Search Console for indexing and impressions.</p></details></div>
+        </div>
+        <aside class="post-resource">
+          <div><h2>Manage content from a clean dashboard surface</h2>
+          <p>Our free Glass Admin Control Room UI is a finished dashboard pattern for tracking pages, checks and publishing status.</p></div>
+          <a class="request-btn" href="/resources/glass-admin-control-room">Open the resource →</a>
+        </aside>
+        <div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=Technical%20SEO%20Checklist%20for%20Static%20Websites&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Ftechnical-seo-checklist-static-websites.html" target="_blank" rel="noreferrer">Share on X</a>
+          <a href="https://wa.me/?text=Technical%20SEO%20Checklist%20for%20Static%20Websites%20https%3A%2F%2Fomiro.site.je%2Fblog%2Ftechnical-seo-checklist-static-websites.html" target="_blank" rel="noreferrer">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/technical-seo-checklist-static-websites.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the free guides?</h2>
+          <p>Omiro resources and articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+      </article>
+      <section class="post-more" aria-label="More guides">
+        <h2>More from the Omiro blog</h2>
+        <div class="blog-grid blog-grid-2"><article class="blog-card">
+          <a class="blog-card-cover" href="/blog/add-google-analytics-4-to-website.html" aria-label="Read: How to Add Google Analytics 4 to Any Website">
+            <img src="/blog-covers/otp-twofold-v2.webp" alt="Analytics style interface panels on translucent glass cards with soft pastel background" loading="lazy" width="960" height="600">
+          </a>
+          <div class="blog-card-body">
+            <p class="blog-meta"><span class="blog-tag">SEO & Analytics</span>
+              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+            <h2><a href="/blog/add-google-analytics-4-to-website.html">How to Add Google Analytics 4 to Any Website</a></h2>
+            <p>Create a GA4 property, find your Measurement ID, place the gtag snippet correctly and verify visits in Realtime, plus the mistakes that silently break tracking.</p>
+            <a class="blog-read" href="/blog/add-google-analytics-4-to-website.html">Read the guide →</a>
+          </div>
+        </article><article class="blog-card">
+          <a class="blog-card-cover" href="/blog/aeo-geo-ai-search-optimization.html" aria-label="Read: AEO and GEO Explained: How to Get Cited by AI Search">
+            <img src="/blog-covers/otp-vault-v2.webp" alt="Secure vault interface with glass panels representing AI search citation and trust signals" loading="lazy" width="960" height="600">
+          </a>
+          <div class="blog-card-body">
+            <p class="blog-meta"><span class="blog-tag">SEO & AI Search</span>
+              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+            <h2><a href="/blog/aeo-geo-ai-search-optimization.html">AEO and GEO Explained: How to Get Cited by AI Search</a></h2>
+            <p>How answer engines and generative search choose which pages to cite, and the practical structure, schema and trust work that earns those citations.</p>
+            <a class="blog-read" href="/blog/aeo-geo-ai-search-optimization.html">Read the guide →</a>
+          </div>
+        </article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Design. Develop. Create.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

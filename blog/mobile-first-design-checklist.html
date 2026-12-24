@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile-First Design: A Practical Checklist for Beginners | Omiro Blog</title>
+  <meta name="description" content="A practical mobile-first design checklist: viewports, touch targets, typography, navigation, forms, images and performance, plus how to test on real sizes." />
+  <link rel="canonical" href="https://omiro.site.je/blog/mobile-first-design-checklist.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Mobile-First Design: A Practical Checklist for Beginners | Omiro Blog" />
+  <meta property="og:description" content="A practical mobile-first design checklist: viewports, touch targets, typography, navigation, forms, images and performance, plus how to test on real sizes." />
+  <meta property="og:url" content="https://omiro.site.je/blog/mobile-first-design-checklist.html" />
+  <meta property="og:image" content="https://omiro.site.je/blog-covers/file-upload-web-v2.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mobile-First Design: A Practical Checklist for Beginners | Omiro Blog" />
+  <meta name="twitter:description" content="A practical mobile-first design checklist: viewports, touch targets, typography, navigation, forms, images and performance, plus how to test on real sizes." />
+  <meta name="twitter:image" content="https://omiro.site.je/blog-covers/file-upload-web-v2.webp" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui3" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mobile-First Design: A Practical Checklist for Beginners", "description": "A practical mobile-first design checklist: viewports, touch targets, typography, navigation, forms, images and performance, plus how to test on real sizes.", "image": "https://omiro.site.je/blog-covers/file-upload-web-v2.webp", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/mobile-first-design-checklist.html"}, "articleSection": "UI Design", "wordCount": 1096}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What width should I design mobile-first layouts at?", "acceptedAnswer": {"@type": "Answer", "text": "Start around 360 to 390 pixels wide, which covers many current phones, then verify narrower and wider screens. The layout should reflow smoothly at every width rather than being tuned to one exact device."}}, {"@type": "Question", "name": "How big should mobile touch targets be?", "acceptedAnswer": {"@type": "Answer", "text": "A common guideline is at least about 44 by 44 pixels for tappable elements, with clear spacing between neighbouring targets. Rows and menu items should have real height so people do not tap the wrong action."}}, {"@type": "Question", "name": "Is mobile-first only about screen size?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is also about priorities: essential content first, one primary action, readable type, thumb-friendly navigation and performance on real networks. Those decisions improve desktop design as well."}}, {"@type": "Question", "name": "Should mobile navigation always be a hamburger menu?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. Apps with a few main sections often suit a bottom bar, while content sites can use a clear menu button. Choose based on how often people switch sections, and test it one-handed."}}, {"@type": "Question", "name": "How do I test mobile design without many devices?", "acceptedAnswer": {"@type": "Answer", "text": "Use browser device emulation for layout checks at several widths, then test on at least one real mid-range phone with a throttled connection. Emulation catches layout issues; a real device catches touch, keyboard and performance problems."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Mobile-First Design: A Practical Checklist for Beginners", "item": "https://omiro.site.je/blog/mobile-first-design-checklist.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/#explore">Resources</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/blog.html">Blog</a>
+        <a href="https://instagram.com/omiro.pk" target="_blank" rel="noreferrer">Follow</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+
+    <main class="post-wrap">
+      <article class="post-panel">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <span>UI Design</span></nav>
+        <p class="blog-meta"><span class="blog-tag">UI Design</span>
+          <span>By Omiro</span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+        <h1>Mobile-First Design: A Practical Checklist for Beginners</h1>
+        <figure class="post-cover"><img src="/blog-covers/file-upload-web-v2.webp" alt="Mobile upload interface with glass panels representing mobile-first design, touch targets and responsive layout" width="960" height="600"></figure>
+        <div class="post-body">
+          <p class="post-intro">Mobile-first design means designing the small-screen experience before the desktop one, so the essential content, actions and hierarchy survive the tightest constraints. It is not about shrinking a desktop layout until it fits. Start with one column, one primary action per screen and text people can read without zooming, then add columns and decoration as space allows. This checklist walks through viewports, touch targets, typography, navigation, forms, images and performance in the order beginners should apply them.</p>
+
+<h2>Start with content and one primary action</h2>
+<p>Before drawing anything, list what the screen must achieve and rank the content. On mobile there is no room for everything to be equally important, which is exactly the discipline that improves the desktop version later. Put the primary action where a thumb reaches comfortably, keep secondary actions visibly secondary, and remove anything that does not help the main task.</p>
+<p>Design at a narrow width first, around 360 to 390 pixels, then check smaller and larger phones. If the layout only works at one exact width, it is not responsive yet. Content should reflow, not clip, and nothing important should depend on hover, because touch screens do not have it.</p>
+
+<h2>Touch targets, spacing and typography</h2>
+<p>Interactive elements need generous touch targets, commonly at least about 44 by 44 pixels, with enough spacing that neighbouring buttons are not tapped by mistake. Small text links packed together are a desktop habit that fails on phones. Give list rows, menu items and form controls real height, and make the whole row tappable where it makes sense.</p>
+<p>Body text should be comfortably readable without zooming, with line height that lets paragraphs breathe. Headings can scale down on mobile, but hierarchy must stay obvious. Watch long words, prices and button labels in other languages, and never let text overlap images or buttons when the screen narrows. Readable type is not decoration; it is the interface.</p>
+
+<h2>Navigation that works with one thumb</h2>
+<p>Mobile navigation should expose the few destinations people use most and hide the rest behind a clear menu. A bottom bar suits apps with three to five main sections. A hamburger menu suits content sites, provided the button is obvious, the menu is easy to close, and the current location is clear. Sticky headers help only when they stay compact; a tall sticky header steals reading space on every screen.</p>
+<p>Keep the primary action reachable without scrolling back to the top on long pages, but do not cover content with floating buttons. Test navigation with one hand, in bright light, and with the keyboard open, because that is how people actually use phones.</p>
+
+<h2>Forms, keyboards and error states</h2>
+<p>Forms are where mobile design earns or loses conversions. Use the correct input types so phones show email, number or telephone keyboards. Keep labels visible above fields instead of relying on placeholder text that disappears. Ask for the minimum information, split long forms into steps, and make error messages specific, close to the field and impossible to miss.</p>
+<p>Our <a href="/blog/signup-form-design-tips.html">signup form design guide</a> covers field reduction and verification steps in detail, and the same care applies to uploads: progress, previews and recovery matter more on slow mobile connections, as shown in our <a href="/blog/file-upload-ux-patterns.html">file upload UX patterns</a>. Design the error, empty and loading states on mobile first, not as an afterthought.</p>
+
+<h2>Images, media and performance budgets</h2>
+<p>Serve images sized for the screen instead of sending desktop files to phones. Use modern formats where supported, set width and height so layout does not jump while images load, and lazy-load below-the-fold media. Decorative video and heavy animation should justify their cost on mobile data and battery, or be reduced on small screens.</p>
+<p>Performance is a design feature. Every large script, font weight and background effect delays the moment content becomes usable. Set a simple budget, test on a mid-range phone and a throttled connection, and treat a slow first screen as a design bug, not only a developer problem.</p>
+
+<h2>The mobile-first testing checklist</h2>
+<p>Before calling a design done, walk through this list on the actual layout: no horizontal scrolling; primary action reachable by thumb; touch targets comfortably sized; text readable without zoom; navigation openable and closable with one hand; forms usable with the keyboard open; errors visible and specific; images sharp but not oversized; layout stable while loading; and the page still understandable with images disabled.</p>
+<p>Then widen the screen gradually. Add columns only when content genuinely benefits, increase type sizes modestly, and reveal secondary information that mobile had to hide. If the desktop version is just the mobile version stretched, or the mobile version is the desktop version crushed, one of them was not designed. Mobile-first done well makes both feel intentional.</p>
+
+<h2>Design the awkward states, not only the happy path</h2>
+<p>Real mobile use includes slow connections, interruptions, one-handed typing, bright sunlight and keyboards covering half the screen. Design those moments deliberately: skeleton or progress feedback while content loads, a clear empty state with one useful action, error messages that survive small widths, and forms that keep the focused field and its label visible above the keyboard. Check landscape orientation for video, tables and checkout flows, and make sure rotating the phone never loses entered data. When the awkward states feel calm and obvious, the normal states usually feel effortless, because the hierarchy and spacing were forced to be honest from the start.</p>
+          <h2>Frequently asked questions</h2>
+          <div class="post-faq"><details><summary>What width should I design mobile-first layouts at?</summary><p>Start around 360 to 390 pixels wide, which covers many current phones, then verify narrower and wider screens. The layout should reflow smoothly at every width rather than being tuned to one exact device.</p></details><details><summary>How big should mobile touch targets be?</summary><p>A common guideline is at least about 44 by 44 pixels for tappable elements, with clear spacing between neighbouring targets. Rows and menu items should have real height so people do not tap the wrong action.</p></details><details><summary>Is mobile-first only about screen size?</summary><p>No. It is also about priorities: essential content first, one primary action, readable type, thumb-friendly navigation and performance on real networks. Those decisions improve desktop design as well.</p></details><details><summary>Should mobile navigation always be a hamburger menu?</summary><p>Not always. Apps with a few main sections often suit a bottom bar, while content sites can use a clear menu button. Choose based on how often people switch sections, and test it one-handed.</p></details><details><summary>How do I test mobile design without many devices?</summary><p>Use browser device emulation for layout checks at several widths, then test on at least one real mid-range phone with a throttled connection. Emulation catches layout issues; a real device catches touch, keyboard and performance problems.</p></details></div>
+        </div>
+        <aside class="post-resource">
+          <div><h2>See mobile-first patterns in a finished component</h2>
+          <p>Our free File Upload UI shows touch-friendly targets, clear states and readable feedback you can adapt to your own screens.</p></div>
+          <a class="request-btn" href="/resources/file-upload-web">Open the resource →</a>
+        </aside>
+        <div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=Mobile-First%20Design%3A%20A%20Practical%20Checklist%20for%20Beginners&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fmobile-first-design-checklist.html" target="_blank" rel="noreferrer">Share on X</a>
+          <a href="https://wa.me/?text=Mobile-First%20Design%3A%20A%20Practical%20Checklist%20for%20Beginners%20https%3A%2F%2Fomiro.site.je%2Fblog%2Fmobile-first-design-checklist.html" target="_blank" rel="noreferrer">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/mobile-first-design-checklist.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the free guides?</h2>
+          <p>Omiro resources and articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+      </article>
+      <section class="post-more" aria-label="More guides">
+        <h2>More from the Omiro blog</h2>
+        <div class="blog-grid blog-grid-2"><article class="blog-card">
+          <a class="blog-card-cover" href="/blog/signup-form-design-tips.html" aria-label="Read: Signup Form Design Tips for Higher Conversions">
+            <img src="/blog-covers/signup-flow-web-v2.webp" alt="Signup form design with glass card, clear labels and a prominent create account button" loading="lazy" width="960" height="600">
+          </a>
+          <div class="blog-card-body">
+            <p class="blog-meta"><span class="blog-tag">Conversion UX</span>
+              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+            <h2><a href="/blog/signup-form-design-tips.html">Signup Form Design Tips for Higher Conversions</a></h2>
+            <p>Every field you remove and every error you prevent is conversion gained. Practical signup form patterns, from first field to the verify step.</p>
+            <a class="blog-read" href="/blog/signup-form-design-tips.html">Read the guide →</a>
+          </div>
+        </article><article class="blog-card">
+          <a class="blog-card-cover" href="/blog/file-upload-ux-patterns.html" aria-label="Read: File Upload UX: Patterns That Actually Work">
+            <img src="/blog-covers/file-upload-web-v2.webp" alt="File upload interface with progress states and glass panels on soft pastel background" loading="lazy" width="960" height="600">
+          </a>
+          <div class="blog-card-body">
+            <p class="blog-meta"><span class="blog-tag">UX Design</span>
+              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+            <h2><a href="/blog/file-upload-ux-patterns.html">File Upload UX: Patterns That Actually Work</a></h2>
+            <p>Drag and drop is only the beginning. Progress, previews, validation and error recovery are what make uploads feel effortless instead of fragile.</p>
+            <a class="blog-read" href="/blog/file-upload-ux-patterns.html">Read the guide →</a>
+          </div>
+        </article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Design. Develop. Create.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
