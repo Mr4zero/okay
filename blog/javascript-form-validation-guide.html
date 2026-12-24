@@ -24,22 +24,22 @@
   <meta name="twitter:description" content="JavaScript form validation for beginners: check fields on submit and input, show inline accessible errors, and why server-side validation is still required." />
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80" />
   <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
-  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="icon" href="/omiro-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui17" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui19" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui2"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "JavaScript Form Validation: A Beginner-Friendly Guide", "image": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80", "description": "JavaScript form validation for beginners: check fields on submit and input, show inline accessible errors, and why server-side validation is still required.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/javascript-form-validation-guide.html"}, "articleSection": "Web Development", "wordCount": 1089}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "JavaScript Form Validation: A Beginner-Friendly Guide", "image": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80", "description": "JavaScript form validation for beginners: check fields on submit and input, show inline accessible errors, and why server-side validation is still required.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/javascript-form-validation-guide.html"}, "articleSection": "Web Development", "wordCount": 1089}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I validate on submit or as the user types?", "acceptedAnswer": {"@type": "Answer", "text": "Validate everything on submit first, focus the first problem, then re-check fields as the person fixes them. Checking aggressively during a first attempt feels interruptive, while clearing a fixed error immediately feels helpful."}}, {"@type": "Question", "name": "Is HTML validation enough without JavaScript?", "acceptedAnswer": {"@type": "Answer", "text": "HTML types and attributes cover basic checks and work even if scripts fail, so always include them. JavaScript adds inline messages, cross-field rules and better timing, but it should enhance the built-in layer, not replace it."}}, {"@type": "Question", "name": "Why is server-side validation still required?", "acceptedAnswer": {"@type": "Answer", "text": "Browser checks can be bypassed by disabling JavaScript or sending requests directly. The server must repeat important checks for correctness and security, while client-side validation exists to give fast, friendly feedback."}}, {"@type": "Question", "name": "How do I make validation errors accessible?", "acceptedAnswer": {"@type": "Answer", "text": "Put the message in text next to the field, connect it with aria-describedby, set aria-invalid while the error exists, and move focus to the first problem or an error summary on submit. Never rely on color alone."}}, {"@type": "Question", "name": "What makes a good validation error message?", "acceptedAnswer": {"@type": "Answer", "text": "It names the field, says what is wrong and shows how to fix it, for example \"Enter an email address like name@example.com\". Keep the entered value intact and avoid generic messages like \"Invalid input\"."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "JavaScript Form Validation: A Beginner-Friendly Guide", "item": "https://omiro.site.je/blog/javascript-form-validation-guide.html"}]}</script>
 </head>
 <body>
   <div class="app" id="app">
     <header class="topbar blog-topbar">
-      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo" width="192" height="192"><b>omiro.pk</b></a>
+      <a class="brand" href="/"><img src="/omiro-logo.png" alt="Omiro logo" width="192" height="192"><b>omiro.pk</b></a>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
         <a href="/blog.html">Latest</a>
         <a href="/category/ai-tools.html">AI Tools</a>
@@ -155,7 +155,7 @@ email.addEventListener(&quot;input&quot;, () =&gt; {
       </section>
     </main>
     <footer>
-      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo" width="192" height="192"><b>omiro.pk</b></a>
+      <a class="brand" href="/"><img src="/omiro-logo.png" alt="Omiro logo" width="192" height="192"><b>omiro.pk</b></a>
       <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
       <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
       <a href="/blog.html">Blog</a>
@@ -207,6 +207,6 @@ email.addEventListener(&quot;input&quot;, () =&gt; {
       });
     })();
   </script>
-  <script defer src="/assets/article.js?v=ui12"></script>
+  <script defer src="/assets/article.js?v=ui13"></script>
 </body>
 </html>

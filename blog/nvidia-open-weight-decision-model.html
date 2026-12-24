@@ -24,22 +24,22 @@
   <meta name="twitter:description" content="Nvidia open weight decision model explained: Nemotron 3.5 Decision 8B returns probabilities instead of text. Routing, triage and agent safety uses for builders." />
   <meta name="twitter:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Nvidia_GeForce_RTX_5060_Ti_16GB%2C_PNY_Overclocked_Dual_Fan%2C_front.jpg/1280px-Nvidia_GeForce_RTX_5060_Ti_16GB%2C_PNY_Overclocked_Dual_Fan%2C_front.jpg" />
   <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
-  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="icon" href="/omiro-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui17" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui19" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui2"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Open Weight Decision Models: Small Models That Choose, Not Chat", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Nvidia_GeForce_RTX_5060_Ti_16GB%2C_PNY_Overclocked_Dual_Fan%2C_front.jpg/1280px-Nvidia_GeForce_RTX_5060_Ti_16GB%2C_PNY_Overclocked_Dual_Fan%2C_front.jpg", "description": "Nvidia open weight decision model explained: Nemotron 3.5 Decision 8B returns probabilities instead of text. Routing, triage and agent safety uses for builders.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/nvidia-open-weight-decision-model.html"}, "articleSection": "AI", "wordCount": 926}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Open Weight Decision Models: Small Models That Choose, Not Chat", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Nvidia_GeForce_RTX_5060_Ti_16GB%2C_PNY_Overclocked_Dual_Fan%2C_front.jpg/1280px-Nvidia_GeForce_RTX_5060_Ti_16GB%2C_PNY_Overclocked_Dual_Fan%2C_front.jpg", "description": "Nvidia open weight decision model explained: Nemotron 3.5 Decision 8B returns probabilities instead of text. Routing, triage and agent safety uses for builders.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/nvidia-open-weight-decision-model.html"}, "articleSection": "AI", "wordCount": 926}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Nvidia Nemotron 3.5 Decision?", "acceptedAnswer": {"@type": "Answer", "text": "It is an open-weight, customizable 8-billion-parameter decision model released on 15 December 2026. It returns probabilities for preset choices instead of generating text, for tasks like routing, triage and policy checks."}}, {"@type": "Question", "name": "How is a decision model different from an LLM?", "acceptedAnswer": {"@type": "Answer", "text": "An LLM generates open-ended text. A decision model only scores options you supply, which makes it faster, cheaper and easier to constrain, but unable to explain or write anything new."}}, {"@type": "Question", "name": "Is Nemotron 3.5 Decision free to use commercially?", "acceptedAnswer": {"@type": "Answer", "text": "The weights are published on Hugging Face under the OpenMDW-1.1 licence, which reports say permits commercial use. Always read the current licence text before shipping."}}, {"@type": "Question", "name": "Can I trust its confidence scores?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly. Nvidia warns confidence is not a calibrated probability of correctness. Measure accuracy at each threshold on your own labelled data before automating."}}, {"@type": "Question", "name": "What hardware does it need?", "acceptedAnswer": {"@type": "Answer", "text": "Reported BF16 weights are about 17 GB plus overhead, with a smaller NVFP4 checkpoint for newer Nvidia GPUs. Hosted options also exist on major clouds and model routers."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "AI", "item": "https://omiro.site.je/category/ai.html"}, {"@type": "ListItem", "position": 4, "name": "Open Weight Decision Models: Small Models That Choose, Not Chat", "item": "https://omiro.site.je/blog/nvidia-open-weight-decision-model.html"}]}</script>
 </head>
 <body>
   <div class="app" id="app">
     <header class="topbar blog-topbar">
-      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo" width="192" height="192"><b>omiro.pk</b></a>
+      <a class="brand" href="/"><img src="/omiro-logo.png" alt="Omiro logo" width="192" height="192"><b>omiro.pk</b></a>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
         <a href="/blog.html">Latest</a>
         <a href="/category/ai-tools.html">AI Tools</a>
@@ -94,7 +94,7 @@
       </section>
 </main>
     <footer>
-      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo" width="192" height="192"><b>omiro.pk</b></a>
+      <a class="brand" href="/"><img src="/omiro-logo.png" alt="Omiro logo" width="192" height="192"><b>omiro.pk</b></a>
       <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
       <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
       <a href="/blog.html">Blog</a>
@@ -146,6 +146,6 @@
       });
     })();
   </script>
-  <script defer src="/assets/article.js?v=ui12"></script>
+  <script defer src="/assets/article.js?v=ui13"></script>
 </body>
 </html>

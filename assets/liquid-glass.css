@@ -1546,3 +1546,41 @@ a.blog-tag{min-height:40px;align-items:center;padding-top:8px;padding-bottom:8px
 .request-icon-violet{color:#5b34a8;background:radial-gradient(60px 40px at 30% 15%,rgba(255,255,255,.9),transparent 65%),linear-gradient(140deg,rgba(221,214,254,.95),rgba(196,181,253,.9));border-color:rgba(255,255,255,.9);box-shadow:0 12px 24px rgba(124,92,214,.30),inset 0 1px 0 #fff}
 .request-icon-peach{color:#8a4a12;background:radial-gradient(60px 40px at 30% 15%,rgba(255,255,255,.9),transparent 65%),linear-gradient(140deg,rgba(254,215,170,.97),rgba(253,186,176,.94));border-color:rgba(255,255,255,.9);box-shadow:0 12px 24px rgba(217,130,70,.30),inset 0 1px 0 #fff}
 .app.dark .request-icon-blue,.app.dark .request-icon-violet,.app.dark .request-icon-peach{border-color:rgba(255,255,255,.55)}
+
+/* animated Omiro logo in author box (standing design) */
+.author-box{align-items:center}
+.author-logo-anim{width:160px;height:160px;flex:0 0 auto;display:block;background:transparent}
+.author-avatar-anim{width:160px;height:160px}
+@media (max-width:560px){
+  .author-box{flex-direction:column;text-align:center}
+  .author-logo-anim{width:150px;height:150px;margin:0 auto}
+}
+
+/* ===== FINAL typography + contrast system (standing rule, 2026-12-25) =====
+   Headings: Manrope everywhere. Body: DM Sans everywhere.
+   H1 same size/weight on every page. H2 same. H3 same.
+   Card titles keep the same family/weight at card size so layout holds. */
+:root{--lg-muted:rgba(28,44,74,.90);--lg-blue:#0b4fae}
+:root:has(.app.dark),.app.dark{--lg-muted:rgba(224,235,255,.94);--lg-blue:#a9ccff}
+body{font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.65}
+h1,h2,h3,h4,h5,h6{font-family:Manrope,"DM Sans",sans-serif;color:var(--lg-text)}
+h1{font-size:clamp(34px,5vw,54px) !important;font-weight:800 !important;line-height:1.08 !important;letter-spacing:-.03em}
+h2{font-size:clamp(26px,3.4vw,36px) !important;font-weight:800 !important;line-height:1.15 !important;letter-spacing:-.02em}
+h3{font-size:clamp(20px,2.4vw,24px) !important;font-weight:800 !important;line-height:1.25 !important;letter-spacing:-.015em}
+/* card / list titles: same family+weight, card scale */
+.blog-card-body h2,.blog-card h2{font-size:20px !important;line-height:1.3 !important}
+.side-story h3,.request-card h3,.author-post-title{font-size:18px !important;line-height:1.3 !important}
+.headlines-panel>h3,.post-toc h2,.planner-col h3{font-size:15px !important;line-height:1.3 !important}
+.featured-body h2,.featured-body h3{font-size:clamp(24px,3vw,34px) !important;line-height:1.18 !important}
+.home-cat-block .news-head h3{font-size:clamp(22px,3vw,30px) !important}
+.post-resource h2,.post-coffee h2{font-size:22px !important}
+/* readable text everywhere, light + dark */
+.app p,.blog-card-body p,.post-body p,.post-body li,.author-box p,.faq-list p,
+footer>span,.footer-extra a,.blog-meta,.headline-meta,.post-credit{color:var(--lg-muted)}
+.post-body,.post-body p,.post-body li{color:var(--lg-text)}
+a{color:var(--lg-blue)}
+.app.dark a{color:#a9ccff}
+.blog-read,.post-author-link,.author-box-name a,.author-box-links a{color:#0b4fae}
+.app.dark .blog-read,.app.dark .post-author-link,.app.dark .author-box-name a,.app.dark .author-box-links a{color:#a9ccff}
+.eyebrow{color:#0b4fae !important}
+.app.dark .eyebrow{color:#a9ccff !important}

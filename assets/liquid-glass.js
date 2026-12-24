@@ -59,7 +59,7 @@
     wrap.innerHTML =
       '<section class="coffee-popup" role="dialog" aria-modal="true" aria-labelledby="coffee-title">' +
         '<button type="button" class="coffee-close" aria-label="Close">✕</button>' +
-        '<div class="coffee-brand"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></div>' +
+        '<div class="coffee-brand"><img src="/omiro-logo.png" alt="Omiro logo"><b>omiro.pk</b></div>' +
         '<div class="coffee-cup" aria-hidden="true">☕</div>' +
         '<h2 id="coffee-title">Buy us a coffee</h2>' +
         "<p>If Omiro&rsquo;s articles helped you and you find it appropriate, " +

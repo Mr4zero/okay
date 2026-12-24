@@ -24,22 +24,22 @@
   <meta name="twitter:description" content="AI benchmarks and perplexity explained: OpenAI proposed a perplexity speed limit, METR found blind spots. How builders should evaluate models beyond headline." />
   <meta name="twitter:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Scientist_prepares_samples_in_laboratory_using_various_tools_and_equipment.jpg/1280px-Scientist_prepares_samples_in_laboratory_using_various_tools_and_equipment.jpg" />
   <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
-  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="icon" href="/omiro-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui17" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui19" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui2"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Measuring AI Capability: Why Benchmarks Keep Missing the Point", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Scientist_prepares_samples_in_laboratory_using_various_tools_and_equipment.jpg/1280px-Scientist_prepares_samples_in_laboratory_using_various_tools_and_equipment.jpg", "description": "AI benchmarks and perplexity explained: OpenAI proposed a perplexity speed limit, METR found blind spots. How builders should evaluate models beyond headline.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/measuring-ai-capability-benchmarks-perplexity.html"}, "articleSection": "AI", "wordCount": 880}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Measuring AI Capability: Why Benchmarks Keep Missing the Point", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Scientist_prepares_samples_in_laboratory_using_various_tools_and_equipment.jpg/1280px-Scientist_prepares_samples_in_laboratory_using_various_tools_and_equipment.jpg", "description": "AI benchmarks and perplexity explained: OpenAI proposed a perplexity speed limit, METR found blind spots. How builders should evaluate models beyond headline.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/measuring-ai-capability-benchmarks-perplexity.html"}, "articleSection": "AI", "wordCount": 880}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is perplexity in AI?", "acceptedAnswer": {"@type": "Answer", "text": "Perplexity measures how surprised a model is by text it has not seen. Lower log-perplexity generally means better prediction during pre-training, but it ignores later training stages."}}, {"@type": "Question", "name": "Why did METR criticise a perplexity speed limit?", "acceptedAnswer": {"@type": "Answer", "text": "GPT-4o and o1 base models shared about 0.904 log-perplexity despite very different reasoning, showing pre-training scores miss post-training and inference-time gains."}}, {"@type": "Question", "name": "Can perplexity be compared across labs?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly. Each lab measures loss on its own internal data in different units, so curve shapes can be compared but raw numbers cannot."}}, {"@type": "Question", "name": "Should builders ignore public benchmarks?", "acceptedAnswer": {"@type": "Answer", "text": "No, use them as directional claims. Then verify on your own tasks at shipping settings, because workload, language and tools change rankings."}}, {"@type": "Question", "name": "What makes a good internal eval set?", "acceptedAnswer": {"@type": "Answer", "text": "Real tasks with known outcomes, frozen regression cases plus fresh ones, scoring for correctness, format, cost and latency, and failure transcripts a human actually reads."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "AI", "item": "https://omiro.site.je/category/ai.html"}, {"@type": "ListItem", "position": 4, "name": "Measuring AI Capability: Why Benchmarks Keep Missing the Point", "item": "https://omiro.site.je/blog/measuring-ai-capability-benchmarks-perplexity.html"}]}</script>
 </head>
 <body>
   <div class="app" id="app">
     <header class="topbar blog-topbar">
-      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo" width="192" height="192"><b>omiro.pk</b></a>
+      <a class="brand" href="/"><img src="/omiro-logo.png" alt="Omiro logo" width="192" height="192"><b>omiro.pk</b></a>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
         <a href="/blog.html">Latest</a>
         <a href="/category/ai-tools.html">AI Tools</a>
@@ -94,7 +94,7 @@
       </section>
 </main>
     <footer>
-      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo" width="192" height="192"><b>omiro.pk</b></a>
+      <a class="brand" href="/"><img src="/omiro-logo.png" alt="Omiro logo" width="192" height="192"><b>omiro.pk</b></a>
       <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
       <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
       <a href="/blog.html">Blog</a>
@@ -146,6 +146,6 @@
       });
     })();
   </script>
-  <script defer src="/assets/article.js?v=ui12"></script>
+  <script defer src="/assets/article.js?v=ui13"></script>
 </body>
 </html>

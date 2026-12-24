@@ -22,22 +22,22 @@
   <meta name="twitter:description" content="Linux kernel CVE patch checklist: 548 CVEs assigned in one day, TUN memory-read flaw, fixed stable versions, Debian lag and what admins should update first." />
   <meta name="twitter:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/CERN_Server_03.jpg/1280px-CERN_Server_03.jpg" />
   <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
-  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="icon" href="/omiro-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui17" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui19" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui2"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "548 Linux Kernel CVEs in One Day: What to Patch First", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/CERN_Server_03.jpg/1280px-CERN_Server_03.jpg", "description": "Linux kernel CVE patch checklist: 548 CVEs assigned in one day, TUN memory-read flaw, fixed stable versions, Debian lag and what admins should update first.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/linux-kernel-548-cves-patch-checklist.html"}, "articleSection": "Security", "wordCount": 812}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "548 Linux Kernel CVEs in One Day: What to Patch First", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/CERN_Server_03.jpg/1280px-CERN_Server_03.jpg", "description": "Linux kernel CVE patch checklist: 548 CVEs assigned in one day, TUN memory-read flaw, fixed stable versions, Debian lag and what admins should update first.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/linux-kernel-548-cves-patch-checklist.html"}, "articleSection": "Security", "wordCount": 812}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does 548 CVEs mean 548 attacks?", "acceptedAnswer": {"@type": "Answer", "text": "No. IDs are assigned after fixes reach stable kernels, and the four highlighted notices report no attacks."}}, {"@type": "Question", "name": "Which flaw matters most?", "acceptedAnswer": {"@type": "Answer", "text": "CVE-2026-146388, a TUN driver memory read reachable by unprivileged local users where namespaces are allowed."}}, {"@type": "Question", "name": "Which versions are fixed?", "acceptedAnswer": {"@type": "Answer", "text": "Upstream 7.4, 7.3.10, 6.18.69, 6.12.123, 6.6.166 and 6.1.196 for the main flaws; distributions use their own numbering."}}, {"@type": "Question", "name": "Is Debian fixed?", "acceptedAnswer": {"@type": "Answer", "text": "As of 23 December, Debian 12 and 13 security kernels were still listed open to the TUN and iSCSI bugs. Check the tracker."}}, {"@type": "Question", "name": "What should admins do first?", "acceptedAnswer": {"@type": "Answer", "text": "Update to the latest stable branch, prioritise multi-user and iSCSI hosts, reboot, and verify the running kernel."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Security", "item": "https://omiro.site.je/category/security.html"}, {"@type": "ListItem", "position": 4, "name": "548 Linux Kernel CVEs in One Day: What to Patch First", "item": "https://omiro.site.je/blog/linux-kernel-548-cves-patch-checklist.html"}]}</script>
 </head>
 <body>
   <div class="app" id="app">
     <header class="topbar blog-topbar">
-      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo" width="192" height="192"><b>omiro.pk</b></a>
+      <a class="brand" href="/"><img src="/omiro-logo.png" alt="Omiro logo" width="192" height="192"><b>omiro.pk</b></a>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
         <a href="/blog.html">Latest</a>
         <a href="/category/ai-tools.html">AI Tools</a>
@@ -96,7 +96,7 @@
       </section>
 </main>
     <footer>
-      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo" width="192" height="192"><b>omiro.pk</b></a>
+      <a class="brand" href="/"><img src="/omiro-logo.png" alt="Omiro logo" width="192" height="192"><b>omiro.pk</b></a>
       <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
       <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
       <a href="/blog.html">Blog</a>
@@ -148,6 +148,6 @@
       });
     })();
   </script>
-  <script defer src="/assets/article.js?v=ui12"></script>
+  <script defer src="/assets/article.js?v=ui13"></script>
 </body>
 </html>
