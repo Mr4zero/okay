@@ -1,4 +1,4 @@
-/* Omiro article enhancements: TOC, image credit, updated line,
+/* Omiro article enhancements: TOC, updated line,
    author box and tags. Shared by every blog post; content untouched. */
 (function () {
   "use strict";
@@ -10,14 +10,6 @@
     return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section";
   }
 
-  /* image credit under the cover (thumbnails are original Omiro artwork) */
-  var cover = panel.querySelector(".post-cover");
-  if (cover && !panel.querySelector(".post-credit")) {
-    var credit = document.createElement("p");
-    credit.className = "post-credit";
-    credit.textContent = "Thumbnail: Omiro (original artwork)";
-    cover.insertAdjacentElement("afterend", credit);
-  }
 
   /* updated line next to the publish date */
   var meta = panel.querySelector(".blog-meta");

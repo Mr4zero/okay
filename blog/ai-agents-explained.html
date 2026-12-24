@@ -14,21 +14,19 @@
   <meta property="og:title" content="AI Agents Explained: How They Work and How to Build Your First One | Omiro Blog" />
   <meta property="og:description" content="AI agents explained simply: how the planning loop, tools and memory work, real use cases, risks and guardrails, and steps to build your first agent safely." />
   <meta property="og:url" content="https://omiro.site.je/blog/ai-agents-explained.html" />
-  <meta property="og:image" content="https://omiro.site.je/blog-thumbs/ai-agents-explained-thumb-v2.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="AI Agents Explained: How They Work and How to Build Your First One | Omiro Blog" />
   <meta name="twitter:description" content="AI agents explained simply: how the planning loop, tools and memory work, real use cases, risks and guardrails, and steps to build your first agent safely." />
-  <meta name="twitter:image" content="https://omiro.site.je/blog-thumbs/ai-agents-explained-thumb-v2.webp" />
   <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
   <link rel="icon" href="/omiro-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui6" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui7" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui2"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI Agents Explained: How They Work and How to Build Your First One", "description": "AI agents explained simply: how the planning loop, tools and memory work, real use cases, risks and guardrails, and steps to build your first agent safely.", "image": "https://omiro.site.je/blog-thumbs/ai-agents-explained-thumb-v2.webp", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/ai-agents-explained.html"}, "articleSection": "AI Agents", "wordCount": 1170}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI Agents Explained: How They Work and How to Build Your First One", "description": "AI agents explained simply: how the planning loop, tools and memory work, real use cases, risks and guardrails, and steps to build your first agent safely.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/ai-agents-explained.html"}, "articleSection": "AI Agents", "wordCount": 1170}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between an AI agent and a chatbot?", "acceptedAnswer": {"@type": "Answer", "text": "A chatbot responds to each message and waits for you. An agent is given a goal and works through multiple steps on its own: planning, using tools, observing results and adjusting until it finishes or hits a limit you set. The loop and the tools are the difference."}}, {"@type": "Question", "name": "Do I need to code to build an AI agent?", "acceptedAnswer": {"@type": "Answer", "text": "No. Automation platforms let you combine AI steps, app connections and approval gates without code, which is a good way to learn the loop safely. Coding gives you more control over tools, logging and evaluation, but the core ideas are identical either way."}}, {"@type": "Question", "name": "What is a good first task for an AI agent?", "acceptedAnswer": {"@type": "Answer", "text": "Choose something repetitive, low risk and easy to check, such as summarizing documents you provide into a template, drafting alt text, or turning enquiry messages into structured briefs. Avoid anything involving payments, publishing or deleting until you trust the setup."}}, {"@type": "Question", "name": "How do I stop an AI agent making expensive or harmful mistakes?", "acceptedAnswer": {"@type": "Answer", "text": "Limit its tools and permissions, set step and budget caps, log every action, and require human approval before sending, publishing, paying or deleting. Keep it away from production and private data while testing, and verify facts against primary sources."}}, {"@type": "Question", "name": "Can AI agents replace designers or developers?", "acceptedAnswer": {"@type": "Answer", "text": "Agents are strong at preparation: research, drafts, variations and routine checks. They do not own the brief, the brand, the user relationship or the consequences. The professional value moves toward direction, judgment, verification and finishing quality."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "AI Agents Explained: How They Work and How to Build Your First One", "item": "https://omiro.site.je/blog/ai-agents-explained.html"}]}</script>
 </head>
@@ -37,10 +35,12 @@
     <header class="topbar blog-topbar">
       <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
-        <a href="/resources.html">Resources</a>
-        <a href="/#faq">FAQ</a>
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
         <a href="/blog.html">Blog</a>
-        <a href="https://instagram.com/omiro.pk" target="_blank" rel="noreferrer">Follow</a>
         <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
         <a class="coffee-button" href="/support.html">☕ Coffee</a>
       </nav>
@@ -56,7 +56,7 @@
           <span>By Omiro</span><span aria-hidden="true">·</span>
           <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
         <h1>AI Agents Explained: How They Work and How to Build Your First One</h1>
-        <figure class="post-cover"><img src="/blog-thumbs/ai-agents-explained-thumb-v2.webp" alt="AI Agents Explained: How They Work and How to Build Your First One — Omiro guide" width="960" height="600"></figure>
+        
         <div class="post-body">
           <p class="post-intro">An AI agent is software that uses a language model to decide what to do next, takes actions through tools, observes the results and repeats that loop until a goal is met or a limit stops it. A normal chatbot answers and waits; an agent plans, acts and checks its own progress. That difference is why agents can research a topic, draft and revise a page, or work through a list of files — and also why they need clear boundaries, because a system that can act can also act wrongly at speed.</p>
 
@@ -87,11 +87,7 @@
           <h2>Frequently asked questions</h2>
           <div class="post-faq"><details><summary>What is the difference between an AI agent and a chatbot?</summary><p>A chatbot responds to each message and waits for you. An agent is given a goal and works through multiple steps on its own: planning, using tools, observing results and adjusting until it finishes or hits a limit you set. The loop and the tools are the difference.</p></details><details><summary>Do I need to code to build an AI agent?</summary><p>No. Automation platforms let you combine AI steps, app connections and approval gates without code, which is a good way to learn the loop safely. Coding gives you more control over tools, logging and evaluation, but the core ideas are identical either way.</p></details><details><summary>What is a good first task for an AI agent?</summary><p>Choose something repetitive, low risk and easy to check, such as summarizing documents you provide into a template, drafting alt text, or turning enquiry messages into structured briefs. Avoid anything involving payments, publishing or deleting until you trust the setup.</p></details><details><summary>How do I stop an AI agent making expensive or harmful mistakes?</summary><p>Limit its tools and permissions, set step and budget caps, log every action, and require human approval before sending, publishing, paying or deleting. Keep it away from production and private data while testing, and verify facts against primary sources.</p></details><details><summary>Can AI agents replace designers or developers?</summary><p>Agents are strong at preparation: research, drafts, variations and routine checks. They do not own the brief, the brand, the user relationship or the consequences. The professional value moves toward direction, judgment, verification and finishing quality.</p></details></div>
         </div>
-        <aside class="post-resource">
-          <div><h2>Give your agent a real interface to work in</h2>
-          <p>Pair your first agent project with our free Glass Admin UI: a finished dashboard surface for showing tasks, logs and approvals clearly.</p></div>
-          <a class="request-btn" href="/resources/glass-admin-vmse">Open the resource →</a>
-        </aside>
+        
         <div class="post-share">
           <span>Share this guide</span>
           <a href="https://twitter.com/intent/tweet?text=AI%20Agents%20Explained%3A%20How%20They%20Work%20and%20How%20to%20Build%20Your%20First%20One&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fai-agents-explained.html" target="_blank" rel="noreferrer">Share on X</a>
@@ -101,7 +97,7 @@
         <aside class="post-coffee">
           <div class="coffee-cup" aria-hidden="true">☕</div>
           <h2>Enjoying the free guides?</h2>
-          <p>Omiro resources and articles are free for everyone. If this guide saved you time,
+          <p>Omiro articles are free for everyone. If this guide saved you time,
              a small coffee helps us keep creating more.</p>
           <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
         </aside>
@@ -109,9 +105,7 @@
       <section class="post-more" aria-label="More guides">
         <h2>More from the Omiro blog</h2>
         <div class="blog-grid blog-grid-2"><article class="blog-card">
-          <a class="blog-card-cover" href="/blog/vibe-coding-explained.html" aria-label="Read: Vibe Coding Explained: How to Build a Website with AI">
-            <img src="/blog-thumbs/vibe-coding-explained-thumb-v2.webp" alt="Vibe Coding Explained: How to Build a Website with AI — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
+          
           <div class="blog-card-body">
             <p class="blog-meta"><span class="blog-tag">AI Coding</span>
               <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
@@ -120,9 +114,7 @@
             <a class="blog-read" href="/blog/vibe-coding-explained.html">Read the guide →</a>
           </div>
         </article><article class="blog-card">
-          <a class="blog-card-cover" href="/blog/best-free-ai-ui-design-tools.html" aria-label="Read: Best Free AI UI Design Tools in 2026">
-            <img src="/blog-thumbs/best-free-ai-ui-design-tools-thumb-v2.webp" alt="Best Free AI UI Design Tools in 2026 — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
+          
           <div class="blog-card-body">
             <p class="blog-meta"><span class="blog-tag">AI Tools</span>
               <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
@@ -187,6 +179,6 @@
       });
     })();
   </script>
-  <script defer src="/assets/article.js?v=1"></script>
+  <script defer src="/assets/article.js?v=ui7"></script>
 </body>
 </html>

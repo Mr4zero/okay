@@ -14,21 +14,19 @@
   <meta property="og:title" content="OTP Verification Screen Design: Best Practices | Omiro Blog" />
   <meta property="og:description" content="Design OTP verification screens users finish first try: code inputs, auto-fill, resend timers, error states and accessibility rules that reduce drop-off." />
   <meta property="og:url" content="https://omiro.site.je/blog/otp-verification-screen-design.html" />
-  <meta property="og:image" content="https://omiro.site.je/blog-thumbs/otp-verification-screen-design-thumb-v2.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="OTP Verification Screen Design: Best Practices | Omiro Blog" />
   <meta name="twitter:description" content="Design OTP verification screens users finish first try: code inputs, auto-fill, resend timers, error states and accessibility rules that reduce drop-off." />
-  <meta name="twitter:image" content="https://omiro.site.je/blog-thumbs/otp-verification-screen-design-thumb-v2.webp" />
   <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
   <link rel="icon" href="/omiro-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui6" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui7" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui2"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "OTP Verification Screen Design: Best Practices", "description": "Design OTP verification screens users finish first try: code inputs, auto-fill, resend timers, error states and accessibility rules that reduce drop-off.", "image": "https://omiro.site.je/blog-thumbs/otp-verification-screen-design-thumb-v2.webp", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/otp-verification-screen-design.html"}, "articleSection": "UX Design", "wordCount": 1063}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "OTP Verification Screen Design: Best Practices", "description": "Design OTP verification screens users finish first try: code inputs, auto-fill, resend timers, error states and accessibility rules that reduce drop-off.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/otp-verification-screen-design.html"}, "articleSection": "UX Design", "wordCount": 1063}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many digits should an OTP code have?", "acceptedAnswer": {"@type": "Answer", "text": "Six digits is the standard balance of security and memorability. Four digits suit low-risk actions like confirming a delivery, while banking and account recovery often use six or more. Whatever the length, show the boxes so users know what to expect."}}, {"@type": "Question", "name": "Should an OTP screen auto-submit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, when the final digit is entered, with a clear loading state. Keep a manual Verify button too, and if verification fails, preserve the entered code with a helpful error instead of clearing it."}}, {"@type": "Question", "name": "How long should users wait before resending a code?", "acceptedAnswer": {"@type": "Answer", "text": "Thirty to sixty seconds, with a visible countdown. After the first resend, offer an alternative channel such as email, and remind users that only the newest code is valid."}}, {"@type": "Question", "name": "How do I enable OTP auto-fill on the web?", "acceptedAnswer": {"@type": "Answer", "text": "Add autocomplete=\"one-time-code\" and inputmode=\"numeric\" to the input. On segmented boxes, place the attribute on the first box and distribute a pasted or auto-filled full code across all boxes."}}, {"@type": "Question", "name": "What error message should a wrong OTP show?", "acceptedAnswer": {"@type": "Answer", "text": "Be specific and calm: state that the code does not match, suggest checking the latest message, and keep the typed digits visible. Use different messages for expired codes, used codes and too many attempts."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "OTP Verification Screen Design: Best Practices", "item": "https://omiro.site.je/blog/otp-verification-screen-design.html"}]}</script>
 </head>
@@ -37,10 +35,12 @@
     <header class="topbar blog-topbar">
       <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
-        <a href="/resources.html">Resources</a>
-        <a href="/#faq">FAQ</a>
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
         <a href="/blog.html">Blog</a>
-        <a href="https://instagram.com/omiro.pk" target="_blank" rel="noreferrer">Follow</a>
         <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
         <a class="coffee-button" href="/support.html">☕ Coffee</a>
       </nav>
@@ -56,7 +56,7 @@
           <span>By Omiro</span><span aria-hidden="true">·</span>
           <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
         <h1>OTP Verification Screen Design: Best Practices</h1>
-        <figure class="post-cover"><img src="/blog-thumbs/otp-verification-screen-design-thumb-v2.webp" alt="OTP Verification Screen Design: Best Practices — Omiro guide" width="960" height="600"></figure>
+        
         <div class="post-body">
           <p class="post-intro">A good OTP verification screen does five things: it tells the user exactly where the code was sent, accepts the code with zero friction through auto-fill and paste, moves focus automatically between boxes, explains errors in plain language, and offers a resend option with a clear countdown. Most failed verifications are not security failures; they are design failures. This guide walks through the patterns that get users through verification on the first try, on mobile and desktop alike.</p>
           
@@ -86,16 +86,12 @@
 <p>Label the group of boxes with <code>aria-label</code> or a fieldset legend such as "6-digit verification code", and give each box a position label if they are separate inputs. Ensure the error color is not the only signal. Support zoom to 200 percent without boxes wrapping into chaos; allow them to shrink gracefully on narrow screens.</p>
 <p>On the security side, design and policy meet: codes should expire in minutes, attempts should be limited, and the interface should never reveal whether an account exists. None of that requires punishing the user visually. Calm, clear design and strict server-side rules work perfectly together.</p>
 <h2>See it in practice</h2>
-<p>Our free <a href="/resources/otp-verification">OTP Verification resource</a> applies these patterns in a ready-to-use screen, and the related <a href="/resources/otp-vault">OTP Vault</a> and <a href="/resources/otp-key">OTP Key</a> resources explore other visual directions. Pair this with our <a href="/blog/password-strength-meter-ux.html">password strength UX guide</a> and <a href="/blog/signup-form-design-tips.html">signup form tips</a> to design the whole account flow, not just one screen.</p>
+<p>Pair this with our <a href="/blog/password-strength-meter-ux.html">password strength UX guide</a> and <a href="/blog/signup-form-design-tips.html">signup form tips</a> to design the whole account flow, not just one screen.</p>
 
           <h2>Frequently asked questions</h2>
           <div class="post-faq"><details><summary>How many digits should an OTP code have?</summary><p>Six digits is the standard balance of security and memorability. Four digits suit low-risk actions like confirming a delivery, while banking and account recovery often use six or more. Whatever the length, show the boxes so users know what to expect.</p></details><details><summary>Should an OTP screen auto-submit?</summary><p>Yes, when the final digit is entered, with a clear loading state. Keep a manual Verify button too, and if verification fails, preserve the entered code with a helpful error instead of clearing it.</p></details><details><summary>How long should users wait before resending a code?</summary><p>Thirty to sixty seconds, with a visible countdown. After the first resend, offer an alternative channel such as email, and remind users that only the newest code is valid.</p></details><details><summary>How do I enable OTP auto-fill on the web?</summary><p>Add autocomplete=&quot;one-time-code&quot; and inputmode=&quot;numeric&quot; to the input. On segmented boxes, place the attribute on the first box and distribute a pasted or auto-filled full code across all boxes.</p></details><details><summary>What error message should a wrong OTP show?</summary><p>Be specific and calm: state that the code does not match, suggest checking the latest message, and keep the typed digits visible. Use different messages for expired codes, used codes and too many attempts.</p></details></div>
         </div>
-        <aside class="post-resource">
-          <div><h2>Build it with the free resource</h2>
-          <p>This guide pairs with our free OTP Verification resource. Open it, adapt it to your product and ship faster.</p></div>
-          <a class="request-btn" href="/resources/otp-verification">Open the resource →</a>
-        </aside>
+        
         <div class="post-share">
           <span>Share this guide</span>
           <a href="https://twitter.com/intent/tweet?text=OTP%20Verification%20Screen%20Design%3A%20Best%20Practices&url=https%3A//omiro.site.je/blog/otp-verification-screen-design.html" target="_blank" rel="noreferrer">Share on X</a>
@@ -105,7 +101,7 @@
         <aside class="post-coffee">
           <div class="coffee-cup" aria-hidden="true">☕</div>
           <h2>Enjoying the free guides?</h2>
-          <p>Omiro resources and articles are free for everyone. If this guide saved you time,
+          <p>Omiro articles are free for everyone. If this guide saved you time,
              a small coffee helps us keep creating more.</p>
           <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
         </aside>
@@ -113,9 +109,7 @@
       <section class="post-more" aria-label="More guides">
         <h2>More from the Omiro blog</h2>
         <div class="blog-grid blog-grid-2"><article class="blog-card">
-          <a class="blog-card-cover" href="/blog/file-upload-ux-patterns.html" aria-label="Read: File Upload UX: Patterns That Actually Work">
-            <img src="/blog-thumbs/file-upload-ux-patterns-thumb-v2.webp" alt="File Upload UX: Patterns That Actually Work — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
+          
           <div class="blog-card-body">
             <p class="blog-meta"><span class="blog-tag">UX Design</span>
               <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
@@ -124,9 +118,7 @@
             <a class="blog-read" href="/blog/file-upload-ux-patterns.html">Read the guide →</a>
           </div>
         </article><article class="blog-card">
-          <a class="blog-card-cover" href="/blog/password-strength-meter-ux.html" aria-label="Read: Password Strength Meter UX Guide">
-            <img src="/blog-thumbs/password-strength-meter-ux-thumb-v2.webp" alt="Password Strength Meter UX Guide — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
+          
           <div class="blog-card-body">
             <p class="blog-meta"><span class="blog-tag">UX Design</span>
               <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
@@ -191,6 +183,6 @@
       });
     })();
   </script>
-  <script defer src="/assets/article.js?v=1"></script>
+  <script defer src="/assets/article.js?v=ui7"></script>
 </body>
 </html>

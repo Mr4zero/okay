@@ -14,21 +14,19 @@
   <meta property="og:title" content="File Upload UX: Patterns That Actually Work | Omiro Blog" />
   <meta property="og:description" content="File upload UX patterns that work: drag and drop, progress, previews, validation, error recovery and mobile flows users can finish without help for everyone." />
   <meta property="og:url" content="https://omiro.site.je/blog/file-upload-ux-patterns.html" />
-  <meta property="og:image" content="https://omiro.site.je/blog-thumbs/file-upload-ux-patterns-thumb-v2.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="File Upload UX: Patterns That Actually Work | Omiro Blog" />
   <meta name="twitter:description" content="File upload UX patterns that work: drag and drop, progress, previews, validation, error recovery and mobile flows users can finish without help for everyone." />
-  <meta name="twitter:image" content="https://omiro.site.je/blog-thumbs/file-upload-ux-patterns-thumb-v2.webp" />
   <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
   <link rel="icon" href="/omiro-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui6" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui7" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui2"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "File Upload UX: Patterns That Actually Work", "description": "File upload UX patterns that work: drag and drop, progress, previews, validation, error recovery and mobile flows users can finish without help for everyone.", "image": "https://omiro.site.je/blog-thumbs/file-upload-ux-patterns-thumb-v2.webp", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/file-upload-ux-patterns.html"}, "articleSection": "UX Design", "wordCount": 1013}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "File Upload UX: Patterns That Actually Work", "description": "File upload UX patterns that work: drag and drop, progress, previews, validation, error recovery and mobile flows users can finish without help for everyone.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/file-upload-ux-patterns.html"}, "articleSection": "UX Design", "wordCount": 1013}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should a file upload area support drag and drop and browsing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, both. Drag and drop is fastest on desktop, while a browse button is essential for keyboard users, mobile devices and anyone who does not discover dragging. Make the whole zone clickable and highlight it while files hover."}}, {"@type": "Question", "name": "When should file validation happen?", "acceptedAnswer": {"@type": "Answer", "text": "Immediately when files are selected, before uploading. Check type, size and dimensions up front, accept the valid files in a batch, and explain each rejection by name with the rule it broke."}}, {"@type": "Question", "name": "How should upload progress be shown?", "acceptedAnswer": {"@type": "Answer", "text": "Per file, with a bar or percentage, plus an overall indicator for batches. Let users keep working during uploads, warn before navigation away, and keep failed files in place with an individual retry button."}}, {"@type": "Question", "name": "What is the best file upload UX on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Open the camera or gallery directly when you need a photo, compress images before upload, show clear progress for slow connections, and keep remove and retry touch targets at least 44 pixels."}}, {"@type": "Question", "name": "How do I make file uploads accessible?", "acceptedAnswer": {"@type": "Answer", "text": "Make the zone keyboard operable with a visible focus state, announce progress and errors with aria-live, and label each remove button with its file name so screen reader users can manage the list confidently."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "File Upload UX: Patterns That Actually Work", "item": "https://omiro.site.je/blog/file-upload-ux-patterns.html"}]}</script>
 </head>
@@ -37,10 +35,12 @@
     <header class="topbar blog-topbar">
       <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
-        <a href="/resources.html">Resources</a>
-        <a href="/#faq">FAQ</a>
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
         <a href="/blog.html">Blog</a>
-        <a href="https://instagram.com/omiro.pk" target="_blank" rel="noreferrer">Follow</a>
         <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
         <a class="coffee-button" href="/support.html">☕ Coffee</a>
       </nav>
@@ -56,7 +56,7 @@
           <span>By Omiro</span><span aria-hidden="true">·</span>
           <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
         <h1>File Upload UX: Patterns That Actually Work</h1>
-        <figure class="post-cover"><img src="/blog-thumbs/file-upload-ux-patterns-thumb-v2.webp" alt="File Upload UX: Patterns That Actually Work — Omiro guide" width="960" height="600"></figure>
+        
         <div class="post-body">
           <p class="post-intro">Great file upload UX rests on four promises: users can add files the way they expect, they always know what is uploading and how far along it is, mistakes are explained before they cost time, and failures can be retried without starting over. Drag and drop gets the attention, but progress feedback, previews, validation and recovery decide whether people trust your upload flow. Here are the patterns that hold up in real products, on desktop and mobile.</p>
           
@@ -86,16 +86,12 @@
 <h2>Accessibility checklist</h2>
 <p>The drop zone must be reachable and operable by keyboard, with a visible focus ring and instructions that do not assume a mouse: "Press Enter to browse files". Announce progress completion and errors through an <code>aria-live</code> region. Label remove buttons with the file name, such as "Remove invoice.pdf", so screen reader users know which item they are deleting.</p>
 <h2>Put the patterns to work</h2>
-<p>Our free <a href="/resources/file-upload-web">File Upload resource</a> demonstrates the drop zone, previews and progress states in a ready-made screen you can adapt. It pairs well with the form guidance in <a href="/blog/signup-form-design-tips.html">Signup Form Design Tips</a>, and if your uploads sit behind an account wall, the <a href="/blog/otp-verification-screen-design.html">OTP verification guide</a> covers the sign-in step before it. Browse the full <a href="/#explore">Omiro resource library</a> for more building blocks.</p>
+<p>These patterns pair well with the form guidance in <a href="/blog/signup-form-design-tips.html">Signup Form Design Tips</a>, and if your uploads sit behind an account wall, the <a href="/blog/otp-verification-screen-design.html">OTP verification guide</a> covers the sign-in step before it. Browse the <a href="/blog.html">Omiro blog</a> for more interface patterns.</p>
 
           <h2>Frequently asked questions</h2>
           <div class="post-faq"><details><summary>Should a file upload area support drag and drop and browsing?</summary><p>Yes, both. Drag and drop is fastest on desktop, while a browse button is essential for keyboard users, mobile devices and anyone who does not discover dragging. Make the whole zone clickable and highlight it while files hover.</p></details><details><summary>When should file validation happen?</summary><p>Immediately when files are selected, before uploading. Check type, size and dimensions up front, accept the valid files in a batch, and explain each rejection by name with the rule it broke.</p></details><details><summary>How should upload progress be shown?</summary><p>Per file, with a bar or percentage, plus an overall indicator for batches. Let users keep working during uploads, warn before navigation away, and keep failed files in place with an individual retry button.</p></details><details><summary>What is the best file upload UX on mobile?</summary><p>Open the camera or gallery directly when you need a photo, compress images before upload, show clear progress for slow connections, and keep remove and retry touch targets at least 44 pixels.</p></details><details><summary>How do I make file uploads accessible?</summary><p>Make the zone keyboard operable with a visible focus state, announce progress and errors with aria-live, and label each remove button with its file name so screen reader users can manage the list confidently.</p></details></div>
         </div>
-        <aside class="post-resource">
-          <div><h2>Build it with the free resource</h2>
-          <p>This guide pairs with our free File Upload resource. Open it, adapt it to your product and ship faster.</p></div>
-          <a class="request-btn" href="/resources/file-upload-web">Open the resource →</a>
-        </aside>
+        
         <div class="post-share">
           <span>Share this guide</span>
           <a href="https://twitter.com/intent/tweet?text=File%20Upload%20UX%3A%20Patterns%20That%20Actually%20Work&url=https%3A//omiro.site.je/blog/file-upload-ux-patterns.html" target="_blank" rel="noreferrer">Share on X</a>
@@ -105,7 +101,7 @@
         <aside class="post-coffee">
           <div class="coffee-cup" aria-hidden="true">☕</div>
           <h2>Enjoying the free guides?</h2>
-          <p>Omiro resources and articles are free for everyone. If this guide saved you time,
+          <p>Omiro articles are free for everyone. If this guide saved you time,
              a small coffee helps us keep creating more.</p>
           <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
         </aside>
@@ -113,9 +109,7 @@
       <section class="post-more" aria-label="More guides">
         <h2>More from the Omiro blog</h2>
         <div class="blog-grid blog-grid-2"><article class="blog-card">
-          <a class="blog-card-cover" href="/blog/password-strength-meter-ux.html" aria-label="Read: Password Strength Meter UX Guide">
-            <img src="/blog-thumbs/password-strength-meter-ux-thumb-v2.webp" alt="Password Strength Meter UX Guide — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
+          
           <div class="blog-card-body">
             <p class="blog-meta"><span class="blog-tag">UX Design</span>
               <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
@@ -124,9 +118,7 @@
             <a class="blog-read" href="/blog/password-strength-meter-ux.html">Read the guide →</a>
           </div>
         </article><article class="blog-card">
-          <a class="blog-card-cover" href="/blog/signup-form-design-tips.html" aria-label="Read: Signup Form Design Tips for Higher Conversions">
-            <img src="/blog-thumbs/signup-form-design-tips-thumb-v2.webp" alt="Signup Form Design Tips for Higher Conversions — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
+          
           <div class="blog-card-body">
             <p class="blog-meta"><span class="blog-tag">Conversion UX</span>
               <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
@@ -191,6 +183,6 @@
       });
     })();
   </script>
-  <script defer src="/assets/article.js?v=1"></script>
+  <script defer src="/assets/article.js?v=ui7"></script>
 </body>
 </html>

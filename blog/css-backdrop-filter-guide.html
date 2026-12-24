@@ -14,21 +14,19 @@
   <meta property="og:title" content="CSS backdrop-filter: Complete Beginner Guide with Examples | Omiro Blog" />
   <meta property="og:description" content="Learn CSS backdrop-filter with clear examples: blur, saturate, brightness, fallbacks, performance tips and how to build readable glass panels step by step." />
   <meta property="og:url" content="https://omiro.site.je/blog/css-backdrop-filter-guide.html" />
-  <meta property="og:image" content="https://omiro.site.je/blog-thumbs/css-backdrop-filter-guide-thumb-v2.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="CSS backdrop-filter: Complete Beginner Guide with Examples | Omiro Blog" />
   <meta name="twitter:description" content="Learn CSS backdrop-filter with clear examples: blur, saturate, brightness, fallbacks, performance tips and how to build readable glass panels step by step." />
-  <meta name="twitter:image" content="https://omiro.site.je/blog-thumbs/css-backdrop-filter-guide-thumb-v2.webp" />
   <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
   <link rel="icon" href="/omiro-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui6" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui7" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui2"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CSS backdrop-filter: Complete Beginner Guide with Examples", "description": "Learn CSS backdrop-filter with clear examples: blur, saturate, brightness, fallbacks, performance tips and how to build readable glass panels step by step.", "image": "https://omiro.site.je/blog-thumbs/css-backdrop-filter-guide-thumb-v2.webp", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/css-backdrop-filter-guide.html"}, "articleSection": "Web Development", "wordCount": 1137}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CSS backdrop-filter: Complete Beginner Guide with Examples", "description": "Learn CSS backdrop-filter with clear examples: blur, saturate, brightness, fallbacks, performance tips and how to build readable glass panels step by step.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/css-backdrop-filter-guide.html"}, "articleSection": "Web Development", "wordCount": 1137}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does CSS backdrop-filter do?", "acceptedAnswer": {"@type": "Answer", "text": "backdrop-filter applies filter effects such as blur, saturation and brightness to the area behind an element, visible through its semi-transparent background. It is what creates frosted-glass panels, glass headers and modal overlays without images or JavaScript."}}, {"@type": "Question", "name": "Why is my backdrop-filter not working?", "acceptedAnswer": {"@type": "Answer", "text": "The usual causes are an opaque background with nothing showing through, a missing -webkit- prefix in Safari, or a parent element creating a stacking context that isolates the backdrop. Make the background semi-transparent, add both prefixed and standard declarations, and check parent opacity, filter and transform values."}}, {"@type": "Question", "name": "What is the difference between filter and backdrop-filter?", "acceptedAnswer": {"@type": "Answer", "text": "filter affects the element itself and everything inside it, including its text. backdrop-filter affects only what is behind the element, leaving the element's own content sharp. For frosted glass you want backdrop-filter, so the panel blurs the page while its text stays crisp."}}, {"@type": "Question", "name": "Does backdrop-filter slow down a website?", "acceptedAnswer": {"@type": "Answer", "text": "It can. The browser must repaint the blurred region as content scrolls beneath it, so many large blurred elements cause jank, especially on phones. Limit real backdrop blur to headers, menus and modals, and use translucent fills with borders for ordinary cards."}}, {"@type": "Question", "name": "How do I make glass panels readable?", "acceptedAnswer": {"@type": "Answer", "text": "Raise the background opacity first, then tune blur. Test text over the brightest and busiest background the panel will ever cover, in light and dark mode. Add a light border for the glass edge, and provide a solid fallback for reduced-transparency preferences."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "CSS backdrop-filter: Complete Beginner Guide with Examples", "item": "https://omiro.site.je/blog/css-backdrop-filter-guide.html"}]}</script>
 </head>
@@ -37,10 +35,12 @@
     <header class="topbar blog-topbar">
       <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
-        <a href="/resources.html">Resources</a>
-        <a href="/#faq">FAQ</a>
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
         <a href="/blog.html">Blog</a>
-        <a href="https://instagram.com/omiro.pk" target="_blank" rel="noreferrer">Follow</a>
         <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
         <a class="coffee-button" href="/support.html">☕ Coffee</a>
       </nav>
@@ -56,7 +56,7 @@
           <span>By Omiro</span><span aria-hidden="true">·</span>
           <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
         <h1>CSS backdrop-filter: Complete Beginner Guide with Examples</h1>
-        <figure class="post-cover"><img src="/blog-thumbs/css-backdrop-filter-guide-thumb-v2.webp" alt="CSS backdrop-filter: Complete Beginner Guide with Examples — Omiro guide" width="960" height="600"></figure>
+        
         <div class="post-body">
           <p class="post-intro">CSS <em>backdrop-filter</em> applies effects such as blur, saturation and brightness to whatever is visible behind an element, instead of to the element itself. It is the property that makes frosted-glass panels, glass navigation bars and modal overlays possible on the web. To use it, the element needs a semi-transparent background; the filter then processes the page showing through that transparency. This beginner guide covers the syntax, the most useful filter functions, a complete glass panel example, browser fallbacks, and the performance rules that stop glass effects from making your site feel slow.</p>
 
@@ -114,11 +114,7 @@
           <h2>Frequently asked questions</h2>
           <div class="post-faq"><details><summary>What does CSS backdrop-filter do?</summary><p>backdrop-filter applies filter effects such as blur, saturation and brightness to the area behind an element, visible through its semi-transparent background. It is what creates frosted-glass panels, glass headers and modal overlays without images or JavaScript.</p></details><details><summary>Why is my backdrop-filter not working?</summary><p>The usual causes are an opaque background with nothing showing through, a missing -webkit- prefix in Safari, or a parent element creating a stacking context that isolates the backdrop. Make the background semi-transparent, add both prefixed and standard declarations, and check parent opacity, filter and transform values.</p></details><details><summary>What is the difference between filter and backdrop-filter?</summary><p>filter affects the element itself and everything inside it, including its text. backdrop-filter affects only what is behind the element, leaving the element&#x27;s own content sharp. For frosted glass you want backdrop-filter, so the panel blurs the page while its text stays crisp.</p></details><details><summary>Does backdrop-filter slow down a website?</summary><p>It can. The browser must repaint the blurred region as content scrolls beneath it, so many large blurred elements cause jank, especially on phones. Limit real backdrop blur to headers, menus and modals, and use translucent fills with borders for ordinary cards.</p></details><details><summary>How do I make glass panels readable?</summary><p>Raise the background opacity first, then tune blur. Test text over the brightest and busiest background the panel will ever cover, in light and dark mode. Add a light border for the glass edge, and provide a solid fallback for reduced-transparency preferences.</p></details></div>
         </div>
-        <aside class="post-resource">
-          <div><h2>Start from a finished glass interface</h2>
-          <p>Our free Glass Admin UI resource pairs translucent panels with readable data, so you can study the effect in a complete layout instead of a demo box.</p></div>
-          <a class="request-btn" href="/resources/glass-admin-vmse">Open the resource →</a>
-        </aside>
+        
         <div class="post-share">
           <span>Share this guide</span>
           <a href="https://twitter.com/intent/tweet?text=CSS%20backdrop-filter%3A%20Complete%20Beginner%20Guide%20with%20Examples&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fcss-backdrop-filter-guide.html" target="_blank" rel="noreferrer">Share on X</a>
@@ -128,7 +124,7 @@
         <aside class="post-coffee">
           <div class="coffee-cup" aria-hidden="true">☕</div>
           <h2>Enjoying the free guides?</h2>
-          <p>Omiro resources and articles are free for everyone. If this guide saved you time,
+          <p>Omiro articles are free for everyone. If this guide saved you time,
              a small coffee helps us keep creating more.</p>
           <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
         </aside>
@@ -136,9 +132,7 @@
       <section class="post-more" aria-label="More guides">
         <h2>More from the Omiro blog</h2>
         <div class="blog-grid blog-grid-2"><article class="blog-card">
-          <a class="blog-card-cover" href="/blog/liquid-glass-ui-design-guide.html" aria-label="Read: Liquid Glass UI: A Complete Design Guide">
-            <img src="/blog-thumbs/liquid-glass-ui-design-guide-thumb-v2.webp" alt="Liquid Glass UI: A Complete Design Guide — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
+          
           <div class="blog-card-body">
             <p class="blog-meta"><span class="blog-tag">UI Design</span>
               <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
@@ -147,9 +141,7 @@
             <a class="blog-read" href="/blog/liquid-glass-ui-design-guide.html">Read the guide →</a>
           </div>
         </article><article class="blog-card">
-          <a class="blog-card-cover" href="/blog/liquid-glass-vs-glassmorphism.html" aria-label="Read: Liquid Glass vs Glassmorphism: What&#x27;s the Difference?">
-            <img src="/blog-thumbs/liquid-glass-vs-glassmorphism-thumb-v2.webp" alt="Liquid Glass vs Glassmorphism: What&#x27;s the Difference? — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
+          
           <div class="blog-card-body">
             <p class="blog-meta"><span class="blog-tag">UI Design</span>
               <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
@@ -214,6 +206,6 @@
       });
     })();
   </script>
-  <script defer src="/assets/article.js?v=1"></script>
+  <script defer src="/assets/article.js?v=ui7"></script>
 </body>
 </html>

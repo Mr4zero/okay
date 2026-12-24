@@ -1,30 +1,183 @@
 <!doctype html>
 <html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omiro — AI, Design and Web Development Guides</title>
+  <meta name="description" content="Omiro publishes practical articles and guides on AI tools, UI design, web development and SEO — explained clearly enough to apply the same day." />
+  <link rel="canonical" href="https://omiro.site.je/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Omiro — AI, Design and Web Development Guides" />
+  <meta property="og:description" content="Practical articles and guides on AI tools, UI design, web development and SEO from Omiro." />
+  <meta property="og:url" content="https://omiro.site.je/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Omiro — AI, Design and Web Development Guides" />
+  <meta name="twitter:description" content="Practical articles and guides on AI tools, UI design, web development and SEO from Omiro." />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui7" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+  <script defer src="/assets/liquid-glass.js?v=ui7"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Omiro","url":"https://omiro.site.je/","description":"Practical articles and guides on AI tools, UI design, web development and SEO."},{"@type":"Organization","name":"Omiro","url":"https://omiro.site.je/","logo":"https://omiro.site.je/omiro-mark.png","email":"omiro.pk@aol.com","sameAs":["https://instagram.com/omiro.pk"]}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+    <main class="blog-wrap home-wrap">
+      <section class="blog-hero home-hero">
+        <p class="eyebrow">OMIRO</p>
+        <h1>AI, design and web development <span>guides</span></h1>
+        <p class="blog-hero-lead">Omiro is a blog of practical articles for designers and developers:
+           AI tools and AI coding, UI/UX design, web development and SEO — with checklists,
+           examples and honest notes about limits.</p>
+        <div class="hero-ctas">
+          <a class="hero-cta" href="/blog.html">Read the latest articles</a>
+          <a class="hero-cta hero-cta-ghost" href="/category/ai-tools.html">Browse AI Tools</a>
+        </div>
+      </section>
 
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Omiro.pk — Thoughtful Digital, Made Different</title>
-    <meta name="description" content="An independent creative studio in Pakistan crafting thoughtful digital experiences and sharing useful resources." />
-    <meta name="theme-color" content="#dbeafe" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/assets/index-BIH1DUg4.js?v=fix2"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-C5Qay4Zy.css?v=fix2">
-    <!-- iOS 27-inspired Liquid Glass theme (applied over the original build) -->
-    <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui6">
-    <script src="/assets/site-config.js?v=ui2"></script>
-    <script defer src="/assets/analytics.js?v=ui2"></script>
-    <script defer src="/assets/liquid-glass.js?v=ui6"></script>
-  </head>
+      <section class="news-section featured-section" aria-label="Featured stories">
+        <div class="news-head"><div><p class="eyebrow">FEATURED</p><h2>Top stories today</h2></div>
+          <a class="blog-read" href="/blog.html">View all articles →</a></div>
+        <div class="featured-layout" id="homeFeatured"></div>
+        <noscript><p class="home-fallback">Read the latest articles on the <a href="/blog.html">Omiro blog</a>.</p></noscript>
+      </section>
 
-  <body>
-    <div id="root"></div>
-    <script src="/api/platform/config.js"></script>
+      <section class="news-section" aria-label="Latest articles">
+        <div class="news-head"><div><p class="eyebrow">LATEST</p><h2>Latest articles</h2></div>
+          <a class="blog-read" href="/blog.html">All articles →</a></div>
+        <div class="blog-grid" id="homeLatest"></div>
+      </section>
 
-  </body>
+      <section class="news-section" aria-label="Popular guides">
+        <div class="news-head"><div><p class="eyebrow">EDITOR PICKS</p><h2>Popular guides</h2>
+          <p class="news-note">Picked by hand by the editor, not by traffic claims.</p></div></div>
+        <div class="blog-grid blog-grid-popular" id="homePopular"></div>
+      </section>
 
+      <div id="homeCategories"></div>
+
+      <section class="news-section inbrief" aria-label="In brief">
+        <div class="news-head"><div><p class="eyebrow">IN BRIEF</p><h2>The short version</h2></div></div>
+        <ul class="inbrief-list" id="homeInBrief"></ul>
+      </section>
+
+      <section class="news-section newsletter" aria-label="Newsletter signup">
+        <div class="newsletter-copy">
+          <p class="eyebrow">OMIRO NEWSLETTER</p>
+          <h2>New guides, straight to your inbox</h2>
+          <p>Pick your topics and send us a quick email — we will add you to the list for new
+             guides. No spam, unsubscribe any time by replying.</p>
+          <p class="newsletter-note">Honest note: there is no signup backend yet, so the button opens
+             your email app with everything pre-filled. Just press send.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <label class="newsletter-email">Your email
+            <input type="email" id="newsletterEmail" placeholder="you@example.com" autocomplete="email" required>
+          </label>
+          <fieldset class="newsletter-topics">
+            <legend>Topics you want</legend>
+            <label><input type="checkbox" name="topic" value="AI Tools" checked> AI Tools</label>
+            <label><input type="checkbox" name="topic" value="UI Design" checked> UI Design</label>
+            <label><input type="checkbox" name="topic" value="Web Development"> Web Development</label>
+            <label><input type="checkbox" name="topic" value="SEO"> SEO</label>
+          </fieldset>
+          <button type="submit" class="request-btn">Subscribe by email →</button>
+        </form>
+      </section>
+
+      <section class="faq home-faq" id="faq" aria-label="Frequently asked questions">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions, answered.</h2>
+        <div class="faq-list">
+          <details><summary>What does Omiro publish?<span aria-hidden="true">＋</span></summary>
+            <p>Practical articles and guides on AI tools and AI coding, UI/UX design, web development and SEO — written to be applied the same day.</p></details>
+          <details><summary>Are the articles free to read?<span aria-hidden="true">＋</span></summary>
+            <p>Yes. Every guide on Omiro is free to read. If a guide saves you time, you can <a href="/support.html">buy us a coffee</a> to help keep it that way.</p></details>
+          <details><summary>How often are new articles published?<span aria-hidden="true">＋</span></summary>
+            <p>New guides are published regularly and appear on the homepage and <a href="/blog.html">blog archive</a> automatically. The RSS feed and newsletter are the easiest ways to follow along.</p></details>
+          <details><summary>Can I request a topic?<span aria-hidden="true">＋</span></summary>
+            <p>Yes — email <a href="mailto:omiro.pk@aol.com?subject=Request%20a%20guide%20topic">omiro.pk@aol.com</a> with the topic you want explained and we may cover it in a future guide.</p></details>
+          <details><summary>How are facts and sources handled?<span aria-hidden="true">＋</span></summary>
+            <p>Claims are checked against primary sources where possible, limits are stated plainly, and corrections are welcome by email. See our <a href="/editorial-policy.html">editorial policy</a>.</p></details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Design. Develop. Create.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <div class="footer-extra"><span class="footer-trending">Trending topics:</span><a href="/category/ai-tools.html">AI Tools</a><a href="/category/ui-design.html">UI Design</a><a href="/category/web-development.html">Web Development</a><a href="/category/seo.html">SEO</a><span class="footer-dot" aria-hidden="true">·</span><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      try { apply(localStorage.getItem("omiro-theme") === "dark"); } catch (e) {}
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        try { localStorage.setItem("omiro-theme", dark ? "dark" : "light"); } catch (e) {}
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      var form = document.getElementById("newsletterForm");
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var email = document.getElementById("newsletterEmail").value.trim();
+          var topics = Array.prototype.slice.call(form.querySelectorAll('input[name="topic"]:checked'))
+            .map(function (c) { return c.value; });
+          var body = "Hi Omiro,\n\nPlease subscribe " + email + " to the Omiro newsletter.\n" +
+            "Topics: " + (topics.length ? topics.join(", ") : "All topics") + "\n\nThanks!";
+          window.location.href = "mailto:omiro.pk@aol.com?subject=" +
+            encodeURIComponent("Subscribe to Omiro newsletter") + "&body=" + encodeURIComponent(body);
+          if (window.omiroTrack) window.omiroTrack("newsletter_signup", { topics: topics.join(",") });
+        });
+      }
+    })();
+  </script>
+</body>
 </html>

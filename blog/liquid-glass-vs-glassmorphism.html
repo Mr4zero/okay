@@ -14,21 +14,19 @@
   <meta property="og:title" content="Liquid Glass vs Glassmorphism: What&#x27;s the Difference? | Omiro Blog" />
   <meta property="og:description" content="Liquid Glass vs glassmorphism explained: refraction, highlights, motion and readability compared, plus when to use each style in real UI design projects." />
   <meta property="og:url" content="https://omiro.site.je/blog/liquid-glass-vs-glassmorphism.html" />
-  <meta property="og:image" content="https://omiro.site.je/blog-thumbs/liquid-glass-vs-glassmorphism-thumb-v2.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Liquid Glass vs Glassmorphism: What&#x27;s the Difference? | Omiro Blog" />
   <meta name="twitter:description" content="Liquid Glass vs glassmorphism explained: refraction, highlights, motion and readability compared, plus when to use each style in real UI design projects." />
-  <meta name="twitter:image" content="https://omiro.site.je/blog-thumbs/liquid-glass-vs-glassmorphism-thumb-v2.webp" />
   <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
   <link rel="icon" href="/omiro-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui6" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui7" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui2"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Liquid Glass vs Glassmorphism: What's the Difference?", "description": "Liquid Glass vs glassmorphism explained: refraction, highlights, motion and readability compared, plus when to use each style in real UI design projects.", "image": "https://omiro.site.je/blog-thumbs/liquid-glass-vs-glassmorphism-thumb-v2.webp", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/liquid-glass-vs-glassmorphism.html"}, "articleSection": "UI Design", "wordCount": 1115}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Liquid Glass vs Glassmorphism: What's the Difference?", "description": "Liquid Glass vs glassmorphism explained: refraction, highlights, motion and readability compared, plus when to use each style in real UI design projects.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/liquid-glass-vs-glassmorphism.html"}, "articleSection": "UI Design", "wordCount": 1115}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Liquid Glass just a new name for glassmorphism?", "acceptedAnswer": {"@type": "Answer", "text": "No. Glassmorphism is a static frosted-glass look made with transparency, blur, a light border and shadow. Liquid Glass adds refraction at the edges, responsive highlights and fluid, spring-like motion, and it is applied as a system for floating controls rather than as decoration on cards."}}, {"@type": "Question", "name": "Which is better for readability, Liquid Glass or glassmorphism?", "acceptedAnswer": {"@type": "Answer", "text": "Neither is automatically readable; both depend on the background behind the panel. Liquid Glass systems usually adapt tint and contrast to the content underneath, which helps. On the web, the safest approach is glass for controls and sufficiently opaque surfaces for body text, tested over your busiest background."}}, {"@type": "Question", "name": "Can I create a Liquid Glass effect with CSS alone?", "acceptedAnswer": {"@type": "Answer", "text": "You can get close with translucent fills, backdrop-filter blur and saturation, bright edge highlights and springy transitions. True refraction of the content behind an element needs SVG displacement filters or native APIs and is expensive on large surfaces, so most websites use the CSS hybrid approach."}}, {"@type": "Question", "name": "Does glassmorphism hurt website performance?", "acceptedAnswer": {"@type": "Answer", "text": "It can if many large elements use backdrop blur, because the browser must re-render the blurred background while scrolling. Limit real backdrop blur to a few sticky or floating elements, use simple translucent fills elsewhere, and test scrolling on a mid-range phone."}}, {"@type": "Question", "name": "Where should glass effects be used in an interface?", "acceptedAnswer": {"@type": "Answer", "text": "Use glass on the functional layer: navigation bars, toolbars, tab bars, buttons, menus and modal panels that float above content. Keep long-form content, forms and data tables on calmer, more opaque surfaces so text stays readable in every state."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Liquid Glass vs Glassmorphism: What's the Difference?", "item": "https://omiro.site.je/blog/liquid-glass-vs-glassmorphism.html"}]}</script>
 </head>
@@ -37,10 +35,12 @@
     <header class="topbar blog-topbar">
       <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
-        <a href="/resources.html">Resources</a>
-        <a href="/#faq">FAQ</a>
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
         <a href="/blog.html">Blog</a>
-        <a href="https://instagram.com/omiro.pk" target="_blank" rel="noreferrer">Follow</a>
         <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
         <a class="coffee-button" href="/support.html">☕ Coffee</a>
       </nav>
@@ -56,7 +56,7 @@
           <span>By Omiro</span><span aria-hidden="true">·</span>
           <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
         <h1>Liquid Glass vs Glassmorphism: What&#x27;s the Difference?</h1>
-        <figure class="post-cover"><img src="/blog-thumbs/liquid-glass-vs-glassmorphism-thumb-v2.webp" alt="Liquid Glass vs Glassmorphism: What&#x27;s the Difference? — Omiro guide" width="960" height="600"></figure>
+        
         <div class="post-body">
           <p class="post-intro">Liquid Glass and glassmorphism both use translucent, frosted surfaces, but they are not the same style. Glassmorphism is a static visual effect: a semi-transparent panel, a background blur, a thin light border and a soft shadow. Liquid Glass, popularised by Apple, behaves like a physical material: it refracts and bends the content behind it, catches light along its edges, reacts to touch and motion, and changes shape as you interact. In short, glassmorphism is a look you apply to a card, while Liquid Glass is a material system for whole interfaces. This guide compares the two honestly and helps you choose the right one for your project.</p>
 
@@ -89,11 +89,7 @@
           <h2>Frequently asked questions</h2>
           <div class="post-faq"><details><summary>Is Liquid Glass just a new name for glassmorphism?</summary><p>No. Glassmorphism is a static frosted-glass look made with transparency, blur, a light border and shadow. Liquid Glass adds refraction at the edges, responsive highlights and fluid, spring-like motion, and it is applied as a system for floating controls rather than as decoration on cards.</p></details><details><summary>Which is better for readability, Liquid Glass or glassmorphism?</summary><p>Neither is automatically readable; both depend on the background behind the panel. Liquid Glass systems usually adapt tint and contrast to the content underneath, which helps. On the web, the safest approach is glass for controls and sufficiently opaque surfaces for body text, tested over your busiest background.</p></details><details><summary>Can I create a Liquid Glass effect with CSS alone?</summary><p>You can get close with translucent fills, backdrop-filter blur and saturation, bright edge highlights and springy transitions. True refraction of the content behind an element needs SVG displacement filters or native APIs and is expensive on large surfaces, so most websites use the CSS hybrid approach.</p></details><details><summary>Does glassmorphism hurt website performance?</summary><p>It can if many large elements use backdrop blur, because the browser must re-render the blurred background while scrolling. Limit real backdrop blur to a few sticky or floating elements, use simple translucent fills elsewhere, and test scrolling on a mid-range phone.</p></details><details><summary>Where should glass effects be used in an interface?</summary><p>Use glass on the functional layer: navigation bars, toolbars, tab bars, buttons, menus and modal panels that float above content. Keep long-form content, forms and data tables on calmer, more opaque surfaces so text stays readable in every state.</p></details></div>
         </div>
-        <aside class="post-resource">
-          <div><h2>See Liquid Glass in a real dashboard</h2>
-          <p>Our free Glass Admin Control Room resource shows layered glass panels, soft highlights and readable data in one finished interface.</p></div>
-          <a class="request-btn" href="/resources/glass-admin-control-room">Open the resource →</a>
-        </aside>
+        
         <div class="post-share">
           <span>Share this guide</span>
           <a href="https://twitter.com/intent/tweet?text=Liquid%20Glass%20vs%20Glassmorphism%3A%20What%27s%20the%20Difference%3F&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fliquid-glass-vs-glassmorphism.html" target="_blank" rel="noreferrer">Share on X</a>
@@ -103,7 +99,7 @@
         <aside class="post-coffee">
           <div class="coffee-cup" aria-hidden="true">☕</div>
           <h2>Enjoying the free guides?</h2>
-          <p>Omiro resources and articles are free for everyone. If this guide saved you time,
+          <p>Omiro articles are free for everyone. If this guide saved you time,
              a small coffee helps us keep creating more.</p>
           <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
         </aside>
@@ -111,9 +107,7 @@
       <section class="post-more" aria-label="More guides">
         <h2>More from the Omiro blog</h2>
         <div class="blog-grid blog-grid-2"><article class="blog-card">
-          <a class="blog-card-cover" href="/blog/liquid-glass-ui-design-guide.html" aria-label="Read: Liquid Glass UI: A Complete Design Guide">
-            <img src="/blog-thumbs/liquid-glass-ui-design-guide-thumb-v2.webp" alt="Liquid Glass UI: A Complete Design Guide — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
+          
           <div class="blog-card-body">
             <p class="blog-meta"><span class="blog-tag">UI Design</span>
               <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
@@ -122,9 +116,7 @@
             <a class="blog-read" href="/blog/liquid-glass-ui-design-guide.html">Read the guide →</a>
           </div>
         </article><article class="blog-card">
-          <a class="blog-card-cover" href="/blog/best-free-ai-ui-design-tools.html" aria-label="Read: Best Free AI UI Design Tools in 2026">
-            <img src="/blog-thumbs/best-free-ai-ui-design-tools-thumb-v2.webp" alt="Best Free AI UI Design Tools in 2026 — Omiro guide" loading="lazy" width="1200" height="630">
-          </a>
+          
           <div class="blog-card-body">
             <p class="blog-meta"><span class="blog-tag">AI Tools</span>
               <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
@@ -189,6 +181,6 @@
       });
     })();
   </script>
-  <script defer src="/assets/article.js?v=1"></script>
+  <script defer src="/assets/article.js?v=ui7"></script>
 </body>
 </html>

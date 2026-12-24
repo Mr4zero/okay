@@ -1,3 +1,7 @@
+# Blog-only site: old free-resource URLs redirect to the blog
+RedirectMatch 301 ^/resources\.html$ /blog.html
+RedirectMatch 301 ^/resources/.* /blog.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{REQUEST_FILENAME} !-f
