@@ -1,0 +1,29 @@
+Omiro.pk — Google Analytics 4 setup
+====================================
+
+1) analytics.google.com par GA4 property banao, Web data stream mein
+   apni website ka address do. Wahan se Measurement ID milegi (G-XXXXXXXXXX).
+
+2) Website ki file assets/site-config.js kholo aur ID yahan likh do:
+   GA4_MEASUREMENT_ID: "G-XXXXXXXXXX"
+
+3) File upload kar do. Bas, analytics chal jayega — aur kuch lagane ki
+   zaroorat nahi, poori website pehle se setup hai.
+
+Kya kya track hoga:
+- page_view        : har page (home, har resource page, support page),
+                     page change par bhi
+- button_click     : har button/link click, label aur jagah
+                     (header / footer / page / popup) ke saath
+- coffee_click     : Coffee button (header, footer)
+- support_click    : Support button (header, footer)
+- download_click   : Download ZIP button
+- resource_click   : resource cards par click
+- popup_shown      : coffee popup kab show hua (load par / har 2 minute)
+- popup_closed     : popup kese band hua (cross / bahir click / Escape)
+- copy_details     : account number / IBAN copy karna
+- scroll_depth     : page kitna scroll hua (25% / 50% / 75% / 100%)
+- theme_toggle     : Dark / Light button
+
+Results GA4 mein Reports > Engagement > Events mein nazar ayenge.
+Live check ke liye GA4 ka Realtime report khol kar website use karo.

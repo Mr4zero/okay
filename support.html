@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support Omiro — Buy us a coffee</title>
+  <meta name="description" content="Support Omiro.pk with a coffee via Raqami Bank. Every contribution helps us keep creating free guides for everyone." />
+  <meta name="theme-color" content="#dbeafe" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=final3" />
+  <script src="/assets/site-config.js?v=final3"></script>
+  <script defer src="/assets/analytics.js?v=final3"></script>
+  <style>
+    body{font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .support-topbar{width:min(1240px,calc(100% - 28px));margin:0 auto}
+    .coffee-card p{max-width:520px;margin:0 auto;font-size:15px;line-height:1.7;opacity:.85}
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar support-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav">
+        <a href="/#explore">Resources</a>
+        <a href="/#faq">FAQ</a>
+        <a href="https://instagram.com/omiro.pk" target="_blank" rel="noreferrer">Follow</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+
+    <main class="support-wrap">
+      <section class="coffee-card">
+        <div class="coffee-brand"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></div>
+        <div class="coffee-cup" aria-hidden="true">☕</div>
+        <h1>Buy us a coffee</h1>
+        <p>If Omiro&rsquo;s free resources helped you and you find it appropriate, you can
+           support us with a coffee. Every contribution helps us keep creating free
+           guides for everyone. Thank you!</p>
+
+        <div class="coffee-bank">
+          <div class="coffee-bank-logo"><img src="/raqami-logo.webp" alt="Raqami Islamic Digital Bank logo"></div>
+          <div class="coffee-row"><span>Account title</span><strong>Usama</strong>
+            <button type="button" class="coffee-copy" data-copy="Usama" aria-label="Copy Account title">Copy</button></div>
+          <div class="coffee-row"><span>Account number</span><strong>024775266592</strong>
+            <button type="button" class="coffee-copy" data-copy="024775266592" aria-label="Copy Account number">Copy</button></div>
+          <div class="coffee-row"><span>IBAN</span><strong>PK57RQMI0000024775266592</strong>
+            <button type="button" class="coffee-copy" data-copy="PK57RQMI0000024775266592" aria-label="Copy IBAN">Copy</button></div>
+          <div class="coffee-row"><span>Bank</span><strong>Raqami Bank PK</strong>
+            <button type="button" class="coffee-copy" data-copy="Raqami Bank PK" aria-label="Copy Bank">Copy</button></div>
+        </div>
+
+        <a class="support-back coffee-open-page" href="/">← Back to Omiro</a>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Design. Develop. Create.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+      });
+      document.querySelectorAll(".coffee-copy").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1600);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: btn.getAttribute("aria-label") || "" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
