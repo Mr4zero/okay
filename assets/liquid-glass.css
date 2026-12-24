@@ -1039,7 +1039,7 @@ a.blog-tag:hover{text-decoration:underline}
 
 /* author + trust */
 .author-avatar{border-radius:26px;border:1px solid var(--lg-border);box-shadow:var(--lg-shadow-sm);
-  width:96px;height:96px;object-fit:cover}
+  width:96px;height:96px;object-fit:contain;box-sizing:border-box;padding:8px;background:transparent}
 .author-posts{list-style:none;margin:0;padding:0}
 .author-posts li{padding:16px 4px;border-bottom:1px solid var(--lg-border-soft);min-width:0}
 .author-posts li:last-child{border-bottom:0}
@@ -1547,20 +1547,16 @@ a.blog-tag{min-height:40px;align-items:center;padding-top:8px;padding-bottom:8px
 .request-icon-peach{color:#8a4a12;background:radial-gradient(60px 40px at 30% 15%,rgba(255,255,255,.9),transparent 65%),linear-gradient(140deg,rgba(254,215,170,.97),rgba(253,186,176,.94));border-color:rgba(255,255,255,.9);box-shadow:0 12px 24px rgba(217,130,70,.30),inset 0 1px 0 #fff}
 .app.dark .request-icon-blue,.app.dark .request-icon-violet,.app.dark .request-icon-peach{border-color:rgba(255,255,255,.55)}
 
-/* animated Omiro logo in author box (standing design) */
-/* Small logo with breathing room on every side: the video frame is tightly
-   cropped, so inner padding keeps the mark fully visible, never cut. */
-.author-box{align-items:center;gap:20px;overflow:visible}
-.author-box .author-logo-anim{width:64px;height:64px;min-width:64px;max-width:64px;min-height:64px;max-height:64px;flex:0 0 64px;display:block;
-  box-sizing:border-box;padding:8px;object-fit:contain;overflow:visible;background:transparent}
-.author-avatar-anim{width:160px;height:160px;box-sizing:border-box;padding:14px;
-  object-fit:contain;overflow:visible;background:transparent}
+/* simple static Omiro logo in author box */
+.author-box{align-items:flex-start;gap:18px;overflow:visible}
+.author-box .author-logo-static{width:56px;height:56px;min-width:56px;max-width:56px;flex:0 0 56px;display:block;
+  box-sizing:border-box;padding:4px;object-fit:contain;border-radius:16px;background:transparent}
 @media (max-width:700px){
   .author-box{flex-direction:row;align-items:flex-start;text-align:left;gap:16px}
 }
 @media (max-width:560px){
   .author-box{flex-direction:row;align-items:flex-start;text-align:left;gap:14px;padding:20px}
-  .author-box .author-logo-anim{width:56px;height:56px;min-width:56px;max-width:56px;min-height:56px;max-height:56px;flex-basis:56px;padding:7px;margin:0}
+  .author-box .author-logo-static{width:48px;height:48px;min-width:48px;max-width:48px;flex-basis:48px;padding:3px;margin:0}
 }
 
 /* ===== FINAL typography + contrast system (standing rule, 2026-12-25) =====

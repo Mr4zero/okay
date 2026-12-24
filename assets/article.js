@@ -68,7 +68,7 @@
     var box = document.createElement("aside");
     box.className = "author-box";
     box.innerHTML =
-      '<video class="author-logo-anim" autoplay muted playsinline preload="auto" poster="/omiro-logo.png" width="64" height="64" aria-label="Omiro logo animation"><source src="/omiro-logo-animation.webm" type="video/webm"><img src="/omiro-logo.png" alt="Omiro logo" width="64" height="64"></video>' +
+      '<img class="author-logo-static" src="/omiro-logo.png" alt="Omiro logo" width="56" height="56">' +
       '<div><p class="author-box-name">Written by <a href="/author/omiro.html">Omiro</a></p>' +
       "<p>Omiro is a tech publication covering AI, startups, apps, security, gadgets, design, web development and SEO, with original analysis written for builders, designers and founders. " +
       "Sources are linked and limits stated plainly.</p>" +
@@ -76,15 +76,5 @@
       '<a href="/editorial-policy.html">Editorial policy</a> · ' +
       '<a href="https://instagram.com/omiro.pk" target="_blank" rel="noreferrer">@omiro.pk</a></p></div>';
     anchor.parentNode.insertBefore(box, anchor);
-    var vid = box.querySelector("video");
-    if (vid) {
-      var playOnce = function () { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); };
-      if ("IntersectionObserver" in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) { if (en.isIntersecting) { playOnce(); io.disconnect(); } });
-        }, { threshold: 0.35 });
-        io.observe(vid);
-      } else { playOnce(); }
-    }
   }
 })();
