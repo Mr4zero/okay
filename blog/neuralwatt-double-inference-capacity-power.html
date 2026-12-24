@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Double Inference, Same Power: Software Efficiency as Infrastructure | Omiro Blog</title>
+  <meta name="description" content="Neuralwatt double inference capacity power claim explained: GPU power governors, 23.3% trial saving, $7M seed, products Deploy and Cloud, and what to verify." />
+  <link rel="canonical" href="https://omiro.site.je/blog/neuralwatt-double-inference-capacity-power.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Double Inference, Same Power: Software Efficiency as Infrastructure | Omiro Blog" />
+  <meta property="og:description" content="Neuralwatt double inference capacity power claim explained: GPU power governors, 23.3% trial saving, $7M seed, products Deploy and Cloud, and what to verify." />
+  <meta property="og:url" content="https://omiro.site.je/blog/neuralwatt-double-inference-capacity-power.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Double Inference, Same Power: Software Efficiency as Infrastructure | Omiro Blog" />
+  <meta name="twitter:description" content="Neuralwatt double inference capacity power claim explained: GPU power governors, 23.3% trial saving, $7M seed, products Deploy and Cloud, and what to verify." />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui9" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Double Inference, Same Power: Software Efficiency as Infrastructure", "description": "Neuralwatt double inference capacity power claim explained: GPU power governors, 23.3% trial saving, $7M seed, products Deploy and Cloud, and what to verify.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/neuralwatt-double-inference-capacity-power.html"}, "articleSection": "Climate", "wordCount": 810}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does Neuralwatt claim?", "acceptedAnswer": {"@type": "Answer", "text": "Neuralwatt estimates its power-management software could double inference capacity without increasing power if installed widely. That is a company estimate, not a proven fleet-wide result."}}, {"@type": "Question", "name": "How does GPU power governing save energy?", "acceptedAnswer": {"@type": "Answer", "text": "Chips can be more efficient below maximum load. Adjusting power draw to demand and latency targets can cut electricity more than useful throughput."}}, {"@type": "Question", "name": "What did the Neuralwatt trial show?", "acceptedAnswer": {"@type": "Answer", "text": "The company said a trial with Mercury Computing and a large utility used 23.3% less power without slowing service. Workload and baseline details matter for replication."}}, {"@type": "Question", "name": "Why does inference efficiency matter for climate?", "acceptedAnswer": {"@type": "Answer", "text": "Data centres are constrained by power and grid access. Efficiency can reduce new generation needs, but savings should be reported in absolute energy and emissions."}}, {"@type": "Question", "name": "How should data centre buyers test efficiency software?", "acceptedAnswer": {"@type": "Answer", "text": "Run controlled trials measuring tokens per watt, tail latency, errors and burst behaviour against simple baselines such as batching and existing power caps."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Climate", "item": "https://omiro.site.je/category/climate.html"}, {"@type": "ListItem", "position": 4, "name": "Double Inference, Same Power: Software Efficiency as Infrastructure", "item": "https://omiro.site.je/blog/neuralwatt-double-inference-capacity-power.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+    <main class="post-wrap">
+      <article class="post-panel" data-category="Climate" data-tags="Neuralwatt, AI Inference, Data Centres, Energy, Climate Tech" data-img-topic="data centre gpu servers power efficiency cooling aisle engineers">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/climate.html">Climate</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Climate</span>
+          <span>By Omiro</span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>Updated 24 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Double Inference, Same Power: Software Efficiency as Infrastructure</h1>
+        <div class="post-body">
+<p>The <strong>neuralwatt double inference capacity power</strong> claim targets the AI boom's hardest constraint: electricity. <a href="https://neuralwatt.com/" target="_blank" rel="noopener">Neuralwatt</a> estimates its software could double inference capacity across data centres without increasing power, <a href="https://techcrunch.com/2026/12/15/neuralwatt-says-it-can-double-inference-capacity-without-new-power-plants-heres-how/" target="_blank" rel="noopener">TechCrunch reported</a>. That is a company estimate, not an industry-wide measured result. Still, the underlying idea is sound enough to take seriously: GPUs often waste energy when run flat out for uneven, latency-tolerant workloads.</p>
+<h2>Why slower can be more efficient</h2>
+<p>Inference is the work of answering requests with a trained model. Demand arrives in bursts, and not every request needs the fastest possible response. Chips are often more energy-efficient at partial load than at maximum clock speed, so reducing power draw can cut electricity more than it cuts useful throughput.</p>
+<p>Neuralwatt's Optimize product reportedly adjusts GPU power every 100 milliseconds through custom governors. The aim is to keep response times within promised limits while using less energy. This is similar in spirit to dynamic voltage and frequency scaling, but tuned for AI serving patterns, service-level objectives and the economics of scarce grid connections.</p>
+<h2>What evidence exists so far</h2>
+<p>The startup said a real-world trial with Mercury Computing and a large United States utility used 23.3% less power across a server group without slowing service. That is a meaningful signal, but readers should ask for workload mix, baseline configuration, latency percentiles, model types, duration and whether savings persisted under peak load.</p>
+<p>Neuralwatt raised a reported $7 million seed round led by Blue Bear Capital. New products Deploy and Cloud are meant to install optimisation in existing facilities and route requests to efficient capacity. Seed funding proves investor interest, not fleet-wide performance. Independent replication across hardware generations is the next credibility step.</p>
+<h2>Why efficiency is now infrastructure</h2>
+<p>Data centre developers face power shortages, grid queues and local opposition. Hyperscalers have turned to gas turbines and other fast power sources, creating climate and community costs. If software can unlock capacity inside existing buildings, it competes with construction, not only with other software.</p>
+<p>For AI product teams, efficiency changes unit economics. Lower energy per token can mean cheaper inference, more headroom during spikes and less pressure to overbuild. But savings can also be consumed by more usage, a rebound effect. Climate claims should report absolute energy and emissions, not only efficiency ratios, and should state whether freed capacity was retired or sold.</p>
+<h2>How buyers should evaluate power software</h2>
+<p>Start with a controlled trial on your own workload. Measure tokens per watt, latency at the 95th and 99th percentile, error rates, thermal behaviour and performance during bursts. Compare against simpler baselines such as batching, model routing, caching and existing GPU power caps.</p>
+<p>Contracts should define who owns telemetry, how savings are calculated and what happens if service levels slip. Efficiency is becoming a core infrastructure layer, but the category will attract inflated claims. The companies that publish methods and survive independent tests will deserve the grid capacity they save.</p>
+<div class="table-scroll"><table><thead><tr><th>Claim</th><th>Reported basis</th><th>Verify before buying</th></tr></thead><tbody><tr><td>Double capacity</td><td>Company estimate across inference fleet</td><td>Your workload, hardware and latency limits</td></tr><tr><td>23.3% power saving</td><td>Trial with Mercury Computing and a utility</td><td>Baseline, duration and peak behaviour</td></tr><tr><td>Optimize</td><td>GPU governors adjusting every 100ms</td><td>Service-level impact under bursts</td></tr><tr><td>Deploy and Cloud</td><td>Install and route to efficient capacity</td><td>Telemetry ownership and savings maths</td></tr></tbody></table></div>
+<h2>Builder checklist</h2><ul><li>Measure tokens per watt on your own workload</li><li>Track tail latency, not only average speed</li><li>Compare against batching, caching and power caps</li><li>Report absolute energy, not only efficiency ratios</li><li>Contractually define savings and service-level penalties</li></ul>
+<p>Keep reading: <a href="/blog/friend-ai-pendant-999-ai-agent-cost.html">Friend AI Pendant at $999 a Month: Why AI Agents Cost So Much</a> and <a href="/blog/google-gemini-helium-explained.html">Google Gemini Helium Explained: A Fast AI Model for Coding Agents</a>. More in <a href="/category/climate.html">Climate</a>.</p>
+<h2>Frequently asked questions</h2><div class="post-faq"><details><summary>What does Neuralwatt claim?</summary><p>Neuralwatt estimates its power-management software could double inference capacity without increasing power if installed widely. That is a company estimate, not a proven fleet-wide result.</p></details><details><summary>How does GPU power governing save energy?</summary><p>Chips can be more efficient below maximum load. Adjusting power draw to demand and latency targets can cut electricity more than useful throughput.</p></details><details><summary>What did the Neuralwatt trial show?</summary><p>The company said a trial with Mercury Computing and a large utility used 23.3% less power without slowing service. Workload and baseline details matter for replication.</p></details><details><summary>Why does inference efficiency matter for climate?</summary><p>Data centres are constrained by power and grid access. Efficiency can reduce new generation needs, but savings should be reported in absolute energy and emissions.</p></details><details><summary>How should data centre buyers test efficiency software?</summary><p>Run controlled trials measuring tokens per watt, tail latency, errors and burst behaviour against simple baselines such as batching and existing power caps.</p></details></div>
+<h2>Sources</h2><ul><li><a href="https://techcrunch.com/2026/12/15/neuralwatt-says-it-can-double-inference-capacity-without-new-power-plants-heres-how/" target="_blank" rel="noopener">TechCrunch — Neuralwatt and inference power</a></li><li><a href="https://neuralwatt.com/" target="_blank" rel="noopener">Neuralwatt — official site</a></li></ul>
+<p>Figures and claims above are attributed to the sources listed. Company-reported numbers, reported plans, allegations and settlement terms can change; check the original source before making business, legal, health or investment decisions.</p>
+<div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=Double%20Inference%2C%20Same%20Power%3A%20Software%20Efficiency%20as%20Infrastructure&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fneuralwatt-double-inference-capacity-power.html" target="_blank" rel="noopener">Share on X</a>
+          <a href="https://wa.me/?text=Double%20Inference%2C%20Same%20Power%3A%20Software%20Efficiency%20as%20Infrastructure%20https%3A//omiro.site.je/blog/neuralwatt-double-inference-capacity-power.html" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/neuralwatt-double-inference-capacity-power.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the guides?</h2>
+          <p>Omiro articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+      </article>
+<section class="post-more" aria-label="More guides">
+        <h2>More from the Omiro blog</h2>
+        <div class="blog-grid blog-grid-2"><article class="blog-card" data-post-card data-slug="friend-ai-pendant-999-ai-agent-cost" data-category="AI Tools" data-date="2026-12-24" data-reading="6 min read" data-title="Friend AI Pendant at $999 a Month: Why AI Agents Cost So Much" data-excerpt="Friend repriced its AI pendant service to $999 a month. The founder blames inference costs. Here is what that teaches anyone pricing an AI agent product." data-img-topic=""><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-tools.html">AI Tools</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/friend-ai-pendant-999-ai-agent-cost.html">Friend AI Pendant at $999 a Month: Why AI Agents Cost So Much</a></h2><p>Friend repriced its AI pendant service to $999 a month. The founder blames inference costs. Here is what that teaches anyone pricing an AI agent product.</p><a class="blog-read" href="/blog/friend-ai-pendant-999-ai-agent-cost.html">Read the guide →</a></div></article><article class="blog-card" data-post-card data-slug="google-gemini-helium-explained" data-category="AI Coding" data-date="2026-12-24" data-reading="6 min read" data-title="Google Gemini Helium Explained: A Fast AI Model for Coding Agents" data-excerpt="Google Gemini Helium targets high-volume coding agents and parallel subagents. Pricing, thinking levels, reported speed gains and when to use a bigger model." data-img-topic=""><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-coding.html">AI Coding</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/google-gemini-helium-explained.html">Google Gemini Helium Explained: A Fast AI Model for Coding Agents</a></h2><p>Google Gemini Helium targets high-volume coding agents and parallel subagents. Pricing, thinking levels, reported speed gains and when to use a bigger model.</p><a class="blog-read" href="/blog/google-gemini-helium-explained.html">Read the guide →</a></div></article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+</main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    <div class="footer-extra"><span class="footer-trending">Trending topics:</span><a href="/category/ai-tools.html">AI Tools</a><a href="/category/ui-design.html">UI Design</a><a href="/category/web-development.html">Web Development</a><a href="/category/seo.html">SEO</a><span class="footer-dot" aria-hidden="true">·</span><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui8"></script>
+</body>
+</html>

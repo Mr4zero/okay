@@ -6,8 +6,88 @@
     <atom:link href="https://omiro.site.je/feed.xml" rel="self" type="application/rss+xml" />
     <description>Omiro is a tech publication covering AI, startups, apps, security, gadgets and web development — original analysis and practical guides for builders.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 22:30:00 +0500</lastBuildDate>
-                    <item>
+    <lastBuildDate>Thu, 24 Dec 2026 23:00:00 +0500</lastBuildDate>
+                        <item>
+      <title>Safety Standards Under Pressure: Reading Whistleblower Claims Carefully</title>
+      <link>https://omiro.site.je/blog/ai-safety-standards-whistleblower-claims.html</link>
+      <guid>https://omiro.site.je/blog/ai-safety-standards-whistleblower-claims.html</guid>
+      <description>Former researchers allege OpenAI and Anthropic bent safety standards under commercial pressure. Both companies dispute parts of the picture; here is how to read the claims.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 23:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Protecting Your Work From AI Training: Tools for Creators and Academics</title>
+      <link>https://omiro.site.je/blog/valency-protect-academic-work-ai-training.html</link>
+      <guid>https://omiro.site.je/blog/valency-protect-academic-work-ai-training.html</guid>
+      <description>Valency, founded by a UC Berkeley professor, wants academics to publish with DOIs and stronger data controls instead of handing work to AI labs by default.</description>
+      <category>Startups</category>
+      <pubDate>Thu, 24 Dec 2026 23:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AI Assistants Battle for India: Distribution Beats Features</title>
+      <link>https://omiro.site.je/blog/meta-muse-india-whatsapp-distribution.html</link>
+      <guid>https://omiro.site.je/blog/meta-muse-india-whatsapp-distribution.html</guid>
+      <description>Meta launched Muse in India inside WhatsApp after rival agents lost access. Local partners, UPI and 500 million WhatsApp users make distribution the real feature.</description>
+      <category>Social</category>
+      <pubDate>Thu, 24 Dec 2026 23:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AI-Driven Outages: Incident Disclosure Lessons From Allstate</title>
+      <link>https://omiro.site.je/blog/allstate-ai-cyberattack-outage-disclosure.html</link>
+      <guid>https://omiro.site.je/blog/allstate-ai-cyberattack-outage-disclosure.html</guid>
+      <description>Allstate says suspicious activity from 18 November was, in its current belief, AI-driven cyberattacks. The outage response and delayed clarity hold lessons for every team.</description>
+      <category>Security</category>
+      <pubDate>Thu, 24 Dec 2026 23:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AI Interpretability Startups: Auditing Models From the Inside</title>
+      <link>https://omiro.site.je/blog/goodfire-ai-interpretability-auditing.html</link>
+      <guid>https://omiro.site.je/blog/goodfire-ai-interpretability-auditing.html</guid>
+      <description>Goodfire raised $200 million to interpret AI model behaviour from inside labs. Interpretability could improve audits, but internal signals are not proof of safety.</description>
+      <category>Startups</category>
+      <pubDate>Thu, 24 Dec 2026 23:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Double Inference, Same Power: Software Efficiency as Infrastructure</title>
+      <link>https://omiro.site.je/blog/neuralwatt-double-inference-capacity-power.html</link>
+      <guid>https://omiro.site.je/blog/neuralwatt-double-inference-capacity-power.html</guid>
+      <description>Neuralwatt says software power governors could double inference capacity without more electricity. A reported trial saved 23.3% power; the claim needs careful reading.</description>
+      <category>Climate</category>
+      <pubDate>Thu, 24 Dec 2026 23:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Cute Robots, Serious AI: Design Trust in Home Robotics</title>
+      <link>https://omiro.site.je/blog/cute-home-robots-physical-ai-trust.html</link>
+      <guid>https://omiro.site.je/blog/cute-home-robots-physical-ai-trust.html</guid>
+      <description>Tuesday Labs made Voxel charming before it can tidy a home. Cute design may open doors for physical AI, but trust still depends on capability, price and safety.</description>
+      <category>Gadgets</category>
+      <pubDate>Thu, 24 Dec 2026 23:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Nvidia Chip Shipments Pause: Supply Chain Risk for AI Builders</title>
+      <link>https://omiro.site.je/blog/nvidia-chip-shipments-china-pause-supply-chain.html</link>
+      <guid>https://omiro.site.je/blog/nvidia-chip-shipments-china-pause-supply-chain.html</guid>
+      <description>Reuters reported Nvidia paused some China AI chip shipments despite permitted sales. The report is unconfirmed by Nvidia, but supply risk planning should start now.</description>
+      <category>Policy</category>
+      <pubDate>Thu, 24 Dec 2026 23:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AI Pet Health Trackers Explained: Sensors, Apps and Vet Data</title>
+      <link>https://omiro.site.je/blog/maven-pet-ai-health-tracker.html</link>
+      <guid>https://omiro.site.je/blog/maven-pet-ai-health-tracker.html</guid>
+      <description>Maven Pet tracks heart rate, breathing, activity, drinking, licking and scratching from a collar sensor. Useful trends, generic AI alerts and clear limits define the category.</description>
+      <category>Gadgets</category>
+      <pubDate>Thu, 24 Dec 2026 23:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Tesla Cybercab First Delivery: Robotaxis Move From Demo to Customer</title>
+      <link>https://omiro.site.je/blog/tesla-cybercab-first-private-delivery.html</link>
+      <guid>https://omiro.site.je/blog/tesla-cybercab-first-private-delivery.html</guid>
+      <description>Tesla delivered its first Cybercab to a private customer while federal regulators investigate safety certification. Ownership, subscription and geography limits define the product.</description>
+      <category>Gadgets</category>
+      <pubDate>Thu, 24 Dec 2026 23:00:00 +0500</pubDate>
+    </item>
+<item>
       <title>Your Audio, Everywhere: Platforms Open Up Personal Libraries</title>
       <link>https://omiro.site.je/blog/spotify-local-files-upload-stream-devices.html</link>
       <guid>https://omiro.site.je/blog/spotify-local-files-upload-stream-devices.html</guid>
