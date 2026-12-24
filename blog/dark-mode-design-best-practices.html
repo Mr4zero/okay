@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dark Mode Design: Rules for Readable, Beautiful Interfaces | Omiro Blog</title>
+  <meta name="description" content="Dark mode design best practices: background shades, contrast ratios, elevation, color and typography rules for readable, beautiful interfaces at night." />
+  <link rel="canonical" href="https://omiro.site.je/blog/dark-mode-design-best-practices.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Dark Mode Design: Rules for Readable, Beautiful Interfaces | Omiro Blog" />
+  <meta property="og:description" content="Dark mode design best practices: background shades, contrast ratios, elevation, color and typography rules for readable, beautiful interfaces at night." />
+  <meta property="og:url" content="https://omiro.site.je/blog/dark-mode-design-best-practices.html" />
+  <meta property="og:image" content="https://omiro.site.je/resource-covers/password-strength-web.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dark Mode Design: Rules for Readable, Beautiful Interfaces | Omiro Blog" />
+  <meta name="twitter:description" content="Dark mode design best practices: background shades, contrast ratios, elevation, color and typography rules for readable, beautiful interfaces at night." />
+  <meta name="twitter:image" content="https://omiro.site.je/resource-covers/password-strength-web.webp" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui2" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Dark Mode Design: Rules for Readable, Beautiful Interfaces", "description": "Dark mode design best practices: background shades, contrast ratios, elevation, color and typography rules for readable, beautiful interfaces at night.", "image": "https://omiro.site.je/resource-covers/password-strength-web.webp", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/dark-mode-design-best-practices.html"}, "articleSection": "UI Design", "wordCount": 1109}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should dark mode use pure black or dark grey?", "acceptedAnswer": {"@type": "Answer", "text": "Dark grey is usually better for product interfaces. Pure black with white text creates harsh contrast and halation, and removes shadows as a depth cue. A very dark grey, slightly tinted with your brand hue, is more comfortable and lets lighter surfaces show elevation."}}, {"@type": "Question", "name": "What contrast ratio should dark mode text have?", "acceptedAnswer": {"@type": "Answer", "text": "The same WCAG ratios as light mode: at least 4.5:1 for normal text and 3:1 for large text and essential icons. Softened white body text is fine and often more comfortable, as long as the measured ratio against its surface still passes."}}, {"@type": "Question", "name": "How do you show elevation and depth in dark mode?", "acceptedAnswer": {"@type": "Answer", "text": "With surface lightness instead of shadows. Backgrounds are darkest, cards slightly lighter, and menus, popovers and modals lighter still. Define a small set of surface tokens and use subtle light borders to separate panels."}}, {"@type": "Question", "name": "Do brand colours need to change in dark mode?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes. Saturated colours can vibrate against dark backgrounds, so lighten and slightly desaturate accents for the dark theme while keeping them recognisable. Primary buttons, links and semantic colours like success, warning and error all need per-theme tuning."}}, {"@type": "Question", "name": "Should a website follow the system dark mode setting?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Default to the visitor's prefers-color-scheme setting, provide a clear toggle, and remember a manual choice for return visits. Avoid a flash of the wrong theme on load, and test forms, errors and empty states in both themes."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Dark Mode Design: Rules for Readable, Beautiful Interfaces", "item": "https://omiro.site.je/blog/dark-mode-design-best-practices.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/#explore">Resources</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/blog.html">Blog</a>
+        <a href="https://instagram.com/omiro.pk" target="_blank" rel="noreferrer">Follow</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+
+    <main class="post-wrap">
+      <article class="post-panel">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <span>UI Design</span></nav>
+        <p class="blog-meta"><span class="blog-tag">UI Design</span>
+          <span>By Omiro</span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+        <h1>Dark Mode Design: Rules for Readable, Beautiful Interfaces</h1>
+        <figure class="post-cover"><img src="/resource-covers/password-strength-web.webp" alt="Dark interface panel with password strength meter and glowing accents on deep glass background" width="960" height="600"></figure>
+        <div class="post-body">
+          <p class="post-intro">Good dark mode design is not a light theme with colours inverted. It uses dark grey surfaces instead of pure black, softer white text instead of maximum contrast everywhere, elevation shown through lighter surfaces rather than shadows, and brand colours adjusted so they stay vivid without vibrating against the background. Done well, dark mode reduces glare at night, looks premium, and can save battery on OLED screens. Done badly, it produces glowing text, invisible borders and charts nobody can read. These are the practical rules that separate a designed dark theme from an inverted one.</p>
+
+<h2>Rule 1: Avoid pure black backgrounds</h2>
+<p>Pure black (<em>#000000</em>) behind pure white text creates the maximum possible contrast, which sounds accessible but often feels harsh: text appears to glow or smear, an effect called halation, especially for people with astigmatism. Pure black also makes shadows useless, so you lose your main tool for showing depth.</p>
+<p>Start instead with a very dark grey, often with a hint of your brand hue — a deep blue-grey or warm charcoal reads as intentional rather than empty. Reserve true black for specific cases such as video players or OLED-focused designs where the screen itself is the frame. Most product interfaces, from dashboards to reading apps, are more comfortable on dark grey.</p>
+
+<h2>Rule 2: Build elevation with lighter surfaces</h2>
+<p>In light mode, raised elements cast shadows. In dark mode, shadows disappear into the background, so elevation is communicated by surface lightness: the closer an element is to the user, the lighter its background. A typical stack runs from the darkest app background, to slightly lighter cards, to lighter still for menus, popovers and modals.</p>
+<p>Define this as a small set of surface tokens — background, surface, raised surface, overlay — and use them consistently. Random dark greys chosen per component are the fastest way to make a dark theme look muddy. Borders also change jobs: use subtle light borders at low opacity to separate panels, since dark borders vanish. Glass panels follow the same logic with translucent fills and bright top edges, as covered in our <a href="/blog/liquid-glass-ui-design-guide.html">Liquid Glass UI design guide</a>.</p>
+
+<h2>Rule 3: Soften text, keep contrast ratios</h2>
+<p>Body text in dark mode rarely needs to be pure white. A slightly softened white, around 85 to 92 percent opacity or an equivalent light grey, is easier on the eyes for long reading. Secondary text steps down further, and disabled text further still — but every step must still pass contrast requirements for its size. Aim for at least 4.5:1 for normal text and 3:1 for large text and essential icons, the same WCAG ratios as light mode.</p>
+<p>The failure mode to avoid is grey-on-grey: muted text that looked elegant in a design tool and becomes unreadable on a phone in daylight. Test your darkest text on your lightest dark surface, because that pairing is where contrast quietly dies.</p>
+
+<h2>Rule 4: Adjust brand and semantic colours</h2>
+<p>Saturated colours behave differently on dark backgrounds. A strong blue or red that looked balanced on white can appear to vibrate or bleed on near-black. The usual fix is to lighten and slightly desaturate accent colours for dark mode, creating paired tokens: the same brand colour, tuned per theme. Buttons are a common trap — a filled primary button may need darker text on a lighter fill to stay readable and still look like the primary action.</p>
+<p>Semantic colours need the same care. Success green, warning amber and error red should remain instantly recognisable, but their background tints must darken while the text or icon colour lightens. Never rely on colour alone to communicate status; pair it with an icon or label in both themes.</p>
+
+<h2>Rule 5: Handle images, charts and shadows</h2>
+<p>Bright images in a dark interface act like torches. Slightly reducing image brightness or adding a subtle dark overlay in dark mode keeps pages comfortable without editing the image files. Charts need explicit attention: gridlines, axis labels and series colours designed for white backgrounds often disappear or clash on dark surfaces, so give charts their own dark palette rather than inheriting defaults.</p>
+<p>Shadows still have a role for large floating elements, but they should be softer and combined with the lighter-surface rule, not used alone. Focus indicators must remain clearly visible in both themes; a focus ring that vanishes in dark mode is an accessibility failure, not a style choice.</p>
+
+<h2>Rule 6: Respect the system, remember the choice</h2>
+<p>Default to the visitor's operating system preference using the <em>prefers-color-scheme</em> media query, offer a visible toggle, and remember the manual choice for return visits. Switching themes should not flash the wrong colours on load, and it should never reset scroll position or form input. Finally, test the whole product in dark mode — settings pages, empty states, error messages, emails and PDFs are where half-finished dark themes reveal themselves. The comparison in <a href="/blog/liquid-glass-vs-glassmorphism.html">Liquid Glass vs glassmorphism</a> shows why glass surfaces need this same per-theme tuning.</p>
+<p>Dark mode is a second design of your interface, not a filter over the first. Give it its own surfaces, text levels and colour tuning, and users who live in dark mode will feel the difference immediately.</p>
+
+          <h2>Frequently asked questions</h2>
+          <div class="post-faq"><details><summary>Should dark mode use pure black or dark grey?</summary><p>Dark grey is usually better for product interfaces. Pure black with white text creates harsh contrast and halation, and removes shadows as a depth cue. A very dark grey, slightly tinted with your brand hue, is more comfortable and lets lighter surfaces show elevation.</p></details><details><summary>What contrast ratio should dark mode text have?</summary><p>The same WCAG ratios as light mode: at least 4.5:1 for normal text and 3:1 for large text and essential icons. Softened white body text is fine and often more comfortable, as long as the measured ratio against its surface still passes.</p></details><details><summary>How do you show elevation and depth in dark mode?</summary><p>With surface lightness instead of shadows. Backgrounds are darkest, cards slightly lighter, and menus, popovers and modals lighter still. Define a small set of surface tokens and use subtle light borders to separate panels.</p></details><details><summary>Do brand colours need to change in dark mode?</summary><p>Usually yes. Saturated colours can vibrate against dark backgrounds, so lighten and slightly desaturate accents for the dark theme while keeping them recognisable. Primary buttons, links and semantic colours like success, warning and error all need per-theme tuning.</p></details><details><summary>Should a website follow the system dark mode setting?</summary><p>Yes. Default to the visitor&#x27;s prefers-color-scheme setting, provide a clear toggle, and remember a manual choice for return visits. Avoid a flash of the wrong theme on load, and test forms, errors and empty states in both themes.</p></details></div>
+        </div>
+        <aside class="post-resource">
+          <div><h2>Glass that works after dark</h2>
+          <p>Our free Glass Admin Control Room resource pairs translucent panels with deep backgrounds, a practical reference for dark glass interfaces.</p></div>
+          <a class="request-btn" href="/resources/glass-admin-control-room">Open the resource →</a>
+        </aside>
+        <div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=Dark%20Mode%20Design%3A%20Rules%20for%20Readable%2C%20Beautiful%20Interfaces&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fdark-mode-design-best-practices.html" target="_blank" rel="noreferrer">Share on X</a>
+          <a href="https://wa.me/?text=Dark%20Mode%20Design%3A%20Rules%20for%20Readable%2C%20Beautiful%20Interfaces%20https%3A%2F%2Fomiro.site.je%2Fblog%2Fdark-mode-design-best-practices.html" target="_blank" rel="noreferrer">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/dark-mode-design-best-practices.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the free guides?</h2>
+          <p>Omiro resources and articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+      </article>
+      <section class="post-more" aria-label="More guides">
+        <h2>More from the Omiro blog</h2>
+        <div class="blog-grid blog-grid-2"><article class="blog-card">
+          <a class="blog-card-cover" href="/blog/liquid-glass-ui-design-guide.html" aria-label="Read: Liquid Glass UI: A Complete Design Guide">
+            <img src="/resource-covers/glass-admin-vmse.webp" alt="Liquid Glass admin dashboard interface with translucent pastel glass panels" loading="lazy" width="960" height="600">
+          </a>
+          <div class="blog-card-body">
+            <p class="blog-meta"><span class="blog-tag">UI Design</span>
+              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+            <h2><a href="/blog/liquid-glass-ui-design-guide.html">Liquid Glass UI: A Complete Design Guide</a></h2>
+            <p>What Liquid Glass actually is, how its layers, highlights and soft color work, and the rules that keep it readable and fast on the web.</p>
+            <a class="blog-read" href="/blog/liquid-glass-ui-design-guide.html">Read the guide →</a>
+          </div>
+        </article><article class="blog-card">
+          <a class="blog-card-cover" href="/blog/liquid-glass-vs-glassmorphism.html" aria-label="Read: Liquid Glass vs Glassmorphism: What&#x27;s the Difference?">
+            <img src="/resource-covers/glass-admin-control-room.webp" alt="Glass control room dashboard with translucent layered panels, soft highlights and pastel gradients" loading="lazy" width="960" height="600">
+          </a>
+          <div class="blog-card-body">
+            <p class="blog-meta"><span class="blog-tag">UI Design</span>
+              <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
+            <h2><a href="/blog/liquid-glass-vs-glassmorphism.html">Liquid Glass vs Glassmorphism: What&#x27;s the Difference?</a></h2>
+            <p>Both styles use translucent glass, but they behave very differently. Refraction, edge highlights, motion and readability compared, with guidance on choosing each.</p>
+            <a class="blog-read" href="/blog/liquid-glass-vs-glassmorphism.html">Read the guide →</a>
+          </div>
+        </article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Design. Develop. Create.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
