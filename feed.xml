@@ -6,8 +6,48 @@
     <atom:link href="https://omiro.site.je/feed.xml" rel="self" type="application/rss+xml" />
     <description>Omiro is a tech publication covering AI, startups, apps, security, gadgets and web development — original analysis and practical guides for builders.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 23:00:00 +0500</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 01:30:00 +0500</lastBuildDate>
                         <item>
+      <title>GPT-6.3 Astra Persistent Mode: 24-Hour AI Tasks Explained</title>
+      <link>https://omiro.site.je/blog/gpt-6-3-astra-persistent-mode-explained.html</link>
+      <guid>https://omiro.site.je/blog/gpt-6-3-astra-persistent-mode-explained.html</guid>
+      <description>GPT-6.3 Astra persistent mode explained: 24-hour Codex and API tasks, $8/$40 pricing, audio and video input, token costs and when builders should use it.</description>
+      <category>AI</category>
+      <pubDate>Fri, 25 Dec 2026 01:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Claude Duet Explained: Anthropic&#x27;s Proactive Agent, Plans and Limits</title>
+      <link>https://omiro.site.je/blog/claude-duet-proactive-agent-explained.html</link>
+      <guid>https://omiro.site.je/blog/claude-duet-proactive-agent-explained.html</guid>
+      <description>Claude Duet agent plans and price explained: proactive work agent on Pro, Max, Ultra and Team, 153 countries, cloud computer, apps and usage limits today.</description>
+      <category>AI Agents</category>
+      <pubDate>Fri, 25 Dec 2026 01:01:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Proton Lumo Code: A Privacy-First Coding Agent, With Caveats</title>
+      <link>https://omiro.site.je/blog/proton-lumo-code-privacy-coding-agent.html</link>
+      <guid>https://omiro.site.je/blog/proton-lumo-code-privacy-coding-agent.html</guid>
+      <description>Proton Lumo Code open source explained: terminal coding agent, EU inference, no-training claims, API keys, GPL source that cannot build yet and pricing.</description>
+      <category>AI Coding</category>
+      <pubDate>Fri, 25 Dec 2026 01:02:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>548 Linux Kernel CVEs in One Day: What to Patch First</title>
+      <link>https://omiro.site.je/blog/linux-kernel-548-cves-patch-checklist.html</link>
+      <guid>https://omiro.site.je/blog/linux-kernel-548-cves-patch-checklist.html</guid>
+      <description>Linux kernel CVE patch checklist: 548 CVEs assigned in one day, TUN memory-read flaw, fixed stable versions, Debian lag and what admins should update first.</description>
+      <category>Security</category>
+      <pubDate>Fri, 25 Dec 2026 01:03:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Rabbit OS3 Explained: The R1 Becomes a Remote for AI Agents</title>
+      <link>https://omiro.site.je/blog/rabbit-os3-r1-agentic-os-explained.html</link>
+      <guid>https://omiro.site.je/blog/rabbit-os3-r1-agentic-os-explained.html</guid>
+      <description>Rabbit OS3 r1 agentic operating system explained: cloud agents across up to 20 computers, hosted plans from $20, bring your own key and no new R1 units.</description>
+      <category>Gadgets</category>
+      <pubDate>Fri, 25 Dec 2026 01:04:00 +0500</pubDate>
+    </item>
+    <item>
       <title>Old Laws, New AI: Negligence and Nuisance Claims Explained</title>
       <link>https://omiro.site.je/blog/state-ags-frontier-ai-old-laws.html</link>
       <guid>https://omiro.site.je/blog/state-ags-frontier-ai-old-laws.html</guid>
