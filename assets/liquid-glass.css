@@ -1467,3 +1467,58 @@ a.blog-tag{min-height:40px;align-items:center;padding-top:8px;padding-bottom:8px
   .coffee-card{padding:24px 14px}
   .coffee-card .coffee-bank{padding:14px 10px}
 }
+
+/* ---------- tables: approved design site-wide 2026-12-25 ---------- */
+/* Usama approved prototype (hosting article) ab har article table par */
+.table-scroll{margin:26px 0;border-radius:22px;border:1px solid var(--lg-border);background:var(--lg-bg-strong);box-shadow:var(--lg-shadow-sm);overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;max-width:100%}
+.table-scroll table{display:table !important;width:100%;min-width:720px;max-width:none;border-collapse:separate;border-spacing:0;border:0 !important;border-radius:0;background:transparent !important;box-shadow:none !important;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:14.5px;line-height:1.5;color:var(--lg-text) !important;margin:0}
+.table-scroll th{padding:14px;text-align:left;vertical-align:middle;font-weight:800;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--lg-text) !important;background:linear-gradient(135deg,rgba(64,145,255,.30),rgba(109,75,216,.24) 55%,rgba(201,79,158,.22)) !important;border-bottom:1px solid rgba(31,58,120,.18) !important}
+.table-scroll td{padding:13px 14px;text-align:left;vertical-align:top;background:transparent !important;border-bottom:1px solid rgba(31,58,120,.10) !important;font-variant-numeric:tabular-nums}
+.table-scroll tbody tr:nth-child(even) td{background:rgba(64,145,255,.07) !important}
+.table-scroll tbody tr:last-child td{border-bottom:0 !important}
+.table-scroll td:first-child{font-weight:700;min-width:148px}
+.omiro-table-hint{display:none}
+.app.dark .table-scroll th{border-bottom-color:rgba(255,255,255,.20) !important}
+.app.dark .table-scroll td{border-bottom-color:rgba(255,255,255,.12) !important}
+.app.dark .table-scroll tbody tr:nth-child(even) td{background:rgba(255,255,255,.055) !important}
+@media (max-width:860px){
+  .table-scroll table{min-width:640px;font-size:14px}
+}
+@media (max-width:700px){
+  .table-scroll{border-radius:18px;margin:20px 0 8px}
+  .table-scroll table{min-width:700px;font-size:13.5px}
+  .table-scroll th{padding:12px;font-size:12px}
+  .table-scroll td{padding:11px 12px}
+  .table-scroll th:first-child,.table-scroll td:first-child{position:sticky;left:0;min-width:132px;max-width:132px;box-shadow:10px 0 14px -10px rgba(31,58,120,.35)}
+  .table-scroll td:first-child{background:#edf3ff !important;z-index:2}
+  .table-scroll tbody tr:nth-child(even) td:first-child{background:#e3edff !important}
+  .table-scroll th:first-child{background:linear-gradient(135deg,rgba(64,145,255,.30),rgba(109,75,216,.24)),#dbe8ff !important;z-index:3}
+  .app.dark .table-scroll td:first-child{background:#1b2949 !important}
+  .app.dark .table-scroll tbody tr:nth-child(even) td:first-child{background:#212f52 !important}
+  .app.dark .table-scroll th:first-child{background:linear-gradient(135deg,rgba(64,145,255,.35),rgba(109,75,216,.30)),#24345c !important}
+  .omiro-table-hint{display:block;margin:0 0 22px;font-size:12.5px;font-weight:600;color:var(--lg-blue);text-align:right}
+}
+
+/* ---------- WhatsApp CTA: coffee-button jaisa glass pill, green-blue tint ---------- */
+.whatsapp-cta-wrap{text-align:center;margin:26px 0}
+.whatsapp-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  border-radius:999px !important;min-height:52px;padding:14px 28px;
+  font-weight:700;font-size:15px;line-height:1.35;text-align:center;text-decoration:none;
+  color:#0b3d2e !important;
+  background:radial-gradient(260px 140px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.80),transparent 65%),
+    linear-gradient(135deg,rgba(167,243,208,.96),rgba(110,231,183,.93) 45%,rgba(125,211,252,.91)) !important;
+  border:1px solid rgba(255,255,255,.88) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  box-shadow:0 12px 28px rgba(16,160,110,.32),0 6px 18px rgba(56,150,248,.22),inset 0 1px 0 rgba(255,255,255,.95) !important;
+  transition:transform .35s var(--lg-spring),box-shadow .25s ease !important;
+}
+.whatsapp-cta strong{font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.whatsapp-cta:hover{transform:translateY(-2px) scale(1.03);
+  box-shadow:0 18px 38px rgba(16,160,110,.42),0 8px 22px rgba(56,150,248,.28),inset 0 1px 0 rgba(255,255,255,1) !important}
+.whatsapp-cta:active{transform:scale(.97)}
+/* coffee button ki tarah light gradient + dark text dono modes mein */
+.app a.whatsapp-cta,.app.dark a.whatsapp-cta{color:#0b3d2e !important}
+@media (max-width:560px){
+  .whatsapp-cta{display:block;width:100%;padding:14px 20px;font-size:14.5px}
+}

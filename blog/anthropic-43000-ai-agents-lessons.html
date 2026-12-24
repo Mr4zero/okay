@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui12" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui14" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui2"></script>
 
@@ -75,7 +75,7 @@
 <p>43,000 agents sounds like 43,000 workers, but agents can generate work for each other: plans, reviews, summaries, tickets and follow-ups that look busy without moving a product. When only a small share of directions come directly from humans, the risk is a bureaucracy of machines optimising for activity. Small teams should copy the opposite instinct: fewer agents, each with a named owner, a clear output and a human who can say whether the output helped.</p>
 <p>Measure finished, reviewed work: merged changes that stayed merged, support answers that resolved tickets, documents a human actually used. If an agent workflow cannot point to outcomes, its step count and token bill are vanity metrics.</p>
 <h2>Guardrails small teams should copy now</h2>
-<table><thead><tr><th>Control</th><th>Small-team version</th></tr></thead><tbody>
+<div class="table-scroll"><table><thead><tr><th>Control</th><th>Small-team version</th></tr></thead><tbody>
 <tr><td>Permissions</td><td>Least privilege per agent; read-only by default; separate credentials</td></tr>
 <tr><td>Approvals</td><td>Human sign-off before sending, publishing, paying, deleting or merging</td></tr>
 <tr><td>Budgets</td><td>Step, time and spend caps per run; alerts when caps are hit</td></tr>
@@ -83,7 +83,7 @@
 <tr><td>Testing</td><td>Simulated bad instructions and edge cases before real access</td></tr>
 <tr><td>Ownership</td><td>One named human accountable for each agent workflow</td></tr>
 <tr><td>Kill switch</td><td>A tested way to stop the agent and revoke its access quickly</td></tr>
-</tbody></table>
+</tbody></table></div><p class="omiro-table-hint" aria-hidden="true">Scroll to see full table →</p>
 <p>None of this needs enterprise software. A shared log, scoped API keys, approval in chat and a weekly review of agent output already puts a small team ahead of most. Model choice helps too: routing routine agent steps to cheaper models and hard decisions to stronger ones, as in our <a href="/blog/claude-opus-5-6-vs-sonnet-5-6.html">Claude Opus 5.6 vs Sonnet 5.6 comparison</a>, keeps experiments affordable.</p>
 <h2>What to do this month</h2>
 <ul>
