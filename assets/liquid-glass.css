@@ -1548,12 +1548,19 @@ a.blog-tag{min-height:40px;align-items:center;padding-top:8px;padding-bottom:8px
 .app.dark .request-icon-blue,.app.dark .request-icon-violet,.app.dark .request-icon-peach{border-color:rgba(255,255,255,.55)}
 
 /* animated Omiro logo in author box (standing design) */
-.author-box{align-items:center}
-.author-logo-anim{width:160px;height:160px;flex:0 0 auto;display:block;background:transparent}
-.author-avatar-anim{width:160px;height:160px}
+/* Small logo with breathing room on every side: the video frame is tightly
+   cropped, so inner padding keeps the mark fully visible, never cut. */
+.author-box{align-items:center;gap:20px;overflow:visible}
+.author-box .author-logo-anim{width:96px;height:96px;flex:0 0 auto;display:block;
+  box-sizing:border-box;padding:10px;object-fit:contain;overflow:visible;background:transparent}
+.author-avatar-anim{width:160px;height:160px;box-sizing:border-box;padding:14px;
+  object-fit:contain;overflow:visible;background:transparent}
+@media (max-width:700px){
+  .author-box{flex-direction:row;align-items:flex-start;text-align:left;gap:16px}
+}
 @media (max-width:560px){
-  .author-box{flex-direction:column;text-align:center}
-  .author-logo-anim{width:150px;height:150px;margin:0 auto}
+  .author-box{flex-direction:row;align-items:flex-start;text-align:left;gap:14px;padding:20px}
+  .author-box .author-logo-anim{width:80px;height:80px;padding:8px;margin:0}
 }
 
 /* ===== FINAL typography + contrast system (standing rule, 2026-12-25) =====
