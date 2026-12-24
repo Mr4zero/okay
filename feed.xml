@@ -7,7 +7,87 @@
     <description>Omiro is a tech publication covering AI, startups, apps, security, gadgets and web development — original analysis and practical guides for builders.</description>
     <language>en</language>
     <lastBuildDate>Thu, 24 Dec 2026 22:30:00 +0500</lastBuildDate>
-            <item>
+                <item>
+      <title>Astrology Apps Beat Dating Apps in India: AI Niche Apps Explained</title>
+      <link>https://omiro.site.je/blog/astrology-apps-india-ai-dating-apps.html</link>
+      <guid>https://omiro.site.je/blog/astrology-apps-india-ai-dating-apps.html</guid>
+      <description>Sensor Tower estimates astrology apps passed 190 million India downloads in 2026, ahead of dating apps. AI newcomers drove growth, but revenue and paid acquisition complicate the story.</description>
+      <category>Apps</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Persistent AI Worlds and Agent-Run Homes: Experiments Worth Watching</title>
+      <link>https://omiro.site.je/blog/persistent-ai-worlds-agent-run-homes.html</link>
+      <guid>https://omiro.site.je/blog/persistent-ai-worlds-agent-run-homes.html</guid>
+      <description>Martin Casado is testing a persistent pixel-art AI world and an agent-run home. The failures he documents are more useful than the demo: memory, schedules and integrations.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AI Chip Export Controls Explained: What Developers Outside the US Should Know</title>
+      <link>https://omiro.site.je/blog/ai-chip-export-controls-developers.html</link>
+      <guid>https://omiro.site.je/blog/ai-chip-export-controls-developers.html</guid>
+      <description>The US Senate and House passed S.6088 to tighten AI chip export controls. Developers should watch licensing, cloud remote access, location verification and supply risk.</description>
+      <category>Policy</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AI Rollouts That Confuse Users: Change Management Lessons From the FAA</title>
+      <link>https://omiro.site.je/blog/ai-rollout-change-management-faa-smart.html</link>
+      <guid>https://omiro.site.je/blog/ai-rollout-change-management-faa-smart.html</guid>
+      <description>A whistleblower alleged the FAA SMART AI rollout confused controllers; the agency and vendor dispute the account. The change-management lessons apply to any high-stakes AI launch.</description>
+      <category>Policy</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Surveillance Pricing Explained: When AI Sets a Different Price for You</title>
+      <link>https://omiro.site.je/blog/surveillance-pricing-explained-nyc-ban.html</link>
+      <guid>https://omiro.site.je/blog/surveillance-pricing-explained-nyc-ban.html</guid>
+      <description>New York City will ban surveillance pricing from December 2027, while Governor Hochul vetoed a statewide ban. What ecommerce and app builders must change in personalised pricing.</description>
+      <category>Policy</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AI Security Apocalypse or Overblown? Two Expert Views Compared</title>
+      <link>https://omiro.site.je/blog/ai-security-apocalypse-expert-views.html</link>
+      <guid>https://omiro.site.je/blog/ai-security-apocalypse-expert-views.html</guid>
+      <description>Martin Casado argues AI arms defenders as well as attackers and calls cybersecurity a low risk. Security leaders facing AI-assisted attacks see a rougher present. Both can be partly right.</description>
+      <category>Security</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Pacing vs Acceleration: The AI Industry Central Fight Explained</title>
+      <link>https://omiro.site.je/blog/ai-pacing-vs-acceleration-anthropic.html</link>
+      <guid>https://omiro.site.je/blog/ai-pacing-vs-acceleration-anthropic.html</guid>
+      <description>Bank analysts reportedly model Anthropic above $1 trillion revenue by 2031 while Anthropic talks about pacing frontier development. The tension shapes model access, pricing and regulation.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>When SaaS Goes Offline for Security: Incident Communication Playbook</title>
+      <link>https://omiro.site.je/blog/saas-security-incident-communication-advancedmd.html</link>
+      <guid>https://omiro.site.je/blog/saas-security-incident-communication-advancedmd.html</guid>
+      <description>AdvancedMD took healthcare software offline after unauthorized activity, then restored in phases. Its outage shows how SaaS teams should communicate when security forces downtime.</description>
+      <category>Security</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AI Voice Recorders to Work Agents: Pocket 600K-Device Bet</title>
+      <link>https://omiro.site.je/blog/pocket-ai-recorder-work-agent.html</link>
+      <guid>https://omiro.site.je/blog/pocket-ai-recorder-work-agent.html</guid>
+      <description>Pocket says it sold over 600,000 AI recorders and reached a $200M run rate, with a work-automation agent planned for CES. Company claims, product logic and consent questions.</description>
+      <category>Gadgets</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AI Music Remixing Without Prompts: Creative Tools Go One-Tap</title>
+      <link>https://omiro.site.je/blog/suno-spin-ai-music-remix-no-prompts.html</link>
+      <guid>https://omiro.site.je/blog/suno-spin-ai-music-remix-no-prompts.html</guid>
+      <description>Suno Spin lets users steer AI songs with moods, ingredients and sliders instead of a blank prompt box. How it works, allowances, limits and the creative-UX lesson.</description>
+      <category>Apps</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+<item>
       <title>Open Weight Decision Models: Small Models That Choose, Not Chat</title>
       <link>https://omiro.site.je/blog/nvidia-open-weight-decision-model.html</link>
       <guid>https://omiro.site.je/blog/nvidia-open-weight-decision-model.html</guid>

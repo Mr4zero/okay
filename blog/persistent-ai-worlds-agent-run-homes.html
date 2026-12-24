@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persistent AI Worlds and Agent-Run Homes: Experiments Worth Watching | Omiro Blog</title>
+  <meta name="description" content="Persistent AI world agents home experiments by Martin Casado show context rot, scheduling and integration limits. What builders should test before autonomy." />
+  <link rel="canonical" href="https://omiro.site.je/blog/persistent-ai-worlds-agent-run-homes.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Persistent AI Worlds and Agent-Run Homes: Experiments Worth Watching | Omiro Blog" />
+  <meta property="og:description" content="Persistent AI world agents home experiments by Martin Casado show context rot, scheduling and integration limits. What builders should test before autonomy." />
+  <meta property="og:url" content="https://omiro.site.je/blog/persistent-ai-worlds-agent-run-homes.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Persistent AI Worlds and Agent-Run Homes: Experiments Worth Watching | Omiro Blog" />
+  <meta name="twitter:description" content="Persistent AI world agents home experiments by Martin Casado show context rot, scheduling and integration limits. What builders should test before autonomy." />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui9" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Persistent AI Worlds and Agent-Run Homes: Experiments Worth Watching", "description": "Persistent AI world agents home experiments by Martin Casado show context rot, scheduling and integration limits. What builders should test before autonomy.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/persistent-ai-worlds-agent-run-homes.html"}, "articleSection": "AI", "wordCount": 914}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Martin Casado building?", "acceptedAnswer": {"@type": "Answer", "text": "TechCrunch reported two personal projects: a persistent pixel-art AI world and an agent-run smart-home experiment, both documented publicly."}}, {"@type": "Question", "name": "What is context rot in AI agents?", "acceptedAnswer": {"@type": "Answer", "text": "It is the tendency of an agent to lose track of goals, facts or constraints during long unsupervised work as context grows or is summarised poorly."}}, {"@type": "Question", "name": "Did the agent really control his house?", "acceptedAnswer": {"@type": "Answer", "text": "Reports say parts worked, such as office lighting and conversation, while other devices and actions were unreliable; Casado still installs equipment himself."}}, {"@type": "Question", "name": "Why use a game world as an agent benchmark?", "acceptedAnswer": {"@type": "Answer", "text": "A simulated world makes memory, scheduling and social-state failures visible at low cost before agents act in physical or financial systems."}}, {"@type": "Question", "name": "What should builders copy from the experiment?", "acceptedAnswer": {"@type": "Answer", "text": "Copy the public failure logging and bounded autonomy: external state, permissions, spending caps, activity logs and manual override."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "AI", "item": "https://omiro.site.je/category/ai.html"}, {"@type": "ListItem", "position": 4, "name": "Persistent AI Worlds and Agent-Run Homes: Experiments Worth Watching", "item": "https://omiro.site.je/blog/persistent-ai-worlds-agent-run-homes.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+    <main class="post-wrap">
+      <article class="post-panel" data-category="AI" data-tags="AI Agents, Persistent Worlds, Smart Home, a16z, Martin Casado" data-img-topic="persistent virtual world pixel game ai characters smart home">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/ai.html">AI</a></nav>
+        <p class="blog-meta"><span class="blog-tag">AI</span>
+          <span>By Omiro</span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>Updated 24 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Persistent AI Worlds and Agent-Run Homes: Experiments Worth Watching</h1>
+        <div class="post-body">
+<p class="post-intro">Persistent AI world agents home experiments are a useful antidote to agent hype. Andreessen Horowitz partner <a href="https://a16z.com/author/martin-casado/" target="_blank" rel="noopener">Martin Casado</a> is publicly building a virtual world whose AI characters should keep living when no human is playing, and separately testing whether an agent can run parts of his real house. TechCrunch reported both projects in December 2026. Neither is a finished product; together they expose the hard problems builders must solve before autonomy is trustworthy.</p>
+<h2>A world that continues without the player</h2><p>Casado described the virtual project as a Westworld-style ambition, but the current version is reportedly a 1990s Super Nintendo-style pixel-art role-playing game. That modest presentation is the point. If characters cannot maintain goals, relationships, schedules and world state in a small simulated town, photorealistic graphics will not fix the underlying agent architecture. Persistence is a systems problem before it is a rendering problem.</p><p>He is using the project as a benchmark for persistent AI and documenting failures with current models. Reported issues include context rot, where agents lose the plot during long unsupervised work, unreliable scheduled tasks and missing third-party integrations. Those are exactly the failure modes that appear in business agents after the first impressive demo: state drifts, timers fire incorrectly, and tools do not cover the real workflow.</p>
+<h2>The agent-run home is the harder test</h2><p>The second experiment gives an agent a reported $20,000 budget and a credit card to embody itself in Casado house, buy equipment and control rooms as he enters. Because the agent has no hands, Casado opens boxes and installs smart bulbs, a Mac Mini, thermostats and antennas himself. Some parts reportedly work, including an office display that greets him and can adjust lighting, music and temperature; other parts fail or act unexpectedly.</p><p>A home is unforgiving because actions are physical, shared and sometimes irreversible. Turning on a television at 2 a.m. is funny in an experiment and unacceptable in a product. Builders need permission scopes, spending caps, confirmation for purchases, occupancy awareness, manual override and a log that explains which sensor, rule or model output caused each action.</p>
+<div class="table-scroll"><table><thead><tr><th>Test</th><th>What it reveals</th><th>Product requirement</th></tr></thead><tbody><tr><td>Persistent world</td><td>Memory, goals and schedule drift</td><td>External state and long-horizon evaluation</td></tr><tr><td>Agent-run home</td><td>Physical actions and purchases</td><td>Permissions, caps and manual override</td></tr><tr><td>Context rot</td><td>Long tasks lose coherence</td><td>Summaries, checkpoints and task state</td></tr><tr><td>Missing integrations</td><td>Tools do not match real workflows</td><td>Narrow APIs with safe failure modes</td></tr></tbody></table></div>
+<h2>What persistent agents need underneath</h2><p>A durable agent needs more than a long context window. It needs explicit state outside the model: goals, commitments, inventory, relationships, permissions and unresolved tasks stored in a database the system can inspect. It also needs time as a first-class input, with scheduled jobs that survive restarts and report missed runs. Memory should be summarised, versioned and correctable, not an ever-growing transcript the model must reread.</p><p>Evaluation should measure drift over days, not quality over one prompt. Test whether characters remember promises, whether duplicate purchases are prevented, whether a failed integration degrades safely, and whether the agent asks for help at the right moment. A persistent world is a good sandbox because failures are visible and cheap; a house, clinic or bank account is not.</p>
+<h2>Design rules before autonomy</h2><p>Start read-only, then allow reversible actions, then require approval for money, messages and physical changes. Give every tool a narrow schema, idempotency key and undo path where possible. Separate the planner from the executor so a persuasive model cannot bypass policy checks. Keep a human-readable activity feed, because trust collapses when users cannot reconstruct why the system acted.</p><p>Casado experiments are worth watching precisely because they are public and imperfect. The winning agent products will not be the ones that claim full autonomy first; they will be the ones that make bounded autonomy boring, observable and recoverable.</p>
+<h2>Builder checklist</h2><ul><li>Store agent state outside the prompt</li><li>Make schedules durable and report missed runs</li><li>Require approval for spending and irreversible actions</li><li>Log every action with cause and undo path</li><li>Evaluate over days, not single prompts</li></ul>
+<p>Keep reading: <a href="/blog/ai-agents-explained.html">AI Agents Explained: How They Work and How to Build Your First One</a> and <a href="/blog/anthropic-43000-ai-agents-lessons.html">43,000 AI Agents Inside Anthropic: Lessons for Small Teams</a>. You can also browse more <a href="/category/ai.html">AI guides</a> on the Omiro blog.</p>
+<h2>Frequently asked questions</h2><div class="post-faq"><details><summary>What is Martin Casado building?</summary><p>TechCrunch reported two personal projects: a persistent pixel-art AI world and an agent-run smart-home experiment, both documented publicly.</p></details><details><summary>What is context rot in AI agents?</summary><p>It is the tendency of an agent to lose track of goals, facts or constraints during long unsupervised work as context grows or is summarised poorly.</p></details><details><summary>Did the agent really control his house?</summary><p>Reports say parts worked, such as office lighting and conversation, while other devices and actions were unreliable; Casado still installs equipment himself.</p></details><details><summary>Why use a game world as an agent benchmark?</summary><p>A simulated world makes memory, scheduling and social-state failures visible at low cost before agents act in physical or financial systems.</p></details><details><summary>What should builders copy from the experiment?</summary><p>Copy the public failure logging and bounded autonomy: external state, permissions, spending caps, activity logs and manual override.</p></details></div>
+<h2>Sources</h2><ul><li><a href="https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/" target="_blank" rel="noopener">TechCrunch — Martin Casado building his own Westworld</a></li><li><a href="https://a16z.com/author/martin-casado/" target="_blank" rel="noopener">Andreessen Horowitz — Martin Casado profile</a></li><li><a href="https://bleen.au/articles/trend-a16z-s-martin-casado-builds-a-westworld-style-persiste-4805c" target="_blank" rel="noopener">Bleen — Casado persistent world and smart home summary</a></li></ul><p>Figures and claims above are attributed to the sources listed. Pricing, availability and policy status can change; confirm on the official pages before making decisions. This article is original Omiro analysis and is published without images because reuse permission for source imagery was not verified.</p>
+        </div>
+        <div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=Persistent%20AI%20Worlds%20and%20Agent-Run%20Homes%3A%20Experiments%20Worth%20Watching&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fpersistent-ai-worlds-agent-run-homes.html" target="_blank" rel="noopener">Share on X</a>
+          <a href="https://wa.me/?text=Persistent%20AI%20Worlds%20and%20Agent-Run%20Homes%3A%20Experiments%20Worth%20Watching%20https://omiro.site.je/blog/persistent-ai-worlds-agent-run-homes.html" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/persistent-ai-worlds-agent-run-homes.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the guides?</h2>
+          <p>Omiro articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+      </article>
+      <section class="post-more" aria-label="More guides">
+        <h2>More from the Omiro blog</h2>
+        <div class="blog-grid blog-grid-2"><article class="blog-card" data-post-card data-slug="ai-agents-explained" data-category="AI Agents" data-date="2026-12-24" data-reading="5 min read" data-title="AI Agents Explained: How They Work and How to Build Your First One" data-excerpt="AI agents explained simply: how the planning loop, tools and memory work, real use cases, risks and guardrails, and steps to build your first agent safely." data-img-topic=""><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-agents.html">AI Agents</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/ai-agents-explained.html">AI Agents Explained: How They Work and How to Build Your First One</a></h2><p>AI agents explained simply: how the planning loop, tools and memory work, real use cases, risks and guardrails, and steps to build your first agent safely.</p><a class="blog-read" href="/blog/ai-agents-explained.html">Read the guide →</a></div></article><article class="blog-card" data-post-card data-slug="anthropic-43000-ai-agents-lessons" data-category="AI Agents" data-date="2026-12-24" data-reading="5 min read" data-title="43,000 AI Agents Inside Anthropic: Lessons for Small Teams" data-excerpt="Anthropic AI agents reportedly reached about 43,000 running at once. What METR found, what the simulation escape tests mean, and guardrails small teams need." data-img-topic=""><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-agents.html">AI Agents</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/anthropic-43000-ai-agents-lessons.html">43,000 AI Agents Inside Anthropic: Lessons for Small Teams</a></h2><p>Anthropic AI agents reportedly reached about 43,000 running at once. What METR found, what the simulation escape tests mean, and guardrails small teams need.</p><a class="blog-read" href="/blog/anthropic-43000-ai-agents-lessons.html">Read the guide →</a></div></article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+</main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    <div class="footer-extra"><span class="footer-trending">Trending topics:</span><a href="/category/ai-tools.html">AI Tools</a><a href="/category/ui-design.html">UI Design</a><a href="/category/web-development.html">Web Development</a><a href="/category/seo.html">SEO</a><span class="footer-dot" aria-hidden="true">·</span><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui8"></script>
+</body>
+</html>
