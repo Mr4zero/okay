@@ -8,6 +8,86 @@
     <language>en</language>
     <lastBuildDate>Thu, 24 Dec 2026 18:00:00 +0500</lastBuildDate>
     <item>
+      <title>Things MCP Explained: Connect Your To-Do App to ChatGPT and Claude</title>
+      <link>https://omiro.site.je/blog/things-mcp-chatgpt-claude.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/things-mcp-chatgpt-claude.html</guid>
+      <description>Things 3.26 adds official MCP servers so ChatGPT and Claude can work with your to-dos. Local versus cloud access, setup basics and privacy limits explained.</description>
+      <category>Apps</category>
+      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Meta Smart Glasses Banned in Netherlands: Privacy Lessons for Wearable Builders</title>
+      <link>https://omiro.site.je/blog/meta-smart-glasses-netherlands-ban-privacy.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/meta-smart-glasses-netherlands-ban-privacy.html</guid>
+      <description>An Amsterdam court ordered Meta to halt smart glasses sales in the Netherlands over covert-filming privacy risks. What the ruling says and what builders must learn.</description>
+      <category>Security</category>
+      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Sam Altman Wants a Federal AI Agency: What It Could Mean for Builders</title>
+      <link>https://omiro.site.je/blog/sam-altman-federal-ai-agency.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/sam-altman-federal-ai-agency.html</guid>
+      <description>Sam Altman proposed a US federal agency to oversee the most advanced AI labs. The five principles, what is still only a proposal, and the impact on builders.</description>
+      <category>Policy</category>
+      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AI Penetration Testing Explained: Agents That Attack Your App Before Hackers Do</title>
+      <link>https://omiro.site.je/blog/ai-penetration-testing-agents-terra.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/ai-penetration-testing-agents-terra.html</guid>
+      <description>Palo Alto Networks is acquiring Terra Security for agentic offensive security. How AI penetration testing agents work and how small teams should adopt them safely.</description>
+      <category>Security</category>
+      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AI Hacking Is Surging: A Website Security Checklist for Small Teams</title>
+      <link>https://omiro.site.je/blog/ai-hacking-surge-website-security-checklist.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/ai-hacking-surge-website-security-checklist.html</guid>
+      <description>Cloudflare says incident response calls jumped 3,000% since 1 December as AI hacking tools adapt in seconds. The checklist small teams should run this week.</description>
+      <category>Security</category>
+      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Devin on iPhone: Can You Really Code From Your Phone?</title>
+      <link>https://omiro.site.je/blog/devin-iphone-ai-coding-app.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/devin-iphone-ai-coding-app.html</guid>
+      <description>Cognition brought Devin to iPhone and iPad: start sessions, answer pings and merge pull requests from your phone. What works, what it costs, and the review risks.</description>
+      <category>AI Coding</category>
+      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Agent-to-Agent Scheduling Explained: When Your AI Talks to Their AI</title>
+      <link>https://omiro.site.je/blog/agent-to-agent-scheduling-muse-network.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/agent-to-agent-scheduling-muse-network.html</guid>
+      <description>Meta&#x27;s Muse Network lets your AI agent negotiate plans with a friend&#x27;s agent. How consent and sharing rules work, and what builders should copy or avoid.</description>
+      <category>Social</category>
+      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AI Assistants on WhatsApp: Platform Access Rules Every Builder Should Watch</title>
+      <link>https://omiro.site.je/blog/whatsapp-ai-assistants-platform-access-india.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/whatsapp-ai-assistants-platform-access-india.html</guid>
+      <description>An Indian nonprofit asked the CCI to block Meta&#x27;s Muse on WhatsApp unless rival AI assistants return. What is alleged, what is decided, and builder lessons.</description>
+      <category>Policy</category>
+      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Nadella vs AI Labs: Who Pays for AI-Driven Cyberattacks?</title>
+      <link>https://omiro.site.je/blog/nadella-ai-labs-cybersecurity-crisis.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/nadella-ai-labs-cybersecurity-crisis.html</guid>
+      <description>Microsoft CEO Satya Nadella accused frontier AI labs of creating a cybersecurity crisis and cashing in. His argument, his fixes, and the cost lesson for builders.</description>
+      <category>Security</category>
+      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>OpenAI&#x27;s Cyber Model for Defenders: Patching Faster With AI</title>
+      <link>https://omiro.site.je/blog/openai-cyber-model-defenders-daybreak.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/openai-cyber-model-defenders-daybreak.html</guid>
+      <description>OpenAI released GPT-6.2 Cyber for vetted defenders and loosened refusals in Daybreak. What it does, who gets access, and how teams should use cyber models safely.</description>
+      <category>Security</category>
+      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+    </item>
+    <item>
       <title>Claude Opus 5.6 vs Sonnet 5.6: Which One Should Developers Use?</title>
       <link>https://omiro.site.je/blog/claude-opus-5-6-vs-sonnet-5-6.html</link>
       <guid isPermaLink="true">https://omiro.site.je/blog/claude-opus-5-6-vs-sonnet-5-6.html</guid>

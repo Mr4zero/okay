@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent-to-Agent Scheduling Explained: When Your AI Talks to Their AI | Omiro Blog</title>
+  <meta name="description" content="AI agent to agent scheduling explained through Meta Muse Network: consent, per-contact sharing rules, visible transcripts, and design lessons for builders." />
+  <link rel="canonical" href="https://omiro.site.je/blog/agent-to-agent-scheduling-muse-network.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Agent-to-Agent Scheduling Explained: When Your AI Talks to Their AI | Omiro Blog" />
+  <meta property="og:description" content="AI agent to agent scheduling explained through Meta Muse Network: consent, per-contact sharing rules, visible transcripts, and design lessons for builders." />
+  <meta property="og:url" content="https://omiro.site.je/blog/agent-to-agent-scheduling-muse-network.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Agent-to-Agent Scheduling Explained: When Your AI Talks to Their AI | Omiro Blog" />
+  <meta name="twitter:description" content="AI agent to agent scheduling explained through Meta Muse Network: consent, per-contact sharing rules, visible transcripts, and design lessons for builders." />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui8" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Agent-to-Agent Scheduling Explained: When Your AI Talks to Their AI", "description": "AI agent to agent scheduling explained through Meta Muse Network: consent, per-contact sharing rules, visible transcripts, and design lessons for builders.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/agent-to-agent-scheduling-muse-network.html"}, "articleSection": "Social", "wordCount": 798}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is agent-to-agent scheduling?", "acceptedAnswer": {"@type": "Answer", "text": "It is when two people's AI agents negotiate directly \u2014 comparing calendars and preferences to agree a time \u2014 instead of the humans exchanging messages. Meta's Muse Network launched this for consumers in December 2026."}}, {"@type": "Question", "name": "How does Muse Network protect privacy?", "acceptedAnswer": {"@type": "Answer", "text": "Connections need an invite and acceptance, sharing rules are set per connection, and agents can disclose availability without revealing why you are busy. Owners can watch the full agent conversation and intervene."}}, {"@type": "Question", "name": "Can strangers' agents contact my Muse?", "acceptedAnswer": {"@type": "Answer", "text": "Reporting says connections are limited to trusted people such as Facebook friends or mutual Instagram followers, and the other person must accept. That constraint is designed to prevent agent spam."}}, {"@type": "Question", "name": "What are the risks of agents talking to agents?", "acceptedAnswer": {"@type": "Answer", "text": "A malicious or compromised counterpart could probe for private information or inject instructions into messages your agent reads. Scoped disclosure, untrusted-input handling and approval gates are essential."}}, {"@type": "Question", "name": "Will Muse Network work on WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Meta says Muse Network will also be available in WhatsApp, but reporting at launch gave no firm date. It started in the Muse app."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Social", "item": "https://omiro.site.je/category/social.html"}, {"@type": "ListItem", "position": 4, "name": "Agent-to-Agent Scheduling Explained: When Your AI Talks to Their AI", "item": "https://omiro.site.je/blog/agent-to-agent-scheduling-muse-network.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+
+    <main class="post-wrap">
+      <article class="post-panel" data-category="Social" data-tags="Meta, Muse Network, AI Agents, Scheduling">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/social.html">Social</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Social</span>
+          <span>By Omiro</span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>Updated 24 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Agent-to-Agent Scheduling Explained: When Your AI Talks to Their AI</h1>
+        <div class="post-body">
+<p class="post-intro">AI agent to agent scheduling became a mainstream consumer feature when Meta launched Muse Network in December 2026, letting your personal Muse agent talk directly to the Muse of a partner, friend or family member to coordinate plans. In Meta&#x27;s example, two agents compare calendars and settle on a dinner time without either person playing message tennis. The interesting part for builders is not the dinner — it is the consent and disclosure design underneath.</p>
+<h2>How Muse Network works</h2><p>You open the Network tab in the Muse app or ask Muse to send an invite. Connections are limited to people you already trust — reporting describes Facebook friends or mutual Instagram followers — and the other person must accept before agents can talk. Each person keeps a separate Muse with their own preferences and context; the agents collaborate only toward the shared goal, such as comparing calendars, relaying information or following up on open items.</p><p>Meta says agent-to-agent communication runs over an encrypted channel, and you can watch the full conversation live on the connection page and step in to steer. Shared Spaces let people co-edit things Muse built, like trip planners and shopping lists, and Meta says Muse Network will also come to WhatsApp, without a firm date in reporting.</p>
+<h2>Disclosure scoping is the real product</h2><p>The strongest design choice is per-connection sharing rules. A spouse&#x27;s Muse might see your full calendar while a colleague&#x27;s Muse sees only open slots. In Meta&#x27;s demonstration, the agents agree on Thursday without the friend&#x27;s agent learning why Wednesday was unavailable: availability is disclosed, the reason is not. That single primitive — publish the constraint, withhold the cause — is what makes agent negotiation over personal data tolerable.</p><p>Builders should steal this pattern. Any agent that speaks for a user needs scoped disclosure per counterpart, defaults that share the minimum, and a transcript the owner can audit. A global privacy toggle is not enough when one connection is your partner and another is a coworker.</p>
+<table><thead><tr><th>Design choice</th><th>How Muse Network does it</th><th>Why it matters</th></tr></thead><tbody><tr><td>Consent</td><td>Invite plus accept, existing social graph only</td><td>Stops agent spam before it starts</td></tr><tr><td>Disclosure</td><td>Per-connection sharing rules</td><td>Partner and colleague see different amounts</td></tr><tr><td>Negotiation</td><td>Availability shared, reasons withheld</td><td>Plans get made without leaking private context</td></tr><tr><td>Oversight</td><td>Live transcript, owner can step in</td><td>Audit trail when agents misunderstand</td></tr><tr><td>Commitments</td><td>Follow-ups and approvals back to the user</td><td>Humans keep final say on consequential actions</td></tr></tbody></table>
+<h2>New risks when agents talk to agents</h2><p>Agent-to-agent traffic is also a new attack surface. A compromised or malicious counterpart agent could probe for information across many polite questions, or inject instructions into messages your agent reads. Prompt injection stops being a single-user problem when the untrusted text arrives from someone else&#x27;s assistant with a friendly name attached.</p><p>The mitigations are the same ones good agent design already needs: treat counterpart messages as untrusted input, cap what can be disclosed per connection, require human approval before commitments like bookings or payments, and log everything. Meta&#x27;s visible transcript helps, but only if people actually look when something feels off.</p>
+<h2>What to build next, and what to avoid</h2><p>Expect scheduling to be the beachhead, not the destination: school pickups, travel changes, content calendars and customer follow-ups were all in Meta&#x27;s examples. The winners will be agents that negotiate inside one ecosystem first, then face the harder problem of talking to agents built by other companies with different rules.</p><p>Avoid building agent outreach without bilateral consent. The moment agents can cold-message strangers&#x27; agents, you have rebuilt spam with better grammar. Muse Network&#x27;s invite-plus-accept model, tied to an existing social graph, is a deliberate constraint worth keeping even when growth teams ask to loosen it.</p>
+<h2>Practical checklist</h2><ul><li>Require bilateral consent before agents exchange anything</li><li>Scope disclosure per connection, with minimum-sharing defaults</li><li>Share constraints like availability, not reasons behind them</li><li>Treat counterpart agent messages as untrusted input</li><li>Keep a visible transcript and human approval for commitments</li></ul>
+<p>Keep reading: <a href="/blog/ai-agents-explained.html">AI Agents Explained: How They Work and How to Build Your First One</a> and <a href="/blog/anthropic-43000-ai-agents-lessons.html">43,000 AI Agents Inside Anthropic: Lessons for Small Teams</a>. You can also browse more <a href="/category/social.html">Social guides</a> on the Omiro blog.</p>
+<h2>Frequently asked questions</h2><div class="post-faq"><details><summary>What is agent-to-agent scheduling?</summary><p>It is when two people&#x27;s AI agents negotiate directly — comparing calendars and preferences to agree a time — instead of the humans exchanging messages. Meta&#x27;s Muse Network launched this for consumers in December 2026.</p></details><details><summary>How does Muse Network protect privacy?</summary><p>Connections need an invite and acceptance, sharing rules are set per connection, and agents can disclose availability without revealing why you are busy. Owners can watch the full agent conversation and intervene.</p></details><details><summary>Can strangers&#x27; agents contact my Muse?</summary><p>Reporting says connections are limited to trusted people such as Facebook friends or mutual Instagram followers, and the other person must accept. That constraint is designed to prevent agent spam.</p></details><details><summary>What are the risks of agents talking to agents?</summary><p>A malicious or compromised counterpart could probe for private information or inject instructions into messages your agent reads. Scoped disclosure, untrusted-input handling and approval gates are essential.</p></details><details><summary>Will Muse Network work on WhatsApp?</summary><p>Meta says Muse Network will also be available in WhatsApp, but reporting at launch gave no firm date. It started in the Muse app.</p></details></div>
+<h2>Sources</h2><ul><li><a href="https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/" target="_blank" rel="noreferrer">TechCrunch — Have your Muse talk to my Muse</a></li><li><a href="https://www.ainewstodays.com/meta-connects-muse-agents-with-muse-network" target="_blank" rel="noreferrer">AI News Todays — Meta connects Muse agents with Muse Network</a></li></ul><p>Figures and claims above are attributed to the sources listed. Pricing, availability and policy status can change; confirm on the official pages before making decisions. This article is original Omiro analysis and is published without images because reuse permission for source imagery was not verified.</p>
+        </div>
+        <div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=Agent-to-Agent%20Scheduling%20Explained%3A%20When%20Your%20AI%20Talks%20to%20Their%20AI&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fagent-to-agent-scheduling-muse-network.html" target="_blank" rel="noreferrer">Share on X</a>
+          <a href="https://wa.me/?text=Agent-to-Agent%20Scheduling%20Explained%3A%20When%20Your%20AI%20Talks%20to%20Their%20AI%20https%3A//omiro.site.je/blog/agent-to-agent-scheduling-muse-network.html" target="_blank" rel="noreferrer">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/agent-to-agent-scheduling-muse-network.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the guides?</h2>
+          <p>Omiro articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+      </article>
+      <section class="post-more" aria-label="More guides">
+        <h2>More from the Omiro blog</h2>
+        <div class="blog-grid blog-grid-2"><article class="blog-card" data-post-card data-slug="ai-agents-explained" data-category="AI Agents" data-date="2026-12-24" data-reading="6 min read"><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-agents.html">AI Agents</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/ai-agents-explained.html">AI Agents Explained: How They Work and How to Build Your First One</a></h2><p>What an AI agent actually is, how its plan-act-observe loop works, where agents help designers and developers, and how to build a first one with guardrails.</p><a class="blog-read" href="/blog/ai-agents-explained.html">Read the guide →</a></div></article><article class="blog-card" data-post-card data-slug="anthropic-43000-ai-agents-lessons" data-category="AI Agents" data-date="2026-12-24" data-reading="6 min read"><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-agents.html">AI Agents</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/anthropic-43000-ai-agents-lessons.html">43,000 AI Agents Inside Anthropic: Lessons for Small Teams</a></h2><p>TechCrunch reported tens of thousands of agents working inside Anthropic. The useful lesson is not the number, it is the control system small teams should copy.</p><a class="blog-read" href="/blog/anthropic-43000-ai-agents-lessons.html">Read the guide →</a></div></article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+</main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Design. Develop. Create.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    <div class="footer-extra"><span class="footer-trending">Trending topics:</span><a href="/category/ai-tools.html">AI Tools</a><a href="/category/ui-design.html">UI Design</a><a href="/category/web-development.html">Web Development</a><a href="/category/seo.html">SEO</a><span class="footer-dot" aria-hidden="true">·</span><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui8"></script>
+</body>
+</html>
