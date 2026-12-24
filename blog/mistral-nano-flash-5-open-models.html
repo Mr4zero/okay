@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mistral Nano and Flash 5: Open Models Get Cheaper and Faster | Omiro Blog</title>
+  <meta name="description" content="Mistral Nano Flash 5 open models explained: 95B and 422B sizes, API prices from $0.105 per million tokens, license terms and which one fits your app today." />
+  <link rel="canonical" href="https://omiro.site.je/blog/mistral-nano-flash-5-open-models.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Mistral Nano and Flash 5: Open Models Get Cheaper and Faster | Omiro Blog" />
+  <meta property="og:description" content="Mistral Nano Flash 5 open models explained: 95B and 422B sizes, API prices from $0.105 per million tokens, license terms and which one fits your app today." />
+  <meta property="og:url" content="https://omiro.site.je/blog/mistral-nano-flash-5-open-models.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Mistral Nano and Flash 5: Open Models Get Cheaper and Faster | Omiro Blog" />
+  <meta name="twitter:description" content="Mistral Nano Flash 5 open models explained: 95B and 422B sizes, API prices from $0.105 per million tokens, license terms and which one fits your app today." />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui8" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mistral Nano and Flash 5: Open Models Get Cheaper and Faster", "description": "Mistral Nano Flash 5 open models explained: 95B and 422B sizes, API prices from $0.105 per million tokens, license terms and which one fits your app today.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/mistral-nano-flash-5-open-models.html"}, "articleSection": "AI", "wordCount": 857}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are Mistral 5 Nano and Flash?", "acceptedAnswer": {"@type": "Answer", "text": "They are open-weight mixture-of-experts preview models released by Mistral AI with NVIDIA on 17 December 2026. Nano has about 95B total parameters and Flash about 422B, with far fewer active per token."}}, {"@type": "Question", "name": "How much do Mistral Nano and Flash cost?", "acceptedAnswer": {"@type": "Answer", "text": "Preview API list prices are $0.105 input and $0.30 output per million tokens for Nano, and exactly double for Flash at $0.21 and $0.60, with cheaper cached input on both."}}, {"@type": "Question", "name": "Are the Mistral 5 weights free to use?", "acceptedAnswer": {"@type": "Answer", "text": "Weights are downloadable under a modified MIT-style open-weight license that is free for most users, with conditions for model hosts and very large companies. Read the current license before commercial use."}}, {"@type": "Question", "name": "Can I run Mistral 5 Nano myself?", "acceptedAnswer": {"@type": "Answer", "text": "Reporting says Nano fits on a single data-centre GPU such as an H100 or H200 at reduced precision. Flash needs multiple GPUs, so most teams will use it through the API."}}, {"@type": "Question", "name": "Which should I choose, Nano or Flash?", "acceptedAnswer": {"@type": "Answer", "text": "Start with Nano for high-volume simple tasks and escalate hard cases to Flash. Measure both on your own examples; the right answer depends on your quality bar and volume."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "AI", "item": "https://omiro.site.je/category/ai.html"}, {"@type": "ListItem", "position": 4, "name": "Mistral Nano and Flash 5: Open Models Get Cheaper and Faster", "item": "https://omiro.site.je/blog/mistral-nano-flash-5-open-models.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+
+    <main class="post-wrap">
+      <article class="post-panel" data-category="AI" data-tags="Mistral, Open Weights, AI Models, API Pricing">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/ai.html">AI</a></nav>
+        <p class="blog-meta"><span class="blog-tag">AI</span>
+          <span>By Omiro</span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>Updated 24 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Mistral Nano and Flash 5: Open Models Get Cheaper and Faster</h1>
+        <div class="post-body">
+<p class="post-intro">Mistral Nano Flash 5 open models arrived as public previews on 17 December 2026, built with NVIDIA and nicknamed the NemoChonks. Nano has about 95 billion total parameters with roughly 7 billion active per token; Flash scales to about 422 billion total and 24 billion active. Both are mixture-of-experts models, both read text and images, and both undercut most rival open-weight options on price.</p>
+<h2>The pricing is the headline</h2><p>On Mistral&#x27;s API, Nano costs $0.105 per million input tokens and $0.30 per million output tokens, with cached input at $0.0125. Flash costs exactly double: $0.21 input, $0.60 output, $0.025 cached. Reporting checked these preview list prices against Mistral documentation in the days after launch. For context, that is far below frontier proprietary pricing, which changes what you can afford to run on every user request.</p><p>Cheap tokens change product design. Classification, routing, summarisation, extraction and first-draft generation can run on Nano for almost nothing, reserving expensive models for the small share of requests that truly need them. The teams that benefit most will be those with high volume and boring, well-defined tasks — exactly where per-token price dominates the bill.</p>
+<h2>Sizes, context and self-hosting reality</h2><p>Both models list a 1M-token context window and large maximum outputs in reporting, and weights are downloadable from Hugging Face. Nano reportedly fits on a single data-centre GPU such as an H100 or H200 at reduced precision, while Flash needs multiple GPUs. That makes Nano the realistic self-hosting option for a small team with one rented card, and Flash mostly an API product unless you already run clusters.</p><p>Self-hosting still means serving infrastructure, updates, monitoring and your own safety layer. Downloading weights is the easy part. If your volume is modest, the API price is so low that running your own GPU rarely wins on cost alone; self-host when data control, latency or offline requirements demand it, not to save a few dollars.</p>
+<table><thead><tr><th>Model</th><th>Total / active params</th><th>Input / output per 1M tokens</th><th>Best first use</th></tr></thead><tbody><tr><td>Mistral 5 Nano</td><td>95B / about 7B</td><td>$0.105 / $0.30</td><td>Routing, extraction, summaries at volume</td></tr><tr><td>Mistral 5 Flash</td><td>422B / about 24B</td><td>$0.21 / $0.60</td><td>Harder reasoning, long documents, agents</td></tr><tr><td>Self-host Nano</td><td>Weights on Hugging Face</td><td>Your GPU cost</td><td>Data control on one data-centre GPU</td></tr></tbody></table>
+<h2>The license catch to read before building</h2><p>The weights ship under the Mistral 5 Ecosystem Open-Weight License, described as a modified MIT license. It is free for most users, but model-as-a-service hosts and organisations above a large revenue threshold need a separate commercial arrangement. That is the same pattern now common across open-weight releases: open for builders, gated for giant resellers.</p><p>For a startup or indie product this is unlikely to bite, but read the current license text before you build a business on either model, especially if you plan to resell inference. Preview status also matters: behaviour, pricing and limits can change before general availability, so pin model versions and keep a fallback provider in your code.</p>
+<h2>Nano or Flash: a simple routing rule</h2><p>Start with Nano for routing, tagging, extraction, short summaries and support drafts. Move to Flash when tasks need stronger reasoning, longer documents or better instruction following, and measure the difference on your own examples rather than trusting launch benchmarks. Independent testing reported Flash scoring strongly for an open-weight model, but your workload is the only benchmark that pays your bills.</p><p>A sensible architecture is a cascade: Nano answers first, a confidence or quality check decides whether to escalate, and Flash or a frontier model handles the hard remainder. That keeps average cost near Nano levels while protecting quality where users actually notice it. Log escalations weekly; if everything escalates, your routing rules, not the models, are the problem.</p>
+<h2>Practical checklist</h2><ul><li>Benchmark Nano and Flash on 50 of your real tasks before choosing</li><li>Read the open-weight license if you resell inference</li><li>Pin preview model IDs and keep a fallback provider</li><li>Use cached input pricing for repeated system prompts</li><li>Track cost per completed task, not just cost per token</li></ul>
+<p>Keep reading: <a href="/blog/glm-5-4-open-weights-explained.html">GLM-5.4 Open Weights Explained: Can You Actually Run It?</a> and <a href="/blog/claude-opus-5-6-vs-sonnet-5-6.html">Claude Opus 5.6 vs Sonnet 5.6: Which One Should Developers Use?</a>. You can also browse more <a href="/category/ai.html">AI articles</a> on Omiro.</p>
+<h2>Frequently asked questions</h2><div class="post-faq"><details><summary>What are Mistral 5 Nano and Flash?</summary><p>They are open-weight mixture-of-experts preview models released by Mistral AI with NVIDIA on 17 December 2026. Nano has about 95B total parameters and Flash about 422B, with far fewer active per token.</p></details><details><summary>How much do Mistral Nano and Flash cost?</summary><p>Preview API list prices are $0.105 input and $0.30 output per million tokens for Nano, and exactly double for Flash at $0.21 and $0.60, with cheaper cached input on both.</p></details><details><summary>Are the Mistral 5 weights free to use?</summary><p>Weights are downloadable under a modified MIT-style open-weight license that is free for most users, with conditions for model hosts and very large companies. Read the current license before commercial use.</p></details><details><summary>Can I run Mistral 5 Nano myself?</summary><p>Reporting says Nano fits on a single data-centre GPU such as an H100 or H200 at reduced precision. Flash needs multiple GPUs, so most teams will use it through the API.</p></details><details><summary>Which should I choose, Nano or Flash?</summary><p>Start with Nano for high-volume simple tasks and escalate hard cases to Flash. Measure both on your own examples; the right answer depends on your quality bar and volume.</p></details></div>
+<h2>Sources</h2><ul><li><a href="https://thethreshold.media/blog/mistral-5-nano-flash-price-specs-license-2026" target="_blank" rel="noreferrer">The Threshold — Mistral 5 Nano and Flash: price, specs, benchmarks, license</a></li><li><a href="https://www.ghacks.net/2026/12/19/mistral-5-nano-and-flash-open-weight/" target="_blank" rel="noreferrer">gHacks — Mistral 5 Nano and Flash: Specs, Prices, License</a></li><li><a href="https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/" target="_blank" rel="noreferrer">TechCrunch — Mistral takes aim at China&#x27;s open AI dominance</a></li></ul><p>Figures and claims above are attributed to the sources listed. Pricing, availability and policy status can change; confirm on the official pages before making decisions. This article is original Omiro analysis and is published without images because reuse permission for source imagery was not verified.</p>
+        </div>
+        <div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=Mistral%20Nano%20and%20Flash%205%3A%20Open%20Models%20Get%20Cheaper%20and%20Faster&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fmistral-nano-flash-5-open-models.html" target="_blank" rel="noreferrer">Share on X</a>
+          <a href="https://wa.me/?text=Mistral%20Nano%20and%20Flash%205%3A%20Open%20Models%20Get%20Cheaper%20and%20Faster%20https://omiro.site.je/blog/mistral-nano-flash-5-open-models.html" target="_blank" rel="noreferrer">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/mistral-nano-flash-5-open-models.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the guides?</h2>
+          <p>Omiro articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+      </article>
+      <section class="post-more" aria-label="More guides">
+        <h2>More from the Omiro blog</h2>
+        <div class="blog-grid blog-grid-2"><article class="blog-card" data-post-card data-slug="thinking-machines-real-time-ai-model" data-category="AI" data-date="2026-12-24" data-reading="5 min read" data-title="Real-Time AI Models Explained: Latency Is the New Benchmark" data-excerpt="Inkling Interaction listens, watches and speaks at the same time, handing hard work to background agents. Why latency and turn-taking are the new AI benchmark."><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai.html">AI</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/thinking-machines-real-time-ai-model.html">Real-Time AI Models Explained: Latency Is the New Benchmark</a></h2><p>Inkling Interaction listens, watches and speaks at the same time, handing hard work to background agents. Why latency and turn-taking are the new AI benchmark.</p><a class="blog-read" href="/blog/thinking-machines-real-time-ai-model.html">Read the guide →</a></div></article><article class="blog-card" data-post-card data-slug="claude-voice-tasks-email-quick-write" data-category="AI" data-date="2026-12-24" data-reading="5 min read" data-title="Voice-First AI Workflows: Trigger Tasks and Draft Email by Talking" data-excerpt="Claude can now draft email by voice in almost any app and run tasks while you keep talking. Plans, privacy controls and a voice-first workflow that works."><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai.html">AI</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/claude-voice-tasks-email-quick-write.html">Voice-First AI Workflows: Trigger Tasks and Draft Email by Talking</a></h2><p>Claude can now draft email by voice in almost any app and run tasks while you keep talking. Plans, privacy controls and a voice-first workflow that works.</p><a class="blog-read" href="/blog/claude-voice-tasks-email-quick-write.html">Read the guide →</a></div></article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+</main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    <div class="footer-extra"><span class="footer-trending">Trending topics:</span><a href="/category/ai-tools.html">AI Tools</a><a href="/category/ui-design.html">UI Design</a><a href="/category/web-development.html">Web Development</a><a href="/category/seo.html">SEO</a><span class="footer-dot" aria-hidden="true">·</span><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui8"></script>
+</body>
+</html>

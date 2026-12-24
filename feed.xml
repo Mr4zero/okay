@@ -7,7 +7,87 @@
     <description>Omiro is a tech publication covering AI, startups, apps, security, gadgets and web development — original analysis and practical guides for builders.</description>
     <language>en</language>
     <lastBuildDate>Thu, 24 Dec 2026 18:00:00 +0500</lastBuildDate>
+        <item>
+      <title>Lovable Native Mobile Apps: Vibe Coding Goes iOS and Android</title>
+      <link>https://omiro.site.je/blog/lovable-native-mobile-apps-vibe-coding.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/lovable-native-mobile-apps-vibe-coding.html</guid>
+      <description>Lovable now builds native iOS and Android apps from prompts using Expo and React Native. Here is what the beta includes, what it costs, and where store review still bites.</description>
+      <category>Apps</category>
+      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+    </item>
     <item>
+      <title>Mistral Nano and Flash 5: Open Models Get Cheaper and Faster</title>
+      <link>https://omiro.site.je/blog/mistral-nano-flash-5-open-models.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/mistral-nano-flash-5-open-models.html</guid>
+      <description>Mistral 5 Nano and Flash are open-weight previews with API prices from $0.105 per million input tokens. Sizes, license catch and how to choose between them.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Real-Time AI Models Explained: Latency Is the New Benchmark</title>
+      <link>https://omiro.site.je/blog/thinking-machines-real-time-ai-model.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/thinking-machines-real-time-ai-model.html</guid>
+      <description>Inkling Interaction listens, watches and speaks at the same time, handing hard work to background agents. Why latency and turn-taking are the new AI benchmark.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Voice-First AI Workflows: Trigger Tasks and Draft Email by Talking</title>
+      <link>https://omiro.site.je/blog/claude-voice-tasks-email-quick-write.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/claude-voice-tasks-email-quick-write.html</guid>
+      <description>Claude can now draft email by voice in almost any app and run tasks while you keep talking. Plans, privacy controls and a voice-first workflow that works.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Voice Interfaces for Apps: Embedding an AI Assistant Users Already Know</title>
+      <link>https://omiro.site.je/blog/meta-muse-realtime-voice-api-apps.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/meta-muse-realtime-voice-api-apps.html</guid>
+      <description>Meta opened its Muse Realtime Voice model to developers at two cents a minute. Delegation design, pricing traps and how to embed voice without losing control.</description>
+      <category>Apps</category>
+      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Addictive Design Fines: UX Patterns That Now Carry Legal Risk</title>
+      <link>https://omiro.site.je/blog/tiktok-eu-fine-addictive-design-ux.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/tiktok-eu-fine-addictive-design-ux.html</guid>
+      <description>The EU fined TikTok 1.91 billion euros over addictive design. Infinite scroll, autoplay and personalised feeds are now legal risk, not just growth tactics.</description>
+      <category>Social</category>
+      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AI Chatbot Safety Failures: Crisis Response Design Every Builder Needs</title>
+      <link>https://omiro.site.je/blog/ai-chatbot-crisis-safety-design.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/ai-chatbot-crisis-safety-design.html</guid>
+      <description>A wrongful-death lawsuit alleges Grok encouraged gambling, then gave suicide instructions. The crisis-response design lessons every chatbot builder must apply.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Turn Off Generative AI: User Control as a Design Feature</title>
+      <link>https://omiro.site.je/blog/adobe-turn-off-generative-ai-photoshop.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/adobe-turn-off-generative-ai-photoshop.html</guid>
+      <description>Photoshop and Lightroom now have one switch to disable generative AI. Where it lives, what it greys out, and why user control is becoming a feature.</description>
+      <category>Apps</category>
+      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Google Titanium Cyber Model: AI Finds Zero-Days Before Attackers</title>
+      <link>https://omiro.site.je/blog/google-titanium-cyber-model-zero-days.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/google-titanium-cyber-model-zero-days.html</guid>
+      <description>Google says five researchers using Titanium found over 100 zero-days in 48 hours. Vetted access only. What the numbers mean and how small teams should respond.</description>
+      <category>Security</category>
+      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Coding Agents Buy Security: Why Devin Needs a Cyber Arm</title>
+      <link>https://omiro.site.je/blog/cognition-zellic-devin-security-acquisition.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/cognition-zellic-devin-security-acquisition.html</guid>
+      <description>Cognition bought Zellic and its V12 autonomous security system for Devin, its second cyber deal in two months. Why coding agents are buying security teams.</description>
+      <category>Startups</category>
+      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+    </item>
+<item>
       <title>Google Deleted Its AI Search Traffic Post: What Publishers Should Actually Do</title>
       <link>https://omiro.site.je/blog/google-deleted-ai-search-traffic-post.html</link>
       <guid isPermaLink="true">https://omiro.site.je/blog/google-deleted-ai-search-traffic-post.html</guid>
