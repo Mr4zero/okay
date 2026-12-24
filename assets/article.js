@@ -13,7 +13,7 @@
 
   /* updated line next to the publish date */
   var meta = panel.querySelector(".blog-meta");
-  if (meta && !meta.querySelector(".post-updated")) {
+  if (meta && !meta.querySelector(".post-updated") && !/Updated/.test(meta.textContent)) {
     var upd = document.createElement("span");
     upd.className = "post-updated";
     upd.innerHTML = '<span aria-hidden="true">·</span> Updated <time datetime="2026-12-24">24 Dec 2026</time>';
