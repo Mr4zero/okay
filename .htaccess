@@ -2,8 +2,9 @@
 RedirectMatch 301 ^/resources\.html$ /blog.html
 RedirectMatch 301 ^/resources/.* /blog.html
 
-# Things article renamed (old slug returned 403 on server)
-RedirectMatch 301 ^/blog/things-mcp-chatgpt-claude\.html$ /blog/things-app-mcp-chatgpt-claude.html
+# Things article renamed twice (both old slugs returned 403 on server)
+RedirectMatch 301 ^/blog/things-mcp-chatgpt-claude\.html$ /blog/todo-app-ai-assistants-guide.html
+RedirectMatch 301 ^/blog/things-app-mcp-chatgpt-claude\.html$ /blog/todo-app-ai-assistants-guide.html
 
 # Proper 404 (static site: unknown URLs must not soft-404 as homepage 200)
 ErrorDocument 404 /404.html
