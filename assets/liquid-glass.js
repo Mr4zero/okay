@@ -1,7 +1,7 @@
 /* Omiro.pk — Liquid Glass runtime (blog-only)
    - coffee popup once per session after 10s (never repeats/blocks)
    - homepage sections rendered from /blog.html (single source of truth,
-     image-free typographic glass cards; no generated/stored images)
+     licensed external thumbnails parsed from blog cards; no generated/stored images)
    - specular highlight follows the pointer on glass surfaces */
 (function () {
   "use strict";
@@ -32,8 +32,14 @@
       escHtml(p.category) + '</a><time datetime="' + escHtml(p.date) + '">' + escHtml(formatDate(p)) +
       '</time><span aria-hidden="true">·</span><span>' + escHtml(p.reading) + "</span></p>";
   }
+  function thumbHTML(p, cls) {
+    if (!p.img) return "";
+    return '<a class="' + cls + '" href="' + escHtml(p.url) + '" aria-hidden="true" tabindex="-1">' +
+      '<img src="' + escHtml(p.img) + '" alt="' + escHtml(p.imgAlt || ("Illustrative photo for: " + p.title)) +
+      '" width="1200" height="675" loading="lazy" decoding="async"></a>';
+  }
   function cardHTML(p) {
-    return '<article class="blog-card text-card"><div class="blog-card-body">' + metaHTML(p) +
+    return '<article class="blog-card text-card">' + thumbHTML(p, "card-thumb") + '<div class="blog-card-body">' + metaHTML(p) +
       '<h3><a href="' + escHtml(p.url) + '">' + escHtml(p.title) + "</a></h3>" +
       "<p>" + escHtml(p.excerpt) + "</p>" +
       '<a class="blog-read" href="' + escHtml(p.url) + '">Read the guide →</a></div></article>';
@@ -123,6 +129,7 @@
       var titleEl = el.querySelector("h2 a, h3 a, .headline-title");
       var excerptEl = el.querySelector(".blog-card-body > p:not(.blog-meta), .featured-body > p:not(.blog-meta), .side-story > div > p:not(.blog-meta)");
       var timeEl = el.querySelector("time");
+      var imgEl = el.querySelector("img");
       posts.push({
         slug: slug, url: "/blog/" + slug + ".html",
         title: el.getAttribute("data-title") || (titleEl ? titleEl.textContent.trim() : slug),
@@ -130,7 +137,9 @@
         category: el.getAttribute("data-category") || "",
         date: el.getAttribute("data-date") || (timeEl ? timeEl.getAttribute("datetime") : ""),
         dateText: timeEl ? timeEl.textContent.trim() : "",
-        reading: el.getAttribute("data-reading") || ""
+        reading: el.getAttribute("data-reading") || "",
+        img: imgEl ? imgEl.getAttribute("src") : "",
+        imgAlt: imgEl ? imgEl.getAttribute("alt") : ""
       });
     }
     return posts;
@@ -143,12 +152,12 @@
     if (featured) {
       var f = posts[0], side = posts.slice(1, 3), headlines = posts.slice(3, 8);
       featured.innerHTML =
-        '<article class="featured-story text-featured"><div class="featured-body">' + metaHTML(f) +
+        '<article class="featured-story text-featured">' + thumbHTML(f, "featured-cover") + '<div class="featured-body">' + metaHTML(f) +
           '<h3><a href="' + escHtml(f.url) + '">' + escHtml(f.title) + "</a></h3>" +
           "<p>" + escHtml(f.excerpt) + "</p>" +
           '<a class="blog-read" href="' + escHtml(f.url) + '">Read the guide →</a></div></article>' +
         '<div class="side-stories">' + side.map(function (p) {
-          return '<article class="side-story text-side"><div>' + metaHTML(p) +
+          return '<article class="side-story text-side">' + thumbHTML(p, "side-story-cover") + '<div>' + metaHTML(p) +
             '<h3><a href="' + escHtml(p.url) + '">' + escHtml(p.title) + "</a></h3>" +
             "<p>" + escHtml(p.excerpt) + "</p>" +
             '<a class="blog-read" href="' + escHtml(p.url) + '">Read the guide →</a></div></article>';

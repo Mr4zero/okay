@@ -14,19 +14,25 @@
   <meta property="og:title" content="JavaScript Form Validation: A Beginner-Friendly Guide | Omiro Blog" />
   <meta property="og:description" content="JavaScript form validation for beginners: check fields on submit and input, show inline accessible errors, and why server-side validation is still required." />
   <meta property="og:url" content="https://omiro.site.je/blog/javascript-form-validation-guide.html" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="JavaScript Form Validation: A Beginner-Friendly Guide | Omiro Blog" />
   <meta name="twitter:description" content="JavaScript form validation for beginners: check fields on submit and input, show inline accessible errors, and why server-side validation is still required." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80" />
   <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
   <link rel="icon" href="/omiro-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui9" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui10" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui2"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "JavaScript Form Validation: A Beginner-Friendly Guide", "description": "JavaScript form validation for beginners: check fields on submit and input, show inline accessible errors, and why server-side validation is still required.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/javascript-form-validation-guide.html"}, "articleSection": "Web Development", "wordCount": 1089}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "JavaScript Form Validation: A Beginner-Friendly Guide", "image": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80", "description": "JavaScript form validation for beginners: check fields on submit and input, show inline accessible errors, and why server-side validation is still required.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/javascript-form-validation-guide.html"}, "articleSection": "Web Development", "wordCount": 1089}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I validate on submit or as the user types?", "acceptedAnswer": {"@type": "Answer", "text": "Validate everything on submit first, focus the first problem, then re-check fields as the person fixes them. Checking aggressively during a first attempt feels interruptive, while clearing a fixed error immediately feels helpful."}}, {"@type": "Question", "name": "Is HTML validation enough without JavaScript?", "acceptedAnswer": {"@type": "Answer", "text": "HTML types and attributes cover basic checks and work even if scripts fail, so always include them. JavaScript adds inline messages, cross-field rules and better timing, but it should enhance the built-in layer, not replace it."}}, {"@type": "Question", "name": "Why is server-side validation still required?", "acceptedAnswer": {"@type": "Answer", "text": "Browser checks can be bypassed by disabling JavaScript or sending requests directly. The server must repeat important checks for correctness and security, while client-side validation exists to give fast, friendly feedback."}}, {"@type": "Question", "name": "How do I make validation errors accessible?", "acceptedAnswer": {"@type": "Answer", "text": "Put the message in text next to the field, connect it with aria-describedby, set aria-invalid while the error exists, and move focus to the first problem or an error summary on submit. Never rely on color alone."}}, {"@type": "Question", "name": "What makes a good validation error message?", "acceptedAnswer": {"@type": "Answer", "text": "It names the field, says what is wrong and shows how to fix it, for example \"Enter an email address like name@example.com\". Keep the entered value intact and avoid generic messages like \"Invalid input\"."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "JavaScript Form Validation: A Beginner-Friendly Guide", "item": "https://omiro.site.je/blog/javascript-form-validation-guide.html"}]}</script>
 </head>
@@ -55,7 +61,7 @@
         <p class="blog-meta"><span class="blog-tag">Web Development</span>
           <span>By Omiro</span><span aria-hidden="true">·</span>
           <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-        <h1>JavaScript Form Validation: A Beginner-Friendly Guide</h1>
+        <h1>JavaScript Form Validation: A Beginner-Friendly Guide</h1><figure class="post-hero-img"><img class="post-hero-photo" src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80" alt="Illustrative photo for: JavaScript Form Validation: A Beginner-Friendly Guide" width="1200" height="675" loading="eager" decoding="async"><figcaption>Photo: Unsplash contributors via <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a> (Unsplash License). Illustrative image.</figcaption></figure>
         
         <div class="post-body">
           <p class="post-intro">JavaScript form validation checks what a person entered, explains problems clearly and stops bad data before it is submitted. Done well, it feels like help: errors appear next to the field, in plain language, at the moment they can be fixed. Done badly, it scolds, clears fields and blocks people for formatting choices that never mattered. This beginner guide builds validation in layers, starting with built-in HTML constraints, then JavaScript checks on submit and input, accessible error messages, and the server-side validation that must always sit behind it.</p>
@@ -105,7 +111,8 @@ email.addEventListener(&quot;input&quot;, () =&gt; {
 
 <h2>Validate groups and cross-field rules carefully</h2>
 <p>Some rules involve more than one field: a confirm-password box must match the password, an end date must follow a start date, and at least one contact method may be required. Validate these relationships after the individual fields pass, and attach the message to the field the person should change, usually the second one. Re-check the pair when either side changes, but only after the person has interacted with both, so they are not corrected before they finish. Keep the rule written in one place in your code with a clear name, and mirror it on the server. Cross-field checks are where friendly timing matters most, because the error is about the combination, not a single typo.</p>
-          <h2>Frequently asked questions</h2>
+          <h2>Sources and further reading</h2><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Constraint_validation" target="_blank" rel="noopener">MDN: Constraint validation</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form" target="_blank" rel="noopener">MDN: HTML form element</a></li></ul>
+<h2>Frequently asked questions</h2>
           <div class="post-faq"><details><summary>Should I validate on submit or as the user types?</summary><p>Validate everything on submit first, focus the first problem, then re-check fields as the person fixes them. Checking aggressively during a first attempt feels interruptive, while clearing a fixed error immediately feels helpful.</p></details><details><summary>Is HTML validation enough without JavaScript?</summary><p>HTML types and attributes cover basic checks and work even if scripts fail, so always include them. JavaScript adds inline messages, cross-field rules and better timing, but it should enhance the built-in layer, not replace it.</p></details><details><summary>Why is server-side validation still required?</summary><p>Browser checks can be bypassed by disabling JavaScript or sending requests directly. The server must repeat important checks for correctness and security, while client-side validation exists to give fast, friendly feedback.</p></details><details><summary>How do I make validation errors accessible?</summary><p>Put the message in text next to the field, connect it with aria-describedby, set aria-invalid while the error exists, and move focus to the first problem or an error summary on submit. Never rely on color alone.</p></details><details><summary>What makes a good validation error message?</summary><p>It names the field, says what is wrong and shows how to fix it, for example "Enter an email address like name@example.com". Keep the entered value intact and avoid generic messages like "Invalid input".</p></details></div>
         </div>
         
@@ -200,6 +207,6 @@ email.addEventListener(&quot;input&quot;, () =&gt; {
       });
     })();
   </script>
-  <script defer src="/assets/article.js?v=ui8"></script>
+  <script defer src="/assets/article.js?v=ui10"></script>
 </body>
 </html>

@@ -14,19 +14,25 @@
   <meta property="og:title" content="Measuring AI Capability: Why Benchmarks Keep Missing the Point | Omiro Blog" />
   <meta property="og:description" content="AI benchmarks and perplexity explained: OpenAI proposed a perplexity speed limit, METR found blind spots. How builders should evaluate models beyond headline." />
   <meta property="og:url" content="https://omiro.site.je/blog/measuring-ai-capability-benchmarks-perplexity.html" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Measuring AI Capability: Why Benchmarks Keep Missing the Point | Omiro Blog" />
   <meta name="twitter:description" content="AI benchmarks and perplexity explained: OpenAI proposed a perplexity speed limit, METR found blind spots. How builders should evaluate models beyond headline." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80" />
   <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
   <link rel="icon" href="/omiro-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui9" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui10" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui2"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Measuring AI Capability: Why Benchmarks Keep Missing the Point", "description": "AI benchmarks and perplexity explained: OpenAI proposed a perplexity speed limit, METR found blind spots. How builders should evaluate models beyond headline.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/measuring-ai-capability-benchmarks-perplexity.html"}, "articleSection": "AI", "wordCount": 880}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Measuring AI Capability: Why Benchmarks Keep Missing the Point", "image": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80", "description": "AI benchmarks and perplexity explained: OpenAI proposed a perplexity speed limit, METR found blind spots. How builders should evaluate models beyond headline.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/measuring-ai-capability-benchmarks-perplexity.html"}, "articleSection": "AI", "wordCount": 880}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is perplexity in AI?", "acceptedAnswer": {"@type": "Answer", "text": "Perplexity measures how surprised a model is by text it has not seen. Lower log-perplexity generally means better prediction during pre-training, but it ignores later training stages."}}, {"@type": "Question", "name": "Why did METR criticise a perplexity speed limit?", "acceptedAnswer": {"@type": "Answer", "text": "GPT-4o and o1 base models shared about 0.904 log-perplexity despite very different reasoning, showing pre-training scores miss post-training and inference-time gains."}}, {"@type": "Question", "name": "Can perplexity be compared across labs?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly. Each lab measures loss on its own internal data in different units, so curve shapes can be compared but raw numbers cannot."}}, {"@type": "Question", "name": "Should builders ignore public benchmarks?", "acceptedAnswer": {"@type": "Answer", "text": "No, use them as directional claims. Then verify on your own tasks at shipping settings, because workload, language and tools change rankings."}}, {"@type": "Question", "name": "What makes a good internal eval set?", "acceptedAnswer": {"@type": "Answer", "text": "Real tasks with known outcomes, frozen regression cases plus fresh ones, scoring for correctness, format, cost and latency, and failure transcripts a human actually reads."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "AI", "item": "https://omiro.site.je/category/ai.html"}, {"@type": "ListItem", "position": 4, "name": "Measuring AI Capability: Why Benchmarks Keep Missing the Point", "item": "https://omiro.site.je/blog/measuring-ai-capability-benchmarks-perplexity.html"}]}</script>
 </head>
@@ -54,7 +60,7 @@
         <p class="blog-meta"><span class="blog-tag">AI</span>
           <span>By Omiro</span><span aria-hidden="true">·</span>
           <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>Updated 24 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
-        <h1>Measuring AI Capability: Why Benchmarks Keep Missing the Point</h1>
+        <h1>Measuring AI Capability: Why Benchmarks Keep Missing the Point</h1><figure class="post-hero-img"><img class="post-hero-photo" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80" alt="Illustrative photo for: Measuring AI Capability: Why Benchmarks Keep Missing the Point" width="1200" height="675" loading="eager" decoding="async"><figcaption>Photo: Unsplash contributors via <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a> (Unsplash License). Illustrative image.</figcaption></figure>
         <div class="post-body">
 <p class="post-intro">AI benchmarks keep missing the point in a newly measurable way. OpenAI chief scientist Jakub Pachocki proposed in November 2026 that labs pace frontier development using perplexity, a pre-training metric for how surprised a model is by text. Then METR’s analysis showed the base models behind GPT-4o and o1 finished pre-training with the same perplexity score, about 0.904, despite o1 being far stronger at reasoning. One number cannot carry capability, safety or your product decision.</p>
 <h2>What perplexity measures, and what it cannot</h2><p>Perplexity tracks prediction quality during pre-training, the first stage where a model learns from vast text and code. OpenAI’s published curve links falling log-perplexity to capability jumps: around 0.91 for GPT-4, below 0.8 for transformative cyber and maths abilities, and an expected leap near 0.7, with an unreleased November model reported around 0.73. As a research compass inside one lab, that is valuable.</p><p>As a shared speed limit it has holes. Post-training, reinforcement learning and inference-time reasoning, the stages that turned similar base models into very different products, barely move the score. Each lab also measures loss on its own internal data in different units, so raw numbers cannot be compared across companies. <a href="https://tpsreport.news/news/openai-perplexity-speed-limit-ai-metr-blind-spots" target="_blank" rel="noopener">Coverage of METR’s analysis</a> makes the core point plainly: a pre-training score cannot capture reasoning gains added afterwards.</p>
@@ -140,6 +146,6 @@
       });
     })();
   </script>
-  <script defer src="/assets/article.js?v=ui8"></script>
+  <script defer src="/assets/article.js?v=ui10"></script>
 </body>
 </html>

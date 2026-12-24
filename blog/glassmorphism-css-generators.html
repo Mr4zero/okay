@@ -14,19 +14,25 @@
   <meta property="og:title" content="Free Glassmorphism CSS Generators and Code Snippets | Omiro Blog" />
   <meta property="og:description" content="Free glassmorphism CSS generators explained, plus copy-ready glass card, navbar and dark glass snippets with fallbacks and performance rules that work." />
   <meta property="og:url" content="https://omiro.site.je/blog/glassmorphism-css-generators.html" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1200&q=80" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Free Glassmorphism CSS Generators and Code Snippets | Omiro Blog" />
   <meta name="twitter:description" content="Free glassmorphism CSS generators explained, plus copy-ready glass card, navbar and dark glass snippets with fallbacks and performance rules that work." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1200&q=80" />
   <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
   <link rel="icon" href="/omiro-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui9" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui10" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui2"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Free Glassmorphism CSS Generators and Code Snippets", "description": "Free glassmorphism CSS generators explained, plus copy-ready glass card, navbar and dark glass snippets with fallbacks and performance rules that work.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/glassmorphism-css-generators.html"}, "articleSection": "Free Tools", "wordCount": 1155}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Free Glassmorphism CSS Generators and Code Snippets", "image": "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1200&q=80", "description": "Free glassmorphism CSS generators explained, plus copy-ready glass card, navbar and dark glass snippets with fallbacks and performance rules that work.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/glassmorphism-css-generators.html"}, "articleSection": "Free Tools", "wordCount": 1155}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What CSS properties make glassmorphism?", "acceptedAnswer": {"@type": "Answer", "text": "Five ingredients: a semi-transparent rgba background, backdrop-filter blur (often with saturate) to frost what is behind the panel, a light semi-transparent border, border-radius, and a soft shadow. Generators simply provide sliders for those values."}}, {"@type": "Question", "name": "Why does my glass panel look invisible or unreadable?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the background opacity is too low for what sits behind it, or backdrop-filter is unsupported and no fallback exists. Raise the tint opacity, add an @supports fallback with a near-solid background, and test text contrast over the busiest part of the page."}}, {"@type": "Question", "name": "Does backdrop-filter work in all browsers?", "acceptedAnswer": {"@type": "Answer", "text": "Modern Chrome, Edge, Safari and Firefox support it, though Safari historically needed the -webkit- prefix. Always include the prefixed line and a solid-background fallback so older browsers still show readable panels."}}, {"@type": "Question", "name": "Why does glassmorphism make my page laggy?", "acceptedAnswer": {"@type": "Answer", "text": "Backdrop blur forces the browser to repaint the area behind each panel while scrolling. Many large blurred elements, especially nested ones, overwhelm mid-range phones. Reserve real blur for the header, menus and modals, and fake card glass with translucent gradients."}}, {"@type": "Question", "name": "What background works best behind glass panels?", "acceptedAnswer": {"@type": "Answer", "text": "Soft pastel gradients or gently blurred imagery keep contrast predictable. Busy photographs and high-contrast patterns fight the text. If you must use a photo, raise panel opacity and add a subtle dark or light scrim behind text areas."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Free Glassmorphism CSS Generators and Code Snippets", "item": "https://omiro.site.je/blog/glassmorphism-css-generators.html"}]}</script>
 </head>
@@ -55,7 +61,7 @@
         <p class="blog-meta"><span class="blog-tag">Free Tools</span>
           <span>By Omiro</span><span aria-hidden="true">·</span>
           <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-        <h1>Free Glassmorphism CSS Generators and Code Snippets</h1>
+        <h1>Free Glassmorphism CSS Generators and Code Snippets</h1><figure class="post-hero-img"><img class="post-hero-photo" src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1200&q=80" alt="Illustrative photo for: Free Glassmorphism CSS Generators and Code Snippets" width="1200" height="675" loading="eager" decoding="async"><figcaption>Photo: Unsplash contributors via <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a> (Unsplash License). Illustrative image.</figcaption></figure>
         
         <div class="post-body">
           <p class="post-intro">A glassmorphism CSS generator is a small tool with sliders for blur, transparency, border and shadow that outputs a frosted-glass snippet: a semi-transparent background, backdrop-filter blur, a light border and a soft shadow. Generators are great for exploring values quickly, but the snippet is only the start. This guide explains what each property does, gives copy-ready glass card, navbar and dark-glass code, and covers the fallbacks, contrast and performance rules generators do not warn you about.</p>
@@ -129,7 +135,8 @@
 <p>Photo backgrounds are where glassmorphism most often fails accessibility. The blur averages the image, but bright spots behind individual words still destroy contrast. Put a scrim between image and text: a soft linear-gradient overlay that darkens or lightens the text zone, then place the glass panel above it. Keep important text away from faces and high-detail areas, and never place small body copy directly on unblurred photography. Captions, prices and buttons deserve the most opaque treatment on the card, even if the decorative corners stay highly transparent.</p>
 <p>Finally, remember that glass is a surface treatment, not a layout. Spacing, type scale and alignment decide whether the interface feels premium; blur merely softens the container. Get the structure right with solid panels first, then apply glass values last, and the result survives both design reviews and real devices.</p>
 
-          <h2>Frequently asked questions</h2>
+          <h2>Sources and further reading</h2><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter" target="_blank" rel="noopener">MDN: backdrop-filter</a></li><li><a href="https://www.figma.com/" target="_blank" rel="noopener">Figma</a></li></ul>
+<h2>Frequently asked questions</h2>
           <div class="post-faq"><details><summary>What CSS properties make glassmorphism?</summary><p>Five ingredients: a semi-transparent rgba background, backdrop-filter blur (often with saturate) to frost what is behind the panel, a light semi-transparent border, border-radius, and a soft shadow. Generators simply provide sliders for those values.</p></details><details><summary>Why does my glass panel look invisible or unreadable?</summary><p>Usually the background opacity is too low for what sits behind it, or backdrop-filter is unsupported and no fallback exists. Raise the tint opacity, add an @supports fallback with a near-solid background, and test text contrast over the busiest part of the page.</p></details><details><summary>Does backdrop-filter work in all browsers?</summary><p>Modern Chrome, Edge, Safari and Firefox support it, though Safari historically needed the -webkit- prefix. Always include the prefixed line and a solid-background fallback so older browsers still show readable panels.</p></details><details><summary>Why does glassmorphism make my page laggy?</summary><p>Backdrop blur forces the browser to repaint the area behind each panel while scrolling. Many large blurred elements, especially nested ones, overwhelm mid-range phones. Reserve real blur for the header, menus and modals, and fake card glass with translucent gradients.</p></details><details><summary>What background works best behind glass panels?</summary><p>Soft pastel gradients or gently blurred imagery keep contrast predictable. Busy photographs and high-contrast patterns fight the text. If you must use a photo, raise panel opacity and add a subtle dark or light scrim behind text areas.</p></details></div>
         </div>
         
@@ -224,7 +231,7 @@
       });
     })();
   </script>
-  <script defer src="/assets/article.js?v=ui8"></script>
+  <script defer src="/assets/article.js?v=ui10"></script>
 </body>
 </html>
 
