@@ -23,10 +23,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui7" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui8" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui2"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Free Glassmorphism CSS Generators and Code Snippets", "description": "Free glassmorphism CSS generators explained, plus copy-ready glass card, navbar and dark glass snippets with fallbacks and performance rules that work.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/glassmorphism-css-generators.html"}, "articleSection": "Free Resources", "wordCount": 1155}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Free Glassmorphism CSS Generators and Code Snippets", "description": "Free glassmorphism CSS generators explained, plus copy-ready glass card, navbar and dark glass snippets with fallbacks and performance rules that work.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/glassmorphism-css-generators.html"}, "articleSection": "Free Tools", "wordCount": 1155}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What CSS properties make glassmorphism?", "acceptedAnswer": {"@type": "Answer", "text": "Five ingredients: a semi-transparent rgba background, backdrop-filter blur (often with saturate) to frost what is behind the panel, a light semi-transparent border, border-radius, and a soft shadow. Generators simply provide sliders for those values."}}, {"@type": "Question", "name": "Why does my glass panel look invisible or unreadable?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the background opacity is too low for what sits behind it, or backdrop-filter is unsupported and no fallback exists. Raise the tint opacity, add an @supports fallback with a near-solid background, and test text contrast over the busiest part of the page."}}, {"@type": "Question", "name": "Does backdrop-filter work in all browsers?", "acceptedAnswer": {"@type": "Answer", "text": "Modern Chrome, Edge, Safari and Firefox support it, though Safari historically needed the -webkit- prefix. Always include the prefixed line and a solid-background fallback so older browsers still show readable panels."}}, {"@type": "Question", "name": "Why does glassmorphism make my page laggy?", "acceptedAnswer": {"@type": "Answer", "text": "Backdrop blur forces the browser to repaint the area behind each panel while scrolling. Many large blurred elements, especially nested ones, overwhelm mid-range phones. Reserve real blur for the header, menus and modals, and fake card glass with translucent gradients."}}, {"@type": "Question", "name": "What background works best behind glass panels?", "acceptedAnswer": {"@type": "Answer", "text": "Soft pastel gradients or gently blurred imagery keep contrast predictable. Busy photographs and high-contrast patterns fight the text. If you must use a photo, raise panel opacity and add a subtle dark or light scrim behind text areas."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Free Glassmorphism CSS Generators and Code Snippets", "item": "https://omiro.site.je/blog/glassmorphism-css-generators.html"}]}</script>
 </head>
@@ -49,10 +49,10 @@
     </header>
 
     <main class="post-wrap">
-      <article class="post-panel" data-category="Free Resources" data-tags="Free Resources, Glassmorphism, CSS, Code Snippets">
+      <article class="post-panel" data-category="Free Tools" data-tags="Free Tools, Glassmorphism, CSS, Code Snippets">
         <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
-          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/free-resources.html">Free Resources</a></nav>
-        <p class="blog-meta"><span class="blog-tag">Free Resources</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/free-resources.html">Free Tools</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Free Tools</span>
           <span>By Omiro</span><span aria-hidden="true">·</span>
           <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
         <h1>Free Glassmorphism CSS Generators and Code Snippets</h1>
@@ -224,7 +224,7 @@
       });
     })();
   </script>
-  <script defer src="/assets/article.js?v=ui7"></script>
+  <script defer src="/assets/article.js?v=ui8"></script>
 </body>
 </html>
 

@@ -70,7 +70,7 @@
     box.innerHTML =
       '<img src="/omiro-mark.png" alt="Omiro logo" width="64" height="64">' +
       '<div><p class="author-box-name">Written by <a href="/author/omiro.html">Omiro</a></p>' +
-      "<p>Omiro shares free UI resources and practical guides on design, AI tools, web development and SEO — " +
+      "<p>Omiro publishes practical guides and original analysis on AI tools, design, web development and SEO — " +
       "written to be applied the same day, with sources linked and limits stated plainly.</p>" +
       '<p class="author-box-links"><a href="/author/omiro.html">All guides by Omiro</a> · ' +
       '<a href="/editorial-policy.html">Editorial policy</a> · ' +

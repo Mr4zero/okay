@@ -8,6 +8,46 @@
     <language>en</language>
     <lastBuildDate>Thu, 24 Dec 2026 18:00:00 +0500</lastBuildDate>
     <item>
+      <title>Claude Opus 5.6 vs Sonnet 5.6: Which One Should Developers Use?</title>
+      <link>https://omiro.site.je/blog/claude-opus-5-6-vs-sonnet-5-6.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/claude-opus-5-6-vs-sonnet-5-6.html</guid>
+      <description>Anthropic launched two Claude 5.6 models on the same day. Here is how developers should split work between Opus and Sonnet without wasting budget.</description>
+      <category>AI Coding</category>
+      <pubDate>Thu, 24 Dec 2026 21:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>GLM-5.4 Open Weights Explained: Can You Actually Run It?</title>
+      <link>https://omiro.site.je/blog/glm-5-4-open-weights-explained.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/glm-5-4-open-weights-explained.html</guid>
+      <description>Z.ai published GLM-5.4 weights on Hugging Face, but open weights does not mean laptop-friendly. Size, hardware, license and API costs explained honestly.</description>
+      <category>AI Tools</category>
+      <pubDate>Thu, 24 Dec 2026 21:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Google Gemini Helium Explained: A Fast AI Model for Coding Agents</title>
+      <link>https://omiro.site.je/blog/google-gemini-helium-explained.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/google-gemini-helium-explained.html</guid>
+      <description>Google Gemini Helium targets high-volume coding agents and parallel subagents. Pricing, thinking levels, reported speed gains and when to use a bigger model.</description>
+      <category>AI Coding</category>
+      <pubDate>Thu, 24 Dec 2026 21:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>43,000 AI Agents Inside Anthropic: Lessons for Small Teams</title>
+      <link>https://omiro.site.je/blog/anthropic-43000-ai-agents-lessons.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/anthropic-43000-ai-agents-lessons.html</guid>
+      <description>TechCrunch reported tens of thousands of agents working inside Anthropic. The useful lesson is not the number, it is the control system small teams should copy.</description>
+      <category>AI Agents</category>
+      <pubDate>Thu, 24 Dec 2026 21:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Friend AI Pendant at $999 a Month: Why AI Agents Cost So Much</title>
+      <link>https://omiro.site.je/blog/friend-ai-pendant-999-ai-agent-cost.html</link>
+      <guid isPermaLink="true">https://omiro.site.je/blog/friend-ai-pendant-999-ai-agent-cost.html</guid>
+      <description>Friend repriced its AI pendant service to $999 a month. The founder blames inference costs. Here is what that teaches anyone pricing an AI agent product.</description>
+      <category>AI Tools</category>
+      <pubDate>Thu, 24 Dec 2026 21:00:00 +0500</pubDate>
+    </item>
+    <item>
       <title>AI Agents Explained: How They Work and How to Build Your First One</title>
       <link>https://omiro.site.je/blog/ai-agents-explained.html</link>
       <guid isPermaLink="true">https://omiro.site.je/blog/ai-agents-explained.html</guid>
@@ -52,7 +92,7 @@
       <link>https://omiro.site.je/blog/free-figma-resources.html</link>
       <guid isPermaLink="true">https://omiro.site.je/blog/free-figma-resources.html</guid>
       <description>UI kits, icon libraries, illustration sets, mockups and plugins that save hours every week, plus the license checks to run before using them in client work.</description>
-      <category>Free Resources</category>
+      <category>Free Tools</category>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
     </item>
     <item>
@@ -76,7 +116,7 @@
       <link>https://omiro.site.je/blog/glassmorphism-css-generators.html</link>
       <guid isPermaLink="true">https://omiro.site.je/blog/glassmorphism-css-generators.html</guid>
       <description>What glass generators actually produce, copy-ready glass card and navbar snippets, fallbacks for older browsers, and the contrast rules that keep text readable.</description>
-      <category>Free Resources</category>
+      <category>Free Tools</category>
       <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
     </item>
     <item>

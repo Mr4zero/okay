@@ -1300,3 +1300,11 @@ footer{gap:12px 16px}
 @media (max-width:980px){.blog-grid-popular{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.featured-layout{grid-template-columns:minmax(0,1fr)}.side-stories{grid-template-rows:none}}
 @media (max-width:560px){.blog-grid-popular{grid-template-columns:minmax(0,1fr)}.text-featured .featured-body{padding:20px}}
+
+/* ui8 fixes: popup viewport, homepage FAQ balance */
+.coffee-popup-backdrop{place-items:safe center;overflow-y:auto;padding-block:18px}
+.coffee-popup{max-height:min(92dvh,780px);overflow-y:auto;overscroll-behavior:contain}
+.coffee-close{position:sticky;top:0;float:right;margin:-8px -8px 0 12px}
+.home-faq .faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.home-faq .faq-list details{margin-bottom:0}
+@media (max-width:860px){.home-faq .faq-list{grid-template-columns:minmax(0,1fr)}}
