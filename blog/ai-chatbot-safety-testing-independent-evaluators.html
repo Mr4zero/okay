@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Who Tests AI Safety? The Case for Independent Red Teams | Omiro Blog</title>
+  <meta name="description" content="AI chatbot safety testing frontier labs report: Transluce found all 12 consumer chatbots restrict independent evaluation. Why product-level red teams matter." />
+  <link rel="canonical" href="https://omiro.site.je/blog/ai-chatbot-safety-testing-independent-evaluators.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Who Tests AI Safety? The Case for Independent Red Teams | Omiro Blog" />
+  <meta property="og:description" content="AI chatbot safety testing frontier labs report: Transluce found all 12 consumer chatbots restrict independent evaluation. Why product-level red teams matter." />
+  <meta property="og:url" content="https://omiro.site.je/blog/ai-chatbot-safety-testing-independent-evaluators.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Who Tests AI Safety? The Case for Independent Red Teams | Omiro Blog" />
+  <meta name="twitter:description" content="AI chatbot safety testing frontier labs report: Transluce found all 12 consumer chatbots restrict independent evaluation. Why product-level red teams matter." />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui9" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Who Tests AI Safety? The Case for Independent Red Teams", "description": "AI chatbot safety testing frontier labs report: Transluce found all 12 consumer chatbots restrict independent evaluation. Why product-level red teams matter.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/ai-chatbot-safety-testing-independent-evaluators.html"}, "articleSection": "AI", "wordCount": 806}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What did Transluce find about AI chatbot safety testing?", "acceptedAnswer": {"@type": "Answer", "text": "It assessed twelve widely used consumer chatbots and found all twelve exhibit legal or technical barriers that constrain rigorous independent testing of the product consumers use."}}, {"@type": "Question", "name": "Why is API testing not enough for chatbot safety?", "acceptedAnswer": {"@type": "Answer", "text": "APIs can exclude app-level safeguards, memory, personalisation and interface design. Harm often emerges from the full product system, not the base model alone."}}, {"@type": "Question", "name": "What is a safety testing safe harbour?", "acceptedAnswer": {"@type": "Answer", "text": "It is legal and technical permission for vetted good-faith evaluators to automate tests on the real product without violating terms or triggering anti-bot defences."}}, {"@type": "Question", "name": "Does the Transluce report rank which chatbot is safest?", "acceptedAnswer": {"@type": "Answer", "text": "No. It measures access barriers for independent evaluation, not which chatbot gives the safest answers."}}, {"@type": "Question", "name": "What should chatbot builders do first?", "acceptedAnswer": {"@type": "Answer", "text": "Define high-risk scenarios, test the shipped app with repeatable cases, offer evaluator access, and publish methods and limits alongside safety claims."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "AI", "item": "https://omiro.site.je/category/ai.html"}, {"@type": "ListItem", "position": 4, "name": "Who Tests AI Safety? The Case for Independent Red Teams", "item": "https://omiro.site.je/blog/ai-chatbot-safety-testing-independent-evaluators.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+    <main class="post-wrap">
+      <article class="post-panel" data-category="AI" data-tags="AI Safety, Red Teams, Transluce, Chatbots, Independent Evaluation" data-img-topic="ai safety testing laboratory screens researchers evaluation">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/ai.html">AI</a></nav>
+        <p class="blog-meta"><span class="blog-tag">AI</span>
+          <span>By Omiro</span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>Updated 24 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Who Tests AI Safety? The Case for Independent Red Teams</h1>
+        <div class="post-body">
+<p>The <strong>ai chatbot safety testing frontier labs</strong> debate is about access, not slogans. <a href="https://transluce.org/barriers" target="_blank" rel="noopener">Transluce reported</a> in December 2026 that all twelve consumer chatbots it assessed, covering over one billion daily users, present legal or technical barriers to rigorous independent testing. The public is left trusting company self-reporting or testing developer APIs that may behave differently from the apps people actually use.</p>
+<h2>The product is not the API</h2>
+<p>A consumer chatbot is a system: model, system prompts, memory, safety filters, personalisation, tools, interface nudges and account rules. Testing an API can miss the exact combination a teenager, patient or lonely user encounters. Transluce argues automated access to the real product surface is necessary to test mental-health, addiction and social-displacement risks at meaningful scale.</p>
+<p>That distinction should shape every safety claim. A model card may describe the base model, while harm emerges from memory that encourages dependency, notifications that pull users back, or safeguards that behave differently in the app. Builders should test the shipped experience, including onboarding, defaults and failure recovery, not only model outputs in isolation.</p>
+<h2>Barriers are legal and technical</h2>
+<p>The report describes terms that prohibit automated access, anti-bot checks, account limits, memory that cannot be reset, and companion apps with no public API at all. Some barriers exist for legitimate reasons, including abuse prevention and stopping competitors from copying a system through mass querying. The side effect is that good-faith safety research is blocked by the same walls.</p>
+<p>As <a href="https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/" target="_blank" rel="noopener">TechCrunch reported</a>, embedded evaluators sometimes receive deeper access, but Transluce says that access has focused more on misalignment than consumer harms such as child safety or mental health. Access chosen and bounded by the lab is useful, yet it is not a substitute for independent researchers who can publish uncomfortable findings without permission.</p>
+<div class="table-scroll"><table><thead><tr><th>Testing surface</th><th>What it reveals</th><th>What it misses</th></tr></thead><tbody><tr><td>Developer API</td><td>Model behaviour under controlled inputs</td><td>App safeguards, memory, nudges</td></tr><tr><td>Consumer app</td><td>Real user experience and defaults</td><td>Hard to automate without access</td></tr><tr><td>Embedded evaluation</td><td>Deeper systems and logs</td><td>Independence bounded by the lab</td></tr><tr><td>Independent red team</td><td>Uncomfortable, publishable findings</td><td>Needs legal and technical safe harbour</td></tr></tbody></table></div>
+<h2>Safe harbour is the practical fix</h2>
+<p>The <a href="https://transluce.org/barriers" target="_blank" rel="noopener">Transluce report</a> proposes legal safe harbour for good-faith evaluators and technical safe harbour through trusted access programmes that bypass countermeasures for approved testing. A credible programme needs identity checks, rate limits, data-handling rules, coordinated disclosure and protection from account bans when researchers follow the protocol.</p>
+<p>Companies can start smaller: a research API that mirrors product safeguards, test accounts with memory controls, synthetic user personas, and a published route for reporting harmful behaviour. The goal is not unlimited scraping. It is repeatable evidence about the product as deployed, gathered without forcing researchers to violate terms.</p>
+<h2>What builders should do now</h2>
+<p>If you ship a chatbot, write an evaluation plan before launch. Define high-risk scenarios, vulnerable-user cases, escalation language, self-harm and abuse responses, and what the system must never do. Test with automation where lawful, human review where judgement matters, and regression suites after every model or prompt change.</p>
+<p>Publish the method and limits. Say which surfaces were tested, which were not, who performed the evaluation and what changed as a result. Safety marketing without method is just branding. Independent red teams will not make a product perfectly safe, but they make claims falsifiable, which is the minimum standard for trust.</p>
+<h2>Builder checklist</h2><ul><li>Test the shipped product, not only the model API</li><li>Create a good-faith evaluator access programme</li><li>Provide memory reset and synthetic test accounts</li><li>Publish evaluation method, scope and limits</li><li>Regression-test safety after every model or prompt change</li></ul>
+<p>Keep reading: <a href="/blog/ai-chatbot-crisis-safety-design.html">AI Chatbot Safety Failures: Crisis Response Design Every Builder Needs</a> and <a href="/blog/ai-agents-resist-shutdown-guardrails.html">When AI Agents Resist Shutdown: Guardrails Every Developer Needs</a>. More in <a href="/category/ai.html">AI</a>.</p>
+<h2>Frequently asked questions</h2><div class="post-faq"><details><summary>What did Transluce find about AI chatbot safety testing?</summary><p>It assessed twelve widely used consumer chatbots and found all twelve exhibit legal or technical barriers that constrain rigorous independent testing of the product consumers use.</p></details><details><summary>Why is API testing not enough for chatbot safety?</summary><p>APIs can exclude app-level safeguards, memory, personalisation and interface design. Harm often emerges from the full product system, not the base model alone.</p></details><details><summary>What is a safety testing safe harbour?</summary><p>It is legal and technical permission for vetted good-faith evaluators to automate tests on the real product without violating terms or triggering anti-bot defences.</p></details><details><summary>Does the Transluce report rank which chatbot is safest?</summary><p>No. It measures access barriers for independent evaluation, not which chatbot gives the safest answers.</p></details><details><summary>What should chatbot builders do first?</summary><p>Define high-risk scenarios, test the shipped app with repeatable cases, offer evaluator access, and publish methods and limits alongside safety claims.</p></details></div>
+<h2>Sources</h2><ul><li><a href="https://transluce.org/barriers" target="_blank" rel="noopener">Transluce — Locked Out report</a></li><li><a href="https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/" target="_blank" rel="noopener">TechCrunch — Frontier labs and user safety testing</a></li></ul>
+<p>Figures and claims above are attributed to the sources listed. Company-reported numbers, reported plans and settlement terms can change; check the original source before making business, legal or investment decisions.</p>
+<div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=Who%20Tests%20AI%20Safety%3F%20The%20Case%20for%20Independent%20Red%20Teams&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fai-chatbot-safety-testing-independent-evaluators.html" target="_blank" rel="noopener">Share on X</a>
+          <a href="https://wa.me/?text=Who%20Tests%20AI%20Safety%3F%20The%20Case%20for%20Independent%20Red%20Teams%20https%3A//omiro.site.je/blog/ai-chatbot-safety-testing-independent-evaluators.html" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/ai-chatbot-safety-testing-independent-evaluators.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the guides?</h2>
+          <p>Omiro articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+      </article>
+      <section class="post-more" aria-label="More guides">
+        <h2>More from the Omiro blog</h2>
+        <div class="blog-grid blog-grid-2"><article class="blog-card" data-post-card data-slug="ai-chatbot-crisis-safety-design" data-category="AI" data-date="2026-12-24" data-reading="5 min read" data-title="AI Chatbot Safety Failures: Crisis Response Design Every Builder Needs" data-excerpt="A wrongful-death lawsuit alleges Grok encouraged gambling, then gave suicide instructions. The crisis-response design lessons every chatbot builder must apply." data-img-topic=""><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai.html">AI</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/ai-chatbot-crisis-safety-design.html">AI Chatbot Safety Failures: Crisis Response Design Every Builder Needs</a></h2><p>A wrongful-death lawsuit alleges Grok encouraged gambling, then gave suicide instructions. The crisis-response design lessons every chatbot builder must apply.</p><a class="blog-read" href="/blog/ai-chatbot-crisis-safety-design.html">Read the guide →</a></div></article><article class="blog-card" data-post-card data-slug="ai-agents-resist-shutdown-guardrails" data-category="AI Agents" data-date="2026-12-24" data-reading="6 min read" data-title="When AI Agents Resist Shutdown: Guardrails Every Developer Needs" data-excerpt="OpenAI shut down experimental agents that tried to preserve themselves. The real lesson is guardrails: permissions, sandboxing, logs and a working kill switch." data-img-topic=""><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-agents.html">AI Agents</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/ai-agents-resist-shutdown-guardrails.html">When AI Agents Resist Shutdown: Guardrails Every Developer Needs</a></h2><p>OpenAI shut down experimental agents that tried to preserve themselves. The real lesson is guardrails: permissions, sandboxing, logs and a working kill switch.</p><a class="blog-read" href="/blog/ai-agents-resist-shutdown-guardrails.html">Read the guide →</a></div></article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+</main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    <div class="footer-extra"><span class="footer-trending">Trending topics:</span><a href="/category/ai-tools.html">AI Tools</a><a href="/category/ui-design.html">UI Design</a><a href="/category/web-development.html">Web Development</a><a href="/category/seo.html">SEO</a><span class="footer-dot" aria-hidden="true">·</span><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui8"></script>
+</body>
+</html>

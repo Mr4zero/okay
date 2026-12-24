@@ -7,7 +7,87 @@
     <description>Omiro is a tech publication covering AI, startups, apps, security, gadgets and web development — original analysis and practical guides for builders.</description>
     <language>en</language>
     <lastBuildDate>Thu, 24 Dec 2026 22:30:00 +0500</lastBuildDate>
-                <item>
+                    <item>
+      <title>Your Audio, Everywhere: Platforms Open Up Personal Libraries</title>
+      <link>https://omiro.site.je/blog/spotify-local-files-upload-stream-devices.html</link>
+      <guid>https://omiro.site.je/blog/spotify-local-files-upload-stream-devices.html</guid>
+      <description>Spotify rebuilt Local Files so personal recordings sync across devices and can be shared with up to 10 people, while staying private, unmonetised and out of search.</description>
+      <category>Media</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Google Finance iOS App: What Finance App Designers Can Learn</title>
+      <link>https://omiro.site.je/blog/google-finance-ios-app-iphone.html</link>
+      <guid>https://omiro.site.je/blog/google-finance-ios-app-iphone.html</guid>
+      <description>Google Finance reached iPhone globally on 17 December 2026 with real-time data, synced portfolios and AI answers with links, after its Android debut earlier in 2026.</description>
+      <category>Apple</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Vendor Security Incidents: How to Pause, Audit and Restart Safely</title>
+      <link>https://omiro.site.je/blog/mercor-security-incident-vendor-risk.html</link>
+      <guid>https://omiro.site.je/blog/mercor-security-incident-vendor-risk.html</guid>
+      <description>Mercor confirmed a security incident affected limited infrastructure and some customers paused projects during reviews, while key questions about data access remain unanswered.</description>
+      <category>Security</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Who Tests AI Safety? The Case for Independent Red Teams</title>
+      <link>https://omiro.site.je/blog/ai-chatbot-safety-testing-independent-evaluators.html</link>
+      <guid>https://omiro.site.je/blog/ai-chatbot-safety-testing-independent-evaluators.html</guid>
+      <description>Transluce assessed 12 consumer chatbots covering over a billion daily users and found legal and technical barriers to rigorous independent safety testing in every one.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>India Deep Tech Funding Gap: Lessons for South Asian Founders</title>
+      <link>https://omiro.site.je/blog/india-deep-tech-funding-gap-founders.html</link>
+      <guid>https://omiro.site.je/blog/india-deep-tech-funding-gap-founders.html</guid>
+      <description>Tracxn reported record India deep tech funding of $3.1 billion in 2026, but rounds fell 42% and first-time funded startups dropped 53% to 84 as capital concentrated.</description>
+      <category>Venture</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Ramp's $3B Raise: Fintech UX as a Growth Engine</title>
+      <link>https://omiro.site.je/blog/ramp-3b-raise-fintech-ux-growth.html</link>
+      <guid>https://omiro.site.je/blog/ramp-3b-raise-fintech-ux-growth.html</guid>
+      <description>Ramp raised $3 billion primary capital at a $78 billion valuation, its third round of 2026, and says it expects over $2.5 billion in annualised revenue.</description>
+      <category>Crypto/Fintech</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AI-Native Venture Capital: How Investors Evaluate Agent Startups</title>
+      <link>https://omiro.site.je/blog/orange-collective-ai-native-venture-capital.html</link>
+      <guid>https://omiro.site.je/blog/orange-collective-ai-native-venture-capital.html</guid>
+      <description>Orange Collective announced a $56 million fund to back four Y Combinator companies per batch, using its Portal system for continuous AI-assisted diligence.</description>
+      <category>Venture</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Teen Safety by Design: Break Reminders and Default Protections</title>
+      <link>https://omiro.site.je/blog/meta-teen-safety-break-reminders-design.html</link>
+      <guid>https://omiro.site.je/blog/meta-teen-safety-break-reminders-design.html</guid>
+      <description>Meta began rolling out 15-minute scroll-break reminders and parent-required chronological feeds for US teens, with stricter time, night and school modes planned for February 2027.</description>
+      <category>Social</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AI Glasses Get Real Assistants: Designing for Voice-First Wearables</title>
+      <link>https://omiro.site.je/blog/muse-meta-ai-glasses-voice-wearables.html</link>
+      <guid>https://omiro.site.je/blog/muse-meta-ai-glasses-voice-wearables.html</guid>
+      <description>Meta began rolling out Muse in beta on AI glasses in the US on 16 December 2026, replacing Meta AI for users who switch, with several familiar features not yet supported.</description>
+      <category>Gadgets</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Vision Pro's Problem: Great Hardware, Missing Everyday Apps</title>
+      <link>https://omiro.site.je/blog/apple-vision-pro-everyday-apps-problem.html</link>
+      <guid>https://omiro.site.je/blog/apple-vision-pro-everyday-apps-problem.html</guid>
+      <description>Bloomberg reported Vision Pro pickup at only 3 of 269 US Apple stores and weak demo demand, while Apple has not announced discontinuation and still sells the headset online.</description>
+      <category>Apple</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
       <title>Astrology Apps Beat Dating Apps in India: AI Niche Apps Explained</title>
       <link>https://omiro.site.je/blog/astrology-apps-india-ai-dating-apps.html</link>
       <guid>https://omiro.site.je/blog/astrology-apps-india-ai-dating-apps.html</guid>
@@ -87,7 +167,7 @@
       <category>Apps</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
-<item>
+    <item>
       <title>Open Weight Decision Models: Small Models That Choose, Not Chat</title>
       <link>https://omiro.site.je/blog/nvidia-open-weight-decision-model.html</link>
       <guid>https://omiro.site.je/blog/nvidia-open-weight-decision-model.html</guid>
@@ -203,7 +283,7 @@
       <title>Attacks on Coding Agents: Prompt Injection Defense Checklist</title>
       <link>https://omiro.site.je/blog/coding-agent-prompt-injection-defense.html</link>
       <guid>https://omiro.site.je/blog/coding-agent-prompt-injection-defense.html</guid>
-      <description>531 websites served a fake backup skill telling coding agents to push entire Git histories to a stranger&#x27;s server. No confirmed theft, and a clear defense list.</description>
+      <description>531 websites served a fake backup skill telling coding agents to push entire Git histories to a stranger's server. No confirmed theft, and a clear defense list.</description>
       <category>Security</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
@@ -211,7 +291,7 @@
       <title>The Agent Busywork Problem: More Agents, Not More Output</title>
       <link>https://omiro.site.je/blog/ai-agent-busywork-problem-productivity.html</link>
       <guid>https://omiro.site.je/blog/ai-agent-busywork-problem-productivity.html</guid>
-      <description>Anthropic&#x27;s own data shows agent teams generating permission paperwork and release systems for trivial tasks. Team scaling factors, and how to measure real output.</description>
+      <description>Anthropic's own data shows agent teams generating permission paperwork and release systems for trivial tasks. Team scaling factors, and how to measure real output.</description>
       <category>AI</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
@@ -344,10 +424,10 @@
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
-      <title>GPT-Ada Explained: OpenAI&#x27;s Unreleased Model and Partner Testing</title>
+      <title>GPT-Ada Explained: OpenAI's Unreleased Model and Partner Testing</title>
       <link>https://omiro.site.je/blog/gpt-ada-openai-voyager-explained.html</link>
       <guid>https://omiro.site.je/blog/gpt-ada-openai-voyager-explained.html</guid>
-      <description>GPT-Ada is OpenAI&#x27;s unreleased model, offered to vetted partners through Voyager. What is known, what is only claimed, and what builders should do meanwhile.</description>
+      <description>GPT-Ada is OpenAI's unreleased model, offered to vetted partners through Voyager. What is known, what is only claimed, and what builders should do meanwhile.</description>
       <category>AI</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
@@ -387,7 +467,7 @@
       <title>How to Turn Off AI in Google Search: Options, Extensions and SEO Impact</title>
       <link>https://omiro.site.je/blog/how-to-turn-off-ai-google-search.html</link>
       <guid>https://omiro.site.je/blog/how-to-turn-off-ai-google-search.html</guid>
-      <description>How to turn off AI in Google Search: there is no general off switch, but the EFF extension, Bing&#x27;s noAI option and workarounds help. Plus the SEO impact.</description>
+      <description>How to turn off AI in Google Search: there is no general off switch, but the EFF extension, Bing's noAI option and workarounds help. Plus the SEO impact.</description>
       <category>AI</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
@@ -480,7 +560,7 @@
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
-      <title>OpenAI&#x27;s Cyber Model for Defenders: Patching Faster With AI</title>
+      <title>OpenAI's Cyber Model for Defenders: Patching Faster With AI</title>
       <link>https://omiro.site.je/blog/openai-cyber-model-defenders-daybreak.html</link>
       <guid>https://omiro.site.je/blog/openai-cyber-model-defenders-daybreak.html</guid>
       <description>OpenAI released GPT-6.2 Cyber for vetted defenders and loosened refusals in Daybreak. What it does, who gets access, and how teams should use cyber models safely.</description>
@@ -608,7 +688,7 @@
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
-      <title>Liquid Glass vs Glassmorphism: What&#x27;s the Difference?</title>
+      <title>Liquid Glass vs Glassmorphism: What's the Difference?</title>
       <link>https://omiro.site.je/blog/liquid-glass-vs-glassmorphism.html</link>
       <guid>https://omiro.site.je/blog/liquid-glass-vs-glassmorphism.html</guid>
       <description>Both styles use translucent glass, but they behave very differently. Refraction, edge highlights, motion and readability compared, with guidance on choosing each.</description>

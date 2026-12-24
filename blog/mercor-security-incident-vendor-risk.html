@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vendor Security Incidents: How to Pause, Audit and Restart Safely | Omiro Blog</title>
+  <meta name="description" content="Mercor security incident vendor risk explained: customers paused projects after a contained intrusion. A practical pause, audit and restart playbook for teams." />
+  <link rel="canonical" href="https://omiro.site.je/blog/mercor-security-incident-vendor-risk.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Vendor Security Incidents: How to Pause, Audit and Restart Safely | Omiro Blog" />
+  <meta property="og:description" content="Mercor security incident vendor risk explained: customers paused projects after a contained intrusion. A practical pause, audit and restart playbook for teams." />
+  <meta property="og:url" content="https://omiro.site.je/blog/mercor-security-incident-vendor-risk.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Vendor Security Incidents: How to Pause, Audit and Restart Safely | Omiro Blog" />
+  <meta name="twitter:description" content="Mercor security incident vendor risk explained: customers paused projects after a contained intrusion. A practical pause, audit and restart playbook for teams." />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui9" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Vendor Security Incidents: How to Pause, Audit and Restart Safely", "description": "Mercor security incident vendor risk explained: customers paused projects after a contained intrusion. A practical pause, audit and restart playbook for teams.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/mercor-security-incident-vendor-risk.html"}, "articleSection": "Security", "wordCount": 824}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What did Mercor confirm about the security incident?", "acceptedAnswer": {"@type": "Answer", "text": "Mercor said unauthorised activity affected limited parts of its infrastructure, was contained within 24 hours, customers were contacted, and a few customers paused a small subset of projects during reviews."}}, {"@type": "Question", "name": "Was customer data stolen from Mercor?", "acceptedAnswer": {"@type": "Answer", "text": "That remains unconfirmed in the sources reviewed. Mercor did not specify what data, if any, was accessed, so claims of theft should not be stated as fact."}}, {"@type": "Question", "name": "Why do customers pause projects after a vendor incident?", "acceptedAnswer": {"@type": "Answer", "text": "Pausing stops new sensitive data entering an uncertain system while scope, access and remediation are verified. It is a precaution, not proof of data loss."}}, {"@type": "Question", "name": "What should teams ask a vendor after an incident?", "acceptedAnswer": {"@type": "Answer", "text": "Ask for affected systems and tenants, time window, entry path, data viewed or copied, containment evidence, subprocessors involved and concrete remediation."}}, {"@type": "Question", "name": "When is it safe to restart vendor work?", "acceptedAnswer": {"@type": "Answer", "text": "Restart low-risk work first after credential rotation and evidence review, then sensitive projects only when scope and fixes are documented and monitored."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Security", "item": "https://omiro.site.je/category/security.html"}, {"@type": "ListItem", "position": 4, "name": "Vendor Security Incidents: How to Pause, Audit and Restart Safely", "item": "https://omiro.site.je/blog/mercor-security-incident-vendor-risk.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+    <main class="post-wrap">
+      <article class="post-panel" data-category="Security" data-tags="Mercor, Vendor Risk, Security Incident, AI Data, Incident Response" data-img-topic="security operations centre vendor audit screens night">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/security.html">Security</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Security</span>
+          <span>By Omiro</span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>Updated 24 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Vendor Security Incidents: How to Pause, Audit and Restart Safely</h1>
+        <div class="post-body">
+<p>The <strong>mercor security incident vendor risk</strong> story is a lesson in what happens after containment. <a href="https://www.mercor.com:443/blog/update-from-mercor-december-17/" target="_blank" rel="noopener">Mercor said</a> on 17 December 2026 that unauthorised activity affected limited parts of its infrastructure, was contained within 24 hours, and led a few customers to temporarily pause a small subset of projects while security reviews continued. It did not say what data, if any, was accessed.</p>
+<h2>Separate confirmed facts from reports</h2>
+<p>Confirmed facts are narrow: an incident happened, Mercor says systems worked as designed, customers were contacted directly, and some projects paused. <a href="https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/" target="_blank" rel="noopener">TechCrunch reported</a> major AI labs among customers that pulled back, and one lab was reported as saying it had no evidence its models or customer data were accessed. Those are different claims and should not be merged into a breach headline.</p>
+<p>Vendor-risk teams should maintain three columns during an incident: confirmed by the vendor, reported by credible third parties, and unknown. Decisions can still be made with unknowns, but communications must label them. Saying data was stolen without evidence creates legal and trust damage; saying nothing happened because containment was fast creates the opposite risk.</p>
+<h2>Pause narrowly, but pause early</h2>
+<p>Pausing a small subset of projects is a sensible middle path when the affected systems are not fully mapped. The goal is to stop new sensitive data flowing into an uncertain environment while preserving work that is isolated or low risk. Pause criteria should be written before an incident: data class, integration type, credentials shared, and whether the vendor can access production systems.</p>
+<p>Immediately rotate shared secrets, review API keys and connected accounts, and snapshot logs on your side. Ask the vendor for affected tenants, time window, persistence checks, subprocessors involved and evidence of containment. A status page saying resolved is not an audit. Restart should require named evidence, not reassurance.</p>
+<div class="table-scroll"><table><thead><tr><th>Phase</th><th>Immediate action</th><th>Evidence to demand</th></tr></thead><tbody><tr><td>Pause</td><td>Stop sensitive data flows, rotate secrets</td><td>Affected systems and time window</td></tr><tr><td>Audit</td><td>Review logs, integrations, subprocessors</td><td>Root cause and data-access findings</td></tr><tr><td>Restart</td><td>Low-risk projects first, least privilege</td><td>Remediation proof and monitoring plan</td></tr><tr><td>Learn</td><td>Update contracts and runbooks</td><td>Notification and audit clauses</td></tr></tbody></table></div>
+<h2>Questions every customer should ask</h2>
+<p>Start with scope: Which systems, accounts, datasets and time periods were involved? Then access: Was data viewed, copied or only reachable? Then control failure: How did the attacker enter, what detection fired, and what changed so the same path is closed? Finally, notification: Which customers and regulators were told, and when?</p>
+<p>For AI data vendors, add model-specific questions. Were prompts, evaluation sets, contractor identities, labelling instructions or unreleased model outputs exposed? Could poisoned or altered data have entered a training pipeline? Integrity can matter as much as confidentiality when the product is data used to judge future models.</p>
+<h2>Restart in stages with proof</h2>
+<p>Restart low-risk projects first, with fresh credentials, tighter permissions and enhanced logging. Keep sensitive work paused until the vendor provides a timeline, root cause, remediation evidence and, where appropriate, independent assessment. Contract terms should define notification windows, audit rights, data deletion and termination rights before the next incident, not during it.</p>
+<p>Public communication should be boring and precise: what happened, what is known, what is not known, what customers should do, and when the next update arrives. The <a href="https://www.mercor.com:443/blog/update-from-mercor-december-17/" target="_blank" rel="noopener">Mercor statement</a> answered some of that, but the absence of data-access detail is exactly why customers pause. Trust returns through verifiable specifics.</p>
+<h2>Builder checklist</h2><ul><li>Classify vendor data before an incident happens</li><li>Pause by data sensitivity, not by panic</li><li>Rotate every shared credential and token</li><li>Demand timeline, scope and data-access evidence</li><li>Restart in stages with enhanced logging</li></ul>
+<p>Keep reading: <a href="/blog/saas-security-incident-communication-advancedmd.html">When SaaS Goes Offline for Security: Incident Communication Playbook</a> and <a href="/blog/ai-hacking-surge-website-security-checklist.html">AI Hacking Is Surging: A Website Security Checklist for Small Teams</a>. More in <a href="/category/security.html">Security</a>.</p>
+<h2>Frequently asked questions</h2><div class="post-faq"><details><summary>What did Mercor confirm about the security incident?</summary><p>Mercor said unauthorised activity affected limited parts of its infrastructure, was contained within 24 hours, customers were contacted, and a few customers paused a small subset of projects during reviews.</p></details><details><summary>Was customer data stolen from Mercor?</summary><p>That remains unconfirmed in the sources reviewed. Mercor did not specify what data, if any, was accessed, so claims of theft should not be stated as fact.</p></details><details><summary>Why do customers pause projects after a vendor incident?</summary><p>Pausing stops new sensitive data entering an uncertain system while scope, access and remediation are verified. It is a precaution, not proof of data loss.</p></details><details><summary>What should teams ask a vendor after an incident?</summary><p>Ask for affected systems and tenants, time window, entry path, data viewed or copied, containment evidence, subprocessors involved and concrete remediation.</p></details><details><summary>When is it safe to restart vendor work?</summary><p>Restart low-risk work first after credential rotation and evidence review, then sensitive projects only when scope and fixes are documented and monitored.</p></details></div>
+<h2>Sources</h2><ul><li><a href="https://www.mercor.com:443/blog/update-from-mercor-december-17/" target="_blank" rel="noopener">Mercor — Update from Mercor, December 17</a></li><li><a href="https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/" target="_blank" rel="noopener">TechCrunch — Mercor acknowledges paused projects</a></li></ul>
+<p>Figures and claims above are attributed to the sources listed. Company-reported numbers, reported plans and settlement terms can change; check the original source before making business, legal or investment decisions.</p>
+<div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=Vendor%20Security%20Incidents%3A%20How%20to%20Pause%2C%20Audit%20and%20Restart%20Safely&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fmercor-security-incident-vendor-risk.html" target="_blank" rel="noopener">Share on X</a>
+          <a href="https://wa.me/?text=Vendor%20Security%20Incidents%3A%20How%20to%20Pause%2C%20Audit%20and%20Restart%20Safely%20https%3A//omiro.site.je/blog/mercor-security-incident-vendor-risk.html" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/mercor-security-incident-vendor-risk.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the guides?</h2>
+          <p>Omiro articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+      </article>
+      <section class="post-more" aria-label="More guides">
+        <h2>More from the Omiro blog</h2>
+        <div class="blog-grid blog-grid-2"><article class="blog-card" data-post-card data-slug="saas-security-incident-communication-advancedmd" data-category="Security" data-date="2026-12-24" data-reading="5 min read" data-title="When SaaS Goes Offline for Security: Incident Communication Playbook" data-excerpt="AdvancedMD took healthcare software offline after unauthorized activity, then restored in phases. Its outage shows how SaaS teams should communicate when security forces downtime." data-img-topic="healthcare software operations centre incident status screens"><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/security.html">Security</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/saas-security-incident-communication-advancedmd.html">When SaaS Goes Offline for Security: Incident Communication Playbook</a></h2><p>AdvancedMD took healthcare software offline after unauthorized activity, then restored in phases. Its outage shows how SaaS teams should communicate when security forces downtime.</p><a class="blog-read" href="/blog/saas-security-incident-communication-advancedmd.html">Read the guide →</a></div></article><article class="blog-card" data-post-card data-slug="ai-hacking-surge-website-security-checklist" data-category="Security" data-date="2026-12-24" data-reading="5 min read" data-title="AI Hacking Is Surging: A Website Security Checklist for Small Teams" data-excerpt="AI hacking surge explained: Cloudflare reported a 3,000% jump in incident response calls. A practical website security checklist for small teams to act on now." data-img-topic=""><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/security.html">Security</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/ai-hacking-surge-website-security-checklist.html">AI Hacking Is Surging: A Website Security Checklist for Small Teams</a></h2><p>AI hacking surge explained: Cloudflare reported a 3,000% jump in incident response calls. A practical website security checklist for small teams to act on now.</p><a class="blog-read" href="/blog/ai-hacking-surge-website-security-checklist.html">Read the guide →</a></div></article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+</main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    <div class="footer-extra"><span class="footer-trending">Trending topics:</span><a href="/category/ai-tools.html">AI Tools</a><a href="/category/ui-design.html">UI Design</a><a href="/category/web-development.html">Web Development</a><a href="/category/seo.html">SEO</a><span class="footer-dot" aria-hidden="true">·</span><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui8"></script>
+</body>
+</html>
