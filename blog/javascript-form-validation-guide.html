@@ -14,11 +14,11 @@
   <meta property="og:title" content="JavaScript Form Validation: A Beginner-Friendly Guide | Omiro Blog" />
   <meta property="og:description" content="JavaScript form validation for beginners: check fields on submit and input, show inline accessible errors, and why server-side validation is still required." />
   <meta property="og:url" content="https://omiro.site.je/blog/javascript-form-validation-guide.html" />
-  <meta property="og:image" content="https://omiro.site.je/blog-covers/javascript-form-validation-guide-thumb-v1.webp" />
+  <meta property="og:image" content="https://omiro.site.je/blog-covers/javascript-form-validation-guide-thumb-v2.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="JavaScript Form Validation: A Beginner-Friendly Guide | Omiro Blog" />
   <meta name="twitter:description" content="JavaScript form validation for beginners: check fields on submit and input, show inline accessible errors, and why server-side validation is still required." />
-  <meta name="twitter:image" content="https://omiro.site.je/blog-covers/javascript-form-validation-guide-thumb-v1.webp" />
+  <meta name="twitter:image" content="https://omiro.site.je/blog-covers/javascript-form-validation-guide-thumb-v2.webp" />
   <link rel="icon" href="/omiro-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui3" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui2"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "JavaScript Form Validation: A Beginner-Friendly Guide", "description": "JavaScript form validation for beginners: check fields on submit and input, show inline accessible errors, and why server-side validation is still required.", "image": "https://omiro.site.je/blog-covers/javascript-form-validation-guide-thumb-v1.webp", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/javascript-form-validation-guide.html"}, "articleSection": "Web Development", "wordCount": 1089}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "JavaScript Form Validation: A Beginner-Friendly Guide", "description": "JavaScript form validation for beginners: check fields on submit and input, show inline accessible errors, and why server-side validation is still required.", "image": "https://omiro.site.je/blog-covers/javascript-form-validation-guide-thumb-v2.webp", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/javascript-form-validation-guide.html"}, "articleSection": "Web Development", "wordCount": 1089}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I validate on submit or as the user types?", "acceptedAnswer": {"@type": "Answer", "text": "Validate everything on submit first, focus the first problem, then re-check fields as the person fixes them. Checking aggressively during a first attempt feels interruptive, while clearing a fixed error immediately feels helpful."}}, {"@type": "Question", "name": "Is HTML validation enough without JavaScript?", "acceptedAnswer": {"@type": "Answer", "text": "HTML types and attributes cover basic checks and work even if scripts fail, so always include them. JavaScript adds inline messages, cross-field rules and better timing, but it should enhance the built-in layer, not replace it."}}, {"@type": "Question", "name": "Why is server-side validation still required?", "acceptedAnswer": {"@type": "Answer", "text": "Browser checks can be bypassed by disabling JavaScript or sending requests directly. The server must repeat important checks for correctness and security, while client-side validation exists to give fast, friendly feedback."}}, {"@type": "Question", "name": "How do I make validation errors accessible?", "acceptedAnswer": {"@type": "Answer", "text": "Put the message in text next to the field, connect it with aria-describedby, set aria-invalid while the error exists, and move focus to the first problem or an error summary on submit. Never rely on color alone."}}, {"@type": "Question", "name": "What makes a good validation error message?", "acceptedAnswer": {"@type": "Answer", "text": "It names the field, says what is wrong and shows how to fix it, for example \"Enter an email address like name@example.com\". Keep the entered value intact and avoid generic messages like \"Invalid input\"."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "JavaScript Form Validation: A Beginner-Friendly Guide", "item": "https://omiro.site.je/blog/javascript-form-validation-guide.html"}]}</script>
 </head>
@@ -55,7 +55,7 @@
           <span>By Omiro</span><span aria-hidden="true">·</span>
           <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
         <h1>JavaScript Form Validation: A Beginner-Friendly Guide</h1>
-        <figure class="post-cover"><img src="/blog-covers/javascript-form-validation-guide-thumb-v1.webp" alt="JavaScript Form Validation: A Beginner-Friendly Guide — Omiro guide" width="960" height="600"></figure>
+        <figure class="post-cover"><img src="/blog-covers/javascript-form-validation-guide-thumb-v2.webp" alt="JavaScript Form Validation: A Beginner-Friendly Guide — Omiro guide" width="960" height="600"></figure>
         <div class="post-body">
           <p class="post-intro">JavaScript form validation checks what a person entered, explains problems clearly and stops bad data before it is submitted. Done well, it feels like help: errors appear next to the field, in plain language, at the moment they can be fixed. Done badly, it scolds, clears fields and blocks people for formatting choices that never mattered. This beginner guide builds validation in layers, starting with built-in HTML constraints, then JavaScript checks on submit and input, accessible error messages, and the server-side validation that must always sit behind it.</p>
 
@@ -130,7 +130,7 @@ email.addEventListener(&quot;input&quot;, () =&gt; {
         <h2>More from the Omiro blog</h2>
         <div class="blog-grid blog-grid-2"><article class="blog-card">
           <a class="blog-card-cover" href="/blog/html-forms-best-practices.html" aria-label="Read: HTML Forms Best Practices: Inputs, Labels and Validation">
-            <img src="/blog-covers/html-forms-best-practices-thumb-v1.webp" alt="HTML Forms Best Practices: Inputs, Labels and Validation — Omiro guide" loading="lazy" width="1200" height="630">
+            <img src="/blog-covers/html-forms-best-practices-thumb-v2.webp" alt="HTML Forms Best Practices: Inputs, Labels and Validation — Omiro guide" loading="lazy" width="1200" height="630">
           </a>
           <div class="blog-card-body">
             <p class="blog-meta"><span class="blog-tag">Web Development</span>
@@ -141,7 +141,7 @@ email.addEventListener(&quot;input&quot;, () =&gt; {
           </div>
         </article><article class="blog-card">
           <a class="blog-card-cover" href="/blog/password-strength-meter-ux.html" aria-label="Read: Password Strength Meter UX Guide">
-            <img src="/blog-covers/password-strength-meter-ux-thumb-v1.webp" alt="Password Strength Meter UX Guide — Omiro guide" loading="lazy" width="1200" height="630">
+            <img src="/blog-covers/password-strength-meter-ux-thumb-v2.webp" alt="Password Strength Meter UX Guide — Omiro guide" loading="lazy" width="1200" height="630">
           </a>
           <div class="blog-card-body">
             <p class="blog-meta"><span class="blog-tag">UX Design</span>

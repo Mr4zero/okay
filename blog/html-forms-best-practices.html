@@ -14,11 +14,11 @@
   <meta property="og:title" content="HTML Forms Best Practices: Inputs, Labels and Validation | Omiro Blog" />
   <meta property="og:description" content="HTML forms best practices that convert: labels, input types, autocomplete, grouping, native validation, accessible errors and mobile keyboards, with code." />
   <meta property="og:url" content="https://omiro.site.je/blog/html-forms-best-practices.html" />
-  <meta property="og:image" content="https://omiro.site.je/blog-covers/html-forms-best-practices-thumb-v1.webp" />
+  <meta property="og:image" content="https://omiro.site.je/blog-covers/html-forms-best-practices-thumb-v2.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="HTML Forms Best Practices: Inputs, Labels and Validation | Omiro Blog" />
   <meta name="twitter:description" content="HTML forms best practices that convert: labels, input types, autocomplete, grouping, native validation, accessible errors and mobile keyboards, with code." />
-  <meta name="twitter:image" content="https://omiro.site.je/blog-covers/html-forms-best-practices-thumb-v1.webp" />
+  <meta name="twitter:image" content="https://omiro.site.je/blog-covers/html-forms-best-practices-thumb-v2.webp" />
   <link rel="icon" href="/omiro-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui3" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui2"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "HTML Forms Best Practices: Inputs, Labels and Validation", "description": "HTML forms best practices that convert: labels, input types, autocomplete, grouping, native validation, accessible errors and mobile keyboards, with code.", "image": "https://omiro.site.je/blog-covers/html-forms-best-practices-thumb-v1.webp", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/html-forms-best-practices.html"}, "articleSection": "Web Development", "wordCount": 1139}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "HTML Forms Best Practices: Inputs, Labels and Validation", "description": "HTML forms best practices that convert: labels, input types, autocomplete, grouping, native validation, accessible errors and mobile keyboards, with code.", "image": "https://omiro.site.je/blog-covers/html-forms-best-practices-thumb-v2.webp", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/html-forms-best-practices.html"}, "articleSection": "Web Development", "wordCount": 1139}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should form labels go above or beside inputs?", "acceptedAnswer": {"@type": "Answer", "text": "Above the field works best in most cases, especially on mobile: it scans quickly, survives narrow screens and keeps label and input visually connected. Beside-field labels can work in dense desktop settings screens, but they break down at small widths."}}, {"@type": "Question", "name": "Is placeholder text enough instead of a label?", "acceptedAnswer": {"@type": "Answer", "text": "No. Placeholders disappear while typing, often have poor contrast, and are not reliably announced by screen readers. Always use a visible label element connected with for and id, and reserve placeholders for short format examples if you use them at all."}}, {"@type": "Question", "name": "When should form validation run?", "acceptedAnswer": {"@type": "Answer", "text": "Validate a field when the user leaves it or submits, not on every keystroke, and re-validate as they fix an error so the message clears promptly. Always keep the entered values, put specific guidance beside the field, and move focus to the first error on submit."}}, {"@type": "Question", "name": "What input type should a verification code use?", "acceptedAnswer": {"@type": "Answer", "text": "Use type=\"text\" with inputmode=\"numeric\" and autocomplete=\"one-time-code\". That opens a number keyboard, lets the operating system offer the code from messages, and avoids the spinners and formatting problems of type=\"number\"."}}, {"@type": "Question", "name": "How do I make form errors accessible?", "acceptedAnswer": {"@type": "Answer", "text": "Connect error text to the input with aria-describedby, set aria-invalid while the value is wrong, describe the fix in words rather than color alone, and announce dynamically added errors with role=\"alert\" or an aria-live region. Move focus to the error summary on failed submit."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "HTML Forms Best Practices: Inputs, Labels and Validation", "item": "https://omiro.site.je/blog/html-forms-best-practices.html"}]}</script>
 </head>
@@ -55,7 +55,7 @@
           <span>By Omiro</span><span aria-hidden="true">·</span>
           <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
         <h1>HTML Forms Best Practices: Inputs, Labels and Validation</h1>
-        <figure class="post-cover"><img src="/blog-covers/html-forms-best-practices-thumb-v1.webp" alt="HTML Forms Best Practices: Inputs, Labels and Validation — Omiro guide" width="960" height="600"></figure>
+        <figure class="post-cover"><img src="/blog-covers/html-forms-best-practices-thumb-v2.webp" alt="HTML Forms Best Practices: Inputs, Labels and Validation — Omiro guide" width="960" height="600"></figure>
         <div class="post-body">
           <p class="post-intro">Good HTML forms are mostly semantics: every input has a visible label tied to it with for and id, the input type matches the data so mobile devices open the right keyboard, autocomplete attributes let browsers fill known details, and validation explains problems next to the field in words a screen reader can announce. Get those foundations right and the form feels effortless; skip them and no amount of styling rescues completion rates.</p>
 <h2>Labels: visible, clickable, connected</h2>
@@ -131,7 +131,7 @@
         <h2>More from the Omiro blog</h2>
         <div class="blog-grid blog-grid-2"><article class="blog-card">
           <a class="blog-card-cover" href="/blog/signup-form-design-tips.html" aria-label="Read: Signup Form Design Tips for Higher Conversions">
-            <img src="/blog-covers/signup-form-design-tips-thumb-v1.webp" alt="Signup Form Design Tips for Higher Conversions — Omiro guide" loading="lazy" width="1200" height="630">
+            <img src="/blog-covers/signup-form-design-tips-thumb-v2.webp" alt="Signup Form Design Tips for Higher Conversions — Omiro guide" loading="lazy" width="1200" height="630">
           </a>
           <div class="blog-card-body">
             <p class="blog-meta"><span class="blog-tag">Conversion UX</span>
@@ -142,7 +142,7 @@
           </div>
         </article><article class="blog-card">
           <a class="blog-card-cover" href="/blog/otp-verification-screen-design.html" aria-label="Read: OTP Verification Screen Design: Best Practices">
-            <img src="/blog-covers/otp-verification-screen-design-thumb-v1.webp" alt="OTP Verification Screen Design: Best Practices — Omiro guide" loading="lazy" width="1200" height="630">
+            <img src="/blog-covers/otp-verification-screen-design-thumb-v2.webp" alt="OTP Verification Screen Design: Best Practices — Omiro guide" loading="lazy" width="1200" height="630">
           </a>
           <div class="blog-card-body">
             <p class="blog-meta"><span class="blog-tag">UX Design</span>
