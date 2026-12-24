@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Developer Resources | Omiro</title>
+  <meta name="description" content="Free developer resources from Omiro: Liquid Glass dashboards, OTP screens, signup, password, upload and cart UI components as React source you can build from." />
+  <link rel="canonical" href="https://omiro.site.je/resources.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Free Developer Resources | Omiro" />
+  <meta property="og:description" content="Free Liquid Glass dashboards and UI components as React source. Practical resources to build from — guides live on the Omiro blog." />
+  <meta property="og:url" content="https://omiro.site.je/resources.html" />
+  <meta property="og:image" content="https://omiro.site.je/blog-covers/glass-admin-vmse-v2.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Developer Resources | Omiro" />
+  <meta name="twitter:description" content="Free Liquid Glass dashboards and UI components as React source. Practical resources to build from — guides live on the Omiro blog." />
+  <meta name="twitter:image" content="https://omiro.site.je/blog-covers/glass-admin-vmse-v2.webp" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui3" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+  <style>
+    .resource-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+    .resource-search{flex:1 1 260px;display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.65);box-shadow:0 12px 32px rgba(90,110,180,.16)}
+    .app.dark .resource-search{background:rgba(30,41,82,.45);border-color:rgba(255,255,255,.18)}
+    .resource-search input{flex:1;min-width:0;border:0;background:transparent;outline:none;font:inherit;color:inherit}
+    .resource-filters{display:flex;flex-wrap:wrap;gap:8px}
+    .resource-filter{border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.4);color:inherit;border-radius:999px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+    .app.dark .resource-filter{background:rgba(30,41,82,.45);border-color:rgba(255,255,255,.18)}
+    .resource-filter[aria-pressed="true"]{background:linear-gradient(135deg,rgba(196,181,253,.85),rgba(147,197,253,.85));color:#14213d}
+    .resource-stack{font-size:.9em;opacity:.75}
+    .resource-empty{margin-top:22px;padding:28px;border-radius:28px;text-align:center;background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.6)}
+    .app.dark .resource-empty{background:rgba(30,41,82,.45);border-color:rgba(255,255,255,.18)}
+    .resource-card[hidden]{display:none}
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/resources.html" aria-current="page">Resources</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/blog.html">Blog</a>
+        <a href="https://instagram.com/omiro.pk" target="_blank" rel="noreferrer">Follow</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+
+    <main class="blog-wrap">
+      <section class="blog-hero">
+        <p class="eyebrow">OMIRO RESOURCES</p>
+        <h1>Free resources to <span>build from</span></h1>
+        <p class="blog-hero-lead">Practical, usable UI resources — dashboards and components as React source.
+           This is the library; explanations and tutorials live on the <a href="/blog.html">Omiro blog</a>.
+           Every resource below is free, with its stack listed on the card.</p>
+        <div class="resource-tools">
+          <label class="resource-search">
+            <span aria-hidden="true">🔍</span>
+            <input id="resourceSearch" type="search" placeholder="Search resources — try OTP, dashboard, upload…" aria-label="Search resources">
+          </label>
+          <div class="resource-filters" role="group" aria-label="Filter by category">
+            <button type="button" class="resource-filter" data-filter="All" aria-pressed="true">All</button>
+            <button type="button" class="resource-filter" data-filter="Dashboard" aria-pressed="false">Dashboard</button>
+            <button type="button" class="resource-filter" data-filter="UI component" aria-pressed="false">UI component</button>
+          </div>
+        </div>
+      </section>
+      <section class="blog-grid" aria-label="Free resources" id="resourceGrid">
+        <article class="blog-card resource-card" data-category="Dashboard" data-search="glass admin dashboard dashboard react and gsap glass admin dashboard where every section rearranges the same panes of glass.">
+          <a class="blog-card-cover" href="/resources/glass-admin-vmse" aria-label="View resource: Glass admin dashboard">
+            <img src="/blog-covers/glass-admin-vmse-v2.webp" alt="Glass admin dashboard — free Omiro UI resource preview" loading="lazy" width="960" height="600">
+          </a>
+          <div class="blog-card-body">
+            <p class="blog-meta"><span class="blog-tag">Dashboard</span><span>Free · React source</span></p>
+            <h2><a href="/resources/glass-admin-vmse">Glass admin dashboard</a></h2>
+            <p>Glass admin dashboard where every section rearranges the same panes of glass.</p>
+            <p class="resource-stack">React and GSAP</p>
+            <a class="blog-read" href="/resources/glass-admin-vmse">View resource →</a>
+          </div>
+        </article>
+        <article class="blog-card resource-card" data-category="Dashboard" data-search="glass admin control room dashboard react and gsap glass admin dashboard where one timeline rewinds every chart, counter and table.">
+          <a class="blog-card-cover" href="/resources/glass-admin-control-room" aria-label="View resource: Glass admin control room">
+            <img src="/blog-covers/glass-admin-control-room-v3.webp" alt="Glass admin control room — free Omiro UI resource preview" loading="lazy" width="960" height="600">
+          </a>
+          <div class="blog-card-body">
+            <p class="blog-meta"><span class="blog-tag">Dashboard</span><span>Free · React source</span></p>
+            <h2><a href="/resources/glass-admin-control-room">Glass admin control room</a></h2>
+            <p>Glass admin dashboard where one timeline rewinds every chart, counter and table.</p>
+            <p class="resource-stack">React and GSAP</p>
+            <a class="blog-read" href="/resources/glass-admin-control-room">View resource →</a>
+          </div>
+        </article>
+        <article class="blog-card resource-card" data-category="UI component" data-search="otp vault verification ui component react and gsap otp screen that opens like a bank vault as you enter the code.">
+          <a class="blog-card-cover" href="/resources/otp-vault" aria-label="View resource: OTP vault verification">
+            <img src="/blog-covers/otp-vault-v2.webp" alt="OTP vault verification — free Omiro UI resource preview" loading="lazy" width="960" height="600">
+          </a>
+          <div class="blog-card-body">
+            <p class="blog-meta"><span class="blog-tag">UI component</span><span>Free · React source</span></p>
+            <h2><a href="/resources/otp-vault">OTP vault verification</a></h2>
+            <p>OTP screen that opens like a bank vault as you enter the code.</p>
+            <p class="resource-stack">React and GSAP</p>
+            <a class="blog-read" href="/resources/otp-vault">View resource →</a>
+          </div>
+        </article>
+        <article class="blog-card resource-card" data-category="UI component" data-search="minimal otp verification ui component react and gsap apple-style otp screen where the right code folds into a checkmark.">
+          <a class="blog-card-cover" href="/resources/otp-twofold" aria-label="View resource: Minimal OTP verification">
+            <img src="/blog-covers/otp-twofold-v2.webp" alt="Minimal OTP verification — free Omiro UI resource preview" loading="lazy" width="960" height="600">
+          </a>
+          <div class="blog-card-body">
+            <p class="blog-meta"><span class="blog-tag">UI component</span><span>Free · React source</span></p>
+            <h2><a href="/resources/otp-twofold">Minimal OTP verification</a></h2>
+            <p>Apple-style OTP screen where the right code folds into a checkmark.</p>
+            <p class="resource-stack">React and GSAP</p>
+            <a class="blog-read" href="/resources/otp-twofold">View resource →</a>
+          </div>
+        </article>
+        <article class="blog-card resource-card" data-category="UI component" data-search="premium otp lock ui component react, tailwind, motion and gsap otp screen where your code cuts a key and breaks open a gold lock.">
+          <a class="blog-card-cover" href="/resources/otp-key" aria-label="View resource: Premium OTP lock">
+            <img src="/blog-covers/otp-key-v2.webp" alt="Premium OTP lock — free Omiro UI resource preview" loading="lazy" width="960" height="600">
+          </a>
+          <div class="blog-card-body">
+            <p class="blog-meta"><span class="blog-tag">UI component</span><span>Free · React source</span></p>
+            <h2><a href="/resources/otp-key">Premium OTP lock</a></h2>
+            <p>OTP screen where your code cuts a key and breaks open a gold lock.</p>
+            <p class="resource-stack">React, Tailwind, Motion and GSAP</p>
+            <a class="blog-read" href="/resources/otp-key">View resource →</a>
+          </div>
+        </article>
+        <article class="blog-card resource-card" data-category="UI component" data-search="premium sign-up page ui component react, tailwind, motion and gsap log-in and sign-up page where your profile card builds itself as you type.">
+          <a class="blog-card-cover" href="/resources/signup-flow-web" aria-label="View resource: Premium sign-up page">
+            <img src="/blog-covers/signup-flow-web-v2.webp" alt="Premium sign-up page — free Omiro UI resource preview" loading="lazy" width="960" height="600">
+          </a>
+          <div class="blog-card-body">
+            <p class="blog-meta"><span class="blog-tag">UI component</span><span>Free · React source</span></p>
+            <h2><a href="/resources/signup-flow-web">Premium sign-up page</a></h2>
+            <p>Log-in and sign-up page where your profile card builds itself as you type.</p>
+            <p class="resource-stack">React, Tailwind, Motion and GSAP</p>
+            <a class="blog-read" href="/resources/signup-flow-web">View resource →</a>
+          </div>
+        </article>
+        <article class="blog-card resource-card" data-category="UI component" data-search="premium password strength ui component react, tailwind, motion and gsap animated password strength meter with live feedback.">
+          <a class="blog-card-cover" href="/resources/password-strength-web" aria-label="View resource: Premium password strength">
+            <img src="/blog-covers/password-strength-web-v2.webp" alt="Premium password strength — free Omiro UI resource preview" loading="lazy" width="960" height="600">
+          </a>
+          <div class="blog-card-body">
+            <p class="blog-meta"><span class="blog-tag">UI component</span><span>Free · React source</span></p>
+            <h2><a href="/resources/password-strength-web">Premium password strength</a></h2>
+            <p>Animated password strength meter with live feedback.</p>
+            <p class="resource-stack">React, Tailwind, Motion and GSAP</p>
+            <a class="blog-read" href="/resources/password-strength-web">View resource →</a>
+          </div>
+        </article>
+        <article class="blog-card resource-card" data-category="UI component" data-search="premium file upload ui component react, tailwind, motion and gsap animated file upload with progress and retry states.">
+          <a class="blog-card-cover" href="/resources/file-upload-web" aria-label="View resource: Premium file upload">
+            <img src="/blog-covers/file-upload-web-v2.webp" alt="Premium file upload — free Omiro UI resource preview" loading="lazy" width="960" height="600">
+          </a>
+          <div class="blog-card-body">
+            <p class="blog-meta"><span class="blog-tag">UI component</span><span>Free · React source</span></p>
+            <h2><a href="/resources/file-upload-web">Premium file upload</a></h2>
+            <p>Animated file upload with progress and retry states.</p>
+            <p class="resource-stack">React, Tailwind, Motion and GSAP</p>
+            <a class="blog-read" href="/resources/file-upload-web">View resource →</a>
+          </div>
+        </article>
+        <article class="blog-card resource-card" data-category="UI component" data-search="premium add to cart ui component react, tailwind, motion and gsap animated add-to-cart product page interaction.">
+          <a class="blog-card-cover" href="/resources/add-to-cart-web" aria-label="View resource: Premium add to cart">
+            <img src="/blog-covers/add-to-cart-web-v2.webp" alt="Premium add to cart — free Omiro UI resource preview" loading="lazy" width="960" height="600">
+          </a>
+          <div class="blog-card-body">
+            <p class="blog-meta"><span class="blog-tag">UI component</span><span>Free · React source</span></p>
+            <h2><a href="/resources/add-to-cart-web">Premium add to cart</a></h2>
+            <p>Animated add-to-cart product page interaction.</p>
+            <p class="resource-stack">React, Tailwind, Motion and GSAP</p>
+            <a class="blog-read" href="/resources/add-to-cart-web">View resource →</a>
+          </div>
+        </article>
+        <article class="blog-card resource-card" data-category="UI component" data-search="premium otp verification ui component react, tailwind, motion and gsap animated otp verification screen with polished states.">
+          <a class="blog-card-cover" href="/resources/otp-verification" aria-label="View resource: Premium OTP verification">
+            <img src="/blog-covers/otp-verification-v2.webp" alt="Premium OTP verification — free Omiro UI resource preview" loading="lazy" width="960" height="600">
+          </a>
+          <div class="blog-card-body">
+            <p class="blog-meta"><span class="blog-tag">UI component</span><span>Free · React source</span></p>
+            <h2><a href="/resources/otp-verification">Premium OTP verification</a></h2>
+            <p>Animated OTP verification screen with polished states.</p>
+            <p class="resource-stack">React, Tailwind, Motion and GSAP</p>
+            <a class="blog-read" href="/resources/otp-verification">View resource →</a>
+          </div>
+        </article>
+      </section>
+      <p class="resource-empty" id="resourceEmpty" hidden>No resources match that search yet. Try “OTP”, “dashboard” or clear the filter — or <a href="/blog.html">browse the guides</a> while we build more.</p>
+      <section class="blog-cta">
+        <div>
+          <h2>Want the how-to behind these?</h2>
+          <p>The blog explains the patterns — Liquid Glass, OTP UX, forms and more — and links back to the resources.</p>
+        </div>
+        <a class="coffee-button" href="/blog.html">Read the blog →</a>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Design. Develop. Create.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var input = document.getElementById("resourceSearch");
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".resource-card"));
+      var empty = document.getElementById("resourceEmpty");
+      var buttons = Array.prototype.slice.call(document.querySelectorAll(".resource-filter"));
+      var active = "All";
+      function apply() {
+        var q = (input.value || "").trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (card) {
+          var okCat = active === "All" || card.getAttribute("data-category") === active;
+          var okQ = !q || card.getAttribute("data-search").indexOf(q) !== -1;
+          var show = okCat && okQ;
+          card.hidden = !show;
+          if (show) shown++;
+        });
+        empty.hidden = shown !== 0;
+      }
+      input.addEventListener("input", apply);
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          active = btn.getAttribute("data-filter");
+          buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+          apply();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+
+<!-- omiro deploy-fix 2026-12-24 v2 -->

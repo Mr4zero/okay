@@ -3,14 +3,13 @@
    - "Support" + "Coffee" buttons in header + footer (all original
      buttons/links left exactly as they were); Coffee opens the
      support page in a new tab
-   - coffee popup on load, then every 2 minutes, close (x) top-right
+   - coffee popup once per session after 10s (never repeats/blocks), close (x) top-right
    - guide popup safety: Escape closes, scroll locks while open */
 (function () {
   "use strict";
   var SUPPORT_HREF = "mailto:omiro.pk@aol.com?subject=Support%20Omiro";
   var COFFEE_HREF = "/support.html";
   var BLOG_HREF = "/blog.html";
-  var POPUP_EVERY_MS = 2 * 60 * 1000;
   var GLASS_SELECTOR = ".topbar,.hero,.catalog,.card,.upload-panel,.faq,footer,.search,.guide-modal,.coffee-card,.blog-card,.blog-hero,.post-panel,button,.nav a,.support-button,.coffee-button";
 
   function track(name, params) {
@@ -260,9 +259,16 @@
       if (backdrop) backdrop.click();
     });
 
-    /* coffee popup: on load, then every 2 minutes */
-    setTimeout(function () { showPopup("load"); }, 900);
-    setInterval(function () { showPopup("interval_2min"); }, POPUP_EVERY_MS);
+    /* coffee popup: once per browser session, after a 10s delay.
+       Never repeats, so it cannot repeatedly interrupt or block content.
+       Coffee buttons in header/footer stay accessible at all times. */
+    setTimeout(function () {
+      try {
+        if (sessionStorage.getItem("omiro-coffee-shown")) return;
+        sessionStorage.setItem("omiro-coffee-shown", "1");
+      } catch (e) { /* storage unavailable: still show only this once */ }
+      showPopup("session_once");
+    }, 10000);
 
     if (window.matchMedia && window.matchMedia("(pointer:fine)").matches) {
       var raf = 0, last = null;
@@ -285,7 +291,7 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta && document.querySelector(".app.dark")) meta.setAttribute("content", "#101a36");
 
-    window.__LIQUID_GLASS__ = { version: "ios27-soft-coffee-ga4-3.0", showCoffeePopup: showPopup };
+    window.__LIQUID_GLASS__ = { version: "ios27-soft-coffee-ga4-3.1", showCoffeePopup: showPopup };
   }
 
   if (document.readyState === "loading") {
