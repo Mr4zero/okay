@@ -1159,3 +1159,120 @@ a.post-tag:hover{text-decoration:underline}
   .newsletter,.inbrief{border-radius:30px;padding:22px 18px}
   .post-toc{padding:16px 18px}
 }
+
+/* ---------- Homepage layout fix (ui6) ----------
+   Bundle CSS img{height:100%} aur purane fixed heights cards ko
+   tall/single-column feel de rahe thay. Ye final overrides grid,
+   cover, brand, header, hero, faq aur footer ko balance karte hain. */
+.brand,.topbar .brand,footer .brand{
+  display:inline-flex;align-items:center;gap:9px;flex:0 0 auto;min-width:0;white-space:nowrap;
+}
+.brand img,.topbar .brand img,footer .brand img{
+  width:32px;height:32px;flex:0 0 auto;object-fit:cover;border-radius:9px !important;
+}
+.brand b,.topbar .brand b,footer .brand b{margin:0;white-space:nowrap}
+.topbar{
+  background:linear-gradient(150deg,rgba(255,255,255,.88),rgba(248,250,255,.76)) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+}
+.app.dark .topbar{
+  background:linear-gradient(150deg,rgba(30,42,74,.92),rgba(20,30,58,.86)) !important;
+}
+.topbar .nav{gap:6px}
+.topbar .nav a{text-decoration:none !important;padding:9px 14px}
+.topbar .theme-toggle{margin-left:2px}
+.hero{padding:clamp(42px,5vw,62px) 24px clamp(40px,4.5vw,56px) !important}
+.hero h1{max-width:920px;margin-left:auto;margin-right:auto}
+.hero p{max-width:680px;color:#33415e}
+.app.dark .hero p{color:#dbe6ff}
+.hero-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px;position:relative;z-index:1}
+.hero-cta{
+  display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+  padding:13px 24px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;
+  color:#fff !important;text-shadow:0 1px 8px rgba(20,40,110,.30);
+  background:linear-gradient(135deg,rgba(72,122,216,.94),rgba(112,92,204,.92) 55%,rgba(184,96,160,.90));
+  border:1px solid rgba(255,255,255,.75);box-shadow:0 14px 32px rgba(80,90,220,.34);
+}
+.hero-cta-ghost{
+  color:#0b1730 !important;text-shadow:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.52));
+  border-color:rgba(255,255,255,.9);box-shadow:0 10px 24px rgba(31,58,120,.16);
+}
+.app.dark .hero-cta-ghost{color:#f4f8ff !important;
+  background:linear-gradient(135deg,rgba(52,72,120,.72),rgba(34,48,86,.62));border-color:rgba(255,255,255,.38)}
+.hero-cta:hover{transform:translateY(-2px)}
+.catalog .search{width:min(620px,100%);max-width:min(620px,100%)}
+.catalog .search input{min-width:0;flex:1 1 auto}
+.catalog .search kbd{flex:0 0 auto}
+.catalog .grid{
+  display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:22px;align-items:stretch;
+}
+.catalog .card{
+  display:flex;flex-direction:column;height:100%;min-width:0;max-width:100%;
+  content-visibility:visible;contain-intrinsic-size:none;
+}
+.catalog .cover{
+  display:block;height:auto !important;aspect-ratio:16/10;flex:0 0 auto;
+}
+.catalog .cover-image{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+}
+.catalog .cover-index{position:absolute;top:12px;left:12px;z-index:2}
+.catalog .cover-symbol{
+  position:absolute;top:12px;right:12px;z-index:2;
+  width:34px;height:34px;font-size:16px;
+}
+.catalog .card-info{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
+.catalog .catalogue-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;min-height:0}
+.catalog .catalogue-card-meta time{margin-left:auto;white-space:nowrap}
+.catalog .card-info>p{height:auto;min-height:0;overflow:visible}
+.catalog .card-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:auto;padding-top:14px;
+}
+.catalog .card-foot>a,.catalog .card-foot>button{
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  background:linear-gradient(135deg,rgba(140,190,255,.38),rgba(200,180,250,.34)) !important;
+  border:1px solid var(--lg-border) !important;
+}
+.app.dark .catalog .card-foot>a,.app.dark .catalog .card-foot>button{
+  background:linear-gradient(135deg,rgba(52,72,120,.66),rgba(34,48,86,.55)) !important;
+}
+.side-story>div{flex:1 1 auto}
+.side-story .blog-read{margin-top:auto}
+.headlines-list li{padding-top:11px;padding-bottom:11px}
+.faq-list details{padding:6px 18px;margin-bottom:8px}
+.faq-list summary{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  list-style:none;cursor:pointer;padding:10px 0;
+}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::marker{content:""}
+.faq-list summary span{flex:0 0 auto;margin-left:auto}
+.faq-list p{margin:2px 44px 12px 0}
+footer{gap:12px 16px}
+.hero,.catalog,.upload-panel,.faq,footer,.home-blog{
+  width:min(1240px,calc(100% - 28px));margin-left:auto;margin-right:auto;
+}
+@media (max-width:980px){
+  .catalog .grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+}
+@media (max-width:860px){
+  .faq{grid-template-columns:minmax(0,1fr);gap:18px}
+  .topbar .nav a{padding:13px 16px}
+}
+@media (max-width:700px){
+  .hero{padding:38px 18px 36px !important}
+  .faq-list p{margin-right:0}
+}
+@media (max-width:640px){
+  .catalog .grid{grid-template-columns:minmax(0,1fr) !important}
+}
+@media (max-width:560px){
+  .brand,.topbar .brand,footer .brand{gap:7px}
+  .brand img,.topbar .brand img,footer .brand img{width:29px;height:29px}
+  .hero,.catalog,.upload-panel,.faq,footer,.home-blog{width:calc(100% - 16px)}
+  .hero-ctas{gap:10px}
+  .hero-cta{flex:1 1 160px;padding:12px 16px}
+}

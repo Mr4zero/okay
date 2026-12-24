@@ -176,7 +176,7 @@
 
   /* ---------- homepage latest blog, synced from /blog.html ----------
      blog.html is the single source of truth: the homepage fetches it,
-     reads the newest 6 posts from [data-post-card] elements (deduped
+     reads the newest 8 posts from [data-post-card] elements (deduped
      by data-slug, so featured/side/headline/popular repeats on the
      blog page cannot break sync) and renders a featured layout:
      1 large featured story + 2 side stories + headlines list.
@@ -192,16 +192,23 @@
     return String(cat || "").toLowerCase().replace(/&/g, " ")
       .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   }
+  function formatDate(p) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(p.date || "");
+    if (!m) return p.dateText || p.date || "";
+    var months = ["January","February","March","April","May","June","July",
+      "August","September","October","November","December"];
+    return parseInt(m[3], 10) + " " + months[parseInt(m[2], 10) - 1] + " " + m[1];
+  }
   function postMetaHTML(p) {
     return '<p class="blog-meta"><a class="blog-tag" href="/category/' + catSlug(p.category) + '.html">' +
-      escHtml(p.category) + '</a><time datetime="' + escHtml(p.date) + '">' + escHtml(p.dateText) +
+      escHtml(p.category) + '</a><time datetime="' + escHtml(p.date) + '">' + escHtml(formatDate(p)) +
       '</time><span aria-hidden="true">·</span><span>' + escHtml(p.reading) + "</span></p>";
   }
   function buildHomeBlogHTML(posts) {
     if (!posts.length) return "";
     var f = posts[0];
     var side = posts.slice(1, 3);
-    var headlines = posts.slice(3, 6);
+    var headlines = posts.slice(3, 8);
     var html =
       '<div class="featured-layout home-featured">' +
       '<article class="featured-story">' +
@@ -217,16 +224,17 @@
           '<img src="' + escHtml(p.img) + '" alt="' + escHtml(p.alt) + '" loading="lazy" width="1200" height="630"></a>' +
           "<div>" + postMetaHTML(p) +
           '<h3><a href="' + escHtml(p.url) + '">' + escHtml(p.title) + "</a></h3>" +
-          "<p>" + escHtml(p.excerpt) + "</p></div></article>";
+          "<p>" + escHtml(p.excerpt) + "</p>" +
+          '<a class="blog-read" href="' + escHtml(p.url) + '">Read the guide →</a></div></article>';
       }).join("") + "</div>" +
       '<aside class="headlines-panel" aria-label="Top headlines"><h3>Top Headlines</h3>' +
       '<ol class="headlines-list">' + headlines.map(function (p) {
         return "<li>" +
           '<a class="headline-cat" href="/category/' + catSlug(p.category) + '.html">' + escHtml(p.category) + "</a>" +
           '<a class="headline-title" href="' + escHtml(p.url) + '">' + escHtml(p.title) + "</a>" +
-          '<span class="headline-meta">' + escHtml(p.dateText) + " · " + escHtml(p.reading) + "</span></li>";
+          '<span class="headline-meta">' + escHtml(formatDate(p)) + " · " + escHtml(p.reading) + "</span></li>";
       }).join("") + "</ol>" +
-      '<a class="blog-read headlines-all" href="/blog.html">View all articles →</a></aside>' +
+      "</aside>" +
       "</div>";
     return html;
   }
@@ -234,7 +242,7 @@
     var nodes = doc.querySelectorAll("[data-post-card]");
     var seen = {};
     var posts = [];
-    for (var i = 0; i < nodes.length && posts.length < 6; i++) {
+    for (var i = 0; i < nodes.length && posts.length < 8; i++) {
       var el = nodes[i];
       var slug = el.getAttribute("data-slug");
       if (!slug || seen[slug]) continue;
@@ -296,6 +304,43 @@
       .catch(function () { homeBlogFetching = false; });
   }
 
+  function injectHeroCtas() {
+    var hero = document.querySelector(".hero");
+    if (!hero || hero.querySelector("[data-lg-hero-ctas]")) return;
+    var wrap = document.createElement("div");
+    wrap.className = "hero-ctas";
+    wrap.setAttribute("data-lg-hero-ctas", "1");
+    wrap.innerHTML =
+      '<a class="hero-cta" href="#explore">Explore resources</a>' +
+      '<a class="hero-cta hero-cta-ghost" href="/blog.html">Read the blog</a>';
+    hero.appendChild(wrap);
+  }
+  function fixCatalogNote() {
+    var note = document.querySelector(".catalog-note");
+    if (!note) return;
+    var fixed = note.textContent.replace(/^(\d+)\s*guides/, "$1 guides");
+    if (fixed !== note.textContent) note.textContent = fixed;
+  }
+  function injectFooterExtra() {
+    var footer = document.querySelector("footer");
+    if (!footer || footer.querySelector("[data-lg-footer-extra]")) return;
+    var extra = document.createElement("div");
+    extra.className = "footer-extra";
+    extra.setAttribute("data-lg-footer-extra", "1");
+    extra.innerHTML =
+      '<span class="footer-trending">Trending</span>' +
+      '<a href="/category/ai-tools.html">AI Tools</a>' +
+      '<a href="/category/ui-design.html">UI Design</a>' +
+      '<a href="/category/web-development.html">Web Development</a>' +
+      '<a href="/category/seo.html">SEO</a>' +
+      '<span class="footer-dot" aria-hidden="true">·</span>' +
+      '<a href="/about.html">About</a>' +
+      '<a href="/editorial-policy.html">Editorial Policy</a>' +
+      '<a href="/privacy.html">Privacy</a>' +
+      '<a href="/feed.xml">RSS</a>';
+    footer.appendChild(extra);
+  }
+
   function syncModal() {
     var modal = document.querySelector(".modal-backdrop");
     if (modal) document.documentElement.style.overflow = "hidden";
@@ -309,6 +354,9 @@
   function init() {
     document.documentElement.classList.add("lg-on");
     injectButtons();
+    injectHeroCtas();
+    fixCatalogNote();
+    injectFooterExtra();
     replaceUploadPanel();
     injectLatestBlog();
     syncModal();
@@ -318,7 +366,7 @@
     if (root) {
       new MutationObserver(function () {
         clearTimeout(pending);
-        pending = setTimeout(function () { injectButtons(); replaceUploadPanel(); injectLatestBlog(); syncModal(); }, 80);
+        pending = setTimeout(function () { injectButtons(); injectHeroCtas(); fixCatalogNote(); injectFooterExtra(); replaceUploadPanel(); injectLatestBlog(); syncModal(); }, 80);
       }).observe(root, { childList: true, subtree: true });
     }
 
@@ -361,7 +409,7 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta && document.querySelector(".app.dark")) meta.setAttribute("content", "#101a36");
 
-    window.__LIQUID_GLASS__ = { version: "ios27-soft-coffee-ga4-3.1", showCoffeePopup: showPopup };
+    window.__LIQUID_GLASS__ = { version: "ios27-soft-coffee-ga4-3.2", showCoffeePopup: showPopup };
   }
 
   if (document.readyState === "loading") {
