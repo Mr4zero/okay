@@ -1509,6 +1509,7 @@ a.blog-tag{min-height:40px;align-items:center;padding-top:8px;padding-bottom:8px
   -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
   transition:transform .35s var(--lg-spring),box-shadow .25s ease !important;
 }
+.whatsapp-icon{width:20px;height:20px;flex:0 0 auto;fill:#0e7a4d}
 .whatsapp-cta strong{font-weight:800;letter-spacing:.01em;white-space:nowrap}
 /* pehla button: blue glass */
 .whatsapp-cta-blue{
