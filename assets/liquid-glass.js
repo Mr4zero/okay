@@ -175,6 +175,58 @@
       '</div>';
   }
 
+  /* ---------- homepage latest blog, synced from /blog.html ----------
+     blog.html is the single source of truth: the homepage fetches it,
+     takes the newest 6 cards (thumbnail, title, excerpt, category,
+     date, reading time, link) and renders them in the same card
+     design. Publish a post on blog.html and it appears here
+     automatically — no separate homepage list to maintain. */
+  var homeBlogCardsHTML = null;
+  var homeBlogFetching = false;
+  function injectLatestBlog() {
+    if (location.pathname !== "/" && location.pathname !== "/index.html") return;
+    if (document.querySelector(".home-blog")) return;
+    var faq = document.querySelector(".faq");
+    var footer = document.querySelector("footer");
+    var anchor = faq || footer;
+    if (!anchor || !anchor.parentNode) return;
+    if (homeBlogCardsHTML) {
+      var section = document.createElement("section");
+      section.className = "home-blog";
+      section.setAttribute("aria-label", "Latest blog posts");
+      section.innerHTML =
+        '<div class="home-blog-head"><div>' +
+          '<p class="eyebrow">FROM THE BLOG</p>' +
+          '<h2>Latest guides &amp; articles</h2>' +
+          '<p class="home-blog-lead">Fresh UI/UX, AI tools, web development and SEO guides from Omiro — updated automatically with every new post.</p>' +
+        '</div><a class="home-blog-all" href="/blog.html">View all articles →</a></div>' +
+        '<div class="blog-grid">' + homeBlogCardsHTML + '</div>';
+      anchor.parentNode.insertBefore(section, anchor);
+      return;
+    }
+    if (homeBlogFetching || !window.fetch || !window.DOMParser) return;
+    homeBlogFetching = true;
+    fetch("/blog.html", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (html) {
+        homeBlogFetching = false;
+        if (!html) return;
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var cards = doc.querySelectorAll(".blog-grid .blog-card");
+        var picked = [];
+        for (var i = 0; i < cards.length && picked.length < 6; i++) {
+          var clone = cards[i].cloneNode(true);
+          var img = clone.querySelector("img");
+          if (img) img.setAttribute("loading", "lazy");
+          picked.push(clone.outerHTML);
+        }
+        if (!picked.length) return;
+        homeBlogCardsHTML = picked.join("");
+        injectLatestBlog();
+      })
+      .catch(function () { homeBlogFetching = false; });
+  }
+
   function syncModal() {
     var modal = document.querySelector(".modal-backdrop");
     if (modal) document.documentElement.style.overflow = "hidden";
@@ -189,6 +241,7 @@
     document.documentElement.classList.add("lg-on");
     injectButtons();
     replaceUploadPanel();
+    injectLatestBlog();
     syncModal();
 
     var pending = 0;
@@ -196,7 +249,7 @@
     if (root) {
       new MutationObserver(function () {
         clearTimeout(pending);
-        pending = setTimeout(function () { injectButtons(); replaceUploadPanel(); syncModal(); }, 80);
+        pending = setTimeout(function () { injectButtons(); replaceUploadPanel(); injectLatestBlog(); syncModal(); }, 80);
       }).observe(root, { childList: true, subtree: true });
     }
 
