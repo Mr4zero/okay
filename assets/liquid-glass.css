@@ -1499,26 +1499,41 @@ a.blog-tag{min-height:40px;align-items:center;padding-top:8px;padding-bottom:8px
   .omiro-table-hint{display:block;margin:0 0 22px;font-size:12.5px;font-weight:600;color:var(--lg-blue);text-align:right}
 }
 
-/* ---------- WhatsApp CTA: coffee-button jaisa glass pill, green-blue tint ---------- */
-.whatsapp-cta-wrap{text-align:center;margin:26px 0}
+/* ---------- WhatsApp CTA: do alag glass pill buttons, coffee-button style ---------- */
+.whatsapp-cta-wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:12px;text-align:center;margin:26px 0}
 .whatsapp-cta{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
-  border-radius:999px !important;min-height:52px;padding:14px 28px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:999px !important;min-height:52px;padding:14px 26px;
   font-weight:700;font-size:15px;line-height:1.35;text-align:center;text-decoration:none;
-  color:#0b3d2e !important;
-  background:radial-gradient(260px 140px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.80),transparent 65%),
-    linear-gradient(135deg,rgba(167,243,208,.96),rgba(110,231,183,.93) 45%,rgba(125,211,252,.91)) !important;
   border:1px solid rgba(255,255,255,.88) !important;
   -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
-  box-shadow:0 12px 28px rgba(16,160,110,.32),0 6px 18px rgba(56,150,248,.22),inset 0 1px 0 rgba(255,255,255,.95) !important;
   transition:transform .35s var(--lg-spring),box-shadow .25s ease !important;
 }
 .whatsapp-cta strong{font-weight:800;letter-spacing:.01em;white-space:nowrap}
-.whatsapp-cta:hover{transform:translateY(-2px) scale(1.03);
-  box-shadow:0 18px 38px rgba(16,160,110,.42),0 8px 22px rgba(56,150,248,.28),inset 0 1px 0 rgba(255,255,255,1) !important}
+/* pehla button: blue glass */
+.whatsapp-cta-blue{
+  color:#0b2a5b !important;
+  background:radial-gradient(260px 140px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.80),transparent 65%),
+    linear-gradient(135deg,rgba(186,230,253,.96),rgba(125,211,252,.93) 45%,rgba(165,180,252,.91)) !important;
+  box-shadow:0 12px 28px rgba(56,150,248,.32),0 6px 18px rgba(99,102,241,.20),inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+.whatsapp-cta-blue:hover{transform:translateY(-2px) scale(1.03);
+  box-shadow:0 18px 38px rgba(56,150,248,.42),0 8px 22px rgba(99,102,241,.28),inset 0 1px 0 rgba(255,255,255,1) !important}
+/* dusra button: green glass, number */
+.whatsapp-cta-green{
+  color:#0b3d2e !important;font-size:16px;
+  background:radial-gradient(260px 140px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.80),transparent 65%),
+    linear-gradient(135deg,rgba(187,247,208,.96),rgba(110,231,183,.93) 45%,rgba(74,222,128,.91)) !important;
+  box-shadow:0 12px 28px rgba(16,160,110,.34),0 6px 18px rgba(34,197,94,.22),inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+.whatsapp-cta-green:hover{transform:translateY(-2px) scale(1.03);
+  box-shadow:0 18px 38px rgba(16,160,110,.44),0 8px 22px rgba(34,197,94,.30),inset 0 1px 0 rgba(255,255,255,1) !important}
 .whatsapp-cta:active{transform:scale(.97)}
 /* coffee button ki tarah light gradient + dark text dono modes mein */
-.app a.whatsapp-cta,.app.dark a.whatsapp-cta{color:#0b3d2e !important}
+.app a.whatsapp-cta-blue,.app.dark a.whatsapp-cta-blue{color:#0b2a5b !important}
+.app a.whatsapp-cta-green,.app.dark a.whatsapp-cta-green{color:#0b3d2e !important}
 @media (max-width:560px){
-  .whatsapp-cta{display:block;width:100%;padding:14px 20px;font-size:14.5px}
+  .whatsapp-cta-wrap{flex-direction:column;gap:10px}
+  .whatsapp-cta{display:flex;width:100%;padding:14px 20px;font-size:14.5px}
+  .whatsapp-cta-green{font-size:16px}
 }
