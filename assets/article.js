@@ -70,9 +70,9 @@
     box.innerHTML =
       '<img src="/omiro-mark.png" alt="Omiro logo" width="64" height="64">' +
       '<div><p class="author-box-name">Written by <a href="/author/omiro.html">Omiro</a></p>' +
-      "<p>Omiro publishes practical guides and original analysis on AI tools, design, web development and SEO — " +
-      "written to be applied the same day, with sources linked and limits stated plainly.</p>" +
-      '<p class="author-box-links"><a href="/author/omiro.html">All guides by Omiro</a> · ' +
+      "<p>Omiro is a tech publication covering AI, startups, apps, security, gadgets, design, web development and SEO, with original analysis written for builders, designers and founders. " +
+      "Sources are linked and limits stated plainly.</p>" +
+      '<p class="author-box-links"><a href="/author/omiro.html">All articles by Omiro</a> · ' +
       '<a href="/editorial-policy.html">Editorial policy</a> · ' +
       '<a href="https://instagram.com/omiro.pk" target="_blank" rel="noreferrer">@omiro.pk</a></p></div>';
     anchor.parentNode.insertBefore(box, anchor);

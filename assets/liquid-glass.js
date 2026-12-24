@@ -58,7 +58,7 @@
         '<h2 id="coffee-title">Buy us a coffee</h2>' +
         "<p>If Omiro&rsquo;s articles helped you and you find it appropriate, " +
         "you can support us with a coffee. Every contribution helps us keep " +
-        "publishing free guides for everyone. Thank you!</p>" +
+        "publishing independent tech coverage for everyone. Thank you!</p>" +
         '<div class="coffee-bank">' +
           '<div class="coffee-bank-logo"><img src="/raqami-logo.webp" alt="Raqami Islamic Digital Bank logo"></div>' +
           detailRow("Account title", BANK.title) +
