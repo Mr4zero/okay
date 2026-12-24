@@ -38,4 +38,4 @@ jobs:
             **/.git*/**
             **/.github/**
             README.md
-            reference-covers/02.webp
+            reference-covers/**
