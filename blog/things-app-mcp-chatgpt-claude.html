@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Things MCP Explained: Connect Your To-Do App to ChatGPT and Claude | Omiro Blog</title>
+  <meta name="description" content="Things app MCP support explained: connect Things 3.26 to ChatGPT and Claude with local or cloud servers, what each can access, and the privacy checks first." />
+  <link rel="canonical" href="https://omiro.site.je/blog/things-app-mcp-chatgpt-claude.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Things MCP Explained: Connect Your To-Do App to ChatGPT and Claude | Omiro Blog" />
+  <meta property="og:description" content="Things app MCP support explained: connect Things 3.26 to ChatGPT and Claude with local or cloud servers, what each can access, and the privacy checks first." />
+  <meta property="og:url" content="https://omiro.site.je/blog/things-app-mcp-chatgpt-claude.html" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1200&q=80" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Things MCP Explained: Connect Your To-Do App to ChatGPT and Claude | Omiro Blog" />
+  <meta name="twitter:description" content="Things app MCP support explained: connect Things 3.26 to ChatGPT and Claude with local or cloud servers, what each can access, and the privacy checks first." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1200&q=80" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui10" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Things MCP Explained: Connect Your To-Do App to ChatGPT and Claude", "image": "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1200&q=80", "description": "Things app MCP support explained: connect Things 3.26 to ChatGPT and Claude with local or cloud servers, what each can access, and the privacy checks first.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/things-app-mcp-chatgpt-claude.html"}, "articleSection": "Apps", "wordCount": 1110}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Things MCP support?", "acceptedAnswer": {"@type": "Answer", "text": "It is official Model Context Protocol support added in Things 3.26, letting AI apps such as ChatGPT and Claude work with your Things to-dos through a local Mac server or a cloud server. It launched in public beta and is off by default."}}, {"@type": "Question", "name": "Can ChatGPT read my Things lists?", "acceptedAnswer": {"@type": "Answer", "text": "Only through the local Mac server, which gives the AI app full access to your Things data. The cloud server cannot read existing data; it can only create to-dos and projects and edit what it created."}}, {"@type": "Question", "name": "Which Things version do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Things 3.26 or later. Cultured Code says to update on every device before connecting the cloud server, because older versions stop syncing once it is connected."}}, {"@type": "Question", "name": "Is Things MCP safe to use?", "acceptedAnswer": {"@type": "Answer", "text": "The official servers are designed with scoped permissions, but local access means your task data can reach the AI provider and its chat history. Start with the write-only cloud option and avoid third-party tools that edit the Things database directly."}}, {"@type": "Question", "name": "Does Things MCP work on iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, through the cloud server with ChatGPT, Claude or Grok, for creating to-dos and projects on the go. Reading and reorganising existing lists requires the local server in Things for Mac."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Apps", "item": "https://omiro.site.je/category/apps.html"}, {"@type": "ListItem", "position": 4, "name": "Things MCP Explained: Connect Your To-Do App to ChatGPT and Claude", "item": "https://omiro.site.je/blog/things-app-mcp-chatgpt-claude.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+
+    <main class="post-wrap">
+      <article class="post-panel" data-category="Apps" data-tags="Things, MCP, ChatGPT, Claude, Productivity" data-img-topic="things app mcp chatgpt claude tasks">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/apps.html">Apps</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Apps</span>
+          <span>By Omiro</span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>Updated 24 December 2026</span><span aria-hidden="true">·</span><span>6 min read</span></p>
+        <h1>Things MCP Explained: Connect Your To-Do App to ChatGPT and Claude</h1><figure class="post-hero-img"><img class="post-hero-photo" src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1200&q=80" alt="Illustrative photo for: Things MCP Explained: Connect Your To-Do App to ChatGPT and Claude" width="1200" height="675" loading="eager" decoding="async"><figcaption>Photo: Unsplash contributors via <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a> (Unsplash License). Illustrative image.</figcaption></figure>
+        <div class="post-body">
+<p class="post-intro">The Things app MCP update is the cleanest example yet of how everyday apps will plug into AI assistants. <a href="https://culturedcode.com/things/blog/" target="_blank" rel="noopener">Cultured Code</a> released Things 3.26 with official Model Context Protocol support in public beta, so ChatGPT and Claude can create, organise and reschedule your to-dos instead of you copying lists into a chat window. The important detail is not that it works — it is that there are two servers with very different levels of access, and choosing the wrong one gives an AI company more of your data than you may intend.</p>
+<h2>What Cultured Code actually shipped</h2><p>Things 3.26, released on 22 December 2026, adds two MCP servers. The local server runs inside Things for Mac and can read your lists, group Inbox items into projects, reschedule tasks and mark them complete. The cloud server runs through Things Cloud, works from iPhone, iPad and the web with ChatGPT, Claude and Grok, and is focused on data entry: it can create to-dos and projects and edit what it created, but it cannot read your existing Things data.</p><p>Both connections are off by default and need manual setup. Cultured Code also warns that everyone should update Things to 3.26 on every device before connecting the cloud server, because older versions will no longer sync afterwards. That one line matters if you still run an old iPad or a second Mac.</p>
+<h2>Local versus cloud: the access decision</h2><p>Think of the local server as full access and the cloud server as a mailbox slot. With the local server, an AI app on your Mac can see your whole task system, including private project names, notes and deadlines. Cultured Code cautions that this gives the AI app and its provider full access to your Things data, and anything the assistant reads can end up in chat history under that provider&#x27;s privacy policy.</p><p>The cloud server is deliberately narrower. It only writes, which makes it safer for quick capture from your phone: turn a conversation into a project, add items while travelling, or let an agent add follow-ups in the background. What it cannot do is answer questions about what is already on your list. For most people, starting with cloud capture and adding local access later is the sensible order.</p>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table style="width:100%;min-width:560px"><thead><tr><th>Option</th><th>What the AI can do</th><th>Best for</th></tr></thead><tbody><tr><td>Local MCP server (Mac)</td><td>Read, create, edit, reschedule and complete to-dos</td><td>Weekly reviews, reorganising an Inbox, planning with full context</td></tr><tr><td>Cloud MCP server</td><td>Create to-dos and projects, edit what it created, no reading</td><td>Quick capture from phone or web, agent follow-ups</td></tr><tr><td>No connection</td><td>Nothing; Things stays fully manual</td><td>Sensitive lists you never want in an AI chat history</td></tr></tbody></table></div>
+<h2>How to set it up without regrets</h2><p>Update Things to 3.26 everywhere first, then decide which server you actually need. On the Mac, Claude Code and Codex users can add the local server with one terminal command pointing at the Things app; ChatGPT and Claude desktop users follow <a href="https://culturedcode.com/things/blog/" target="_blank" rel="noopener">Cultured Code&#x27;s setup instructions</a> or desktop extension. For the cloud server, you add a custom MCP connector in the AI app&#x27;s website settings and sign in to Things Cloud.</p><p>Avoid third-party MCP servers that edit the Things database directly. Cultured Code says tools that modify the database have caused corruption and data loss, which is exactly the kind of silent damage a task manager cannot afford. Official support exists now, so unofficial database writers have no remaining excuse.</p>
+<h2>What app builders should copy</h2><p>The design lesson is permission scoping. Cultured Code did not ship one all-powerful connection; it shipped a read-write local option and a write-only cloud option, both off by default, with revocation in account settings. That pattern — least privilege by default, broader access only on the user&#x27;s own machine, clear warnings before enabling — is what every app adding MCP support should follow.</p><p>It also shows where productivity software is heading. The to-do app stops being a place you type and becomes a database your assistants maintain, while the app itself provides trust, sync and a calm interface. If you build tools, an official MCP server with scoped permissions is becoming table stakes, not a novelty feature.</p>
+<h2>How Things compares with other MCP task apps</h2><p>Things is not alone. <a href="https://ai.todoist.net/mcp" target="_blank" rel="noopener">Todoist</a> runs an official hosted MCP server with OAuth sign-in, <a href="https://mcp.notion.com/mcp" target="_blank" rel="noopener">Notion</a> exposes pages and databases through its MCP endpoint, <a href="https://mcp.asana.com/v2/mcp" target="_blank" rel="noopener">Asana</a> offers tasks, projects and status updates, and <a href="https://mcp.clickup.com/mcp" target="_blank" rel="noopener">ClickUp</a> covers tasks, docs and chat. Those are team and workspace tools first, so their servers generally read and write across a shared workspace once you sign in.</p><p>Things takes the opposite shape because it is a personal app. Its cloud server deliberately cannot read your existing lists; it only creates to-dos and projects and edits what it created, which makes it a capture slot rather than a window into your data. Full reading and reorganising stays on your Mac through the local server, where Cultured Code warns the AI provider gets full access. If your tasks are personal and sensitive, that split is the feature. If you need an assistant reasoning over a team workspace, Todoist, Notion, Asana or ClickUp will fit better. Either way, update to <a href="https://culturedcode.com/things/mac/appstore/" target="_blank" rel="noopener">Things 3.26</a> on every device first, because older versions stop syncing once the cloud server connects.</p>
+<h2>Practical checklist</h2><ul><li>Update Things to 3.26 on every device before connecting the cloud server</li><li>Start with the write-only cloud server; add local full access only if you need reviews</li><li>Read the AI provider&#x27;s privacy policy for anything the local server can see</li><li>Use only the official Cultured Code servers, never database-editing third-party tools</li><li>Revoke connections you stop using in your Things Cloud account settings</li></ul>
+<p>Keep reading: <a href="/blog/ai-agents-explained.html">AI Agents Explained: How They Work and How to Build Your First One</a> and <a href="/blog/best-free-ai-coding-tools.html">Best Free AI Coding Tools for Beginners in 2026</a>. You can also browse more <a href="/category/apps.html">Apps guides</a> on the Omiro blog.</p>
+<h2>Frequently asked questions</h2><div class="post-faq"><details><summary>What is Things MCP support?</summary><p>It is official Model Context Protocol support added in Things 3.26, letting AI apps such as ChatGPT and Claude work with your Things to-dos through a local Mac server or a cloud server. It launched in public beta and is off by default.</p></details><details><summary>Can ChatGPT read my Things lists?</summary><p>Only through the local Mac server, which gives the AI app full access to your Things data. The cloud server cannot read existing data; it can only create to-dos and projects and edit what it created.</p></details><details><summary>Which Things version do I need?</summary><p>Things 3.26 or later. Cultured Code says to update on every device before connecting the cloud server, because older versions stop syncing once it is connected.</p></details><details><summary>Is Things MCP safe to use?</summary><p>The official servers are designed with scoped permissions, but local access means your task data can reach the AI provider and its chat history. Start with the write-only cloud option and avoid third-party tools that edit the Things database directly.</p></details><details><summary>Does Things MCP work on iPhone?</summary><p>Yes, through the cloud server with ChatGPT, Claude or Grok, for creating to-dos and projects on the go. Reading and reorganising existing lists requires the local server in Things for Mac.</p></details></div>
+<h2>Sources</h2><ul><li><a href="https://culturedcode.com/things/blog/" target="_blank" rel="noopener">Cultured Code — Things blog, MCP announcement</a></li><li><a href="https://culturedcode.com/things/mac/appstore/" target="_blank" rel="noopener">Cultured Code — Things for Mac, version 3.26 notes</a></li><li><a href="https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/" target="_blank" rel="noopener noreferrer">TechCrunch — Things now works with ChatGPT and Claude</a></li><li><a href="https://www.macrumors.com/2026/12/22/things-3-adds-mcp-support-on-iphone-ipad-and-mac/" target="_blank" rel="noopener noreferrer">MacRumors — Things 3 adds MCP support</a></li></ul><p>Figures and claims above are attributed to the sources listed. Pricing, availability and policy status can change; confirm on the official pages before making decisions. This article is original Omiro analysis and is published without images because reuse permission for source imagery was not verified.</p>
+        </div>
+        <div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=Things%20MCP%20Explained%3A%20Connect%20Your%20To-Do%20App%20to%20ChatGPT%20and%20Claude&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fthings-app-mcp-chatgpt-claude.html" target="_blank" rel="noopener noreferrer">Share on X</a>
+          <a href="https://wa.me/?text=Things%20MCP%20Explained%3A%20Connect%20Your%20To-Do%20App%20to%20ChatGPT%20and%20Claude%20https%3A//omiro.site.je/blog/things-app-mcp-chatgpt-claude.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/things-app-mcp-chatgpt-claude.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the guides?</h2>
+          <p>Omiro articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+      </article>
+      <section class="post-more" aria-label="More guides">
+        <h2>More from the Omiro blog</h2>
+        <div class="blog-grid blog-grid-2"><article class="blog-card" data-post-card data-slug="ai-agents-explained" data-category="AI Agents" data-date="2026-12-24" data-reading="6 min read"><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-agents.html">AI Agents</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/ai-agents-explained.html">AI Agents Explained: How They Work and How to Build Your First One</a></h2><p>What an AI agent actually is, how its plan-act-observe loop works, where agents help designers and developers, and how to build a first one with guardrails.</p><a class="blog-read" href="/blog/ai-agents-explained.html">Read the guide →</a></div></article><article class="blog-card" data-post-card data-slug="best-free-ai-coding-tools" data-category="AI Coding" data-date="2026-12-24" data-reading="6 min read"><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-coding.html">AI Coding</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/best-free-ai-coding-tools.html">Best Free AI Coding Tools for Beginners in 2026</a></h2><p>AI IDEs, chat assistants, code completion and design-to-code tools compared by the job you have, plus the review and security habits beginners need from day one.</p><a class="blog-read" href="/blog/best-free-ai-coding-tools.html">Read the guide →</a></div></article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+</main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    <div class="footer-extra"><span class="footer-trending">Trending topics:</span><a href="/category/ai-tools.html">AI Tools</a><a href="/category/ui-design.html">UI Design</a><a href="/category/web-development.html">Web Development</a><a href="/category/seo.html">SEO</a><span class="footer-dot" aria-hidden="true">·</span><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui10"></script>
+</body>
+</html>
