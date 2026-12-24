@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Measuring AI Capability: Why Benchmarks Keep Missing the Point | Omiro Blog</title>
+  <meta name="description" content="AI benchmarks and perplexity explained: OpenAI proposed a perplexity speed limit, METR found blind spots. How builders should evaluate models beyond headline." />
+  <link rel="canonical" href="https://omiro.site.je/blog/measuring-ai-capability-benchmarks-perplexity.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Measuring AI Capability: Why Benchmarks Keep Missing the Point | Omiro Blog" />
+  <meta property="og:description" content="AI benchmarks and perplexity explained: OpenAI proposed a perplexity speed limit, METR found blind spots. How builders should evaluate models beyond headline." />
+  <meta property="og:url" content="https://omiro.site.je/blog/measuring-ai-capability-benchmarks-perplexity.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Measuring AI Capability: Why Benchmarks Keep Missing the Point | Omiro Blog" />
+  <meta name="twitter:description" content="AI benchmarks and perplexity explained: OpenAI proposed a perplexity speed limit, METR found blind spots. How builders should evaluate models beyond headline." />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui9" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Measuring AI Capability: Why Benchmarks Keep Missing the Point", "description": "AI benchmarks and perplexity explained: OpenAI proposed a perplexity speed limit, METR found blind spots. How builders should evaluate models beyond headline.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/measuring-ai-capability-benchmarks-perplexity.html"}, "articleSection": "AI", "wordCount": 880}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is perplexity in AI?", "acceptedAnswer": {"@type": "Answer", "text": "Perplexity measures how surprised a model is by text it has not seen. Lower log-perplexity generally means better prediction during pre-training, but it ignores later training stages."}}, {"@type": "Question", "name": "Why did METR criticise a perplexity speed limit?", "acceptedAnswer": {"@type": "Answer", "text": "GPT-4o and o1 base models shared about 0.904 log-perplexity despite very different reasoning, showing pre-training scores miss post-training and inference-time gains."}}, {"@type": "Question", "name": "Can perplexity be compared across labs?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly. Each lab measures loss on its own internal data in different units, so curve shapes can be compared but raw numbers cannot."}}, {"@type": "Question", "name": "Should builders ignore public benchmarks?", "acceptedAnswer": {"@type": "Answer", "text": "No, use them as directional claims. Then verify on your own tasks at shipping settings, because workload, language and tools change rankings."}}, {"@type": "Question", "name": "What makes a good internal eval set?", "acceptedAnswer": {"@type": "Answer", "text": "Real tasks with known outcomes, frozen regression cases plus fresh ones, scoring for correctness, format, cost and latency, and failure transcripts a human actually reads."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "AI", "item": "https://omiro.site.je/category/ai.html"}, {"@type": "ListItem", "position": 4, "name": "Measuring AI Capability: Why Benchmarks Keep Missing the Point", "item": "https://omiro.site.je/blog/measuring-ai-capability-benchmarks-perplexity.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+    <main class="post-wrap">
+      <article class="post-panel" data-category="AI" data-tags="AI Benchmarks, Perplexity, OpenAI, METR, Model Evaluation" data-img-topic="ai benchmark evaluation chart model capability">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/ai.html">AI</a></nav>
+        <p class="blog-meta"><span class="blog-tag">AI</span>
+          <span>By Omiro</span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>Updated 24 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Measuring AI Capability: Why Benchmarks Keep Missing the Point</h1>
+        <div class="post-body">
+<p class="post-intro">AI benchmarks keep missing the point in a newly measurable way. OpenAI chief scientist Jakub Pachocki proposed in November 2026 that labs pace frontier development using perplexity, a pre-training metric for how surprised a model is by text. Then METR’s analysis showed the base models behind GPT-4o and o1 finished pre-training with the same perplexity score, about 0.904, despite o1 being far stronger at reasoning. One number cannot carry capability, safety or your product decision.</p>
+<h2>What perplexity measures, and what it cannot</h2><p>Perplexity tracks prediction quality during pre-training, the first stage where a model learns from vast text and code. OpenAI’s published curve links falling log-perplexity to capability jumps: around 0.91 for GPT-4, below 0.8 for transformative cyber and maths abilities, and an expected leap near 0.7, with an unreleased November model reported around 0.73. As a research compass inside one lab, that is valuable.</p><p>As a shared speed limit it has holes. Post-training, reinforcement learning and inference-time reasoning, the stages that turned similar base models into very different products, barely move the score. Each lab also measures loss on its own internal data in different units, so raw numbers cannot be compared across companies. <a href="https://tpsreport.news/news/openai-perplexity-speed-limit-ai-metr-blind-spots" target="_blank" rel="noopener">Coverage of METR’s analysis</a> makes the core point plainly: a pre-training score cannot capture reasoning gains added afterwards.</p>
+<h2>The benchmark problem builders already know</h2><p>Public benchmarks have the same disease in milder form. Scores saturate, test sets leak into training data, vendors choose favourable prompts and effort settings, and a two-point lead on a maths suite says nothing about your support tickets, your codebase or your language mix. Anthropic’s internal capability index reportedly scored GPT-4o at 127, o1 at 142.5 and o3 at 149, a spread invisible in perplexity and only partly visible in public charts.</p><p>Treat vendor benchmarks as claims to verify, the way you would treat a cloud provider’s latency graph. Ask which model version, which effort setting, how many attempts, what the failures looked like and whether the eval resembles your workload at all. <a href="https://gazewire.com/technology-innovation/openai-s-perplexity-speed-limit-proposal-faces-measurement-blind-spots" target="_blank" rel="noopener">Analysis of the proposal</a> also notes a lab could game a perplexity cap by worsening prediction without reducing usefulness, a warning that applies to any single metric you optimise.</p>
+<div class="table-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table style="width:100%;min-width:560px"><thead><tr><th>Metric</th><th>What it captures</th><th>Blind spot</th></tr></thead><tbody><tr><td>Perplexity</td><td>Pre-training prediction quality</td><td>Post-training and reasoning gains</td></tr><tr><td>Public benchmarks</td><td>Comparable task scores</td><td>Leakage, saturation, cherry-picking</td></tr><tr><td>Capability index</td><td>Blended internal measure</td><td>Not reproducible outside the lab</td></tr><tr><td>Your golden eval set</td><td>Your real workload</td><td>Needs maintenance and fresh cases</td></tr></tbody></table></div>
+<h2>Build an eval set that matches your product</h2><p>Collect 100 to 300 real tasks: resolved tickets, merged pull requests, documents your users actually upload, in the languages they actually use. Score outcomes, not vibes: task completed, facts correct, format valid, cost and latency within budget, refusal behaviour appropriate. Keep a frozen golden set for regression and a rotating fresh set so you do not overfit your own test.</p><p>Run candidate models at the settings you will ship, including tool use and retrieval, because the system is the product. Record failure examples and read them; ten transcripts teach more than a leaderboard. Re-run on every model, prompt or provider change, and keep the results with the release notes so a silent provider update cannot silently change your quality.</p>
+<h2>Use public numbers as a map, not a verdict</h2><p>Perplexity curves, capability indices and benchmark tables are still useful for spotting direction: which labs are advancing, where reasoning gains come from, and when a cheaper model crosses your quality bar. Combine them with price, latency, context, data policy and your own eval, then choose per workload rather than crowning one model for everything.</p><p>The speed-limit debate will continue because pacing frontier AI is a real governance problem. Your product problem is smaller and solvable: measure the work you sell. Teams with honest evals can adopt new models in days, reject regressions in hours and explain their choices to customers without quoting a chart they cannot reproduce.</p>
+<h2>Practical checklist</h2><ul><li>Collect 100 to 300 real tasks with known good outcomes</li><li>Score completion, correctness, format, cost and latency together</li><li>Test at shipping settings with tools and retrieval enabled</li><li>Read failure transcripts, not just aggregate scores</li><li>Re-run evals on every model, prompt or provider change</li></ul>
+<p>Keep reading: <a href="/blog/claude-opus-5-6-vs-sonnet-5-6.html">Claude Opus 5.6 vs Sonnet 5.6: Which One Should Developers Use?</a> and <a href="/blog/google-gemini-helium-explained.html">Google Gemini Helium Explained: A Fast AI Model for Coding Agents</a>. You can also browse more <a href="/category/ai.html">AI guides</a> on the Omiro blog.</p>
+<h2>Frequently asked questions</h2><div class="post-faq"><details><summary>What is perplexity in AI?</summary><p>Perplexity measures how surprised a model is by text it has not seen. Lower log-perplexity generally means better prediction during pre-training, but it ignores later training stages.</p></details><details><summary>Why did METR criticise a perplexity speed limit?</summary><p>GPT-4o and o1 base models shared about 0.904 log-perplexity despite very different reasoning, showing pre-training scores miss post-training and inference-time gains.</p></details><details><summary>Can perplexity be compared across labs?</summary><p>Not directly. Each lab measures loss on its own internal data in different units, so curve shapes can be compared but raw numbers cannot.</p></details><details><summary>Should builders ignore public benchmarks?</summary><p>No, use them as directional claims. Then verify on your own tasks at shipping settings, because workload, language and tools change rankings.</p></details><details><summary>What makes a good internal eval set?</summary><p>Real tasks with known outcomes, frozen regression cases plus fresh ones, scoring for correctness, format, cost and latency, and failure transcripts a human actually reads.</p></details></div>
+<h2>Sources</h2><ul><li><a href="https://tpsreport.news/news/openai-perplexity-speed-limit-ai-metr-blind-spots" target="_blank" rel="noopener">TPS Report — OpenAI perplexity pace limit blind spots</a></li><li><a href="https://gazewire.com/technology-innovation/openai-s-perplexity-speed-limit-proposal-faces-measurement-blind-spots" target="_blank" rel="noopener">GazeWire — Perplexity speed-limit proposal faces blind spots</a></li><li><a href="https://timesofinnovation.com/articles/0-7-the-number-openai-wants-to-use-as-a-speed-limit-on-ai" target="_blank" rel="noopener">Times of Innovation — 0.7, the number OpenAI wants as a speed limit</a></li></ul><p>Figures and claims above are attributed to the sources listed. Pricing, availability and policy status can change; confirm on the official pages before making decisions. This article is original Omiro analysis and is published without images because reuse permission for source imagery was not verified.</p>
+        </div>
+        <div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=Measuring%20AI%20Capability%3A%20Why%20Benchmarks%20Keep%20Missing%20the%20Point&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fmeasuring-ai-capability-benchmarks-perplexity.html" target="_blank" rel="noopener">Share on X</a>
+          <a href="https://wa.me/?text=Measuring%20AI%20Capability%3A%20Why%20Benchmarks%20Keep%20Missing%20the%20Point%20https://omiro.site.je/blog/measuring-ai-capability-benchmarks-perplexity.html" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/measuring-ai-capability-benchmarks-perplexity.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the guides?</h2>
+          <p>Omiro articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+      </article>
+      <section class="post-more" aria-label="More guides">
+        <h2>More from the Omiro blog</h2>
+        <div class="blog-grid blog-grid-2"><article class="blog-card" data-post-card data-slug="claude-opus-5-6-vs-sonnet-5-6" data-category="AI Coding" data-date="2026-12-24" data-reading="6 min read" data-title="Claude Opus 5.6 vs Sonnet 5.6: Which One Should Developers Use?" data-excerpt="Anthropic launched two Claude 5.6 models on the same day. Here is how developers should split work between Opus and Sonnet without wasting budget."><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-coding.html">AI Coding</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/claude-opus-5-6-vs-sonnet-5-6.html">Claude Opus 5.6 vs Sonnet 5.6: Which One Should Developers Use?</a></h2><p>Anthropic launched two Claude 5.6 models on the same day. Here is how developers should split work between Opus and Sonnet without wasting budget.</p><a class="blog-read" href="/blog/claude-opus-5-6-vs-sonnet-5-6.html">Read the guide →</a></div></article><article class="blog-card" data-post-card data-slug="google-gemini-helium-explained" data-category="AI Coding" data-date="2026-12-24" data-reading="6 min read" data-title="Google Gemini Helium Explained: A Fast AI Model for Coding Agents" data-excerpt="Google Gemini Helium targets high-volume coding agents and parallel subagents. Pricing, thinking levels, reported speed gains and when to use a bigger model."><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-coding.html">AI Coding</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/google-gemini-helium-explained.html">Google Gemini Helium Explained: A Fast AI Model for Coding Agents</a></h2><p>Google Gemini Helium targets high-volume coding agents and parallel subagents. Pricing, thinking levels, reported speed gains and when to use a bigger model.</p><a class="blog-read" href="/blog/google-gemini-helium-explained.html">Read the guide →</a></div></article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+</main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    <div class="footer-extra"><span class="footer-trending">Trending topics:</span><a href="/category/ai-tools.html">AI Tools</a><a href="/category/ui-design.html">UI Design</a><a href="/category/web-development.html">Web Development</a><a href="/category/seo.html">SEO</a><span class="footer-dot" aria-hidden="true">·</span><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui8"></script>
+</body>
+</html>

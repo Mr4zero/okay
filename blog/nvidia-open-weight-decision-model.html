@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Weight Decision Models: Small Models That Choose, Not Chat | Omiro Blog</title>
+  <meta name="description" content="Nvidia open weight decision model explained: Nemotron 3.5 Decision 8B returns probabilities instead of text. Routing, triage and agent safety uses for builders." />
+  <link rel="canonical" href="https://omiro.site.je/blog/nvidia-open-weight-decision-model.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Open Weight Decision Models: Small Models That Choose, Not Chat | Omiro Blog" />
+  <meta property="og:description" content="Nvidia open weight decision model explained: Nemotron 3.5 Decision 8B returns probabilities instead of text. Routing, triage and agent safety uses for builders." />
+  <meta property="og:url" content="https://omiro.site.je/blog/nvidia-open-weight-decision-model.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Open Weight Decision Models: Small Models That Choose, Not Chat | Omiro Blog" />
+  <meta name="twitter:description" content="Nvidia open weight decision model explained: Nemotron 3.5 Decision 8B returns probabilities instead of text. Routing, triage and agent safety uses for builders." />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui9" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Open Weight Decision Models: Small Models That Choose, Not Chat", "description": "Nvidia open weight decision model explained: Nemotron 3.5 Decision 8B returns probabilities instead of text. Routing, triage and agent safety uses for builders.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/nvidia-open-weight-decision-model.html"}, "articleSection": "AI", "wordCount": 926}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Nvidia Nemotron 3.5 Decision?", "acceptedAnswer": {"@type": "Answer", "text": "It is an open-weight, customizable 8-billion-parameter decision model released on 15 December 2026. It returns probabilities for preset choices instead of generating text, for tasks like routing, triage and policy checks."}}, {"@type": "Question", "name": "How is a decision model different from an LLM?", "acceptedAnswer": {"@type": "Answer", "text": "An LLM generates open-ended text. A decision model only scores options you supply, which makes it faster, cheaper and easier to constrain, but unable to explain or write anything new."}}, {"@type": "Question", "name": "Is Nemotron 3.5 Decision free to use commercially?", "acceptedAnswer": {"@type": "Answer", "text": "The weights are published on Hugging Face under the OpenMDW-1.1 licence, which reports say permits commercial use. Always read the current licence text before shipping."}}, {"@type": "Question", "name": "Can I trust its confidence scores?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly. Nvidia warns confidence is not a calibrated probability of correctness. Measure accuracy at each threshold on your own labelled data before automating."}}, {"@type": "Question", "name": "What hardware does it need?", "acceptedAnswer": {"@type": "Answer", "text": "Reported BF16 weights are about 17 GB plus overhead, with a smaller NVFP4 checkpoint for newer Nvidia GPUs. Hosted options also exist on major clouds and model routers."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "AI", "item": "https://omiro.site.je/category/ai.html"}, {"@type": "ListItem", "position": 4, "name": "Open Weight Decision Models: Small Models That Choose, Not Chat", "item": "https://omiro.site.je/blog/nvidia-open-weight-decision-model.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+    <main class="post-wrap">
+      <article class="post-panel" data-category="AI" data-tags="Nvidia, Nemotron, Decision Models, Open Weights, AI Agents" data-img-topic="nvidia decision model agent routing dashboard">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/ai.html">AI</a></nav>
+        <p class="blog-meta"><span class="blog-tag">AI</span>
+          <span>By Omiro</span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>Updated 24 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Open Weight Decision Models: Small Models That Choose, Not Chat</h1>
+        <div class="post-body">
+<p class="post-intro">An Nvidia open weight decision model is a different kind of AI tool: Nemotron 3.5 Decision, released on 15 December 2026, does not write paragraphs at all. The 8-billion-parameter model reads a situation and a question, then returns a probability for each answer you gave it. For builders wiring agents into products, that narrow job, choosing rather than chatting, is exactly where cost, latency and reliability are won or lost.</p>
+<h2>What a decision model actually does</h2><p>Decision models are fast, cheap replacements for large language models on simple, repeatable tasks: routing a request to the right tool, triaging a support ticket, checking whether a proposed action breaks policy, or scoring which of five next steps an agent should take. TechCrunch reports the category took off after TypeSafe AI, founded by a former OpenAI researcher, released its Jev model in September 2026, and that by November decision models accounted for about a quarter of model requests on <a href="https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/" target="_blank" rel="noopener">Vercel’s AI gateway</a>, according to the report.</p><p>Nvidia’s entry differs in two ways that matter. It is open-weight, freely downloadable from Hugging Face, and customizable, so teams can post-train it on their own labelled decisions. <a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/" target="_blank" rel="noopener">Nvidia’s developer blog</a> describes structured outputs for multiple-choice, yes-or-no and graded questions, with a maximum input of about 128K tokens reported on the model card.</p>
+<h2>The numbers, with the caveats attached</h2><p>Reported model-card figures put the model at 8.49 billion parameters, with BF16 weights around 17 GB and a smaller NVFP4 checkpoint aimed at newer Nvidia hardware, under the OpenMDW-1.1 licence that permits commercial use. Nvidia says median latency is about 18 milliseconds per decision on one RTX PRO 6000 and names early users including CrowdStrike, Docusign, SAP and ServiceNow. Those are vendor and partner claims, so treat them as a starting point for your own evaluation, not a guarantee.</p><p>The most important caveat is calibration. Nvidia itself warns that returned confidence is not a calibrated probability of correctness, and hands-on coverage found cases where wrong answers carried confidence above 90 percent. A decision model that says 0.94 is not right 94 percent of the time until you measure it on your data. That single fact should shape how you threshold, escalate and log every automated choice.</p>
+<div class="table-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table style="width:100%;min-width:560px"><thead><tr><th>Job</th><th>Decision model</th><th>Full LLM</th></tr></thead><tbody><tr><td>Route a request</td><td>Fast, cheap, structured</td><td>Overkill, slower</td></tr><tr><td>Triage tickets</td><td>Consistent labels</td><td>Better on nuance</td></tr><tr><td>Policy pre-check</td><td>Good gate with thresholds</td><td>Better reasoning, higher cost</td></tr><tr><td>Write the reply</td><td>Cannot do it</td><td>The right tool</td></tr></tbody></table></div>
+<h2>Where it fits in an agent stack</h2><p>Use a decision model as a gate, not a brain. Let the large model plan and write, and let the small model classify, route and veto. Good first jobs are intent routing before an expensive call, duplicate detection, spam and abuse triage, choosing which specialist agent handles a task, and a pre-flight policy check before an agent sends email, spends money or changes records.</p><p>Because the weights are open, you can also run the gate inside your own boundary, which helps when the decisions involve customer data you would rather not send to a third-party API. Post-training on your own resolved tickets or moderation decisions is where the accuracy gains usually come from, and it is the main advantage over a closed hosted decision API.</p>
+<h2>Rollout checklist for small teams</h2><p>Start in shadow mode: log the model’s choice next to the human or LLM choice for a week, then compare agreement and, more importantly, the cost of disagreements. Set two thresholds, not one: auto-accept above the high line, auto-reject below the low line, and send the middle to a human or a bigger model. Re-measure calibration after any post-training.</p><p>Keep the option set small and stable. Decision models shine with two to ten well-defined choices and degrade into guesswork when the real answer is “it depends.” If your labels are fuzzy, fix the taxonomy first; no checkpoint can rescue ambiguous categories. Version your prompts and option lists like code, because a silent wording change is a silent behaviour change.</p>
+<h2>Practical checklist</h2><ul><li>Pick one bounded choice with clear labels and measurable outcomes</li><li>Run shadow mode for a week and compare against human decisions</li><li>Set accept, reject and escalate thresholds from your own calibration data</li><li>Post-train on resolved cases, then re-measure before trusting confidence</li><li>Log every decision, option set version and threshold for audit</li></ul>
+<p>Keep reading: <a href="/blog/anthropic-43000-ai-agents-lessons.html">43,000 AI Agents Inside Anthropic: Lessons for Small Teams</a> and <a href="/blog/ai-agents-explained.html">AI Agents Explained: How They Work and How to Build Your First One</a>. You can also browse more <a href="/category/ai.html">AI guides</a> on the Omiro blog.</p>
+<h2>Frequently asked questions</h2><div class="post-faq"><details><summary>What is Nvidia Nemotron 3.5 Decision?</summary><p>It is an open-weight, customizable 8-billion-parameter decision model released on 15 December 2026. It returns probabilities for preset choices instead of generating text, for tasks like routing, triage and policy checks.</p></details><details><summary>How is a decision model different from an LLM?</summary><p>An LLM generates open-ended text. A decision model only scores options you supply, which makes it faster, cheaper and easier to constrain, but unable to explain or write anything new.</p></details><details><summary>Is Nemotron 3.5 Decision free to use commercially?</summary><p>The weights are published on Hugging Face under the OpenMDW-1.1 licence, which reports say permits commercial use. Always read the current licence text before shipping.</p></details><details><summary>Can I trust its confidence scores?</summary><p>Not directly. Nvidia warns confidence is not a calibrated probability of correctness. Measure accuracy at each threshold on your own labelled data before automating.</p></details><details><summary>What hardware does it need?</summary><p>Reported BF16 weights are about 17 GB plus overhead, with a smaller NVFP4 checkpoint for newer Nvidia GPUs. Hosted options also exist on major clouds and model routers.</p></details></div>
+<h2>Sources</h2><ul><li><a href="https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/" target="_blank" rel="noopener">TechCrunch — Nvidia challenges Jev with an open weight decision model</a></li><li><a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/" target="_blank" rel="noopener">NVIDIA Developer Blog — Nemotron 3.5 Decision</a></li><li><a href="https://kaer.news/nvidia-nemotron-3-5-decision-model" target="_blank" rel="noopener">Kaer News — Nemotron 3.5 Decision model details</a></li></ul><p>Figures and claims above are attributed to the sources listed. Pricing, availability and policy status can change; confirm on the official pages before making decisions. This article is original Omiro analysis and is published without images because reuse permission for source imagery was not verified.</p>
+        </div>
+        <div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=Open%20Weight%20Decision%20Models%3A%20Small%20Models%20That%20Choose%2C%20Not%20Chat&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fnvidia-open-weight-decision-model.html" target="_blank" rel="noopener">Share on X</a>
+          <a href="https://wa.me/?text=Open%20Weight%20Decision%20Models%3A%20Small%20Models%20That%20Choose%2C%20Not%20Chat%20https://omiro.site.je/blog/nvidia-open-weight-decision-model.html" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/nvidia-open-weight-decision-model.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the guides?</h2>
+          <p>Omiro articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+      </article>
+      <section class="post-more" aria-label="More guides">
+        <h2>More from the Omiro blog</h2>
+        <div class="blog-grid blog-grid-2"><article class="blog-card" data-post-card data-slug="anthropic-43000-ai-agents-lessons" data-category="AI Agents" data-date="2026-12-24" data-reading="6 min read" data-title="43,000 AI Agents Inside Anthropic: Lessons for Small Teams" data-excerpt="TechCrunch reported tens of thousands of agents working inside Anthropic. The useful lesson is not the number, it is the control system small teams should copy."><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-agents.html">AI Agents</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/anthropic-43000-ai-agents-lessons.html">43,000 AI Agents Inside Anthropic: Lessons for Small Teams</a></h2><p>TechCrunch reported tens of thousands of agents working inside Anthropic. The useful lesson is not the number, it is the control system small teams should copy.</p><a class="blog-read" href="/blog/anthropic-43000-ai-agents-lessons.html">Read the guide →</a></div></article><article class="blog-card" data-post-card data-slug="ai-agents-explained" data-category="AI Agents" data-date="2026-12-24" data-reading="6 min read" data-title="AI Agents Explained: How They Work and How to Build Your First One" data-excerpt="What an AI agent actually is, how its plan-act-observe loop works, where agents help designers and developers, and how to build a first one with guardrails."><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-agents.html">AI Agents</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/ai-agents-explained.html">AI Agents Explained: How They Work and How to Build Your First One</a></h2><p>What an AI agent actually is, how its plan-act-observe loop works, where agents help designers and developers, and how to build a first one with guardrails.</p><a class="blog-read" href="/blog/ai-agents-explained.html">Read the guide →</a></div></article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+</main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    <div class="footer-extra"><span class="footer-trending">Trending topics:</span><a href="/category/ai-tools.html">AI Tools</a><a href="/category/ui-design.html">UI Design</a><a href="/category/web-development.html">Web Development</a><a href="/category/seo.html">SEO</a><span class="footer-dot" aria-hidden="true">·</span><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui8"></script>
+</body>
+</html>

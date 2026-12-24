@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The New Crypto War: AI Labs, Encryption Research and Who Controls Code-Breaking | Omiro Blog</title>
+  <meta name="description" content="AI encryption research restrictions explained: Anthropic banned novel cryptanalysis help, hundreds of cryptographers pushed back. What app builders should do." />
+  <link rel="canonical" href="https://omiro.site.je/blog/ai-encryption-research-crypto-war.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="The New Crypto War: AI Labs, Encryption Research and Who Controls Code-Breaking | Omiro Blog" />
+  <meta property="og:description" content="AI encryption research restrictions explained: Anthropic banned novel cryptanalysis help, hundreds of cryptographers pushed back. What app builders should do." />
+  <meta property="og:url" content="https://omiro.site.je/blog/ai-encryption-research-crypto-war.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="The New Crypto War: AI Labs, Encryption Research and Who Controls Code-Breaking | Omiro Blog" />
+  <meta name="twitter:description" content="AI encryption research restrictions explained: Anthropic banned novel cryptanalysis help, hundreds of cryptographers pushed back. What app builders should do." />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui9" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The New Crypto War: AI Labs, Encryption Research and Who Controls Code-Breaking", "description": "AI encryption research restrictions explained: Anthropic banned novel cryptanalysis help, hundreds of cryptographers pushed back. What app builders should do.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/ai-encryption-research-crypto-war.html"}, "articleSection": "Crypto/Fintech", "wordCount": 876}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What did Anthropic ban?", "acceptedAnswer": {"@type": "Answer", "text": "Using Claude to develop novel or improved methods to break widely used cryptography, or solve the maths its security relies on. Learning, teaching and implementing cryptography remain allowed."}}, {"@type": "Question", "name": "Why did cryptographers object?", "acceptedAnswer": {"@type": "Answer", "text": "Their open letter argues vulnerability research is how secure cryptography is built, and blocking defenders while adversaries use other models can advantage attackers."}}, {"@type": "Question", "name": "Did AI break internet encryption?", "acceptedAnswer": {"@type": "Answer", "text": "No such claim was made. The labs reported weaknesses in some underlying mathematics, said post-quantum standards were unaffected, and added safeguards."}}, {"@type": "Question", "name": "Can I still use AI to add encryption to my app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Implementing standard cryptography, fixing weak suites and finding bugs in crypto code are explicitly outside the ban. Use maintained libraries, not custom protocols."}}, {"@type": "Question", "name": "What should builders do first?", "acceptedAnswer": {"@type": "Answer", "text": "Inventory cryptography protecting long-lived data, enable hybrid post-quantum key exchange where supported, and test key and certificate rotation early."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Crypto/Fintech", "item": "https://omiro.site.je/category/crypto-fintech.html"}, {"@type": "ListItem", "position": 4, "name": "The New Crypto War: AI Labs, Encryption Research and Who Controls Code-Breaking", "item": "https://omiro.site.je/blog/ai-encryption-research-crypto-war.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+    <main class="post-wrap">
+      <article class="post-panel" data-category="Crypto/Fintech" data-tags="Encryption, Cryptanalysis, Anthropic, OpenAI, Post-Quantum" data-img-topic="encryption research cryptography mathematics lock">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/crypto-fintech.html">Crypto/Fintech</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Crypto/Fintech</span>
+          <span>By Omiro</span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>Updated 24 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>The New Crypto War: AI Labs, Encryption Research and Who Controls Code-Breaking</h1>
+        <div class="post-body">
+<p class="post-intro">AI encryption research became a policy fight in December 2026. After Anthropic and OpenAI said unreleased models had found weaknesses in mathematics behind widely used cryptography, Anthropic banned using Claude to develop novel or improved methods to break that cryptography. Hundreds of cryptography researchers signed an open letter asking for defender access under narrow safeguards. If your app depends on encryption, and every app does, the practical work is post-quantum migration planning, not taking sides on social media.</p>
+<h2>What the labs changed</h2><p>Anthropic’s usage policy update on 8 December 2026 added a “Do Not Develop Cryptographic Attacks” section. It prohibits developing novel methods to break widely used cryptography or solve the mathematical problems its security relies on, while explicitly allowing learning, teaching, implementing cryptography and designing new schemes. Safeguards were switched on for its strongest models across Claude, the platform and Claude Code, with Anthropic expecting a tiny fraction of sessions to be affected and warning some legitimate work may be blocked.</p><p>The trigger was a 5 December joint statement in which the labs said researchers had separately found weaknesses in some cryptography protecting the internet, while stressing post-quantum standards were unaffected. Coverage of the letter, including <a href="https://news.sulat.com/2026/12/13/cryptographers-open-letter/" target="_blank" rel="noopener">this summary of the researchers’ statement</a>, notes the restrictions apply even to verified security researchers in Anthropic’s cyber programme.</p>
+<h2>Why cryptographers pushed back</h2><p>The open letter, dated 11 December and signed by more than 200 researchers within days, including Turing Award winner Martin Hellman, Cynthia Dwork, Dan Boneh, Bruce Schneier and the Rijndael designers, makes a defender’s argument: finding vulnerabilities is how secure cryptography gets built. If legitimate researchers are blocked while adversaries use other models, restrictions can hand attackers an advantage.</p><p>Both things can be true. A frontier model that helps design a new attack on deployed cryptography is a genuine dual-use risk, and a blanket filter that cannot distinguish a university cryptographer from an intelligence service will slow defence. The letter’s ask is narrow access under safeguards, but it does not specify who qualifies, which is exactly the hard part labs and governments now have to design. <a href="https://anonhaven.com/en/news/cryptographers-letter-anthropic-openai-cryptanalysis-restrictions/" target="_blank" rel="noopener">Reporting on the letter</a> notes neither lab had publicly responded at the time.</p>
+<div class="table-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table style="width:100%;min-width:560px"><thead><tr><th>Activity</th><th>Status in policy</th><th>Builder action</th></tr></thead><tbody><tr><td>Implement standard crypto</td><td>Allowed</td><td>Use maintained libraries</td></tr><tr><td>Fix weak ciphers and bugs</td><td>Allowed</td><td>Audit and patch now</td></tr><tr><td>Novel cryptanalysis</td><td>Restricted by Anthropic</td><td>Use approved research channels</td></tr><tr><td>Long-lived encrypted data</td><td>Harvest-now risk</td><td>Plan post-quantum migration</td></tr></tbody></table></div>
+<h2>What this means for ordinary app builders</h2><p>You are still allowed, and expected, to implement standard cryptography with AI help: TLS configuration, password hashing, key management, fixing weak cipher suites and finding bugs in crypto code. The restricted zone is novel cryptanalysis, not shipping a login system. The bigger risk to your product is older: harvested encrypted traffic that becomes readable later, weak random seeds, home-grown protocols and certificates chained to algorithms browsers are retiring.</p><p>Reports around the dispute mention Chrome planning to stop trusting certain ECDSA P-256 certificate authority keys in March 2027 and labs accelerating their own post-quantum migrations. Treat those dates as prompts to inventory, not panic. Know where RSA and elliptic-curve cryptography protect long-lived data, whether your libraries support hybrid post-quantum key exchange, and how you would rotate algorithms without an app-store emergency.</p>
+<h2>A calm migration checklist</h2><p>Inventory cryptography by data lifetime: anything that must stay secret for years deserves post-quantum planning first. Prefer maintained libraries and platform TLS over custom code, enable hybrid key exchange where your stack supports it, and test certificate and key rotation in staging. Document which AI tools your team may use for security research, and route false-positive refusals through vendor feedback channels with reproducible examples.</p><p>Finally, communicate precisely. “AI broke encryption” is not what the labs claimed; they reported weaknesses in some underlying mathematics and moved to restrict attack development while standards bodies back post-quantum replacements. Customers deserve that precision, and your roadmap deserves a migration plan instead of a headline reaction.</p>
+<h2>Practical checklist</h2><ul><li>Inventory where RSA and elliptic-curve crypto protect long-lived data</li><li>Enable hybrid post-quantum key exchange where supported</li><li>Remove home-grown protocols and weak random seeds</li><li>Test certificate and key rotation before deadlines force it</li><li>Set team rules for AI help in security research</li></ul>
+<p>Keep reading: <a href="/blog/crypto-theft-record-wallet-security.html">$7.4B Crypto Theft Record: Wallet Security Basics That Actually Matter</a> and <a href="/blog/openai-cyber-model-defenders-daybreak.html">OpenAI&#x27;s Cyber Model for Defenders: Patching Faster With AI</a>. You can also browse more <a href="/category/crypto-fintech.html">Crypto/Fintech guides</a> on the Omiro blog.</p>
+<h2>Frequently asked questions</h2><div class="post-faq"><details><summary>What did Anthropic ban?</summary><p>Using Claude to develop novel or improved methods to break widely used cryptography, or solve the maths its security relies on. Learning, teaching and implementing cryptography remain allowed.</p></details><details><summary>Why did cryptographers object?</summary><p>Their open letter argues vulnerability research is how secure cryptography is built, and blocking defenders while adversaries use other models can advantage attackers.</p></details><details><summary>Did AI break internet encryption?</summary><p>No such claim was made. The labs reported weaknesses in some underlying mathematics, said post-quantum standards were unaffected, and added safeguards.</p></details><details><summary>Can I still use AI to add encryption to my app?</summary><p>Yes. Implementing standard cryptography, fixing weak suites and finding bugs in crypto code are explicitly outside the ban. Use maintained libraries, not custom protocols.</p></details><details><summary>What should builders do first?</summary><p>Inventory cryptography protecting long-lived data, enable hybrid post-quantum key exchange where supported, and test key and certificate rotation early.</p></details></div>
+<h2>Sources</h2><ul><li><a href="https://news.sulat.com/2026/12/13/cryptographers-open-letter/" target="_blank" rel="noopener">Sulat News — Cryptographers ask Anthropic and OpenAI for access</a></li><li><a href="https://anonhaven.com/en/news/cryptographers-letter-anthropic-openai-cryptanalysis-restrictions/" target="_blank" rel="noopener">AnonHaven — 227 cryptographers push back on AI cryptanalysis limits</a></li><li><a href="https://dlgt.io/blog/does-claude-refuse-number-theory" target="_blank" rel="noopener">Delegate — Does Claude refuse number theory now?</a></li></ul><p>Figures and claims above are attributed to the sources listed. Pricing, availability and policy status can change; confirm on the official pages before making decisions. This article is original Omiro analysis and is published without images because reuse permission for source imagery was not verified.</p>
+        </div>
+        <div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=The%20New%20Crypto%20War%3A%20AI%20Labs%2C%20Encryption%20Research%20and%20Who%20Controls%20Code-Breaking&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fai-encryption-research-crypto-war.html" target="_blank" rel="noopener">Share on X</a>
+          <a href="https://wa.me/?text=The%20New%20Crypto%20War%3A%20AI%20Labs%2C%20Encryption%20Research%20and%20Who%20Controls%20Code-Breaking%20https://omiro.site.je/blog/ai-encryption-research-crypto-war.html" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/ai-encryption-research-crypto-war.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the guides?</h2>
+          <p>Omiro articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+      </article>
+      <section class="post-more" aria-label="More guides">
+        <h2>More from the Omiro blog</h2>
+        <div class="blog-grid blog-grid-2"><article class="blog-card" data-post-card data-slug="crypto-theft-record-wallet-security" data-category="Crypto/Fintech" data-date="2026-12-24" data-reading="5 min read" data-title="$7.4B Crypto Theft Record: Wallet Security Basics That Actually Matter" data-excerpt="TRM Labs attributes $7.4 billion of 2026 crypto theft to North Korea-linked hackers; Chainalysis counts over $10 billion stolen overall. What to fix first." data-img-topic="cryptocurrency wallet security vault"><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/crypto-fintech.html">Crypto/Fintech</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/crypto-theft-record-wallet-security.html">$7.4B Crypto Theft Record: Wallet Security Basics That Actually Matter</a></h2><p>TRM Labs attributes $7.4 billion of 2026 crypto theft to North Korea-linked hackers; Chainalysis counts over $10 billion stolen overall. What to fix first.</p><a class="blog-read" href="/blog/crypto-theft-record-wallet-security.html">Read the guide →</a></div></article><article class="blog-card" data-post-card data-slug="openai-cyber-model-defenders-daybreak" data-category="Security" data-date="2026-12-24" data-reading="5 min read" data-title="OpenAI&#x27;s Cyber Model for Defenders: Patching Faster With AI" data-excerpt="OpenAI released GPT-6.2 Cyber for vetted defenders and loosened refusals in Daybreak. What it does, who gets access, and how teams should use cyber models safely."><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/security.html">Security</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/openai-cyber-model-defenders-daybreak.html">OpenAI&#x27;s Cyber Model for Defenders: Patching Faster With AI</a></h2><p>OpenAI released GPT-6.2 Cyber for vetted defenders and loosened refusals in Daybreak. What it does, who gets access, and how teams should use cyber models safely.</p><a class="blog-read" href="/blog/openai-cyber-model-defenders-daybreak.html">Read the guide →</a></div></article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+</main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-mark.png" alt="Omiro logo"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    <div class="footer-extra"><span class="footer-trending">Trending topics:</span><a href="/category/ai-tools.html">AI Tools</a><a href="/category/ui-design.html">UI Design</a><a href="/category/web-development.html">Web Development</a><a href="/category/seo.html">SEO</a><span class="footer-dot" aria-hidden="true">·</span><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui8"></script>
+</body>
+</html>

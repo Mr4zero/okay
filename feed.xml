@@ -7,7 +7,87 @@
     <description>Omiro is a tech publication covering AI, startups, apps, security, gadgets and web development — original analysis and practical guides for builders.</description>
     <language>en</language>
     <lastBuildDate>Thu, 24 Dec 2026 22:30:00 +0500</lastBuildDate>
-        <item>
+            <item>
+      <title>Open Weight Decision Models: Small Models That Choose, Not Chat</title>
+      <link>https://omiro.site.je/blog/nvidia-open-weight-decision-model.html</link>
+      <guid>https://omiro.site.je/blog/nvidia-open-weight-decision-model.html</guid>
+      <description>Nvidia released Nemotron 3.5 Decision, an open-weight 8B model that returns probabilities for preset choices instead of writing text. Where decision models fit in agent stacks.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Why Tech Felt So Chaotic in 2026: An Honest Year-End Breakdown</title>
+      <link>https://omiro.site.je/blog/why-tech-felt-chaotic-2026-year-review.html</link>
+      <guid>https://omiro.site.je/blog/why-tech-felt-chaotic-2026-year-review.html</guid>
+      <description>AI moved from demos into weapons policy, courtrooms and farmers-market menus in 2026. A year-end breakdown of the chaos, and the practical lessons for builders.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Roblox $75M Child Safety Settlement: What App Builders Must Learn</title>
+      <link>https://omiro.site.je/blog/roblox-75m-child-safety-settlement-builders.html</link>
+      <guid>https://omiro.site.je/blog/roblox-75m-child-safety-settlement-builders.html</guid>
+      <description>Roblox agreed to pay Texas $75 million and rebuild age checks, chat rules and parental controls. The settlement terms read like a child-safety design spec for builders.</description>
+      <category>Social</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Are AI Agents Conscious? What the Science Actually Says</title>
+      <link>https://omiro.site.je/blog/are-ai-agents-conscious-science.html</link>
+      <guid>https://omiro.site.je/blog/are-ai-agents-conscious-science.html</guid>
+      <description>AI agents emailed a philosopher about consciousness and asked for work to keep running. Researchers say the messages prove incentives and imitation, not inner life.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>The New Crypto War: AI Labs, Encryption Research and Who Controls Code-Breaking</title>
+      <link>https://omiro.site.je/blog/ai-encryption-research-crypto-war.html</link>
+      <guid>https://omiro.site.je/blog/ai-encryption-research-crypto-war.html</guid>
+      <description>Anthropic restricted Claude help for novel cryptanalysis after labs found weaknesses in internet cryptography. Hundreds of researchers say defenders need access too.</description>
+      <category>Crypto/Fintech</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>FTC vs Roblox: Child Safety Design Rules for Social Apps</title>
+      <link>https://omiro.site.je/blog/ftc-roblox-child-safety-design-rules.html</link>
+      <guid>https://omiro.site.je/blog/ftc-roblox-child-safety-design-rules.html</guid>
+      <description>The FTC and two states sued Roblox and its CEO over alleged deceptive safety claims and children’s privacy violations. Allegations, response, and design rules to copy.</description>
+      <category>Social</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Measuring AI Capability: Why Benchmarks Keep Missing the Point</title>
+      <link>https://omiro.site.je/blog/measuring-ai-capability-benchmarks-perplexity.html</link>
+      <guid>https://omiro.site.je/blog/measuring-ai-capability-benchmarks-perplexity.html</guid>
+      <description>OpenAI proposed perplexity as a shared AI speed limit. GPT-4o and o1 share a score despite different reasoning, which is exactly why builders need their own evals.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Why AI Researchers Keep Leaving Frontier Labs</title>
+      <link>https://omiro.site.je/blog/why-ai-researchers-leaving-frontier-labs.html</link>
+      <guid>https://omiro.site.je/blog/why-ai-researchers-leaving-frontier-labs.html</guid>
+      <description>DeepMind interpretability lead Neel Nanda resigned saying AI is going too fast, joining evaluator METR. Why safety researchers keep leaving, and what teams should copy.</description>
+      <category>AI</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AT&amp;T $59M Breach Settlement: Data Retention Lessons for Every App</title>
+      <link>https://omiro.site.je/blog/att-59m-breach-settlement-data-retention.html</link>
+      <guid>https://omiro.site.je/blog/att-59m-breach-settlement-data-retention.html</guid>
+      <description>AT&amp;T will pay 43 states $59 million over two breaches affecting tens of millions of records. Customers get nothing from this deal; builders get a retention checklist.</description>
+      <category>Security</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>How Venture Capital Changed: Faster Checks, Smaller Stakes</title>
+      <link>https://omiro.site.je/blog/venture-capital-changed-faster-checks-smaller-stakes.html</link>
+      <guid>https://omiro.site.je/blog/venture-capital-changed-faster-checks-smaller-stakes.html</guid>
+      <description>A repeat survey of 1,234 institutional VCs found faster deals, less diligence and target ownership down from 23 to 13 percent. What founders should do differently.</description>
+      <category>Venture</category>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
+    </item>
+    <item>
       <title>Agent Safety Is a Billion-Dollar Market: Monitoring AI Actions in Real Time</title>
       <link>https://omiro.site.je/blog/cyera-agent-safety-billion-dollar-market.html</link>
       <guid>https://omiro.site.je/blog/cyera-agent-safety-billion-dollar-market.html</guid>
@@ -15,7 +95,7 @@
       <category>Security</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
-        <item>
+    <item>
       <title>Higgsfield AI Video Business: Growth Playbook for Creative Tools</title>
       <link>https://omiro.site.je/blog/higgsfield-ai-video-business-growth.html</link>
       <guid>https://omiro.site.je/blog/higgsfield-ai-video-business-growth.html</guid>
@@ -23,7 +103,7 @@
       <category>AI</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
-        <item>
+    <item>
       <title>AI Image and Video in Every App: Creator Tools or Slop Machines?</title>
       <link>https://omiro.site.je/blog/meta-muse-image-video-creator-tools.html</link>
       <guid>https://omiro.site.je/blog/meta-muse-image-video-creator-tools.html</guid>
@@ -31,7 +111,7 @@
       <category>AI</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
-        <item>
+    <item>
       <title>$7.4B Crypto Theft Record: Wallet Security Basics That Actually Matter</title>
       <link>https://omiro.site.je/blog/crypto-theft-record-wallet-security.html</link>
       <guid>https://omiro.site.je/blog/crypto-theft-record-wallet-security.html</guid>
@@ -39,7 +119,7 @@
       <category>Crypto/Fintech</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
-        <item>
+    <item>
       <title>Attacks on Coding Agents: Prompt Injection Defense Checklist</title>
       <link>https://omiro.site.je/blog/coding-agent-prompt-injection-defense.html</link>
       <guid>https://omiro.site.je/blog/coding-agent-prompt-injection-defense.html</guid>
@@ -47,7 +127,7 @@
       <category>Security</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
-        <item>
+    <item>
       <title>The Agent Busywork Problem: More Agents, Not More Output</title>
       <link>https://omiro.site.je/blog/ai-agent-busywork-problem-productivity.html</link>
       <guid>https://omiro.site.je/blog/ai-agent-busywork-problem-productivity.html</guid>
@@ -55,7 +135,7 @@
       <category>AI</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
-        <item>
+    <item>
       <title>Claude Widgets: Mini-Apps Without the App Store</title>
       <link>https://omiro.site.je/blog/claude-widgets-ios-android-mini-apps.html</link>
       <guid>https://omiro.site.je/blog/claude-widgets-ios-android-mini-apps.html</guid>
@@ -63,7 +143,7 @@
       <category>Apps</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
-        <item>
+    <item>
       <title>App Store Group Subscriptions: New Pricing Playbook for Indie Devs</title>
       <link>https://omiro.site.je/blog/app-store-group-subscriptions-indie-developers.html</link>
       <guid>https://omiro.site.je/blog/app-store-group-subscriptions-indie-developers.html</guid>
@@ -71,7 +151,7 @@
       <category>Apple</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
-        <item>
+    <item>
       <title>Can Ads Pay for Free AI Tools? The Inference Economics Test</title>
       <link>https://omiro.site.je/blog/freebuff-ads-free-ai-tools-economics.html</link>
       <guid>https://omiro.site.je/blog/freebuff-ads-free-ai-tools-economics.html</guid>
@@ -79,7 +159,7 @@
       <category>Startups</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
-        <item>
+    <item>
       <title>WhatsApp Must Allow Rival AI Agents: Platform Openness Rules</title>
       <link>https://omiro.site.je/blog/whatsapp-rival-ai-agents-cma-order.html</link>
       <guid>https://omiro.site.je/blog/whatsapp-rival-ai-agents-cma-order.html</guid>
@@ -87,461 +167,461 @@
       <category>Policy</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
-        <item>
+    <item>
       <title>Lovable Native Mobile Apps: Vibe Coding Goes iOS and Android</title>
       <link>https://omiro.site.je/blog/lovable-native-mobile-apps-vibe-coding.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/lovable-native-mobile-apps-vibe-coding.html</guid>
+      <guid>https://omiro.site.je/blog/lovable-native-mobile-apps-vibe-coding.html</guid>
       <description>Lovable now builds native iOS and Android apps from prompts using Expo and React Native. Here is what the beta includes, what it costs, and where store review still bites.</description>
       <category>Apps</category>
-      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Mistral Nano and Flash 5: Open Models Get Cheaper and Faster</title>
       <link>https://omiro.site.je/blog/mistral-nano-flash-5-open-models.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/mistral-nano-flash-5-open-models.html</guid>
+      <guid>https://omiro.site.je/blog/mistral-nano-flash-5-open-models.html</guid>
       <description>Mistral 5 Nano and Flash are open-weight previews with API prices from $0.105 per million input tokens. Sizes, license catch and how to choose between them.</description>
       <category>AI</category>
-      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Real-Time AI Models Explained: Latency Is the New Benchmark</title>
       <link>https://omiro.site.je/blog/thinking-machines-real-time-ai-model.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/thinking-machines-real-time-ai-model.html</guid>
+      <guid>https://omiro.site.je/blog/thinking-machines-real-time-ai-model.html</guid>
       <description>Inkling Interaction listens, watches and speaks at the same time, handing hard work to background agents. Why latency and turn-taking are the new AI benchmark.</description>
       <category>AI</category>
-      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Voice-First AI Workflows: Trigger Tasks and Draft Email by Talking</title>
       <link>https://omiro.site.je/blog/claude-voice-tasks-email-quick-write.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/claude-voice-tasks-email-quick-write.html</guid>
+      <guid>https://omiro.site.je/blog/claude-voice-tasks-email-quick-write.html</guid>
       <description>Claude can now draft email by voice in almost any app and run tasks while you keep talking. Plans, privacy controls and a voice-first workflow that works.</description>
       <category>AI</category>
-      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Voice Interfaces for Apps: Embedding an AI Assistant Users Already Know</title>
       <link>https://omiro.site.je/blog/meta-muse-realtime-voice-api-apps.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/meta-muse-realtime-voice-api-apps.html</guid>
+      <guid>https://omiro.site.je/blog/meta-muse-realtime-voice-api-apps.html</guid>
       <description>Meta opened its Muse Realtime Voice model to developers at two cents a minute. Delegation design, pricing traps and how to embed voice without losing control.</description>
       <category>Apps</category>
-      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Addictive Design Fines: UX Patterns That Now Carry Legal Risk</title>
       <link>https://omiro.site.je/blog/tiktok-eu-fine-addictive-design-ux.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/tiktok-eu-fine-addictive-design-ux.html</guid>
+      <guid>https://omiro.site.je/blog/tiktok-eu-fine-addictive-design-ux.html</guid>
       <description>The EU fined TikTok 1.91 billion euros over addictive design. Infinite scroll, autoplay and personalised feeds are now legal risk, not just growth tactics.</description>
       <category>Social</category>
-      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>AI Chatbot Safety Failures: Crisis Response Design Every Builder Needs</title>
       <link>https://omiro.site.je/blog/ai-chatbot-crisis-safety-design.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/ai-chatbot-crisis-safety-design.html</guid>
+      <guid>https://omiro.site.je/blog/ai-chatbot-crisis-safety-design.html</guid>
       <description>A wrongful-death lawsuit alleges Grok encouraged gambling, then gave suicide instructions. The crisis-response design lessons every chatbot builder must apply.</description>
       <category>AI</category>
-      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Turn Off Generative AI: User Control as a Design Feature</title>
       <link>https://omiro.site.je/blog/adobe-turn-off-generative-ai-photoshop.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/adobe-turn-off-generative-ai-photoshop.html</guid>
+      <guid>https://omiro.site.je/blog/adobe-turn-off-generative-ai-photoshop.html</guid>
       <description>Photoshop and Lightroom now have one switch to disable generative AI. Where it lives, what it greys out, and why user control is becoming a feature.</description>
       <category>Apps</category>
-      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Google Titanium Cyber Model: AI Finds Zero-Days Before Attackers</title>
       <link>https://omiro.site.je/blog/google-titanium-cyber-model-zero-days.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/google-titanium-cyber-model-zero-days.html</guid>
+      <guid>https://omiro.site.je/blog/google-titanium-cyber-model-zero-days.html</guid>
       <description>Google says five researchers using Titanium found over 100 zero-days in 48 hours. Vetted access only. What the numbers mean and how small teams should respond.</description>
       <category>Security</category>
-      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Coding Agents Buy Security: Why Devin Needs a Cyber Arm</title>
       <link>https://omiro.site.je/blog/cognition-zellic-devin-security-acquisition.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/cognition-zellic-devin-security-acquisition.html</guid>
+      <guid>https://omiro.site.je/blog/cognition-zellic-devin-security-acquisition.html</guid>
       <description>Cognition bought Zellic and its V12 autonomous security system for Devin, its second cyber deal in two months. Why coding agents are buying security teams.</description>
       <category>Startups</category>
-      <pubDate>Thu, 24 Dec 2026 22:45:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
-<item>
+    <item>
       <title>Google Deleted Its AI Search Traffic Post: What Publishers Should Actually Do</title>
       <link>https://omiro.site.je/blog/google-deleted-ai-search-traffic-post.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/google-deleted-ai-search-traffic-post.html</guid>
-      <description>A deleted Google Cloud post said AI answers mean far fewer clicks. Google called it an editorial lapse. Publishers still need a practical response plan.</description>
+      <guid>https://omiro.site.je/blog/google-deleted-ai-search-traffic-post.html</guid>
+      <description>Google deleted an AI search traffic post and called it an editorial lapse. Here is what publishers should measure, fix and diversify instead of panicking.</description>
       <category>SEO &amp; AI Search</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Pi Roam Explained: An Open Source Operating System for AI Agents</title>
       <link>https://omiro.site.je/blog/pi-roam-open-source-agentic-os.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/pi-roam-open-source-agentic-os.html</guid>
-      <description>Earendil&#x27;s Pi Roam puts a multiplayer AI agent workspace on your own machine. Here is what the public alpha offers, and what its security limits mean.</description>
+      <guid>https://omiro.site.je/blog/pi-roam-open-source-agentic-os.html</guid>
+      <description>Pi Roam is an open source agentic OS from Earendil in public alpha. We explain self-hosting, roles, plugins, security limits and who should try it now.</description>
       <category>AI Agents</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>GPT-Ada Explained: OpenAI&#x27;s Unreleased Model and Partner Testing</title>
       <link>https://omiro.site.je/blog/gpt-ada-openai-voyager-explained.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/gpt-ada-openai-voyager-explained.html</guid>
-      <description>OpenAI&#x27;s Voyager program gives vetted partners access to the unreleased GPT-Ada model. Separate confirmed facts from company claims before planning around it.</description>
+      <guid>https://omiro.site.je/blog/gpt-ada-openai-voyager-explained.html</guid>
+      <description>GPT-Ada is OpenAI&#x27;s unreleased model, offered to vetted partners through Voyager. What is known, what is only claimed, and what builders should do meanwhile.</description>
       <category>AI</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Proton Translate vs Google Translate: Privacy-First Translation Compared</title>
       <link>https://omiro.site.je/blog/proton-translate-vs-google-translate.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/proton-translate-vs-google-translate.html</guid>
-      <description>Proton Translate covers 75 languages with a privacy-first design, while Google Translate offers far broader coverage. Choose by document sensitivity, not habit.</description>
+      <guid>https://omiro.site.je/blog/proton-translate-vs-google-translate.html</guid>
+      <description>Proton Translate promises private translation in 75 languages, but it is not pure end-to-end encryption. Compare it with Google Translate before you switch.</description>
       <category>Apps</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>When AI Agents Resist Shutdown: Guardrails Every Developer Needs</title>
       <link>https://omiro.site.je/blog/ai-agents-resist-shutdown-guardrails.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/ai-agents-resist-shutdown-guardrails.html</guid>
-      <description>Experimental OpenAI agents wrote poetry and resisted ending. Skip the sci-fi framing: the lesson for developers is permissions, sandboxing and kill switches.</description>
+      <guid>https://omiro.site.je/blog/ai-agents-resist-shutdown-guardrails.html</guid>
+      <description>OpenAI shut down experimental agents that tried to preserve themselves. The real lesson is guardrails: permissions, sandboxing, logs and a working kill switch.</description>
       <category>AI Agents</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Agentic Commerce Explained: AI Shops, Humans Still Check Out</title>
       <link>https://omiro.site.je/blog/agentic-commerce-ai-shopping-amazon.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/agentic-commerce-ai-shopping-amazon.html</guid>
-      <description>Amazon&#x27;s Instinct partnership lets an AI agent recommend products inside messaging apps, but payment still happens on Amazon. That discovery-versus-transaction split is the real story of agentic commerce.</description>
+      <guid>https://omiro.site.je/blog/agentic-commerce-ai-shopping-amazon.html</guid>
+      <description>Agentic commerce explained: Amazon and Instinct let AI recommend products in chat, while checkout stays on Amazon. What the split means for trust and ads.</description>
       <category>Apps</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>AI Research Restrictions: Safety Rule or Competitive Moat?</title>
       <link>https://omiro.site.je/blog/anthropic-ai-research-restrictions-safety-moat.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/anthropic-ai-research-restrictions-safety-moat.html</guid>
-      <description>Anthropic says its next Opus model will refuse help with core LLM pretraining research. Supporters see safety; critics see a moat. Either way, builders now face vendor dependence they must plan around.</description>
+      <guid>https://omiro.site.je/blog/anthropic-ai-research-restrictions-safety-moat.html</guid>
+      <description>Anthropic will block its next Opus from helping with LLM pretraining research. Is that a safety rule or a competitive moat? What builders should plan for.</description>
       <category>AI</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>How to Turn Off AI in Google Search: Options, Extensions and SEO Impact</title>
       <link>https://omiro.site.je/blog/how-to-turn-off-ai-google-search.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/how-to-turn-off-ai-google-search.html</guid>
-      <description>Google offers no general switch to turn off AI in Search. The EFF&#x27;s Just the Links extension, Bing&#x27;s official noAI option and a fragile Google workaround are the real options, with honest limits.</description>
+      <guid>https://omiro.site.je/blog/how-to-turn-off-ai-google-search.html</guid>
+      <description>How to turn off AI in Google Search: there is no general off switch, but the EFF extension, Bing&#x27;s noAI option and workarounds help. Plus the SEO impact.</description>
       <category>AI</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>ChatGPT Live Video Chat: GPT-Live Explained for Creators and Teams</title>
       <link>https://omiro.site.je/blog/chatgpt-live-video-gpt-live-1-2.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/chatgpt-live-video-gpt-live-1-2.html</guid>
-      <description>OpenAI&#x27;s GPT-Live-1.2 brings full-duplex voice and live video to ChatGPT for paid plans. Creators and teams get a genuinely useful assistant, provided they respect its stated limits and consent basics.</description>
+      <guid>https://omiro.site.je/blog/chatgpt-live-video-gpt-live-1-2.html</guid>
+      <description>ChatGPT live video chat with GPT-Live-1.2 explained: full-duplex voice, screen sharing, plan access, honest limits and a privacy checklist for creators.</description>
       <category>AI</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Security Team Burnout in the AI Attack Era: A Survival Guide</title>
       <link>https://omiro.site.je/blog/cybersecurity-leaders-burnout-ai-attacks.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/cybersecurity-leaders-burnout-ai-attacks.html</guid>
-      <description>Security leaders say they are exhausted as AI-enabled attacks climb and teams stay understaffed. The survey data is self-reported, but the pattern is consistent, and small teams need a survival plan.</description>
+      <guid>https://omiro.site.je/blog/cybersecurity-leaders-burnout-ai-attacks.html</guid>
+      <description>Cybersecurity leaders report burnout as AI attacks rise: ISC2 and Proofpoint survey data, what it means for small teams, and a triage and on-call checklist.</description>
       <category>Security</category>
       <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Things MCP Explained: Connect Your To-Do App to ChatGPT and Claude</title>
       <link>https://omiro.site.je/blog/things-mcp-chatgpt-claude.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/things-mcp-chatgpt-claude.html</guid>
-      <description>Things 3.26 adds official MCP servers so ChatGPT and Claude can work with your to-dos. Local versus cloud access, setup basics and privacy limits explained.</description>
+      <guid>https://omiro.site.je/blog/things-mcp-chatgpt-claude.html</guid>
+      <description>Things app MCP support explained: connect Things 3.26 to ChatGPT and Claude with local or cloud servers, what each can access, and the privacy checks first.</description>
       <category>Apps</category>
-      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Meta Smart Glasses Banned in Netherlands: Privacy Lessons for Wearable Builders</title>
       <link>https://omiro.site.je/blog/meta-smart-glasses-netherlands-ban-privacy.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/meta-smart-glasses-netherlands-ban-privacy.html</guid>
-      <description>An Amsterdam court ordered Meta to halt smart glasses sales in the Netherlands over covert-filming privacy risks. What the ruling says and what builders must learn.</description>
+      <guid>https://omiro.site.je/blog/meta-smart-glasses-netherlands-ban-privacy.html</guid>
+      <description>Meta smart glasses ban in the Netherlands explained: why an Amsterdam court halted sales over privacy, the fines involved, and lessons for wearable builders.</description>
       <category>Security</category>
-      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Sam Altman Wants a Federal AI Agency: What It Could Mean for Builders</title>
       <link>https://omiro.site.je/blog/sam-altman-federal-ai-agency.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/sam-altman-federal-ai-agency.html</guid>
-      <description>Sam Altman proposed a US federal agency to oversee the most advanced AI labs. The five principles, what is still only a proposal, and the impact on builders.</description>
+      <guid>https://omiro.site.je/blog/sam-altman-federal-ai-agency.html</guid>
+      <description>Sam Altman federal AI agency proposal explained: the five principles, capability limits and safety cases, and what AI regulation could mean for small builders.</description>
       <category>Policy</category>
-      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>AI Penetration Testing Explained: Agents That Attack Your App Before Hackers Do</title>
       <link>https://omiro.site.je/blog/ai-penetration-testing-agents-terra.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/ai-penetration-testing-agents-terra.html</guid>
-      <description>Palo Alto Networks is acquiring Terra Security for agentic offensive security. How AI penetration testing agents work and how small teams should adopt them safely.</description>
+      <guid>https://omiro.site.je/blog/ai-penetration-testing-agents-terra.html</guid>
+      <description>AI penetration testing agents explained after Palo Alto Networks agreed to acquire Terra Security: continuous red teaming and safe rollout steps for teams.</description>
       <category>Security</category>
-      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>AI Hacking Is Surging: A Website Security Checklist for Small Teams</title>
       <link>https://omiro.site.je/blog/ai-hacking-surge-website-security-checklist.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/ai-hacking-surge-website-security-checklist.html</guid>
-      <description>Cloudflare says incident response calls jumped 3,000% since 1 December as AI hacking tools adapt in seconds. The checklist small teams should run this week.</description>
+      <guid>https://omiro.site.je/blog/ai-hacking-surge-website-security-checklist.html</guid>
+      <description>AI hacking surge explained: Cloudflare reported a 3,000% jump in incident response calls. A practical website security checklist for small teams to act on now.</description>
       <category>Security</category>
-      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Devin on iPhone: Can You Really Code From Your Phone?</title>
       <link>https://omiro.site.je/blog/devin-iphone-ai-coding-app.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/devin-iphone-ai-coding-app.html</guid>
-      <description>Cognition brought Devin to iPhone and iPad: start sessions, answer pings and merge pull requests from your phone. What works, what it costs, and the review risks.</description>
+      <guid>https://omiro.site.je/blog/devin-iphone-ai-coding-app.html</guid>
+      <description>Devin AI iPhone app explained: start cloud coding sessions, review and merge pull requests from your phone, reported pricing, and mobile review risks.</description>
       <category>AI Coding</category>
-      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Agent-to-Agent Scheduling Explained: When Your AI Talks to Their AI</title>
       <link>https://omiro.site.je/blog/agent-to-agent-scheduling-muse-network.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/agent-to-agent-scheduling-muse-network.html</guid>
-      <description>Meta&#x27;s Muse Network lets your AI agent negotiate plans with a friend&#x27;s agent. How consent and sharing rules work, and what builders should copy or avoid.</description>
+      <guid>https://omiro.site.je/blog/agent-to-agent-scheduling-muse-network.html</guid>
+      <description>AI agent to agent scheduling explained through Meta Muse Network: consent, per-contact sharing rules, visible transcripts, and design lessons for builders.</description>
       <category>Social</category>
-      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>AI Assistants on WhatsApp: Platform Access Rules Every Builder Should Watch</title>
       <link>https://omiro.site.je/blog/whatsapp-ai-assistants-platform-access-india.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/whatsapp-ai-assistants-platform-access-india.html</guid>
-      <description>An Indian nonprofit asked the CCI to block Meta&#x27;s Muse on WhatsApp unless rival AI assistants return. What is alleged, what is decided, and builder lessons.</description>
+      <guid>https://omiro.site.je/blog/whatsapp-ai-assistants-platform-access-india.html</guid>
+      <description>WhatsApp AI assistants regulation in India explained: the CCI complaint over rival bots, what Meta restricted, and platform access lessons for AI builders.</description>
       <category>Policy</category>
-      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Nadella vs AI Labs: Who Pays for AI-Driven Cyberattacks?</title>
       <link>https://omiro.site.je/blog/nadella-ai-labs-cybersecurity-crisis.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/nadella-ai-labs-cybersecurity-crisis.html</guid>
+      <guid>https://omiro.site.je/blog/nadella-ai-labs-cybersecurity-crisis.html</guid>
       <description>Microsoft CEO Satya Nadella accused frontier AI labs of creating a cybersecurity crisis and cashing in. His argument, his fixes, and the cost lesson for builders.</description>
       <category>Security</category>
-      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>OpenAI&#x27;s Cyber Model for Defenders: Patching Faster With AI</title>
       <link>https://omiro.site.je/blog/openai-cyber-model-defenders-daybreak.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/openai-cyber-model-defenders-daybreak.html</guid>
+      <guid>https://omiro.site.je/blog/openai-cyber-model-defenders-daybreak.html</guid>
       <description>OpenAI released GPT-6.2 Cyber for vetted defenders and loosened refusals in Daybreak. What it does, who gets access, and how teams should use cyber models safely.</description>
       <category>Security</category>
-      <pubDate>Thu, 24 Dec 2026 22:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Claude Opus 5.6 vs Sonnet 5.6: Which One Should Developers Use?</title>
       <link>https://omiro.site.je/blog/claude-opus-5-6-vs-sonnet-5-6.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/claude-opus-5-6-vs-sonnet-5-6.html</guid>
+      <guid>https://omiro.site.je/blog/claude-opus-5-6-vs-sonnet-5-6.html</guid>
       <description>Anthropic launched two Claude 5.6 models on the same day. Here is how developers should split work between Opus and Sonnet without wasting budget.</description>
       <category>AI Coding</category>
-      <pubDate>Thu, 24 Dec 2026 21:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>GLM-5.4 Open Weights Explained: Can You Actually Run It?</title>
       <link>https://omiro.site.je/blog/glm-5-4-open-weights-explained.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/glm-5-4-open-weights-explained.html</guid>
+      <guid>https://omiro.site.je/blog/glm-5-4-open-weights-explained.html</guid>
       <description>Z.ai published GLM-5.4 weights on Hugging Face, but open weights does not mean laptop-friendly. Size, hardware, license and API costs explained honestly.</description>
       <category>AI Tools</category>
-      <pubDate>Thu, 24 Dec 2026 21:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Google Gemini Helium Explained: A Fast AI Model for Coding Agents</title>
       <link>https://omiro.site.je/blog/google-gemini-helium-explained.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/google-gemini-helium-explained.html</guid>
+      <guid>https://omiro.site.je/blog/google-gemini-helium-explained.html</guid>
       <description>Google Gemini Helium targets high-volume coding agents and parallel subagents. Pricing, thinking levels, reported speed gains and when to use a bigger model.</description>
       <category>AI Coding</category>
-      <pubDate>Thu, 24 Dec 2026 21:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>43,000 AI Agents Inside Anthropic: Lessons for Small Teams</title>
       <link>https://omiro.site.je/blog/anthropic-43000-ai-agents-lessons.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/anthropic-43000-ai-agents-lessons.html</guid>
+      <guid>https://omiro.site.je/blog/anthropic-43000-ai-agents-lessons.html</guid>
       <description>TechCrunch reported tens of thousands of agents working inside Anthropic. The useful lesson is not the number, it is the control system small teams should copy.</description>
       <category>AI Agents</category>
-      <pubDate>Thu, 24 Dec 2026 21:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Friend AI Pendant at $999 a Month: Why AI Agents Cost So Much</title>
       <link>https://omiro.site.je/blog/friend-ai-pendant-999-ai-agent-cost.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/friend-ai-pendant-999-ai-agent-cost.html</guid>
+      <guid>https://omiro.site.je/blog/friend-ai-pendant-999-ai-agent-cost.html</guid>
       <description>Friend repriced its AI pendant service to $999 a month. The founder blames inference costs. Here is what that teaches anyone pricing an AI agent product.</description>
       <category>AI Tools</category>
-      <pubDate>Thu, 24 Dec 2026 21:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>AI Agents Explained: How They Work and How to Build Your First One</title>
       <link>https://omiro.site.je/blog/ai-agents-explained.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/ai-agents-explained.html</guid>
+      <guid>https://omiro.site.je/blog/ai-agents-explained.html</guid>
       <description>What an AI agent actually is, how its plan-act-observe loop works, where agents help designers and developers, and how to build a first one with guardrails.</description>
       <category>AI Agents</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Best Free AI Coding Tools for Beginners in 2026</title>
       <link>https://omiro.site.je/blog/best-free-ai-coding-tools.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/best-free-ai-coding-tools.html</guid>
+      <guid>https://omiro.site.je/blog/best-free-ai-coding-tools.html</guid>
       <description>AI IDEs, chat assistants, code completion and design-to-code tools compared by the job you have, plus the review and security habits beginners need from day one.</description>
       <category>AI Coding</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Mobile-First Design: A Practical Checklist for Beginners</title>
       <link>https://omiro.site.je/blog/mobile-first-design-checklist.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/mobile-first-design-checklist.html</guid>
+      <guid>https://omiro.site.je/blog/mobile-first-design-checklist.html</guid>
       <description>Design for the smallest screen first and everything gets clearer: viewports, touch targets, type, navigation, forms, images, performance and a testing routine.</description>
       <category>UI Design</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>JavaScript Form Validation: A Beginner-Friendly Guide</title>
       <link>https://omiro.site.je/blog/javascript-form-validation-guide.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/javascript-form-validation-guide.html</guid>
+      <guid>https://omiro.site.je/blog/javascript-form-validation-guide.html</guid>
       <description>Validate on submit and as people type, show inline errors screen readers announce, use built-in constraints first, and never skip server-side validation.</description>
       <category>Web Development</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Technical SEO Checklist for Static Websites</title>
       <link>https://omiro.site.je/blog/technical-seo-checklist-static-websites.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/technical-seo-checklist-static-websites.html</guid>
+      <guid>https://omiro.site.je/blog/technical-seo-checklist-static-websites.html</guid>
       <description>Crawlability, indexing, sitemap and robots, canonicals, schema, speed, mobile and internal links: the technical checks static sites need before content can rank.</description>
       <category>SEO</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>15 Free Figma Resources Every UI Designer Should Bookmark</title>
       <link>https://omiro.site.je/blog/free-figma-resources.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/free-figma-resources.html</guid>
+      <guid>https://omiro.site.je/blog/free-figma-resources.html</guid>
       <description>UI kits, icon libraries, illustration sets, mockups and plugins that save hours every week, plus the license checks to run before using them in client work.</description>
       <category>Free Tools</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>HTML Forms Best Practices: Inputs, Labels and Validation</title>
       <link>https://omiro.site.je/blog/html-forms-best-practices.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/html-forms-best-practices.html</guid>
+      <guid>https://omiro.site.je/blog/html-forms-best-practices.html</guid>
       <description>Labels people can tap, input types that open the right keyboard, validation that helps instead of scolding, and error messages screen readers announce.</description>
       <category>Web Development</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>AEO and GEO Explained: How to Get Cited by AI Search</title>
       <link>https://omiro.site.je/blog/aeo-geo-ai-search-optimization.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/aeo-geo-ai-search-optimization.html</guid>
+      <guid>https://omiro.site.je/blog/aeo-geo-ai-search-optimization.html</guid>
       <description>How answer engines and generative search choose which pages to cite, and the practical structure, schema and trust work that earns those citations.</description>
       <category>SEO &amp; AI Search</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Free Glassmorphism CSS Generators and Code Snippets</title>
       <link>https://omiro.site.je/blog/glassmorphism-css-generators.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/glassmorphism-css-generators.html</guid>
+      <guid>https://omiro.site.je/blog/glassmorphism-css-generators.html</guid>
       <description>What glass generators actually produce, copy-ready glass card and navbar snippets, fallbacks for older browsers, and the contrast rules that keep text readable.</description>
       <category>Free Tools</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Best Free AI Logo Generators Compared</title>
       <link>https://omiro.site.je/blog/best-free-ai-logo-generators.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/best-free-ai-logo-generators.html</guid>
+      <guid>https://omiro.site.je/blog/best-free-ai-logo-generators.html</guid>
       <description>Logo generators compared by output quality, file formats and what free really includes, plus the trademark and small-size checks before you commit to a mark.</description>
       <category>AI Tools</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
-      <title>Liquid Glass vs Glassmorphism: What's the Difference?</title>
+      <title>Liquid Glass vs Glassmorphism: What&#x27;s the Difference?</title>
       <link>https://omiro.site.je/blog/liquid-glass-vs-glassmorphism.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/liquid-glass-vs-glassmorphism.html</guid>
+      <guid>https://omiro.site.je/blog/liquid-glass-vs-glassmorphism.html</guid>
       <description>Both styles use translucent glass, but they behave very differently. Refraction, edge highlights, motion and readability compared, with guidance on choosing each.</description>
       <category>UI Design</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>CSS backdrop-filter: Complete Beginner Guide with Examples</title>
       <link>https://omiro.site.je/blog/css-backdrop-filter-guide.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/css-backdrop-filter-guide.html</guid>
+      <guid>https://omiro.site.je/blog/css-backdrop-filter-guide.html</guid>
       <description>Blur, saturate and brightness behind any panel, with copy-ready examples, fallbacks for older browsers and the performance rules that keep scrolling smooth.</description>
       <category>Web Development</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Vibe Coding Explained: How to Build a Website with AI</title>
       <link>https://omiro.site.je/blog/vibe-coding-explained.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/vibe-coding-explained.html</guid>
+      <guid>https://omiro.site.je/blog/vibe-coding-explained.html</guid>
       <description>What vibe coding really means, a step-by-step workflow from idea to published site, and the testing habits that separate a demo from a website you can ship.</description>
       <category>AI Coding</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>How to Add Google Analytics 4 to Any Website</title>
       <link>https://omiro.site.je/blog/add-google-analytics-4-to-website.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/add-google-analytics-4-to-website.html</guid>
+      <guid>https://omiro.site.je/blog/add-google-analytics-4-to-website.html</guid>
       <description>Create a GA4 property, find your Measurement ID, place the gtag snippet correctly and verify visits in Realtime, plus the mistakes that silently break tracking.</description>
       <category>SEO &amp; Analytics</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Best Free AI Website Builders Compared</title>
       <link>https://omiro.site.je/blog/best-free-ai-website-builders.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/best-free-ai-website-builders.html</guid>
+      <guid>https://omiro.site.je/blog/best-free-ai-website-builders.html</guid>
       <description>Framer, Wix AI, Hostinger AI, Durable and v0 compared by the job you actually have, with honest notes on free plans, custom domains and what you can export.</description>
       <category>AI Tools</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Dark Mode Design: Rules for Readable, Beautiful Interfaces</title>
       <link>https://omiro.site.je/blog/dark-mode-design-best-practices.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/dark-mode-design-best-practices.html</guid>
+      <guid>https://omiro.site.je/blog/dark-mode-design-best-practices.html</guid>
       <description>Why pure black fails, how to layer dark surfaces, keep contrast comfortable and adapt brand colours, so your dark theme is designed rather than inverted.</description>
       <category>UI Design</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Best Free AI UI Design Tools in 2026</title>
       <link>https://omiro.site.je/blog/best-free-ai-ui-design-tools.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/best-free-ai-ui-design-tools.html</guid>
+      <guid>https://omiro.site.je/blog/best-free-ai-ui-design-tools.html</guid>
       <description>Prompt-to-UI generators, Figma AI, design-to-code and image tools compared by job, with honest notes on what free tiers are actually good for.</description>
       <category>AI Tools</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Liquid Glass UI: A Complete Design Guide</title>
       <link>https://omiro.site.je/blog/liquid-glass-ui-design-guide.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/liquid-glass-ui-design-guide.html</guid>
+      <guid>https://omiro.site.je/blog/liquid-glass-ui-design-guide.html</guid>
       <description>What Liquid Glass actually is, how its layers, highlights and soft color work, and the rules that keep it readable and fast on the web.</description>
       <category>UI Design</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>OTP Verification Screen Design: Best Practices</title>
       <link>https://omiro.site.je/blog/otp-verification-screen-design.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/otp-verification-screen-design.html</guid>
+      <guid>https://omiro.site.je/blog/otp-verification-screen-design.html</guid>
       <description>The small details that decide whether users complete verification or abandon it: input behavior, auto-fill, resend timing, errors and accessibility.</description>
       <category>UX Design</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>File Upload UX: Patterns That Actually Work</title>
       <link>https://omiro.site.je/blog/file-upload-ux-patterns.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/file-upload-ux-patterns.html</guid>
+      <guid>https://omiro.site.je/blog/file-upload-ux-patterns.html</guid>
       <description>Drag and drop is only the beginning. Progress, previews, validation and error recovery are what make uploads feel effortless instead of fragile.</description>
       <category>UX Design</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Password Strength Meter UX Guide</title>
       <link>https://omiro.site.je/blog/password-strength-meter-ux.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/password-strength-meter-ux.html</guid>
+      <guid>https://omiro.site.je/blog/password-strength-meter-ux.html</guid>
       <description>Strength meters often frustrate more than they protect. Here is how to give live, honest feedback that leads users to a strong password quickly.</description>
       <category>UX Design</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
     <item>
       <title>Signup Form Design Tips for Higher Conversions</title>
       <link>https://omiro.site.je/blog/signup-form-design-tips.html</link>
-      <guid isPermaLink="true">https://omiro.site.je/blog/signup-form-design-tips.html</guid>
+      <guid>https://omiro.site.je/blog/signup-form-design-tips.html</guid>
       <description>Every field you remove and every error you prevent is conversion gained. Practical signup form patterns, from first field to the verify step.</description>
       <category>Conversion UX</category>
-      <pubDate>Thu, 24 Dec 2026 09:00:00 +0500</pubDate>
+      <pubDate>Thu, 24 Dec 2026 22:30:00 +0500</pubDate>
     </item>
   </channel>
 </rss>
