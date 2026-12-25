@@ -1599,3 +1599,12 @@ a{color:var(--lg-blue)}
   .topbar .brand{padding:5px 12px 5px 7px;gap:7px}
   .topbar .brand img{width:30px;height:30px;min-width:30px;max-width:30px;min-height:30px;max-height:30px;flex-basis:30px;padding:2px}
 }
+
+/* ui23: logo-type thumbnails must never crop (2026-12-25).
+   Add class="img-logo" (+ data-img-fit="logo" on blog cards so homepage
+   JS preserves it) to any logo/wordmark thumbnail or hero. Photo
+   thumbnails keep the default object-fit:cover behaviour untouched. */
+img.img-logo,.card-thumb img.img-logo,.featured-cover img.img-logo,.side-story-cover img.img-logo,.blog-card-cover img.img-logo,.post-hero-img img.img-logo{
+  object-fit:contain !important;box-sizing:border-box;
+  padding:6.5% 9%;background:#ffffff !important}
+.post-hero-img img.img-logo{padding:4.5% 8%}

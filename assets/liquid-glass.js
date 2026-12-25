@@ -35,7 +35,8 @@
   function thumbHTML(p, cls) {
     if (!p.img) return "";
     return '<a class="' + cls + '" href="' + escHtml(p.url) + '" aria-hidden="true" tabindex="-1">' +
-      '<img src="' + escHtml(p.img) + '" alt="' + escHtml(p.imgAlt || ("Illustrative photo for: " + p.title)) +
+      '<img' + (p.imgFit === "logo" ? ' class="img-logo" data-img-fit="logo"' : "") +
+      ' src="' + escHtml(p.img) + '" alt="' + escHtml(p.imgAlt || ("Illustrative photo for: " + p.title)) +
       '" width="1200" height="675" loading="lazy" decoding="async"></a>';
   }
   function cardHTML(p) {
@@ -139,7 +140,9 @@
         dateText: timeEl ? timeEl.textContent.trim() : "",
         reading: el.getAttribute("data-reading") || "",
         img: imgEl ? imgEl.getAttribute("src") : "",
-        imgAlt: imgEl ? imgEl.getAttribute("alt") : ""
+        imgAlt: imgEl ? imgEl.getAttribute("alt") : "",
+        imgFit: imgEl ? (imgEl.getAttribute("data-img-fit") ||
+          (imgEl.classList.contains("img-logo") ? "logo" : "")) : ""
       });
     }
     return posts;
