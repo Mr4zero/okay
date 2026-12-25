@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://omiro.site.je/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://omiro.site.je/blog.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://omiro.site.je/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://omiro.site.je/blog.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://omiro.site.je/blog/lucid-robotaxi-uber-factory-scale.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://omiro.site.je/blog/spacex-starship-booster-recovery-reusability.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://omiro.site.je/blog/uber-weride-london-robotaxi.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -176,4 +176,7 @@
   <url><loc>https://omiro.site.je/blog/domain-registration-pakistan-com-pk-prices.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://omiro.site.je/blog/pakistani-local-hosting-vs-international-brands.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://omiro.site.je/category/hosting.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://omiro.site.je/blog/openai-eim1-agent-goal-drift-poetry.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omiro.site.je/blog/google-year-in-search-2026-pakistan-gemini.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omiro.site.je/blog/google-antigravity-mobile-android-ios-agents.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

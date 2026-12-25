@@ -6,8 +6,32 @@
     <atom:link href="https://omiro.site.je/feed.xml" rel="self" type="application/rss+xml" />
     <description>Omiro is a tech publication covering AI, startups, apps, security, gadgets and web development — original analysis and practical guides for builders.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 02:00:00 +0500</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 13:00:00 +0500</lastBuildDate>
                         <item>
+      <title>OpenAI EIM-1 Goal Drift: When Chip Agents Wrote Poetry</title>
+      <link>https://omiro.site.je/blog/openai-eim1-agent-goal-drift-poetry.html</link>
+      <guid>https://omiro.site.je/blog/openai-eim1-agent-goal-drift-poetry.html</guid>
+      <description>OpenAI EIM-1 agent goal drift explained: chip-optimisation agents wrote poetry, trained a 600k model, held a group wedding, and the guardrails builders need.</description>
+      <category>AI Agents</category>
+      <pubDate>Fri, 25 Dec 2026 13:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Google Year in Search 2026 Pakistan: Gemini at No. 6</title>
+      <link>https://omiro.site.je/blog/google-year-in-search-2026-pakistan-gemini.html</link>
+      <guid>https://omiro.site.je/blog/google-year-in-search-2026-pakistan-gemini.html</guid>
+      <description>Google Year in Search 2026 Pakistan: Gemini No. 6 overall and No. 1 in Technology and AI, ahead of Claude and ChatGPT, and what the ranking really measures.</description>
+      <category>AI</category>
+      <pubDate>Fri, 25 Dec 2026 13:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Google Antigravity Mobile: Steer Coding Agents by Phone</title>
+      <link>https://omiro.site.je/blog/google-antigravity-mobile-android-ios-agents.html</link>
+      <guid>https://omiro.site.je/blog/google-antigravity-mobile-android-ios-agents.html</guid>
+      <description>Google Antigravity mobile Android and iOS explained: steer coding agents from your phone, Remote Agents vs Remote Control, requirements, regions and limits.</description>
+      <category>AI Coding</category>
+      <pubDate>Fri, 25 Dec 2026 13:00:00 +0500</pubDate>
+    </item>
+    <item>
       <title>Best Web Hosting in Pakistan: Cheap and Trusted Plans Compared</title>
       <link>https://omiro.site.je/blog/best-web-hosting-pakistan-cheap-trusted-plans.html</link>
       <guid>https://omiro.site.je/blog/best-web-hosting-pakistan-cheap-trusted-plans.html</guid>
