@@ -1838,3 +1838,39 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{
 @keyframes omiro-skeleton{to{background-position:-200% 0}}
 @view-transition{navigation:auto}
 @media (prefers-reduced-motion:reduce){.skeleton-card{animation:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* Column footer (ui30): TechCrunch style columns in Omiro Liquid Glass theme */
+footer.site-footer{display:block;padding:34px 34px 20px !important;text-align:left}
+.footer-grid{display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(5,minmax(120px,1fr));gap:26px 22px;align-items:start}
+.footer-brand-col .brand{margin-bottom:12px}
+.footer-tagline{margin:0 0 16px;color:var(--lg-muted);font-size:14px;line-height:1.6;max-width:300px}
+.footer-social{display:flex;gap:10px;margin-bottom:16px}
+.footer-social a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;
+  color:var(--lg-text);text-decoration:none;background:var(--lg-bg-soft);border:1px solid var(--lg-border);
+  transition:transform .18s ease,filter .18s ease}
+.footer-social a:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.footer-social svg{width:19px;height:19px}
+.footer-cta{display:flex;gap:10px;flex-wrap:wrap}
+.footer-cta a{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:999px;font-weight:700;text-decoration:none;min-height:44px}
+.footer-col h3{margin:4px 0 14px;font-size:13px !important;line-height:1.3;white-space:nowrap;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lg-text)}
+.footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.footer-col a{display:inline-block;padding:5px 2px;color:var(--lg-muted);font-size:14.5px;font-weight:600;text-decoration:none;line-height:1.35}
+.footer-col a:hover{color:var(--lg-text);text-decoration:underline}
+.footer-bottom{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;
+  margin-top:28px;padding-top:16px;border-top:1px solid var(--lg-border-soft);font-size:13px;color:var(--lg-muted)}
+.footer-bottom-links{display:flex;gap:18px}
+.footer-bottom-links a{color:var(--lg-muted);font-weight:600;text-decoration:none;padding:4px 2px}
+.footer-bottom-links a:hover{color:var(--lg-text);text-decoration:underline}
+@media (max-width:1080px){
+  .footer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .footer-brand-col{grid-column:1/-1}
+  .footer-tagline{max-width:520px}
+}
+@media (max-width:700px){
+  footer.site-footer{padding:26px 20px 16px !important}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+  .footer-bottom{justify-content:center;text-align:center}
+}
+@media (max-width:340px){
+  .footer-grid{grid-template-columns:minmax(0,1fr)}
+}
