@@ -2031,3 +2031,7 @@ body:has(.app.dark) .dev-home-quick a{background:rgba(15,23,42,.55)}
 .gallery-actions{margin-top:auto;padding-top:6px}
 body:has(.app.dark) .gallery-card{border-color:rgba(147,197,253,.35);box-shadow:0 10px 26px rgba(59,130,246,.20),0 3px 10px rgba(139,92,246,.14)}
 @media(max-width:560px){.gallery-card{padding:14px;border-radius:20px}.gallery-grid{gap:14px}}
+
+/* tables accessibility 2026-12-26: visible captions + keyboard focus */
+.table-scroll caption,.dev-table caption{caption-side:top;text-align:left;position:sticky;left:0;max-width:calc(100vw - 72px);padding:14px 14px 10px;font-weight:800;font-size:14px;line-height:1.4;color:var(--lg-text)}
+.table-scroll:focus-visible,.dev-table-wrap:focus-visible{outline:3px solid var(--lg-blue);outline-offset:3px}
