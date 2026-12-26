@@ -1,8 +1,6 @@
-/* Omiro.pk | Google Analytics 4 (ready to switch on)
-   ID assets/site-config.js mein likho. Events:
-   page_view (har page + SPA route change), button_click (har button/link,
-   label + location ke saath), coffee_click, support_click, download_click,
-   resource_click, popup_shown, popup_closed, copy_details, scroll_depth. */
+/* Omiro.pk | Google Analytics 4. Events: page_view, button_click,
+   coffee_click, support_click, download_click, resource_click,
+   popup_shown, popup_closed, copy_details, scroll_depth. */
 (function () {
   "use strict";
   var id = (window.OMIRO_CONFIG && window.OMIRO_CONFIG.GA4_MEASUREMENT_ID || "").trim();
@@ -118,9 +116,13 @@
     if (n >= 2 || !/^https:\/\//.test(img.src)) return;
     img.setAttribute("data-img-retry", String(n + 1));
     var src = img.src;
+    /* Exponential backoff with jitter (item 21): 400ms, then 1600ms,
+       each plus up to 250ms random spread so many failed cards do
+       not retry the image CDN in the same instant (backpressure). */
+    var delay = 400 * Math.pow(4, n) + Math.floor(Math.random() * 250);
     setTimeout(function () {
       img.src = n === 0 ? smaller(src) : src.split("#")[0] + "#retry" + n;
-    }, n === 0 ? 400 : 2500);
+    }, delay);
   }
   document.addEventListener("error", function (e) {
     if (e.target && e.target.tagName === "IMG") retry(e.target);
@@ -134,4 +136,108 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan);
   else scan();
   setTimeout(scan, 4000);
+})();
+
+/* Omiro sitewide engineering enhancements (2026-12-26).
+   Static site, no backend: these cover the client-side items of the
+   30-point checklist. See ENGINEERING-CHECKLIST-30.md for the audit. */
+(function () {
+  "use strict";
+  function ready(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  }
+  ready(function () {
+    /* Item 9: skip link plus a focusable main landmark on every page. */
+    var main = document.querySelector("main");
+    if (main && !document.querySelector(".skip-link")) {
+      if (!main.id) main.id = "main-content";
+      main.setAttribute("tabindex", "-1");
+      var skip = document.createElement("a");
+      skip.className = "skip-link";
+      skip.href = "#" + main.id;
+      skip.textContent = "Skip to content";
+      document.body.insertBefore(skip, document.body.firstChild);
+    }
+    /* Item 10: reduced motion pauses the animated logo video. */
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll("video.omiro-logo-anim").forEach(function (v) {
+        v.removeAttribute("autoplay"); v.pause();
+      });
+    }
+    /* Item 11: keep scroll position on listing pages. Returning from
+       an article lands where the reader left the list. */
+    var listing = /\/(blog\.html|category\/|author\/|tech-buy-sell\.html|services\.html)/.test(location.pathname) ||
+      location.pathname === "/" || location.pathname === "/index.html";
+    if (listing && "sessionStorage" in window) {
+      var key = "omiro-scroll:" + location.pathname;
+      var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      if (nav && nav.type === "back_forward") {
+        var saved = parseInt(sessionStorage.getItem(key) || "0", 10);
+        if (saved > 0) setTimeout(function () { window.scrollTo(0, saved); }, 60);
+      }
+      var ticking = false;
+      window.addEventListener("scroll", function () {
+        if (ticking) return; ticking = true;
+        requestAnimationFrame(function () {
+          ticking = false;
+          try { sessionStorage.setItem(key, String(Math.round(window.scrollY))); } catch (e) {}
+        });
+      }, { passive: true });
+    }
+    /* Item 6: pressed feedback that assistive tech can also see. */
+    document.addEventListener("pointerdown", function (e) {
+      var el = e.target.closest && e.target.closest("button,a.request-btn,a.coffee-button,a.support-button");
+      if (!el) return;
+      el.classList.add("is-pressed");
+      setTimeout(function () { el.classList.remove("is-pressed"); }, 220);
+    }, { passive: true });
+    /* Items 4, 5, 14: form validation, inline error state with a
+       clear message, and a duplicate-submit guard. Forms open the
+       visitor email app (mailto), nothing is stored on the site. */
+    document.querySelectorAll("form").forEach(function (form) {
+      form.setAttribute("novalidate", "");
+      form.querySelectorAll("input,textarea").forEach(function (field) {
+        if (!field.maxLength || field.maxLength < 0) {
+          field.maxLength = field.tagName === "TEXTAREA" ? 2000 : 200;
+        }
+      });
+      form.addEventListener("submit", function (e) {
+        if (form.dataset.submitting === "1") { e.preventDefault(); return; }
+        var problem = null;
+        form.querySelectorAll("[required]").forEach(function (field) {
+          var value = (field.value || "").trim();
+          var bad = !value ||
+            (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) ||
+            (field.type === "url" && !/^https?:\/\/[^\s]+\.[^\s]+$/.test(value));
+          field.setAttribute("aria-invalid", bad ? "true" : "false");
+          if (bad && !problem) problem = field;
+        });
+        var box = form.querySelector(".form-error");
+        if (problem) {
+          e.preventDefault();
+          if (!box) {
+            box = document.createElement("p");
+            box.className = "form-error"; box.setAttribute("role", "alert");
+            form.appendChild(box);
+          }
+          box.textContent = problem.type === "email"
+            ? "Please enter a valid email address, then try again."
+            : problem.type === "url"
+              ? "Please enter your full website address, starting with https://, then try again."
+              : "Please fill in the highlighted field, then try again.";
+          problem.focus();
+          return;
+        }
+        if (box) box.remove();
+        form.dataset.submitting = "1";
+        var btn = form.querySelector('[type="submit"]');
+        if (btn) { btn.setAttribute("aria-busy", "true"); }
+        setTimeout(function () {
+          form.dataset.submitting = "";
+          if (btn) btn.removeAttribute("aria-busy");
+        }, 3000);
+      }, true);
+    });
+  });
 })();

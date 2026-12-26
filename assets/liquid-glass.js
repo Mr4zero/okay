@@ -127,8 +127,8 @@
       var el = nodes[i], slug = el.getAttribute("data-slug");
       if (!slug) continue;
       if (seen[slug]) {
-        /* headline <li> pehle ata hai baghair image ke; baad wala card
-           usi slug ki asal thumbnail deta hai, wo merge kar lo */
+        /* The headline item comes first without an image; the later
+           card for the same slug carries the real thumbnail, merge it. */
         var dup = seen[slug], dupImg = el.querySelector("img");
         if (!dup.img && dupImg) {
           dup.img = dupImg.getAttribute("src") || "";
@@ -222,16 +222,50 @@
       }).join("");
     }
   }
+  var homeFetch = null; /* Item 4: one in-flight request, ever. */
+  function fetchBlog(attempt) {
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 8000) : 0;
+    return fetch("/blog.html", { cache: "no-cache", signal: controller ? controller.signal : undefined })
+      .then(function (r) {
+        if (timer) clearTimeout(timer);
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      })
+      .catch(function (err) {
+        if (timer) clearTimeout(timer);
+        /* Item 21: retry with exponential backoff, 600ms then 2400ms. */
+        if (attempt >= 2) throw err;
+        return new Promise(function (resolve) {
+          setTimeout(resolve, 600 * Math.pow(4, attempt));
+        }).then(function () { return fetchBlog(attempt + 1); });
+      });
+  }
   function initHome() {
-    if (!document.getElementById("homeFeatured")) return;
+    var featured = document.getElementById("homeFeatured");
+    if (!featured || homeFetch) return;
     if (!window.fetch || !window.DOMParser) return;
-    fetch("/blog.html", { cache: "no-cache" })
-      .then(function (r) { return r.ok ? r.text() : ""; })
+    homeFetch = fetchBlog(0)
       .then(function (html) {
         if (!html) return;
         renderHome(parsePosts(new DOMParser().parseFromString(html, "text/html")));
       })
-      .catch(function () {});
+      .catch(function () {
+        /* Item 5: honest error state with retry. The static fallback
+           cards already on the page stay visible either way. */
+        homeFetch = null;
+        if (document.querySelector(".home-retry")) return;
+        var box = document.createElement("div");
+        box.className = "home-retry";
+        box.setAttribute("role", "alert");
+        box.innerHTML = "<p>Latest articles could not refresh just now. " +
+          "The articles below are still readable.</p>" +
+          '<button type="button">Try again</button>';
+        featured.parentNode.insertBefore(box, featured);
+        box.querySelector("button").addEventListener("click", function () {
+          box.remove(); initHome();
+        });
+      });
   }
 
   function init() {

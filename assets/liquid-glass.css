@@ -1,5 +1,5 @@
 /* ============================================================
-   Omiro.pk — iOS 27-inspired Liquid Glass theme
+   Omiro.pk | iOS 27-inspired Liquid Glass theme
    Applied on top of the original build. Content & logic untouched.
    Rule: NO solid/opaque surface remains. Every navbar, section,
    card, button, input, badge, modal and footer is liquid glass.
@@ -7,7 +7,7 @@
 
 :root{
   --lg-text:#0b1730;
-  --lg-muted:rgba(38,55,86,.74);
+  --lg-muted:rgba(30,45,74,.84);
   --lg-blue:#1767d8;
   --lg-violet:#6d4bd8;
   --lg-pink:#c94f9e;
@@ -395,7 +395,7 @@ button:hover,[role="button"]:hover,.nav a:hover,.brand:hover,.theme-toggle:hover
 /* ---------- performance + fixes pass ----------
    Real backdrop blur only on large panels. Small elements keep the
    translucent glass material (gradient + border + shine) without
-   their own backdrop layer — nested blur was killing scroll FPS. */
+   their own backdrop layer, nested blur was killing scroll FPS. */
 body{background-attachment:scroll}
 body::before{animation:none;filter:none;opacity:.85}
 body::after{display:none}
@@ -1676,9 +1676,9 @@ main .omiro-logo-wrap:has(.notfound-logo-anim){display:flex;justify-content:cent
 .newsletter-topics input{width:19px;height:19px;flex:0 0 auto}
 .newsletter-email input{min-height:52px}
 .newsletter-email input:focus{border-color:#1767d8;box-shadow:0 0 0 3px rgba(23,103,216,.30)}
-.newsletter-email input::placeholder{color:rgba(28,44,74,.62)}
-.app.dark .newsletter-email input::placeholder{color:rgba(224,235,255,.62)}
-/* tracker promo strip: readers ko price tracker tak le jana */
+.newsletter-email input::placeholder{color:rgba(24,38,64,.80)}
+.app.dark .newsletter-email input::placeholder{color:rgba(230,240,255,.82)}
+/* tracker promo strip */
 .tracker-promo{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;
   margin:26px 0 0;padding:22px 26px;border-radius:32px;
   background:linear-gradient(140deg,rgba(140,220,200,.34),rgba(140,190,255,.30) 55%,rgba(200,180,250,.30));
@@ -1701,9 +1701,7 @@ main .omiro-logo-wrap:has(.notfound-logo-anim){display:flex;justify-content:cent
   .newsletter-topics{gap:2px 12px;padding:14px 14px 10px}
 }
 
-/* ===== ui26: Top Headlines left thumbnail (owner 2026-12-26) =====
-   Number badge barqarar, us ke baad left side chhoti pic (article ki
-   apni card image), phir category + title + meta. */
+/* ===== ui26: Top Headlines left thumbnail (owner 2026-12-26) ===== */
 .headlines-list li{display:grid;grid-template-columns:27px 72px minmax(0,1fr);
   gap:10px;align-items:start;padding:12px 0}
 .headlines-list li::before{position:static;margin-top:2px}
@@ -1784,3 +1782,59 @@ main .omiro-logo-wrap:has(.notfound-logo-anim){display:flex;justify-content:cent
 footer .footer-extra a{padding:6px 3px}
 footer.footer-light{padding:16px 20px !important}
 @media (max-width:560px){footer.footer-light{padding:14px 10px !important}}
+
+/* ===== Engineering checklist pass (2026-12-26, ui29) =====
+   Shared design tokens (item 7): one place for spacing, radius,
+   focus and motion values used by newer components. */
+:root{
+  --om-space-1:6px; --om-space-2:12px; --om-space-3:20px; --om-space-4:32px;
+  --om-radius-sm:14px; --om-radius-md:22px; --om-radius-pill:999px;
+  --om-focus:rgba(15,91,196,.85); --om-focus-ring:rgba(23,103,216,.32);
+  --om-duration:.25s; --om-tap:44px;
+  --om-error:#9d1c2e; --om-error-bg:rgba(255,228,232,.72);
+}
+.app.dark{--om-focus:rgba(150,195,255,.95);--om-error:#ffb3c0;--om-error-bg:rgba(120,30,48,.42)}
+/* Keyboard navigation (item 9): visible skip link, strong focus */
+.skip-link{position:fixed;left:16px;top:-80px;z-index:9999;min-height:var(--om-tap);
+  display:inline-flex;align-items:center;padding:10px 18px;border-radius:var(--om-radius-pill);
+  background:var(--lg-bg-strong);border:1px solid var(--lg-border);color:var(--lg-text);
+  font-weight:800;text-decoration:none;transition:top var(--om-duration) ease}
+.skip-link:focus{top:14px;outline:3px solid var(--om-focus);outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--om-focus) !important;outline-offset:3px;
+  box-shadow:0 0 0 6px var(--om-focus-ring) !important}
+/* Button click feedback (item 6) */
+button:active,a.request-btn:active,a.coffee-button:active,a.support-button:active,
+.whatsapp-cta-blue:active,.whatsapp-cta-green:active{transform:scale(.97)}
+button[aria-busy="true"]{opacity:.72;pointer-events:none}
+.is-pressed{filter:brightness(1.08) saturate(1.1)}
+/* Error states (item 5) and form validation (item 14) */
+.form-error{margin:10px 0 0;padding:12px 16px;border-radius:var(--om-radius-sm);
+  color:var(--om-error);background:var(--om-error-bg);
+  border:1px solid currentColor;font-weight:700;line-height:1.5}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{
+  outline:3px solid var(--om-error) !important;outline-offset:2px}
+.home-retry{margin:14px 0;padding:14px 18px;border-radius:var(--om-radius-md);
+  background:var(--lg-bg-soft);border:1px solid var(--lg-border)}
+.home-retry button{min-height:var(--om-tap);padding:10px 20px;border-radius:var(--om-radius-pill);
+  font-weight:800;cursor:pointer}
+/* List rendering (item 3): content-visibility is the static-site
+   equivalent of virtual scrolling. Off-screen cards skip rendering
+   work while staying in the DOM for SEO, find-in-page and links. */
+.blog-card,.side-story,.request-card{content-visibility:auto;contain-intrinsic-size:auto 420px}
+/* Reduced motion (item 10): no smooth scroll, no drift, static logo */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto !important}
+  body::before,body::after{animation:none !important}
+  *,*::before,*::after{animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+
+
+/* Engineering checklist 32: loading, empty and transition states */
+.skeleton-card{min-height:220px;border-radius:24px;background:linear-gradient(100deg,rgba(255,255,255,.42),rgba(255,255,255,.78),rgba(255,255,255,.42));background-size:200% 100%;animation:omiro-skeleton 1.4s ease-in-out infinite}
+.empty-state{padding:28px;border-radius:24px;text-align:center;color:var(--muted,#526078);background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.72)}
+@keyframes omiro-skeleton{to{background-position:-200% 0}}
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){.skeleton-card{animation:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
