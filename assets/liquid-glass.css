@@ -1988,3 +1988,12 @@ body:has(.app.dark) .hero-search-box input::placeholder{color:rgba(210,222,245,.
 .dev-home .dev-card:hover{box-shadow:0 14px 32px rgba(96,165,250,.24),0 4px 12px rgba(167,139,250,.16),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(191,219,254,.35)}
 body:has(.app.dark) .dev-home .dev-card{border-color:rgba(147,197,253,.35);box-shadow:0 10px 26px rgba(59,130,246,.22),0 3px 10px rgba(139,92,246,.16),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(147,197,253,.18)}
 body:has(.app.dark) .dev-home .dev-card:hover{box-shadow:0 14px 32px rgba(59,130,246,.30),0 4px 12px rgba(139,92,246,.22),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(147,197,253,.18)}
+
+.dev-emoji-link-wrap{text-align:center;margin:14px auto 2px}
+.dev-emoji-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:36px;line-height:1;text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid rgba(147,197,253,.55);box-shadow:0 10px 26px rgba(96,165,250,.18),0 3px 10px rgba(167,139,250,.12)}
+.dev-emoji-link span{display:inline-block;animation:dev-emoji-float 2.4s ease-in-out infinite}
+.dev-emoji-link span:nth-child(2){animation-delay:.25s}
+.dev-emoji-link span:nth-child(3){animation-delay:.5s}
+@keyframes dev-emoji-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.dev-emoji-link span{animation:none}}
+body:has(.app.dark) .dev-emoji-link{border-color:rgba(147,197,253,.35);box-shadow:0 10px 26px rgba(59,130,246,.22),0 3px 10px rgba(139,92,246,.16)}
