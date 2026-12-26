@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Omiro | Omiro.pk</title>
-  <meta name="description" content="Omiro is a tech publication covering AI, startups, apps, security and gadgets, original analysis and practical guides for builders, designers and founders." />
+  <meta name="description" content="Omiro is a tech publication covering AI, startups, apps, security, gadgets and web development, with original analysis, practical guides and client services." />
   <link rel="canonical" href="https://omiro.site.je/about.html" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Omiro" />
@@ -12,13 +12,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Omiro.pk" />
   <meta property="og:title" content="About Omiro | Omiro.pk" />
-  <meta property="og:description" content="Omiro is a tech publication covering AI, startups, apps, security and gadgets, original analysis and practical guides for builders, designers and founders." />
+  <meta property="og:description" content="Omiro is a tech publication covering AI, startups, apps, security, gadgets and web development, with original analysis, practical guides and client services." />
   <meta property="og:url" content="https://omiro.site.je/about.html" />
 <meta property="og:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
 <meta name="twitter:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="About Omiro | Omiro.pk" />
-  <meta name="twitter:description" content="Omiro is a tech publication covering AI, startups, apps, security and gadgets, original analysis and practical guides for builders, designers and founders." />
+  <meta name="twitter:description" content="Omiro is a tech publication covering AI, startups, apps, security, gadgets and web development, with original analysis, practical guides and client services." />
   <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
   <link rel="icon" href="/omiro-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,6 +30,29 @@
   <script defer src="/assets/analytics.js?v=ui4"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/", "logo": "https://omiro.site.je/omiro-logo.png", "email": "omiro.pk@aol.com", "sameAs": ["https://www.instagram.com/omiro.pk/"]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "About Omiro", "item": "https://omiro.site.je/about.html"}]}</script>
+  <style>
+    .about-hero{padding:clamp(36px,6vw,64px) clamp(20px,5vw,56px)}
+    .about-logo{width:96px;height:96px;margin:0 auto 18px;display:grid;place-items:center}
+    .about-logo video,.about-logo img{width:88px;height:88px;object-fit:contain}
+    .about-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+    .about-actions a{min-height:48px;display:inline-flex;align-items:center;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none}
+    .about-primary{background:linear-gradient(120deg,#3b82c4,#7c6cc9);color:#fff}
+    .about-glass{background:rgba(255,255,255,.55);color:inherit;border:1px solid rgba(120,140,190,.35)}
+    .app.dark .about-glass{background:rgba(255,255,255,.08)}
+    .about-section{margin-top:22px}
+    .about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+    .about-card{border-radius:26px;padding:22px;background:rgba(255,255,255,.48);border:1px solid rgba(120,140,190,.28);box-shadow:0 14px 34px rgba(80,100,160,.10)}
+    .app.dark .about-card{background:rgba(255,255,255,.06)}
+    .about-card h3{margin:0 0 8px}
+    .about-card p{margin:0;line-height:1.65}
+    .about-card a{font-weight:700}
+    .about-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+    .about-step{border-radius:26px;padding:22px;background:linear-gradient(135deg,rgba(147,197,253,.22),rgba(196,181,253,.20),rgba(249,168,212,.16));border:1px solid rgba(120,140,190,.28)}
+    .about-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.65);font-weight:800;margin-bottom:10px}
+    .app.dark .about-num{background:rgba(255,255,255,.12)}
+    @media(max-width:860px){.about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.about-grid,.about-steps{grid-template-columns:1fr}.about-actions a{width:100%;justify-content:center}}
+  </style>
 </head>
 <body>
   <div class="app" id="app">
@@ -50,25 +73,54 @@
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
     </header>
     <main class="blog-wrap">
-      <section class="blog-hero trust-hero">
-        <p class="eyebrow">ABOUT</p>
-        <h1>About <span>Omiro</span></h1>
+      <section class="blog-hero trust-hero about-hero">
+        <div class="about-logo"><span class="omiro-logo-wrap"><video class="omiro-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="88" height="88" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="88" height="88"></span></div>
+        <p class="eyebrow">ABOUT OMIRO</p>
+        <h1>Tech news, startups and <span>AI</span></h1>
+        <p class="blog-hero-lead">Omiro is a tech publication for builders, designers, founders and curious readers. We publish original analysis, practical guides and honest notes about what is confirmed and what is not.</p>
+        <div class="about-actions"><a class="about-primary" href="/blog.html">Read the latest articles</a><a class="about-glass" href="/services.html">Work with Omiro</a></div>
       </section>
-      <article class="post-panel trust-panel">
-        <div class="post-body">
-<p class="post-intro">Omiro is a tech publication covering AI, startups, apps, security, gadgets, design, web development and SEO, with original analysis written for builders, designers and founders.</p>
-<h2>What you will find here</h2>
-<p>Coverage spans AI, startups, apps, security, gadgets, design, web development and SEO, from breaking tech stories to practical checklists, with honest notes about what is confirmed and what is not.</p>
-<h2>How Omiro is funded</h2>
-<p>Everything on the site is free to read. Readers who find it useful can
-<a href="/support.html">buy us a coffee</a>, and the studio also takes on design and build work.
-Articles are never written to sell a product, and we do not publish paid links or sponsored posts
-disguised as advice, see our <a href="/editorial-policy.html">editorial policy</a>.</p>
-<h2>Contact</h2>
-<p>Email <a href="mailto:omiro.pk@aol.com">omiro.pk@aol.com</a> for topic requests, corrections,
-project enquiries or support. You can also follow <a href="https://instagram.com/omiro.pk" target="_blank" rel="noreferrer">@omiro.pk on Instagram</a>,
-where new articles are announced.</p></div>
-      </article>
+
+      <article class="post-panel trust-panel about-section"><div class="post-body">
+        <h2>Our mission</h2>
+        <p class="post-intro">Technology moves fast, and much of the coverage around it is either hype or copy. Omiro exists to slow the story down just enough to check the facts, explain why it matters, and give readers something useful they can act on.</p>
+        <p>That means original writing, named sources, clear limits on every claim, and a Pakistan angle where it genuinely helps, from hosting and domain prices in rupees to payment methods local businesses actually use.</p>
+      </div></article>
+
+      <article class="post-panel trust-panel about-section"><div class="post-body">
+        <h2>What we cover</h2>
+        <div class="about-grid">
+          <div class="about-card"><h3><a href="/category/ai.html">AI and AI tools</a></h3><p>Models, agents, coding tools and what they can and cannot do yet.</p></div>
+          <div class="about-card"><h3><a href="/category/startups.html">Startups and venture</a></h3><p>Funding, founders and the business side of building technology.</p></div>
+          <div class="about-card"><h3><a href="/category/apps.html">Apps and platforms</a></h3><p>Product changes, pricing and practical setup guides.</p></div>
+          <div class="about-card"><h3><a href="/category/security.html">Security</a></h3><p>Breaches, flaws and checklists readers can apply the same day.</p></div>
+          <div class="about-card"><h3><a href="/category/web-development.html">Web development</a></h3><p>Websites, dashboards, automations and developer resources.</p></div>
+          <div class="about-card"><h3><a href="/tech-buy-sell.html">Tech buy and sell</a></h3><p>Laptops, phones, AI subscriptions, hosting and domains, with scam checks.</p></div>
+        </div>
+      </div></article>
+
+      <article class="post-panel trust-panel about-section"><div class="post-body">
+        <h2>How we work</h2>
+        <div class="about-steps">
+          <div class="about-step"><span class="about-num">1</span><h3>Check the source</h3><p>Claims are verified against official announcements and primary sources where possible. Vendor numbers are labelled as vendor numbers.</p></div>
+          <div class="about-step"><span class="about-num">2</span><h3>Write it ourselves</h3><p>Every article is original Omiro analysis. We do not copy text, headlines or photos from other publications.</p></div>
+          <div class="about-step"><span class="about-num">3</span><h3>Use licensed images</h3><p>Article images are external, licensed and credited, matched to the topic, and checked so they keep loading.</p></div>
+          <div class="about-step"><span class="about-num">4</span><h3>Correct openly</h3><p>Spotted an error? Email us and we will check it. Our <a href="/editorial-policy.html">editorial policy</a> explains the standards we work to.</p></div>
+        </div>
+      </div></article>
+
+      <article class="post-panel trust-panel about-section"><div class="post-body">
+        <h2>Services for clients</h2>
+        <p>Alongside the publication, Omiro builds for clients: <a href="/software-development-services.html">software</a>, <a href="/website-development-services.html">websites</a>, <a href="/hosting-domain-setup-services.html">hosting and domain setup</a>, <a href="/automation-services.html">automations</a> and <a href="/graphic-design-services.html">graphic design</a>. Editorial coverage stays independent and cannot be bought. Services are labelled clearly so readers always know what is coverage and what is an offer.</p>
+        <p>Start with the <a href="/hosting-domain-price-tracker.html">hosting and domain price tracker</a> or the <a href="/website-cost-calculator-pakistan.html">website cost calculator</a>, then message us with your goal in simple words.</p>
+        <div class="whatsapp-cta-wrap"><a class="whatsapp-cta whatsapp-cta-blue" href="https://wa.me/923038583900?text=Hello%2C%20I%20am%20interested%20in%20your%20services.%20Please%20share%20details%20and%20a%20quote%20with%20me." target="_blank" rel="noopener">Need a website, software or design? Talk to us on WhatsApp</a><a class="whatsapp-cta whatsapp-cta-green" href="https://wa.me/923038583900?text=Hello%2C%20I%20am%20interested%20in%20your%20services.%20Please%20share%20details%20and%20a%20quote%20with%20me." target="_blank" rel="noopener"><svg class="whatsapp-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.2-1.5 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>+92303-8583900</a></div>
+      </div></article>
+
+      <article class="post-panel trust-panel about-section"><div class="post-body">
+        <h2>Contact Omiro</h2>
+        <p>Email <a href="mailto:omiro.pk@aol.com">omiro.pk@aol.com</a> for topic requests, corrections, project enquiries or support. Follow <a href="https://www.instagram.com/omiro.pk/" target="_blank" rel="noopener">@omiro.pk on Instagram</a> for new articles. Read more about the <a href="/author/omiro.html">author</a> and our <a href="/editorial-policy.html">editorial policy</a>.</p>
+        <p>Everything on Omiro is free to read. If it helps you, you can <a href="/support.html">support the publication</a>.</p>
+      </div></article>
     </main>
     <footer>
       <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32"></span><b>omiro.pk</b></a>
