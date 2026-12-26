@@ -175,7 +175,7 @@
         '<a class="blog-read headlines-all" href="/blog.html">View all articles →</a></aside>';
     }
     var latest = document.getElementById("homeLatest");
-    if (latest) latest.innerHTML = posts.slice(8, 17).map(cardHTML).join("");
+    if (latest) latest.innerHTML = posts.slice(0, 9).map(cardHTML).join(""); /* Latest = newest first, duplication with Top stories is intentional */
     var popular = document.getElementById("homePopular");
     if (popular) {
       var picks = ["liquid-glass-ui-design-guide","best-free-ai-ui-design-tools",
