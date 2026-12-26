@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Practical Git and GitHub Workflow for Solo Developers | Omiro Developers</title>
+  <meta name="description" content="A practical Git and GitHub workflow: initialise, branch per change, commit clearly, merge safely and push, with commands verified locally." />
+  <link rel="canonical" href="https://omiro.site.je/tutorial-git-github-workflow.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="A Practical Git and GitHub Workflow for Solo Developers" />
+  <meta property="og:description" content="A practical Git and GitHub workflow: initialise, branch per change, commit clearly, merge safely and push, with commands verified locally." />
+  <meta property="og:url" content="https://omiro.site.je/tutorial-git-github-workflow.html" />
+  <meta property="og:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="A Practical Git and GitHub Workflow for Solo Developers" />
+  <meta name="twitter:description" content="A practical Git and GitHub workflow: initialise, branch per change, commit clearly, merge safely and push, with commands verified locally." />
+  <meta name="twitter:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui31" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui4"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "A Practical Git and GitHub Workflow for Solo Developers", "image": "https://omiro.site.je/omiro-logo-poster-v3.png", "description": "A practical Git and GitHub workflow: initialise, branch per change, commit clearly, merge safely and push, with commands verified locally.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-git-github-workflow.html"}, "articleSection": "Developer Tutorials"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Developers", "item": "https://omiro.site.je/developers.html"}, {"@type": "ListItem", "position": 3, "name": "A Practical Git and GitHub Workflow for Solo Developers", "item": "https://omiro.site.je/tutorial-git-github-workflow.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should a solo developer bother with branches and pull requests?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Branches keep main deployable while you experiment, and a pull request gives you a clean diff review of your own work. The overhead is two commands; the first time a change goes sideways, it pays for itself."}}, {"@type": "Question", "name": "Merge or rebase for feature branches?", "acceptedAnswer": {"@type": "Answer", "text": "Merging with --no-ff preserves the true history and is the safer default. Rebasing gives a straighter log but rewrites commits, so never rebase branches other people have pulled."}}, {"@type": "Question", "name": "How often should I commit?", "acceptedAnswer": {"@type": "Answer", "text": "Whenever a small step works: a function added, a bug fixed, a test passing. Small commits make git log readable and let you undo one step without losing a day of work."}}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32"></span><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+    <main class="dev-main">
+      <article class="dev-card" data-category="Developer Tutorials">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/developers.html">Developers</a> <span aria-hidden="true">›</span> <span aria-current="page">A Practical Git and GitHub Workflow for Solo Developers</span></nav>
+        <p class="blog-meta"><span class="blog-tag">Developer Tutorial</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span><time datetime="2026-12-26">26 December 2026</time></p>
+        <h1>A Practical Git and GitHub Workflow for Solo Developers</h1>
+        <p class="dev-lead">Most solo developers use Git as a save button, then panic when something breaks. A small, consistent workflow turns Git into a safety net: one branch per change, small commits with clear messages, and a main branch that always works. This tutorial walks the exact commands, verified in a real local repository before publishing.</p>
+        <div class="dev-meta">
+          <p><strong>Difficulty:</strong> Beginner <span aria-hidden="true">·</span> <strong>Reading time:</strong> 7 min read <span aria-hidden="true">·</span> <strong>Published:</strong> <time datetime="2026-12-26">26 December 2026</time> <span aria-hidden="true">·</span> <strong>Updated:</strong> <time datetime="2026-12-26">26 December 2026</time></p>
+          <p><strong>Prerequisites:</strong></p>
+          <ul><li>Git installed (git --version works)</li><li>A GitHub account for the push steps</li><li>Basic terminal use: cd, ls and editing a file</li></ul>
+        </div>
+        
+        <nav class="dev-toc" aria-label="Table of contents">
+          <p><strong>On this page</strong></p>
+          <ol><li><a href="#the-workflow">The workflow in one paragraph</a></li><li><a href="#the-commands">The commands, step by step</a></li><li><a href="#expected-output">Expected output</a></li><li><a href="#habits">Habits that prevent pain</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#faq">Frequently asked questions</a></li></ol>
+        </nav>
+        <div class="post-body">
+        <h2 id="the-workflow">The workflow in one paragraph</h2><p>Keep <code>main</code> deployable at all times. For every change, create a short-lived branch named after the work, such as <code>feature/hello</code> or <code>fix/login-redirect</code>. Commit in small steps that each leave the project working. When the change is done, merge back into <code>main</code>, delete the branch, and push. On GitHub, the same branch can go through a pull request instead of a local merge, which gives you a diff view and a place for checks to run, even when you review your own work.</p><h2 id="the-commands">The commands, step by step</h2><p>Start a repository and make the first commit. The <code>-b main</code> flag names the first branch <code>main</code> on modern Git:</p><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Bash</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>git init -b main
+git config user.name &quot;Your Name&quot;
+git config user.email &quot;you@example.com&quot;
+echo &quot;# Demo&quot; &gt; README.md
+git add README.md
+git commit -m &quot;Add README&quot;</code></pre></div><p>Create a branch for the change, do the work there, and commit it:</p><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Bash</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>git switch -c feature/hello
+echo &quot;Hello&quot; &gt; hello.txt
+git add hello.txt
+git commit -m &quot;Add hello file&quot;</code></pre></div><p>Merge back into main. The <code>--no-ff</code> flag keeps a merge commit, so history shows where the feature branch started and ended:</p><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Bash</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>git switch main
+git merge --no-ff feature/hello -m &quot;Merge feature/hello&quot;
+git log --oneline --graph
+git status</code></pre></div><p>To put this on GitHub, create an empty repository there (no README, to avoid a clash), then connect and push:</p><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Bash</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
+git push -u origin main</code></pre></div><p>For the next change, push the branch and open a pull request on GitHub instead of merging locally: <code>git push -u origin feature/next-change</code>, then use the compare link GitHub shows you.</p><h2 id="expected-output">Expected output</h2><p>The local steps above were run in a fresh repository before publishing. The log shows the branch structure clearly (your commit hashes will differ):</p><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>*   1d6c751 Merge feature/hello
+|\
+| * 75581ed Add hello file
+|/
+* 072a850 Add README</code></pre></div><p>After the merge, <code>git status</code> reports a clean tree and <code>git branch --show-current</code> reports <code>main</code>. That clean status is your checkpoint: if anything later goes wrong, you can return to this exact state.</p><h2 id="habits">Habits that prevent pain</h2><ul><li><strong>Commit messages in imperative mood:</strong> Add hello file, Fix login redirect. Future you reads these while hunting a bug.</li><li><strong>Check before you commit:</strong> <code>git status</code> and <code>git diff</code> take five seconds and stop secrets and debug files from entering history.</li><li><strong>Never commit secrets:</strong> API keys and passwords belong in environment variables. If one slips in, rotate it immediately; deleting the file later does not remove it from history.</li><li><strong>Pull before you push:</strong> if you work from two machines, <code>git pull</code> first so merges stay small and boring.</li><li><strong>Tag releases:</strong> <code>git tag v1.0.0</code> marks the exact commit you shipped, which makes rollbacks and changelogs simple.</li></ul><h2 id="troubleshooting">Troubleshooting</h2><ul><li><strong>Please tell me who you are:</strong> Git needs <code>user.name</code> and <code>user.email</code> set, as in the first step. Add <code>--global</code> to set them once for all repositories.</li><li><strong>Merge conflict:</strong> Git marks the clashing lines in the file. Edit to the correct combined version, remove the markers, then <code>git add</code> the file and commit. Small branches make conflicts rare and tiny.</li><li><strong>Push rejected, non-fast-forward:</strong> the remote has commits you do not. Run <code>git pull</code>, resolve anything it surfaces, then push again. Avoid force push on main.</li><li><strong>Committed to the wrong branch:</strong> if you have not pushed, create the right branch at the current commit with <code>git switch -c feature/right-place</code>, then reset main back with <code>git switch main</code> and <code>git reset --hard HEAD~1</code>. Check <code>git log</code> first so you reset the commit you think you are resetting.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="post-faq"><details><summary>Should a solo developer bother with branches and pull requests?</summary><p>Yes. Branches keep main deployable while you experiment, and a pull request gives you a clean diff review of your own work. The overhead is two commands; the first time a change goes sideways, it pays for itself.</p></details><details><summary>Merge or rebase for feature branches?</summary><p>Merging with --no-ff preserves the true history and is the safer default. Rebasing gives a straighter log but rewrites commits, so never rebase branches other people have pulled.</p></details><details><summary>How often should I commit?</summary><p>Whenever a small step works: a function added, a bug fixed, a test passing. Small commits make git log readable and let you undo one step without losing a day of work.</p></details></div>
+        <h2>More developer tutorials</h2>
+        <ul><li><a href="/tutorial-python-csv-report.html">Build a CSV Report with Python: Totals by Category</a></li><li><a href="/tutorial-javascript-fetch-retry.html">Retry Failed fetch() Calls in JavaScript with Backoff</a></li><li><a href="/tutorial-typescript-api-types.html">Type API Responses Safely with TypeScript and Runtime Guards</a></li><li><a href="/tutorial-html-css-accessible-card.html">Build an Accessible Card Component with HTML and CSS</a></li><li><a href="/tutorial-llm-prompt-evaluation.html">Evaluate LLM Prompts with a Small Deterministic Test Suite</a></li></ul>
+        <p>Browse the full <a href="/developers.html">Omiro Developer Hub</a> for tools, downloads and more guides, or read the latest on the <a href="/blog.html">Omiro blog</a>.</p>
+        </div>
+        <div class="dev-cta">
+          <h2>Want this built for your business?</h2>
+          <p>Omiro builds software, websites and automations for businesses in Pakistan, with a written quote before any work starts. See our <a href="/services.html">services</a> or go straight to <a href="/software-development-services.html">Software Development</a>.</p>
+          <p><a class="dev-btn" href="/services.html">See Omiro services</a></p>
+          <div class="whatsapp-cta-wrap"><a class="whatsapp-cta whatsapp-cta-blue" href="https://wa.me/923038583900?text=Hello%2C%20I%20read%20your%20tutorial%20%22A%20Practical%20Git%20and%20GitHub%20Workflow%20for%20Solo%20Developers%22%20and%20I%20need%20help%20building%20something%20similar.%20Please%20share%20details%20with%20me." target="_blank" rel="noopener">Need help building this? Talk to us on WhatsApp</a><a class="whatsapp-cta whatsapp-cta-green" href="https://wa.me/923038583900?text=Hello%2C%20I%20read%20your%20tutorial%20%22A%20Practical%20Git%20and%20GitHub%20Workflow%20for%20Solo%20Developers%22%20and%20I%20need%20help%20building%20something%20similar.%20Please%20share%20details%20with%20me." target="_blank" rel="noopener"><svg class="whatsapp-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.2-1.5 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>+92303-8583900</a></div>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script>
+    document.querySelectorAll("[data-copy-code]").forEach(function (btn) {
+      if (btn.dataset.copyBound) return;
+      btn.dataset.copyBound = "1";
+      btn.addEventListener("click", function () {
+        var block = btn.closest(".dev-code");
+        var code = block ? block.querySelector("pre code") : null;
+        if (!code) return;
+        function done() {
+          var old = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = old; }, 1800);
+          if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "tutorial_code" });
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code.textContent).then(done).catch(done);
+        } else { done(); }
+      });
+    });
+  </script>
+  <script defer src="/assets/article.js?v=ui17"></script>
+</body>
+</html>

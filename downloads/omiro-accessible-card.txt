@@ -1,0 +1,71 @@
+Omiro Accessible Card Starter
+=============================
+
+A small HTML and CSS card component built with semantic markup,
+a real link, visible keyboard focus, reduced-motion support and
+colour pairs that pass WCAG AA contrast for normal text.
+Written by Omiro (https://omiro.site.je/developers.html).
+
+License: MIT License. Copyright (c) 2026 Omiro.
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software to use, copy, modify, merge, publish and
+distribute it, subject to including this copyright and permission
+notice in all copies. The software is provided "as is", without
+warranty of any kind.
+
+How to use
+----------
+1. Paste the <style> block into your page head or stylesheet.
+2. Paste the <article> block where the card should appear.
+3. Replace the image, heading, text and link with your own content.
+   Keep the alt text meaningful, or use alt="" if the image is purely
+   decorative. Keep one heading level consistent with your page.
+
+----- HTML and CSS code starts below this line -----
+<style>
+  .a11y-card {
+    max-width: 22rem;
+    border: 1px solid #b9c6dd;
+    border-radius: 1rem;
+    padding: 1rem;
+    background: #ffffff;
+    color: #14213d;
+    font-family: system-ui, sans-serif;
+  }
+  .a11y-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+  }
+  .a11y-card h3 { margin: 0.75rem 0 0.5rem; font-size: 1.25rem; }
+  .a11y-card p { margin: 0 0 0.75rem; color: #33415c; line-height: 1.55; }
+  .a11y-card a {
+    color: #0b4fa8;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .a11y-card a:hover { color: #083a7d; }
+  .a11y-card a:focus-visible {
+    outline: 3px solid #0b4fa8;
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .a11y-card { transition: transform 160ms ease; }
+    .a11y-card:hover { transform: translateY(-2px); }
+  }
+</style>
+
+<article class="a11y-card" aria-labelledby="a11y-card-title">
+  <img src="/omiro-logo-poster-v3.png" width="640" height="400"
+       alt="Omiro logo on a soft blue background">
+  <h3 id="a11y-card-title">Build a CSV report with Python</h3>
+  <p>Turn a plain spreadsheet export into a clean per-category totals
+     report with one small, dependency-free script.</p>
+  <a href="/tutorial-python-csv-report.html"
+     aria-label="Read the tutorial: Build a CSV report with Python">
+    Read the tutorial
+  </a>
+</article>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML and CSS Learning Path: Semantic Markup, Layout, Responsive Design</title>
+  <meta name="description" content="Learn HTML and CSS step by step: semantic markup, forms, flexbox, grid, responsive design, accessibility and polish, with projects at every level." />
+  <link rel="canonical" href="https://omiro.site.je/developers-html-css.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="HTML and CSS Learning Path: Semantic Markup, Layout, Responsive Design" />
+  <meta property="og:description" content="Learn HTML and CSS step by step: semantic markup, forms, flexbox, grid, responsive design, accessibility and polish, with projects at every level." />
+  <meta property="og:url" content="https://omiro.site.je/developers-html-css.html" />
+  <meta property="og:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HTML and CSS Learning Path: Semantic Markup, Layout, Responsive Design" />
+  <meta name="twitter:description" content="Learn HTML and CSS step by step: semantic markup, forms, flexbox, grid, responsive design, accessibility and polish, with projects at every level." />
+  <meta name="twitter:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui32" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui4"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "HTML and CSS Learning Path", "image": "https://omiro.site.je/omiro-logo-poster-v3.png", "description": "Learn HTML and CSS step by step: semantic markup, forms, flexbox, grid, responsive design, accessibility and polish, with projects at every level.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/developers-html-css.html"}, "articleSection": "Languages"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is HTML and CSS enough to earn?", "acceptedAnswer": {"@type": "Answer", "text": "It is enough for simple business sites and landing pages, especially with strong design sense. Adding JavaScript widens the work you can accept."}}, {"@type": "Question", "name": "Flexbox or grid first?", "acceptedAnswer": {"@type": "Answer", "text": "Flexbox first for everyday alignment, then grid for two-dimensional layouts. Most real pages use both together."}}, {"@type": "Question", "name": "How do I make a site look professional?", "acceptedAnswer": {"@type": "Answer", "text": "Consistent spacing, a limited colour palette, readable type sizes and alignment. Restraint reads as quality more than decoration does."}}, {"@type": "Question", "name": "What is semantic HTML?", "acceptedAnswer": {"@type": "Answer", "text": "Using tags that describe meaning, such as nav, main and article, instead of generic div elements. It helps accessibility, SEO and future maintainers."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Developers", "item": "https://omiro.site.je/developers.html"}, {"@type": "ListItem", "position": 3, "name": "HTML and CSS", "item": "https://omiro.site.je/developers-html-css.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32"></span><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a><a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main class="post-wrap">
+      <article class="post-panel" data-category="Languages">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/developers.html">Developers</a> <span aria-hidden="true">›</span> <span aria-current="page">HTML and CSS</span></nav>
+        <p class="blog-meta"><span class="blog-tag">HTML and CSS</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span><time datetime="2026-12-26">26 December 2026</time><span aria-hidden="true">·</span><span>Updated <time datetime="2026-12-26">26 Dec 2026</time></span></p>
+        <h1>HTML and CSS Learning Path</h1>
+        <div class="post-body">
+<p>HTML gives a page its structure and meaning. CSS gives it layout, colour and character. Together they are the foundation of every website, including this one, and the fastest route to seeing your work live in a browser.</p>
+<h2>Who this path is for</h2>
+<ul><li>Absolute beginners who want visible results fast.</li><li>Designers who want to build what they draw.</li><li>Freelancers targeting business websites and landing pages.</li><li>Developers who skipped the fundamentals and feel it in layout bugs.</li></ul>
+<h2>Setup in minutes</h2>
+<ol><li>Install Visual Studio Code and a modern browser. No build tools needed.</li><li>Create index.html and style.css, link them, and open the page in your browser.</li><li>Learn to hard refresh and to inspect elements with dev tools.</li><li>Test every layout at a narrow phone width, not only on your monitor.</li></ol>
+<h2>Learning path</h2>
+<p>Work through the levels in order. Finish the build project at each level before moving on; it is the proof that the ideas stuck.</p>
+<div class="dev-path"><section class="dev-level"><p class="dev-card-meta">Beginner</p><h3>Build a real, readable page</h3><ul><li>Semantic tags: header, main, article, footer</li><li>Headings, paragraphs, links, images with alt text</li><li>Forms with labels, inputs and buttons</li><li>CSS selectors, colours, fonts and spacing</li><li>The box model: margin, border, padding</li></ul><p><strong>Build this:</strong> A personal profile page with a photo, links and a contact form, readable on a phone.</p></section><section class="dev-level"><p class="dev-card-meta">Intermediate</p><h3>Lay out anything, responsively</h3><ul><li>Flexbox for rows and alignment</li><li>Grid for page and card layouts</li><li>Media queries and mobile-first thinking</li><li>CSS variables for consistent design tokens</li><li>Hover, focus and transition polish</li></ul><p><strong>Build this:</strong> A responsive business landing page with cards, pricing and a clear call to action.</p></section><section class="dev-level"><p class="dev-card-meta">Advanced</p><h3>Accessible, fast, maintainable design</h3><ul><li>Keyboard navigation and visible focus states</li><li>Contrast ratios and readable type scales</li><li>Container queries and modern selectors</li><li>Performance: image sizes, font loading, no layout shift</li><li>Design systems with reusable components</li></ul><p><strong>Build this:</strong> Rebuild your landing page to pass an accessibility check and load fast on mobile data. An accessible card example is on the resources page.</p></section></div>
+<h2>Copy-ready example</h2>
+<p>Use the copy button, paste the code into your editor, run it, then change one thing at a time and predict the result before you run it again.</p>
+<div class="dev-code"><div class="dev-code-head"><span>HTML and CSS</span><button type="button" class="dev-copy" data-copy-code="developers-html-css-example" aria-label="Copy HTML and CSS code">Copy code</button></div><pre><code id="developers-html-css-example">&lt;article class=&quot;card&quot;&gt;
+  &lt;h3&gt;&lt;a href=&quot;/developers-python.html&quot;&gt;Python Path&lt;/a&gt;&lt;/h3&gt;
+  &lt;p&gt;Automation, data and AI, step by step.&lt;/p&gt;
+&lt;/article&gt;
+
+&lt;style&gt;
+.card {
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 20px;
+}
+.card a:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+&lt;/style&gt;</code></pre></div>
+<h2>Common mistakes</h2>
+<ul><li>Using div for everything instead of semantic tags that help search engines and screen readers.</li><li>Designing only at desktop width, then squeezing the phone view as an afterthought.</li><li>Removing focus outlines for looks, which breaks keyboard navigation.</li><li>Copying huge CSS frameworks before understanding flexbox and grid.</li></ul>
+<h2>Next steps</h2>
+<ul><li>Add interactivity with the <a href="/developers-javascript.html">JavaScript path</a>.</li><li>See how pages become products in the <a href="/developers-web.html">web development guide</a>.</li><li>Download the accessible card example from the <a href="/developers-resources.html#downloads">resources page</a>.</li></ul>
+<h2 id="faq">Frequently asked questions</h2><div class="post-faq"><details><summary>Is HTML and CSS enough to earn?</summary><p>It is enough for simple business sites and landing pages, especially with strong design sense. Adding JavaScript widens the work you can accept.</p></details><details><summary>Flexbox or grid first?</summary><p>Flexbox first for everyday alignment, then grid for two-dimensional layouts. Most real pages use both together.</p></details><details><summary>How do I make a site look professional?</summary><p>Consistent spacing, a limited colour palette, readable type sizes and alignment. Restraint reads as quality more than decoration does.</p></details><details><summary>What is semantic HTML?</summary><p>Using tags that describe meaning, such as nav, main and article, instead of generic div elements. It helps accessibility, SEO and future maintainers.</p></details></div>
+<div class="post-share"><span>Share this page</span> <a href="https://twitter.com/intent/tweet?text=HTML%20and%20CSS%20Learning%20Path:%20Semantic%20Markup,%20Layout,%20Responsive%20Design&amp;url=https://omiro.site.je/developers-html-css.html" target="_blank" rel="noopener">Share on X</a> <a href="https://wa.me/?text=https://omiro.site.je/developers-html-css.html" target="_blank" rel="noopener">WhatsApp</a> <button type="button" data-copy-link="https://omiro.site.je/developers-html-css.html">Copy link</button></div>
+        <p>Back to the <a href="/developers.html">Omiro Developer Hub</a> for language paths, web and AI guides, GitHub spotlights and free resources.</p></div>
+      </article>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/developers.js?v=ui32"></script>
+  <script defer src="/assets/article.js?v=ui17"></script>
+</body>
+</html>

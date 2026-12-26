@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build an Accessible Card Component with HTML and CSS | Omiro Developers</title>
+  <meta name="description" content="Build an accessible HTML and CSS card with semantic markup, meaningful alt text, visible focus, reduced-motion support and AA contrast." />
+  <link rel="canonical" href="https://omiro.site.je/tutorial-html-css-accessible-card.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Build an Accessible Card Component with HTML and CSS" />
+  <meta property="og:description" content="Build an accessible HTML and CSS card with semantic markup, meaningful alt text, visible focus, reduced-motion support and AA contrast." />
+  <meta property="og:url" content="https://omiro.site.je/tutorial-html-css-accessible-card.html" />
+  <meta property="og:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Build an Accessible Card Component with HTML and CSS" />
+  <meta name="twitter:description" content="Build an accessible HTML and CSS card with semantic markup, meaningful alt text, visible focus, reduced-motion support and AA contrast." />
+  <meta name="twitter:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui31" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui4"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Build an Accessible Card Component with HTML and CSS", "image": "https://omiro.site.je/omiro-logo-poster-v3.png", "description": "Build an accessible HTML and CSS card with semantic markup, meaningful alt text, visible focus, reduced-motion support and AA contrast.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-html-css-accessible-card.html"}, "articleSection": "Developer Tutorials"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Developers", "item": "https://omiro.site.je/developers.html"}, {"@type": "ListItem", "position": 3, "name": "Build an Accessible Card Component with HTML and CSS", "item": "https://omiro.site.je/tutorial-html-css-accessible-card.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should the whole card be one big link?", "acceptedAnswer": {"@type": "Answer", "text": "Usually no. One clear link per card is easier for keyboard and screen reader users, and lets people select text. If you need a larger click target, use the stretched-link CSS technique around a single real link."}}, {"@type": "Question", "name": "What alt text should a card image have?", "acceptedAnswer": {"@type": "Answer", "text": "Describe what the image adds: the product, the place, the chart trend. If it adds nothing beyond decoration, use alt=\"\" so screen readers skip it instead of reading a filename."}}, {"@type": "Question", "name": "Does an accessible card have to look plain?", "acceptedAnswer": {"@type": "Answer", "text": "No. This card uses rounded corners, a border and a hover lift. Accessibility constrains semantics, focus visibility, contrast and motion, not visual quality."}}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32"></span><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+    <main class="dev-main">
+      <article class="dev-card" data-category="Developer Tutorials">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/developers.html">Developers</a> <span aria-hidden="true">›</span> <span aria-current="page">Build an Accessible Card Component with HTML and CSS</span></nav>
+        <p class="blog-meta"><span class="blog-tag">Developer Tutorial</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span><time datetime="2026-12-26">26 December 2026</time></p>
+        <h1>Build an Accessible Card Component with HTML and CSS</h1>
+        <p class="dev-lead">Cards are everywhere: blog grids, product lists, course catalogues. They are also where accessibility quietly breaks, with click handlers on divs, missing alt text and focus outlines removed for looks. This tutorial builds a card that works with a keyboard, a screen reader and reduced-motion settings, using only semantic HTML and a little CSS.</p>
+        <div class="dev-meta">
+          <p><strong>Difficulty:</strong> Beginner <span aria-hidden="true">·</span> <strong>Reading time:</strong> 6 min read <span aria-hidden="true">·</span> <strong>Published:</strong> <time datetime="2026-12-26">26 December 2026</time> <span aria-hidden="true">·</span> <strong>Updated:</strong> <time datetime="2026-12-26">26 December 2026</time></p>
+          <p><strong>Prerequisites:</strong></p>
+          <ul><li>Basic HTML elements and attributes</li><li>Basic CSS selectors and the box model</li><li>A browser with keyboard navigation to test focus</li></ul>
+        </div>
+        <p><a class="dev-btn" href="/downloads/omiro-accessible-card.txt" download>Download the accessible card starter (.txt, MIT)</a></p>
+        <nav class="dev-toc" aria-label="Table of contents">
+          <p><strong>On this page</strong></p>
+          <ol><li><a href="#principles">Four principles behind the markup</a></li><li><a href="#the-code">The complete card</a></li><li><a href="#verify">Verify it like a user</a></li><li><a href="#common-mistakes">Common card mistakes to avoid</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#faq">Frequently asked questions</a></li></ol>
+        </nav>
+        <div class="post-body">
+        <h2 id="principles">Four principles behind the markup</h2><ul><li><strong>Use real elements:</strong> an <code>article</code> for the card, a heading for the title and a real <code>a</code> link for the action. Screen readers and keyboards understand these for free; a clickable div understands nothing.</li><li><strong>Name the card:</strong> <code>aria-labelledby</code> points at the heading id, so assistive technology announces the card by its title.</li><li><strong>Describe the image:</strong> meaningful <code>alt</code> text, plus <code>width</code> and <code>height</code> so the layout does not jump while the image loads. Purely decorative images get <code>alt=""</code> instead.</li><li><strong>Make the link clear out of context:</strong> the visible text says Read the tutorial, and an <code>aria-label</code> adds which tutorial, so a screen reader user listing all links hears something useful.</li></ul><h2 id="the-code">The complete card</h2><p>Paste the style block into your stylesheet and the article where the card belongs. Keep the heading level consistent with your page: if cards sit under an <code>h2</code> section title, the card title is an <code>h3</code> as shown.</p><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">HTML + CSS</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>&lt;style&gt;
+  .a11y-card {
+    max-width: 22rem;
+    border: 1px solid #b9c6dd;
+    border-radius: 1rem;
+    padding: 1rem;
+    background: #ffffff;
+    color: #14213d;
+    font-family: system-ui, sans-serif;
+  }
+  .a11y-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+  }
+  .a11y-card h3 { margin: 0.75rem 0 0.5rem; font-size: 1.25rem; }
+  .a11y-card p { margin: 0 0 0.75rem; color: #33415c; line-height: 1.55; }
+  .a11y-card a {
+    color: #0b4fa8;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .a11y-card a:hover { color: #083a7d; }
+  .a11y-card a:focus-visible {
+    outline: 3px solid #0b4fa8;
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .a11y-card { transition: transform 160ms ease; }
+    .a11y-card:hover { transform: translateY(-2px); }
+  }
+&lt;/style&gt;
+
+&lt;article class=&quot;a11y-card&quot; aria-labelledby=&quot;a11y-card-title&quot;&gt;
+  &lt;img src=&quot;/omiro-logo-poster-v3.png&quot; width=&quot;640&quot; height=&quot;400&quot;
+       alt=&quot;Omiro logo on a soft blue background&quot;&gt;
+  &lt;h3 id=&quot;a11y-card-title&quot;&gt;Build a CSV report with Python&lt;/h3&gt;
+  &lt;p&gt;Turn a plain spreadsheet export into a clean per-category totals
+     report with one small, dependency-free script.&lt;/p&gt;
+  &lt;a href=&quot;/tutorial-python-csv-report.html&quot;
+     aria-label=&quot;Read the tutorial: Build a CSV report with Python&quot;&gt;
+    Read the tutorial
+  &lt;/a&gt;
+&lt;/article&gt;</code></pre></div><p>Three CSS details do heavy lifting. The <code>:focus-visible</code> rule draws a thick outline only for keyboard focus, so mouse users see a clean design and keyboard users always see where they are. The hover lift is wrapped in a <code>prefers-reduced-motion: no-preference</code> query, so people who ask their system for less motion get a still card. And the link is underlined, not identified by colour alone.</p><h2 id="verify">Verify it like a user</h2><p>Before publishing, this exact markup was checked programmatically and by the numbers:</p><ul><li>The <code>aria-labelledby</code> id resolves to the heading, the image has alt text and size attributes, and the link has an accessible label.</li><li>Body text <code>#33415c</code> on white measures 10.24:1 contrast, the heading colour 15.97:1, and the link colour <code>#0b4fa8</code> 7.78:1. All pass WCAG AA for normal text, which needs 4.5:1.</li><li><code>:focus-visible</code> and <code>prefers-reduced-motion</code> rules are present in the stylesheet.</li></ul><p>Then do the two manual tests no script can replace. Press Tab through the page and confirm you can see focus land on the card link and activate it with Enter. Then zoom the browser to 200 percent and confirm the card text stays readable without horizontal scrolling.</p><h2 id="common-mistakes">Common card mistakes to avoid</h2><ul><li><strong>Whole-card click handlers:</strong> making the entire card clickable with JavaScript breaks text selection, right-click and keyboard use. If you want a bigger target, stretch the link with CSS instead and keep one real link.</li><li><strong>Removed focus outlines:</strong> <code>outline: none</code> with no replacement makes keyboard navigation invisible. Style the focus state, never delete it.</li><li><strong>Heading soup:</strong> skipping levels or using headings for styling confuses the document outline screen reader users navigate by.</li><li><strong>Colour-only meaning:</strong> a card that signals status by background colour alone fails colour-blind users. Add text or an icon with a label.</li></ul><h2 id="troubleshooting">Troubleshooting</h2><ul><li><strong>Focus outline does not appear:</strong> you may be testing with a mouse click; <code>:focus-visible</code> intentionally stays hidden then. Use Tab. If it still does not show, a global reset may be removing outlines; scope your rule more specifically.</li><li><strong>Screen reader reads the link twice:</strong> the image is probably inside the link with alt text repeating the title. Move the image outside the link, as in this example, or give a linked decorative image <code>alt=""</code>.</li><li><strong>Layout shifts while loading:</strong> the width and height attributes are missing or do not match the image ratio. Set them to the real dimensions; CSS <code>height: auto</code> keeps the ratio.</li><li><strong>Contrast fails on a tinted background:</strong> measure against the actual card background, not white. Darken the text or lighten the tint until normal text reaches 4.5:1.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="post-faq"><details><summary>Should the whole card be one big link?</summary><p>Usually no. One clear link per card is easier for keyboard and screen reader users, and lets people select text. If you need a larger click target, use the stretched-link CSS technique around a single real link.</p></details><details><summary>What alt text should a card image have?</summary><p>Describe what the image adds: the product, the place, the chart trend. If it adds nothing beyond decoration, use alt=&quot;&quot; so screen readers skip it instead of reading a filename.</p></details><details><summary>Does an accessible card have to look plain?</summary><p>No. This card uses rounded corners, a border and a hover lift. Accessibility constrains semantics, focus visibility, contrast and motion, not visual quality.</p></details></div>
+        <h2>More developer tutorials</h2>
+        <ul><li><a href="/tutorial-python-csv-report.html">Build a CSV Report with Python: Totals by Category</a></li><li><a href="/tutorial-javascript-fetch-retry.html">Retry Failed fetch() Calls in JavaScript with Backoff</a></li><li><a href="/tutorial-typescript-api-types.html">Type API Responses Safely with TypeScript and Runtime Guards</a></li><li><a href="/tutorial-llm-prompt-evaluation.html">Evaluate LLM Prompts with a Small Deterministic Test Suite</a></li><li><a href="/tutorial-git-github-workflow.html">A Practical Git and GitHub Workflow for Solo Developers</a></li></ul>
+        <p>Browse the full <a href="/developers.html">Omiro Developer Hub</a> for tools, downloads and more guides, or read the latest on the <a href="/blog.html">Omiro blog</a>.</p>
+        </div>
+        <div class="dev-cta">
+          <h2>Want this built for your business?</h2>
+          <p>Omiro builds software, websites and automations for businesses in Pakistan, with a written quote before any work starts. See our <a href="/services.html">services</a> or go straight to <a href="/website-development-services.html">Website Development</a>.</p>
+          <p><a class="dev-btn" href="/services.html">See Omiro services</a></p>
+          <div class="whatsapp-cta-wrap"><a class="whatsapp-cta whatsapp-cta-blue" href="https://wa.me/923038583900?text=Hello%2C%20I%20read%20your%20tutorial%20%22Build%20an%20Accessible%20Card%20Component%20with%20HTML%20and%20CSS%22%20and%20I%20need%20help%20building%20something%20similar.%20Please%20share%20details%20with%20me." target="_blank" rel="noopener">Need help building this? Talk to us on WhatsApp</a><a class="whatsapp-cta whatsapp-cta-green" href="https://wa.me/923038583900?text=Hello%2C%20I%20read%20your%20tutorial%20%22Build%20an%20Accessible%20Card%20Component%20with%20HTML%20and%20CSS%22%20and%20I%20need%20help%20building%20something%20similar.%20Please%20share%20details%20with%20me." target="_blank" rel="noopener"><svg class="whatsapp-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.2-1.5 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>+92303-8583900</a></div>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script>
+    document.querySelectorAll("[data-copy-code]").forEach(function (btn) {
+      if (btn.dataset.copyBound) return;
+      btn.dataset.copyBound = "1";
+      btn.addEventListener("click", function () {
+        var block = btn.closest(".dev-code");
+        var code = block ? block.querySelector("pre code") : null;
+        if (!code) return;
+        function done() {
+          var old = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = old; }, 1800);
+          if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "tutorial_code" });
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code.textContent).then(done).catch(done);
+        } else { done(); }
+      });
+    });
+  </script>
+  <script defer src="/assets/article.js?v=ui17"></script>
+</body>
+</html>

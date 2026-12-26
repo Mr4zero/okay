@@ -1,0 +1,98 @@
+Omiro Fetch With Retry Starter
+==============================
+
+A small JavaScript helper that retries failed fetch() calls with
+exponential backoff and jitter. It retries network errors, HTTP 429
+and HTTP 5xx responses, and never retries other 4xx errors because
+those will not fix themselves. Written by Omiro
+(https://omiro.site.je/developers.html).
+
+License: MIT License. Copyright (c) 2026 Omiro.
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software to use, copy, modify, merge, publish and
+distribute it, subject to including this copyright and permission
+notice in all copies. The software is provided "as is", without
+warranty of any kind.
+
+How to use
+----------
+1. Save the JavaScript code below as fetch-retry.js, or paste it into
+   your project. It works in browsers and in Node.js 18 or newer.
+2. Call it like fetch, with optional retry settings:
+
+   const response = await fetchWithRetry("https://api.example.com/items", {}, {
+     retries: 3,
+     baseDelayMs: 300,
+   });
+
+3. Run this file directly with Node to see a self-test with a mock
+   server that fails twice and then succeeds (no network needed):
+   node fetch-retry.js
+
+----- JavaScript code starts below this line -----
+"use strict";
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function isRetryableStatus(status) {
+  return status === 429 || (status >= 500 && status <= 599);
+}
+
+async function fetchWithRetry(url, options = {}, settings = {}) {
+  const retries = settings.retries ?? 3;
+  const baseDelayMs = settings.baseDelayMs ?? 300;
+  const fetchImpl = settings.fetchImpl ?? fetch;
+  const onRetry = settings.onRetry ?? (() => {});
+
+  let lastError;
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    try {
+      const response = await fetchImpl(url, options);
+      if (response.ok || !isRetryableStatus(response.status)) {
+        return response;
+      }
+      lastError = new Error("HTTP " + response.status);
+      lastError.response = response;
+    } catch (error) {
+      lastError = error;
+    }
+    if (attempt === retries) break;
+    const backoff = baseDelayMs * 2 ** attempt;
+    const jitter = Math.floor(Math.random() * 100);
+    onRetry(attempt + 1, backoff + jitter, lastError);
+    await sleep(backoff + jitter);
+  }
+  throw lastError;
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { fetchWithRetry, isRetryableStatus };
+}
+
+// Self-test with a mock server: fails twice with HTTP 503, then succeeds.
+if (typeof require !== "undefined" && typeof module !== "undefined" && require.main === module) {
+  let calls = 0;
+  const mockFetch = async () => {
+    calls += 1;
+    if (calls < 3) return { ok: false, status: 503 };
+    return { ok: true, status: 200, json: async () => ({ message: "ok" }) };
+  };
+  fetchWithRetry("https://api.example.com/items", {}, {
+    retries: 3,
+    baseDelayMs: 10,
+    fetchImpl: mockFetch,
+    onRetry: (attempt, delay, error) =>
+      console.log("Retry " + attempt + " after " + delay + "ms (" + error.message + ")"),
+  })
+    .then(async (response) => {
+      console.log("Final status:", response.status);
+      console.log("Body:", await response.json());
+      console.log("Total calls:", calls);
+    })
+    .catch((error) => {
+      console.error("Failed:", error.message);
+      process.exitCode = 1;
+    });
+}

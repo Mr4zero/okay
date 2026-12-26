@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retry Failed fetch() Calls in JavaScript with Backoff | Omiro Developers</title>
+  <meta name="description" content="Write a fetchWithRetry helper in JavaScript that retries network errors, 429 and 5xx responses with exponential backoff and jitter." />
+  <link rel="canonical" href="https://omiro.site.je/tutorial-javascript-fetch-retry.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Retry Failed fetch() Calls in JavaScript with Backoff" />
+  <meta property="og:description" content="Write a fetchWithRetry helper in JavaScript that retries network errors, 429 and 5xx responses with exponential backoff and jitter." />
+  <meta property="og:url" content="https://omiro.site.je/tutorial-javascript-fetch-retry.html" />
+  <meta property="og:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Retry Failed fetch() Calls in JavaScript with Backoff" />
+  <meta name="twitter:description" content="Write a fetchWithRetry helper in JavaScript that retries network errors, 429 and 5xx responses with exponential backoff and jitter." />
+  <meta name="twitter:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui31" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui4"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Retry Failed fetch() Calls in JavaScript with Backoff", "image": "https://omiro.site.je/omiro-logo-poster-v3.png", "description": "Write a fetchWithRetry helper in JavaScript that retries network errors, 429 and 5xx responses with exponential backoff and jitter.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-javascript-fetch-retry.html"}, "articleSection": "Developer Tutorials"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Developers", "item": "https://omiro.site.je/developers.html"}, {"@type": "ListItem", "position": 3, "name": "Retry Failed fetch() Calls in JavaScript with Backoff", "item": "https://omiro.site.je/tutorial-javascript-fetch-retry.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many retries should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Three retries is a good default for user-facing requests. Background jobs can use more. Beyond five retries you are usually hiding an outage instead of surviving a blip, so log and alert instead."}}, {"@type": "Question", "name": "Why add jitter to the delay?", "acceptedAnswer": {"@type": "Answer", "text": "Without jitter, every client that failed at the same moment retries at the same moment and can knock the recovering server over again. A small random offset spreads the load out."}}, {"@type": "Question", "name": "Should I retry a 401 or 403 response?", "acceptedAnswer": {"@type": "Answer", "text": "No. Those mean authentication or permission problems that waiting will not fix. Refresh the token if your auth flow supports it, then make one new request."}}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32"></span><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+    <main class="dev-main">
+      <article class="dev-card" data-category="Developer Tutorials">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/developers.html">Developers</a> <span aria-hidden="true">›</span> <span aria-current="page">Retry Failed fetch() Calls in JavaScript with Backoff</span></nav>
+        <p class="blog-meta"><span class="blog-tag">Developer Tutorial</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span><time datetime="2026-12-26">26 December 2026</time></p>
+        <h1>Retry Failed fetch() Calls in JavaScript with Backoff</h1>
+        <p class="dev-lead">Networks fail, servers restart, and rate limits bite. A single fetch() with no retry turns every one of those moments into a broken page for your user. This tutorial builds a small fetchWithRetry helper that retries only the failures worth retrying, waits longer after each attempt, and adds jitter so many clients do not all retry at the same instant.</p>
+        <div class="dev-meta">
+          <p><strong>Difficulty:</strong> Intermediate <span aria-hidden="true">·</span> <strong>Reading time:</strong> 8 min read <span aria-hidden="true">·</span> <strong>Published:</strong> <time datetime="2026-12-26">26 December 2026</time> <span aria-hidden="true">·</span> <strong>Updated:</strong> <time datetime="2026-12-26">26 December 2026</time></p>
+          <p><strong>Prerequisites:</strong></p>
+          <ul><li>Modern JavaScript: async/await, promises and arrow functions</li><li>Basic fetch() usage in a browser or Node.js 18+</li><li>An API that occasionally fails, or use the built-in mock</li></ul>
+        </div>
+        <p><a class="dev-btn" href="/downloads/omiro-fetch-retry.txt" download>Download the fetch retry starter (.txt, MIT)</a></p>
+        <nav class="dev-toc" aria-label="Table of contents">
+          <p><strong>On this page</strong></p>
+          <ol><li><a href="#what-to-retry">Decide what is worth retrying</a></li><li><a href="#the-code">The complete helper</a></li><li><a href="#run-it">Run the self-test</a></li><li><a href="#use-in-app">Use it in a real app</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#faq">Frequently asked questions</a></li></ol>
+        </nav>
+        <div class="post-body">
+        <h2 id="what-to-retry">Decide what is worth retrying</h2><p>Retrying everything is a bug, not a feature. A <code>404 Not Found</code> or <code>400 Bad Request</code> will fail identically on every retry, so you only waste time and hide the real error. Retry these instead:</p><ul><li><strong>Network errors:</strong> the request never reached the server, so trying again is safe for reads.</li><li><strong>HTTP 429:</strong> you are rate limited; waiting and retrying is exactly what the server is asking for.</li><li><strong>HTTP 5xx:</strong> the server had a problem that may be temporary, such as a restart or an overloaded upstream.</li></ul><p>One safety rule matters: only auto-retry requests that are safe to repeat. GET requests are fine. For POST requests that create orders or payments, retry only if your API supports idempotency keys, otherwise a retry can create duplicates.</p><h2 id="the-code">The complete helper</h2><p>Save this as <code>fetch-retry.js</code>. The delay doubles after each attempt (exponential backoff) and a random jitter of up to 100ms is added so clients spread their retries out. The <code>fetchImpl</code> setting lets you inject a mock in tests, which is how the self-test at the bottom runs with no network at all.</p><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">JavaScript</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>&quot;use strict&quot;;
+
+function sleep(ms) {
+  return new Promise((resolve) =&gt; setTimeout(resolve, ms));
+}
+
+function isRetryableStatus(status) {
+  return status === 429 || (status &gt;= 500 &amp;&amp; status &lt;= 599);
+}
+
+async function fetchWithRetry(url, options = {}, settings = {}) {
+  const retries = settings.retries ?? 3;
+  const baseDelayMs = settings.baseDelayMs ?? 300;
+  const fetchImpl = settings.fetchImpl ?? fetch;
+  const onRetry = settings.onRetry ?? (() =&gt; {});
+
+  let lastError;
+  for (let attempt = 0; attempt &lt;= retries; attempt += 1) {
+    try {
+      const response = await fetchImpl(url, options);
+      if (response.ok || !isRetryableStatus(response.status)) {
+        return response;
+      }
+      lastError = new Error(&quot;HTTP &quot; + response.status);
+      lastError.response = response;
+    } catch (error) {
+      lastError = error;
+    }
+    if (attempt === retries) break;
+    const backoff = baseDelayMs * 2 ** attempt;
+    const jitter = Math.floor(Math.random() * 100);
+    onRetry(attempt + 1, backoff + jitter, lastError);
+    await sleep(backoff + jitter);
+  }
+  throw lastError;
+}
+
+if (typeof module !== &quot;undefined&quot; &amp;&amp; module.exports) {
+  module.exports = { fetchWithRetry, isRetryableStatus };
+}
+
+// Self-test with a mock server: fails twice with HTTP 503, then succeeds.
+if (typeof require !== &quot;undefined&quot; &amp;&amp; typeof module !== &quot;undefined&quot; &amp;&amp; require.main === module) {
+  let calls = 0;
+  const mockFetch = async () =&gt; {
+    calls += 1;
+    if (calls &lt; 3) return { ok: false, status: 503 };
+    return { ok: true, status: 200, json: async () =&gt; ({ message: &quot;ok&quot; }) };
+  };
+  fetchWithRetry(&quot;https://api.example.com/items&quot;, {}, {
+    retries: 3,
+    baseDelayMs: 10,
+    fetchImpl: mockFetch,
+    onRetry: (attempt, delay, error) =&gt;
+      console.log(&quot;Retry &quot; + attempt + &quot; after &quot; + delay + &quot;ms (&quot; + error.message + &quot;)&quot;),
+  })
+    .then(async (response) =&gt; {
+      console.log(&quot;Final status:&quot;, response.status);
+      console.log(&quot;Body:&quot;, await response.json());
+      console.log(&quot;Total calls:&quot;, calls);
+    })
+    .catch((error) =&gt; {
+      console.error(&quot;Failed:&quot;, error.message);
+      process.exitCode = 1;
+    });
+}</code></pre></div><h2 id="run-it">Run the self-test</h2><p>Run the file directly with Node. The mock server fails twice with HTTP 503 and then succeeds, so you can watch the retry logic work end to end:</p><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Bash</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>node fetch-retry.js</code></pre></div><p>Expected output (verified before publishing; the exact millisecond values vary because of jitter):</p><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>Retry 1 after 49ms (HTTP 503)
+Retry 2 after 83ms (HTTP 503)
+Final status: 200
+Body: { message: &#x27;ok&#x27; }
+Total calls: 3</code></pre></div><p>Two more behaviours were verified with the same helper. A 404 response is returned immediately with exactly one call, no retries wasted. A network error that never recovers is thrown after the final attempt, with 1 initial call plus 2 retries when <code>retries: 2</code> is set, so your calling code can show a proper error message.</p><h2 id="use-in-app">Use it in a real app</h2><p>Call it exactly like fetch, and pass retry settings as the third argument:</p><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">JavaScript</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>const response = await fetchWithRetry(
+  &quot;https://api.example.com/items&quot;,
+  { headers: { Accept: &quot;application/json&quot; } },
+  { retries: 3, baseDelayMs: 300 }
+);
+if (!response.ok) throw new Error(&quot;Request failed: &quot; + response.status);
+const items = await response.json();</code></pre></div><p>Pick <code>baseDelayMs</code> for your context. For a user waiting on a screen, 300ms with 3 retries keeps the total wait near two seconds. For a background sync job, start at 1000ms and allow more retries. If the server sends a <code>Retry-After</code> header with a 429, honour it: read the header and wait at least that long.</p><h2 id="troubleshooting">Troubleshooting</h2><ul><li><strong>Retries never happen:</strong> check that you are not catching the error before the helper sees it, and that the status really is 429 or 5xx. A 403 from a firewall or bot check is not retryable by design.</li><li><strong>Duplicate orders or double charges:</strong> you are retrying a non-idempotent POST. Add idempotency keys on the server, or disable retries for that call.</li><li><strong>The page feels stuck:</strong> total wait is base delay times 1 + 2 + 4 and so on. Lower <code>baseDelayMs</code> or <code>retries</code> for interactive screens, and show a loading state while waiting.</li><li><strong>fetch is not defined:</strong> you are on an old Node version or an old browser. Use Node 18 or newer, or pass a polyfill through the <code>fetchImpl</code> setting.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="post-faq"><details><summary>How many retries should I use?</summary><p>Three retries is a good default for user-facing requests. Background jobs can use more. Beyond five retries you are usually hiding an outage instead of surviving a blip, so log and alert instead.</p></details><details><summary>Why add jitter to the delay?</summary><p>Without jitter, every client that failed at the same moment retries at the same moment and can knock the recovering server over again. A small random offset spreads the load out.</p></details><details><summary>Should I retry a 401 or 403 response?</summary><p>No. Those mean authentication or permission problems that waiting will not fix. Refresh the token if your auth flow supports it, then make one new request.</p></details></div>
+        <h2>More developer tutorials</h2>
+        <ul><li><a href="/tutorial-python-csv-report.html">Build a CSV Report with Python: Totals by Category</a></li><li><a href="/tutorial-typescript-api-types.html">Type API Responses Safely with TypeScript and Runtime Guards</a></li><li><a href="/tutorial-html-css-accessible-card.html">Build an Accessible Card Component with HTML and CSS</a></li><li><a href="/tutorial-llm-prompt-evaluation.html">Evaluate LLM Prompts with a Small Deterministic Test Suite</a></li><li><a href="/tutorial-git-github-workflow.html">A Practical Git and GitHub Workflow for Solo Developers</a></li></ul>
+        <p>Browse the full <a href="/developers.html">Omiro Developer Hub</a> for tools, downloads and more guides, or read the latest on the <a href="/blog.html">Omiro blog</a>.</p>
+        </div>
+        <div class="dev-cta">
+          <h2>Want this built for your business?</h2>
+          <p>Omiro builds software, websites and automations for businesses in Pakistan, with a written quote before any work starts. See our <a href="/services.html">services</a> or go straight to <a href="/software-development-services.html">Software Development</a>.</p>
+          <p><a class="dev-btn" href="/services.html">See Omiro services</a></p>
+          <div class="whatsapp-cta-wrap"><a class="whatsapp-cta whatsapp-cta-blue" href="https://wa.me/923038583900?text=Hello%2C%20I%20read%20your%20tutorial%20%22Retry%20Failed%20fetch%28%29%20Calls%20in%20JavaScript%20with%20Backoff%22%20and%20I%20need%20help%20building%20something%20similar.%20Please%20share%20details%20with%20me." target="_blank" rel="noopener">Need help building this? Talk to us on WhatsApp</a><a class="whatsapp-cta whatsapp-cta-green" href="https://wa.me/923038583900?text=Hello%2C%20I%20read%20your%20tutorial%20%22Retry%20Failed%20fetch%28%29%20Calls%20in%20JavaScript%20with%20Backoff%22%20and%20I%20need%20help%20building%20something%20similar.%20Please%20share%20details%20with%20me." target="_blank" rel="noopener"><svg class="whatsapp-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.2-1.5 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>+92303-8583900</a></div>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script>
+    document.querySelectorAll("[data-copy-code]").forEach(function (btn) {
+      if (btn.dataset.copyBound) return;
+      btn.dataset.copyBound = "1";
+      btn.addEventListener("click", function () {
+        var block = btn.closest(".dev-code");
+        var code = block ? block.querySelector("pre code") : null;
+        if (!code) return;
+        function done() {
+          var old = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = old; }, 1800);
+          if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "tutorial_code" });
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code.textContent).then(done).catch(done);
+        } else { done(); }
+      });
+    });
+  </script>
+  <script defer src="/assets/article.js?v=ui17"></script>
+</body>
+</html>

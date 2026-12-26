@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integrations and APIs Guide: REST, Webhooks, Auth, Retries and Secrets</title>
+  <meta name="description" content="Connect services safely: REST APIs, webhooks, authentication, API keys, retries, rate limits, testing checklists and common integration mistakes." />
+  <link rel="canonical" href="https://omiro.site.je/developers-integrations.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Integrations and APIs Guide: REST, Webhooks, Auth, Retries and Secrets" />
+  <meta property="og:description" content="Connect services safely: REST APIs, webhooks, authentication, API keys, retries, rate limits, testing checklists and common integration mistakes." />
+  <meta property="og:url" content="https://omiro.site.je/developers-integrations.html" />
+  <meta property="og:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Integrations and APIs Guide: REST, Webhooks, Auth, Retries and Secrets" />
+  <meta name="twitter:description" content="Connect services safely: REST APIs, webhooks, authentication, API keys, retries, rate limits, testing checklists and common integration mistakes." />
+  <meta name="twitter:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui32" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui4"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Integrations and APIs: Connect Services Safely", "image": "https://omiro.site.je/omiro-logo-poster-v3.png", "description": "Connect services safely: REST APIs, webhooks, authentication, API keys, retries, rate limits, testing checklists and common integration mistakes.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/developers-integrations.html"}, "articleSection": "Developers"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where should API keys live?", "acceptedAnswer": {"@type": "Answer", "text": "On your server, in environment variables or a secrets manager. A key in browser code is public the moment the page loads."}}, {"@type": "Question", "name": "What is a webhook, simply?", "acceptedAnswer": {"@type": "Answer", "text": "A webhook is a notification the provider sends to your server when an event happens, such as a payment completing. Verify its signature before acting on it."}}, {"@type": "Question", "name": "How many times should I retry a failed call?", "acceptedAnswer": {"@type": "Answer", "text": "A small number, commonly three attempts with growing delays, and only for operations that are safe to repeat or protected by an idempotency key."}}, {"@type": "Question", "name": "What if the provider has no sandbox?", "acceptedAnswer": {"@type": "Answer", "text": "Use the smallest real test possible, document every step, and add monitoring from day one. Ask the provider about test credentials before assuming none exist."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Developers", "item": "https://omiro.site.je/developers.html"}, {"@type": "ListItem", "position": 3, "name": "Integrations", "item": "https://omiro.site.je/developers-integrations.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32"></span><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a><a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main class="post-wrap">
+      <article class="post-panel" data-category="Developers">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/developers.html">Developers</a> <span aria-hidden="true">›</span> <span aria-current="page">Integrations</span></nav>
+        <p class="blog-meta"><span class="blog-tag">Integrations</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span><time datetime="2026-12-26">26 December 2026</time><span aria-hidden="true">·</span><span>Updated <time datetime="2026-12-26">26 Dec 2026</time></span></p>
+        <h1>Integrations and APIs: Connect Services Safely</h1>
+        <div class="post-body">
+<p>Modern products are built by connecting services: payments, messaging, maps, AI models and your own backend. Integrations are where small mistakes cause real damage, such as leaked keys or double charges, so this guide focuses on safe patterns you can reuse everywhere.</p>
+<h2>REST APIs in plain words</h2>
+<p>A REST API lets your code request data or actions over HTTPS, usually with JSON in both directions. The verbs matter: GET reads, POST creates, PUT or PATCH updates, DELETE removes. Status codes tell the story: 2xx worked, 4xx means your request needs fixing, 5xx means the other side failed and a careful retry may help.</p>
+<h2>Authentication without tears</h2>
+<ul>
+<li><strong>API keys</strong> identify your app. Keep them on the server, never in browser code or public repositories.</li>
+<li><strong>OAuth</strong> lets users grant limited access without sharing passwords. Use the provider library instead of hand-rolling flows.</li>
+<li><strong>Webhooks</strong> are the reverse direction: the service calls your server when something happens. Verify the signature the provider sends, or anyone can fake events.</li>
+</ul>
+<h2>Retries, timeouts and idempotency</h2>
+<p>Networks fail in the middle of requests, so decide in advance what happens then. Set a timeout on every call, retry only safe operations a limited number of times with growing delays, and use idempotency keys where the provider supports them so a retried payment does not charge twice.</p>
+<div class="dev-code"><div class="dev-code-head"><span>JavaScript</span><button type="button" class="dev-copy" data-copy-code="integrations-webhook" aria-label="Copy JavaScript code">Copy code</button></div><pre><code id="integrations-webhook">// Verify a webhook signature before trusting the event.
+const crypto = require(&quot;crypto&quot;);
+
+function isValidSignature(rawBody, signature, secret) {
+  const expected = crypto
+    .createHmac(&quot;sha256&quot;, secret)
+    .update(rawBody)
+    .digest(&quot;hex&quot;);
+  return crypto.timingSafeEqual(
+    Buffer.from(expected),
+    Buffer.from(signature)
+  );
+}</code></pre></div>
+<h2>Secrets hygiene</h2>
+<ol>
+<li>Store secrets in environment variables or a secrets manager, not in code.</li>
+<li>Use separate keys for testing and production, with the smallest permissions that work.</li>
+<li>Rotate a key immediately if it ever appears in a screenshot, chat or commit.</li>
+<li>Log that a call happened, never the secret itself.</li>
+</ol>
+<h2>Testing an integration</h2>
+<ul>
+<li>Use the provider sandbox or test mode before touching real money or real users.</li>
+<li>Test failure on purpose: wrong key, timeout, duplicate webhook, malformed response.</li>
+<li>Write down the exact steps that worked, so the next developer is not guessing.</li>
+<li>Monitor after launch. A silent integration failure looks exactly like no customers.</li>
+</ul>
+<p>Building the browser side of an integration? Pair this guide with <a href="/developers-web.html">Web Development</a> and the retry example on the <a href="/developers-resources.html#downloads">resources page</a>.</p>
+<h2 id="faq">Frequently asked questions</h2><div class="post-faq"><details><summary>Where should API keys live?</summary><p>On your server, in environment variables or a secrets manager. A key in browser code is public the moment the page loads.</p></details><details><summary>What is a webhook, simply?</summary><p>A webhook is a notification the provider sends to your server when an event happens, such as a payment completing. Verify its signature before acting on it.</p></details><details><summary>How many times should I retry a failed call?</summary><p>A small number, commonly three attempts with growing delays, and only for operations that are safe to repeat or protected by an idempotency key.</p></details><details><summary>What if the provider has no sandbox?</summary><p>Use the smallest real test possible, document every step, and add monitoring from day one. Ask the provider about test credentials before assuming none exist.</p></details></div>
+<div class="post-share"><span>Share this page</span> <a href="https://twitter.com/intent/tweet?text=Integrations%20and%20APIs%20Guide:%20REST,%20Webhooks,%20Auth,%20Retries%20and%20Secrets&amp;url=https://omiro.site.je/developers-integrations.html" target="_blank" rel="noopener">Share on X</a> <a href="https://wa.me/?text=https://omiro.site.je/developers-integrations.html" target="_blank" rel="noopener">WhatsApp</a> <button type="button" data-copy-link="https://omiro.site.je/developers-integrations.html">Copy link</button></div>
+        <p>Back to the <a href="/developers.html">Omiro Developer Hub</a> for language paths, web and AI guides, GitHub spotlights and free resources.</p></div>
+      </article>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/developers.js?v=ui32"></script>
+  <script defer src="/assets/article.js?v=ui17"></script>
+</body>
+</html>

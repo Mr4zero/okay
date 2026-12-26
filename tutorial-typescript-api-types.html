@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Type API Responses Safely with TypeScript and Runtime Guards | Omiro Developers</title>
+  <meta name="description" content="Use TypeScript interfaces, discriminated unions and runtime type guards so API responses are checked at compile time and at runtime." />
+  <link rel="canonical" href="https://omiro.site.je/tutorial-typescript-api-types.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Type API Responses Safely with TypeScript and Runtime Guards" />
+  <meta property="og:description" content="Use TypeScript interfaces, discriminated unions and runtime type guards so API responses are checked at compile time and at runtime." />
+  <meta property="og:url" content="https://omiro.site.je/tutorial-typescript-api-types.html" />
+  <meta property="og:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Type API Responses Safely with TypeScript and Runtime Guards" />
+  <meta name="twitter:description" content="Use TypeScript interfaces, discriminated unions and runtime type guards so API responses are checked at compile time and at runtime." />
+  <meta name="twitter:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui31" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui4"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Type API Responses Safely with TypeScript and Runtime Guards", "image": "https://omiro.site.je/omiro-logo-poster-v3.png", "description": "Use TypeScript interfaces, discriminated unions and runtime type guards so API responses are checked at compile time and at runtime.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-typescript-api-types.html"}, "articleSection": "Developer Tutorials"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Developers", "item": "https://omiro.site.je/developers.html"}, {"@type": "ListItem", "position": 3, "name": "Type API Responses Safely with TypeScript and Runtime Guards", "item": "https://omiro.site.je/tutorial-typescript-api-types.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a runtime guard needed if I control the API?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, at least at the boundary. Deploys, caches and older app versions mean your frontend will eventually meet a payload it did not expect. A guard turns that into a handled error instead of a crash."}}, {"@type": "Question", "name": "Should I use Zod instead of hand-written guards?", "acceptedAnswer": {"@type": "Answer", "text": "For one or two resources, hand-written guards are clear and dependency-free. When you have many nested schemas, a validation library pays for itself. Either way, validate unknown data once at the edge."}}, {"@type": "Question", "name": "What is a discriminated union doing here?", "acceptedAnswer": {"@type": "Answer", "text": "ApiResult is either ok with data or not ok with an error, never both. Checking result.ok narrows the type automatically, so you cannot accidentally read data from a failed response."}}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32"></span><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+    <main class="dev-main">
+      <article class="dev-card" data-category="Developer Tutorials">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/developers.html">Developers</a> <span aria-hidden="true">›</span> <span aria-current="page">Type API Responses Safely with TypeScript and Runtime Guards</span></nav>
+        <p class="blog-meta"><span class="blog-tag">Developer Tutorial</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span><time datetime="2026-12-26">26 December 2026</time></p>
+        <h1>Type API Responses Safely with TypeScript and Runtime Guards</h1>
+        <p class="dev-lead">TypeScript types disappear at runtime. If an API changes shape, returns an error object, or sends an id as a string, a type annotation alone will not save you: your code will trust the data and crash somewhere confusing. This tutorial pairs clean API types with a small runtime guard, so bad data is rejected at the boundary with a clear error.</p>
+        <div class="dev-meta">
+          <p><strong>Difficulty:</strong> Intermediate <span aria-hidden="true">·</span> <strong>Reading time:</strong> 8 min read <span aria-hidden="true">·</span> <strong>Published:</strong> <time datetime="2026-12-26">26 December 2026</time> <span aria-hidden="true">·</span> <strong>Updated:</strong> <time datetime="2026-12-26">26 December 2026</time></p>
+          <p><strong>Prerequisites:</strong></p>
+          <ul><li>TypeScript basics: interfaces, union types and generics</li><li>JavaScript objects and JSON</li><li>Node.js 22+ to run the example, or any TypeScript setup</li></ul>
+        </div>
+        
+        <nav class="dev-toc" aria-label="Table of contents">
+          <p><strong>On this page</strong></p>
+          <ol><li><a href="#the-problem">The problem: types are not validation</a></li><li><a href="#the-code">Types plus a runtime guard</a></li><li><a href="#run-it">Run the example</a></li><li><a href="#scale-it">Scaling the pattern</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#faq">Frequently asked questions</a></li></ol>
+        </nav>
+        <div class="post-body">
+        <h2 id="the-problem">The problem: types are not validation</h2><p>Writing <code>const user = await response.json() as User</code> is a promise you make to the compiler, not a check on the data. The <code>as</code> cast silences TypeScript completely. When the API renames a field or returns <code>null</code> for a deleted account, the first symptom is often <code>Cannot read properties of undefined</code> deep inside a component, far from the real cause.</p><p>The fix has two halves. First, model the response honestly with types, including the failure case. Second, verify the unknown JSON against those types once, at the edge of your app, before the rest of your code touches it.</p><h2 id="the-code">Types plus a runtime guard</h2><p>The example below defines a <code>User</code> interface, an <code>ApiResult&lt;T&gt;</code> discriminated union for success and failure, and an <code>isUser</code> type guard that checks every field at runtime. <code>parseUserResponse</code> takes <code>unknown</code>, which forces the check to happen before any property access.</p><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">TypeScript</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>// Types describe the shape you expect. Guards check the shape you got.
+type ApiResult&lt;T&gt; =
+  | { ok: true; data: T }
+  | { ok: false; error: string };
+
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  role: &quot;admin&quot; | &quot;member&quot;;
+}
+
+function isRecord(value: unknown): value is Record&lt;string, unknown&gt; {
+  return typeof value === &quot;object&quot; &amp;&amp; value !== null;
+}
+
+function isUser(value: unknown): value is User {
+  return (
+    isRecord(value) &amp;&amp;
+    typeof value.id === &quot;number&quot; &amp;&amp;
+    typeof value.name === &quot;string&quot; &amp;&amp;
+    typeof value.email === &quot;string&quot; &amp;&amp;
+    (value.role === &quot;admin&quot; || value.role === &quot;member&quot;)
+  );
+}
+
+function parseUserResponse(payload: unknown): ApiResult&lt;User&gt; {
+  if (!isRecord(payload)) {
+    return { ok: false, error: &quot;Response was not an object&quot; };
+  }
+  if (!isUser(payload.data)) {
+    return { ok: false, error: &quot;Response data did not match the User type&quot; };
+  }
+  return { ok: true, data: payload.data };
+}
+
+const good = parseUserResponse({
+  data: { id: 7, name: &quot;Ayesha&quot;, email: &quot;ayesha@example.com&quot;, role: &quot;admin&quot; },
+});
+const bad = parseUserResponse({ data: { id: &quot;7&quot;, name: &quot;Ayesha&quot; } });
+
+if (good.ok) console.log(&quot;User:&quot;, good.data.name, &quot;(&quot; + good.data.role + &quot;)&quot;);
+if (!bad.ok) console.log(&quot;Rejected:&quot;, bad.error);</code></pre></div><p>Notice the <code>role</code> field: it is a union of two string literals, and the guard checks both values explicitly. That is the pattern for any enum-like field. Also notice that the guard checks types, not just presence: an <code>id</code> arriving as the string <code>"7"</code> is rejected, which is exactly the kind of silent API drift that breaks sorting and comparisons later.</p><h2 id="run-it">Run the example</h2><p>Save the code as <code>api-types.ts</code>. With Node.js 22 or newer you can run TypeScript directly thanks to built-in type stripping; in a project you would compile with <code>tsc</code> as usual:</p><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Bash</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>node api-types.ts</code></pre></div><p>Expected output (verified before publishing):</p><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>User: Ayesha (admin)
+Rejected: Response data did not match the User type</code></pre></div><p>The good payload passes the guard and is narrowed to <code>User</code>, so <code>good.data.name</code> is fully typed. The bad payload, missing fields and with a string id, is rejected with a readable error instead of crashing later.</p><h2 id="scale-it">Scaling the pattern</h2><ul><li><strong>One guard per resource:</strong> write <code>isProduct</code>, <code>isOrder</code> and so on next to their interfaces, and reuse them everywhere that resource enters the app.</li><li><strong>Lists:</strong> validate arrays with <code>Array.isArray(value) &amp;&amp; value.every(isUser)</code>, and decide whether one bad item rejects the whole list or is filtered out with a warning.</li><li><strong>Bigger schemas:</strong> when guards grow past a screenful, a schema library such as Zod generates both the type and the validator from one definition. The boundary-check idea stays identical.</li><li><strong>Log rejections:</strong> when a guard fails in production, log the shape you received (without personal data). That log is how you catch API changes early.</li></ul><h2 id="troubleshooting">Troubleshooting</h2><ul><li><strong>TypeScript complains about unknown:</strong> that is the system working. Narrow with a guard or a check before accessing properties; do not cast your way out.</li><li><strong>Valid data is rejected:</strong> compare the real payload field by field. Common causes are numbers sent as strings, dates sent as timestamps, and optional fields sent as <code>null</code> instead of being absent. Decide which shapes you accept and encode that in the guard.</li><li><strong>Extra fields in the response:</strong> the guard ignores them, which is usually right. Only reject extra fields if your API contract is strict and you want drift to be loud.</li><li><strong>Node refuses to run the .ts file:</strong> you are below Node 22, or the file uses enums and namespaces that type stripping cannot handle. Compile with <code>npx tsc</code> instead.</li></ul>
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="post-faq"><details><summary>Is a runtime guard needed if I control the API?</summary><p>Yes, at least at the boundary. Deploys, caches and older app versions mean your frontend will eventually meet a payload it did not expect. A guard turns that into a handled error instead of a crash.</p></details><details><summary>Should I use Zod instead of hand-written guards?</summary><p>For one or two resources, hand-written guards are clear and dependency-free. When you have many nested schemas, a validation library pays for itself. Either way, validate unknown data once at the edge.</p></details><details><summary>What is a discriminated union doing here?</summary><p>ApiResult is either ok with data or not ok with an error, never both. Checking result.ok narrows the type automatically, so you cannot accidentally read data from a failed response.</p></details></div>
+        <h2>More developer tutorials</h2>
+        <ul><li><a href="/tutorial-python-csv-report.html">Build a CSV Report with Python: Totals by Category</a></li><li><a href="/tutorial-javascript-fetch-retry.html">Retry Failed fetch() Calls in JavaScript with Backoff</a></li><li><a href="/tutorial-html-css-accessible-card.html">Build an Accessible Card Component with HTML and CSS</a></li><li><a href="/tutorial-llm-prompt-evaluation.html">Evaluate LLM Prompts with a Small Deterministic Test Suite</a></li><li><a href="/tutorial-git-github-workflow.html">A Practical Git and GitHub Workflow for Solo Developers</a></li></ul>
+        <p>Browse the full <a href="/developers.html">Omiro Developer Hub</a> for tools, downloads and more guides, or read the latest on the <a href="/blog.html">Omiro blog</a>.</p>
+        </div>
+        <div class="dev-cta">
+          <h2>Want this built for your business?</h2>
+          <p>Omiro builds software, websites and automations for businesses in Pakistan, with a written quote before any work starts. See our <a href="/services.html">services</a> or go straight to <a href="/software-development-services.html">Software Development</a>.</p>
+          <p><a class="dev-btn" href="/services.html">See Omiro services</a></p>
+          <div class="whatsapp-cta-wrap"><a class="whatsapp-cta whatsapp-cta-blue" href="https://wa.me/923038583900?text=Hello%2C%20I%20read%20your%20tutorial%20%22Type%20API%20Responses%20Safely%20with%20TypeScript%20and%20Runtime%20Guards%22%20and%20I%20need%20help%20building%20something%20similar.%20Please%20share%20details%20with%20me." target="_blank" rel="noopener">Need help building this? Talk to us on WhatsApp</a><a class="whatsapp-cta whatsapp-cta-green" href="https://wa.me/923038583900?text=Hello%2C%20I%20read%20your%20tutorial%20%22Type%20API%20Responses%20Safely%20with%20TypeScript%20and%20Runtime%20Guards%22%20and%20I%20need%20help%20building%20something%20similar.%20Please%20share%20details%20with%20me." target="_blank" rel="noopener"><svg class="whatsapp-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.2-1.5 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>+92303-8583900</a></div>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script>
+    document.querySelectorAll("[data-copy-code]").forEach(function (btn) {
+      if (btn.dataset.copyBound) return;
+      btn.dataset.copyBound = "1";
+      btn.addEventListener("click", function () {
+        var block = btn.closest(".dev-code");
+        var code = block ? block.querySelector("pre code") : null;
+        if (!code) return;
+        function done() {
+          var old = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = old; }, 1800);
+          if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "tutorial_code" });
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code.textContent).then(done).catch(done);
+        } else { done(); }
+      });
+    });
+  </script>
+  <script defer src="/assets/article.js?v=ui17"></script>
+</body>
+</html>

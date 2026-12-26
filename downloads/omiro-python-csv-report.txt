@@ -1,0 +1,87 @@
+Omiro Python CSV Report Starter
+===============================
+
+A small, dependency-free Python 3 script that reads a CSV file with
+date, category and amount columns and prints a per-category totals
+report. Written by Omiro (https://omiro.site.je/developers.html).
+
+License: MIT License. Copyright (c) 2026 Omiro.
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software to use, copy, modify, merge, publish and
+distribute it, subject to including this copyright and permission
+notice in all copies. The software is provided "as is", without
+warranty of any kind.
+
+How to use
+----------
+1. Save the Python code below as csv_report.py
+2. Run it with your file:  python3 csv_report.py sales.csv
+3. Or run it with no argument to see the built-in sample report:
+   python3 csv_report.py
+
+Your CSV needs a header row with these columns:
+date,category,amount
+
+----- Python code starts below this line -----
+"""Summarise a CSV of dated amounts into a per-category report."""
+
+import csv
+import io
+import sys
+from collections import defaultdict
+
+SAMPLE_CSV = """date,category,amount
+2026-12-01,Hosting,1200
+2026-12-02,Domains,450
+2026-12-03,Hosting,800
+2026-12-04,Design,3000
+2026-12-05,Domains,550
+"""
+
+
+def summarise(rows):
+    """Return {category: (count, total)} from an iterable of dict rows."""
+    totals = defaultdict(float)
+    counts = defaultdict(int)
+    skipped = 0
+    for row in rows:
+        category = (row.get("category") or "").strip()
+        try:
+            amount = float(row.get("amount", ""))
+        except (TypeError, ValueError):
+            skipped += 1
+            continue
+        if not category:
+            skipped += 1
+            continue
+        totals[category] += amount
+        counts[category] += 1
+    return totals, counts, skipped
+
+
+def print_report(totals, counts, skipped):
+    print(f"{'Category':<16}{'Rows':>6}{'Total':>12}")
+    print("-" * 34)
+    grand_total = 0.0
+    for category in sorted(totals, key=lambda c: totals[c], reverse=True):
+        print(f"{category:<16}{counts[category]:>6}{totals[category]:>12,.2f}")
+        grand_total += totals[category]
+    print("-" * 34)
+    print(f"{'TOTAL':<16}{sum(counts.values()):>6}{grand_total:>12,.2f}")
+    if skipped:
+        print(f"Skipped {skipped} row(s) with missing category or bad amount.")
+
+
+def main(argv):
+    if len(argv) > 1:
+        with open(argv[1], newline="", encoding="utf-8") as handle:
+            rows = list(csv.DictReader(handle))
+    else:
+        rows = list(csv.DictReader(io.StringIO(SAMPLE_CSV)))
+    totals, counts, skipped = summarise(rows)
+    print_report(totals, counts, skipped)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))
