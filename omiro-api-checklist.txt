@@ -1,0 +1,17 @@
+API Integration Checklist Starter
+Original Omiro starter. MIT licence: use, copy and modify freely, keep this note.
+
+BEFORE LAUNCH
+[ ] Keys in environment variables
+[ ] Timeout set on every call
+[ ] Retry only safe requests, with backoff
+[ ] 429 handled with Retry-After
+[ ] Errors mapped to user messages
+[ ] Logs contain no secrets
+[ ] Sandbox tests pass
+
+Practice:
+- Run it on a current integration
+- Add vendor specific limits
+- Add alert thresholds
+- Review after first incident

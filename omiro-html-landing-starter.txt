@@ -1,0 +1,21 @@
+Accessible Landing Page HTML Starter
+Original Omiro starter. MIT licence: use, copy and modify freely, keep this note.
+
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Your Product</title></head>
+<body>
+<a href="#main">Skip to content</a>
+<header><nav aria-label="Main">...</nav></header>
+<main id="main">
+  <h1>One clear promise</h1>
+  <p>Who it helps and how.</p>
+</main>
+<footer>Contact and legal links</footer>
+</body></html>
+
+Practice:
+- Add a features section
+- Wire the form to your endpoint
+- Test keyboard navigation
+- Check heading order

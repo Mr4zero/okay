@@ -1,0 +1,18 @@
+Python Environment Checker Starter
+Original Omiro starter. MIT licence: use, copy and modify freely, keep this note.
+
+import platform, sys
+print("Python", sys.version.split()[0])
+print("Executable", sys.executable)
+print("Platform", platform.platform())
+for name in ["json", "sqlite3", "ssl"]:
+    try:
+        __import__(name); print(name, "ok")
+    except ImportError:
+        print(name, "MISSING")
+
+Practice:
+- Add your project modules
+- Run inside and outside a venv
+- Attach output to a bug report
+- Check a server environment

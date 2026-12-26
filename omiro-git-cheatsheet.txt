@@ -1,0 +1,14 @@
+Git Everyday Cheatsheet Starter
+Original Omiro starter. MIT licence: use, copy and modify freely, keep this note.
+
+SAFE TO LOOK: git status | git diff | git log --oneline
+DAILY: git add -p | git commit -m "msg" | git pull --rebase
+BRANCH: git switch -c feature/name | git switch main
+UNDO: git restore file | git revert HEAD
+DANGER: git reset --hard | git push --force
+
+Practice:
+- Print it for your desk
+- Add your team branch rules
+- Practice revert in a scratch repo
+- Learn git stash next
