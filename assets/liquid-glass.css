@@ -1779,3 +1779,8 @@ main .omiro-logo-wrap:has(.notfound-logo-anim){display:flex;justify-content:cent
   .post-faq summary{font-size:15px;min-height:48px}
   .post-faq summary::after{width:36px;height:36px}
 }
+
+/* Unified footer (2026-12-26): one footer on every page */
+footer .footer-extra a{padding:6px 3px}
+footer.footer-light{padding:16px 20px !important}
+@media (max-width:560px){footer.footer-light{padding:14px 10px !important}}
