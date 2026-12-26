@@ -1608,3 +1608,44 @@ img.img-logo,.card-thumb img.img-logo,.featured-cover img.img-logo,.side-story-c
   object-fit:contain !important;box-sizing:border-box;
   padding:6.5% 9%;background:#ffffff !important}
 .post-hero-img img.img-logo{padding:4.5% 8%}
+
+/* ===== ui24: animated Omiro logo everywhere (owner approved 2026-12-26) =====
+   Transparent WebM, logo-size frame with clear gap on all sides inside the
+   video itself, so no padding/crop is added here. Every placement keeps
+   the exact box size the static logo had. Dark + light: transparent bg.
+   Static fallback img shows only for prefers-reduced-motion / no video. */
+.omiro-logo-wrap{display:inline-flex;flex:0 0 auto;line-height:0;vertical-align:middle}
+video.omiro-logo-anim{display:block;background:transparent;border:0;box-shadow:none}
+img.omiro-logo-fallback{display:none;background:transparent;border:0;box-shadow:none}
+@media (prefers-reduced-motion: reduce){
+  video.omiro-logo-anim{display:none}
+  img.omiro-logo-fallback{display:block}
+}
+/* header + footer brand: 32px desktop (existing size) */
+.brand .omiro-logo-anim,.brand .omiro-logo-fallback{width:32px;height:32px;flex:0 0 auto}
+@media (max-width:560px){
+  .topbar .brand .omiro-logo-anim,.topbar .brand .omiro-logo-fallback{width:30px;height:30px}
+  footer .brand .omiro-logo-anim,footer .brand .omiro-logo-fallback{width:29px;height:29px}
+}
+/* coffee popup + support coffee-brand: 32px (existing size) */
+.coffee-brand .omiro-logo-anim,.coffee-brand .omiro-logo-fallback{width:32px;height:32px;flex:0 0 auto}
+/* article author box: 56px desktop / 48px mobile (existing size) */
+.author-box .omiro-logo-wrap{align-self:flex-start}
+.author-box .author-logo-anim{width:56px;height:56px;flex:0 0 auto;object-fit:contain}
+@media (max-width:560px){
+  .author-box .author-logo-anim{width:48px;height:48px}
+}
+/* author page avatar: 96px box (existing size), no border/padding, frame has gap */
+.author-avatar.omiro-logo-anim,img.author-avatar.omiro-logo-fallback{
+  width:96px;height:96px;object-fit:contain;box-sizing:border-box;
+  padding:0;border:0;box-shadow:none;background:transparent}
+.author-hero .omiro-logo-wrap{display:flex;justify-content:center;margin:0 auto}
+/* 404 logo: 64px (existing size) */
+.notfound-logo-anim{width:64px;height:64px;margin:0 auto}
+main .omiro-logo-wrap:has(.notfound-logo-anim){display:flex;justify-content:center}
+/* homepage hero logo: 160px desktop / 128px mobile (preview size) */
+.home-hero .omiro-logo-wrap{display:flex;justify-content:center;margin:0 auto 6px}
+.hero-logo-anim{width:160px;height:160px;object-fit:contain}
+@media (max-width:700px){
+  .hero-logo-anim{width:128px;height:128px}
+}

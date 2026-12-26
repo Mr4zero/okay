@@ -60,7 +60,7 @@
     wrap.innerHTML =
       '<section class="coffee-popup" role="dialog" aria-modal="true" aria-labelledby="coffee-title">' +
         '<button type="button" class="coffee-close" aria-label="Close">✕</button>' +
-        '<div class="coffee-brand"><img src="/omiro-logo.png" alt="Omiro logo"><b>omiro.pk</b></div>' +
+        '<div class="coffee-brand"><span class="omiro-logo-wrap"><video class="omiro-logo-anim coffee-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback coffee-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32"></span><b>omiro.pk</b></div>' +
         '<div class="coffee-cup" aria-hidden="true">☕</div>' +
         '<h2 id="coffee-title">Buy us a coffee</h2>' +
         "<p>If Omiro&rsquo;s articles helped you and you find it appropriate, " +
