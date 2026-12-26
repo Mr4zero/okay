@@ -2488,3 +2488,23 @@ a.trend-pill{
   .hero-feature{margin-top:26px;padding:16px}
   .hero-feature-title{font-size:19px !important}
 }
+
+/* ui50 Top Story rotation fade (2026-12-26): story changes every
+   10 minutes, content fades out/in. Reduced motion swaps instantly. */
+.hero-feature .hero-feature-media,
+.hero-feature .hero-feature-meta,
+.hero-feature .hero-feature-title,
+.hero-feature .hero-feature-excerpt,
+.hero-feature .hero-feature-more{transition:opacity .35s ease}
+.hero-feature.is-fading .hero-feature-media,
+.hero-feature.is-fading .hero-feature-meta,
+.hero-feature.is-fading .hero-feature-title,
+.hero-feature.is-fading .hero-feature-excerpt,
+.hero-feature.is-fading .hero-feature-more{opacity:0}
+@media (prefers-reduced-motion: reduce){
+  .hero-feature .hero-feature-media,
+  .hero-feature .hero-feature-meta,
+  .hero-feature .hero-feature-title,
+  .hero-feature .hero-feature-excerpt,
+  .hero-feature .hero-feature-more{transition:none}
+}

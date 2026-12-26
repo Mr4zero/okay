@@ -120,6 +120,9 @@
        not retry the image CDN in the same instant (backpressure). */
     var delay = 400 * Math.pow(4, n) + Math.floor(Math.random() * 250);
     setTimeout(function () {
+      /* If the image was swapped meanwhile (Top Story rotation),
+         do not overwrite the new image with this stale retry. */
+      if (img.src !== src) return;
       img.src = n === 0 ? smaller(src) : src.split("#")[0] + "#retry" + n;
     }, delay);
   }
