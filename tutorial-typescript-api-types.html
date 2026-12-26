@@ -14,11 +14,11 @@
   <meta property="og:title" content="Type API Responses Safely with TypeScript and Runtime Guards" />
   <meta property="og:description" content="Use TypeScript interfaces, discriminated unions and runtime type guards so API responses are checked at compile time and at runtime." />
   <meta property="og:url" content="https://omiro.site.je/tutorial-typescript-api-types.html" />
-  <meta property="og:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+  <meta property="og:image" content="https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Type API Responses Safely with TypeScript and Runtime Guards" />
   <meta name="twitter:description" content="Use TypeScript interfaces, discriminated unions and runtime type guards so API responses are checked at compile time and at runtime." />
-  <meta name="twitter:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop" />
   <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
   <link rel="icon" href="/omiro-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,14 +28,15 @@
   <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui31" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui4"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Type API Responses Safely with TypeScript and Runtime Guards", "image": "https://omiro.site.je/omiro-logo-poster-v3.png", "description": "Use TypeScript interfaces, discriminated unions and runtime type guards so API responses are checked at compile time and at runtime.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-typescript-api-types.html"}, "articleSection": "Developer Tutorials"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Type API Responses Safely with TypeScript and Runtime Guards", "image": "https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop", "description": "Use TypeScript interfaces, discriminated unions and runtime type guards so API responses are checked at compile time and at runtime.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-typescript-api-types.html"}, "articleSection": "Developer Tutorials"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Developers", "item": "https://omiro.site.je/developers.html"}, {"@type": "ListItem", "position": 3, "name": "Type API Responses Safely with TypeScript and Runtime Guards", "item": "https://omiro.site.je/tutorial-typescript-api-types.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a runtime guard needed if I control the API?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, at least at the boundary. Deploys, caches and older app versions mean your frontend will eventually meet a payload it did not expect. A guard turns that into a handled error instead of a crash."}}, {"@type": "Question", "name": "Should I use Zod instead of hand-written guards?", "acceptedAnswer": {"@type": "Answer", "text": "For one or two resources, hand-written guards are clear and dependency-free. When you have many nested schemas, a validation library pays for itself. Either way, validate unknown data once at the edge."}}, {"@type": "Question", "name": "What is a discriminated union doing here?", "acceptedAnswer": {"@type": "Answer", "text": "ApiResult is either ok with data or not ok with an error, never both. Checking result.ok narrows the type automatically, so you cannot accidentally read data from a failed response."}}]}</script>
+<link rel="preconnect" href="https://images.pexels.com" crossorigin />
 </head>
 <body>
   <div class="app" id="app">
     <header class="topbar blog-topbar">
-      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32"></span><b>omiro.pk</b></a>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
         <a href="/blog.html">Latest</a>
         <a href="/category/ai-tools.html">AI Tools</a>
@@ -127,7 +128,7 @@ Rejected: Response data did not match the User type</code></pre></div><p>The goo
       </article>
     </main>
     <footer>
-      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32"></span><b>omiro.pk</b></a>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
       <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
       <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
       <a href="/blog.html">Blog</a>
