@@ -2299,3 +2299,105 @@ input[type="search"],select,textarea{
   .home-hero>.omiro-logo-wrap{width:92px;margin-bottom:18px}
   .home-hero .hero-logo-anim{width:72px}
 }
+
+/* ui47 blog article full wide (2026-12-26)
+   Owner screenshot: article panel left/right space zyada thi.
+   Panel ab poori container width leta hai, side margins kam.
+   Reading text comfortable centered column mein hai, lekin
+   hero image, andar ki images, tables aur related grid
+   panel ki poori inner width use karte hain.
+   Footer exact preserve: footer selector nahi hai. */
+.post-panel{
+  max-width:none;width:100%;margin:22px 0 0;
+  padding:clamp(30px,3.6vw,48px) clamp(26px,4vw,56px);
+}
+.post-panel>.post-crumb,.post-panel>.blog-meta,.post-panel>h1,
+.post-panel .post-body>p,.post-panel .post-body>ul,.post-panel .post-body>ol,
+.post-panel .post-body>h2,.post-panel .post-body>h3,.post-panel .post-body>h4,
+.post-panel .post-body>blockquote,.post-panel .post-toc,
+.post-panel .post-faq,.post-panel .author-box,.post-panel .post-share,
+.post-panel .post-coffee,.post-panel .whatsapp-cta-wrap{
+  max-width:920px;margin-left:auto;margin-right:auto;
+}
+.post-panel h1{max-width:920px}
+.post-panel .post-body{max-width:none}
+.post-panel .post-hero-img,.post-panel .post-body>figure,
+.post-panel .post-body>.table-scroll,.post-panel .post-body>pre,
+.post-panel .post-more,.post-panel section.dev-card{
+  max-width:none;width:100%;
+}
+.post-panel .post-hero-img img{width:100%}
+.post-panel .post-body>figure img{width:100%;height:auto;display:block}
+.post-panel .post-more>h2{text-align:left}
+@media (max-width:700px){
+  .post-panel{padding:24px 18px;margin-top:16px}
+  .post-panel>.post-crumb,.post-panel>.blog-meta,.post-panel>h1,
+  .post-panel .post-body>p,.post-panel .post-body>ul,.post-panel .post-body>ol,
+  .post-panel .post-body>h2,.post-panel .post-body>h3,.post-panel .post-body>h4,
+  .post-panel .post-body>blockquote,.post-panel .post-toc,
+  .post-panel .post-faq,.post-panel .author-box,.post-panel .post-share,
+  .post-panel .post-coffee,.post-panel .whatsapp-cta-wrap{max-width:none}
+}
+@media (max-width:430px){
+  .post-panel{padding:22px 16px}
+}
+
+/* ui47 buttons blue glass (2026-12-26)
+   Owner: jis jis jagah button aur baaki cheezen hain blue
+   color glass effect rakho. Halka mature blue glass, zyada
+   colorize nahi, text readable. Footer exact preserve:
+   footer ke andar koi selector nahi hai. */
+.topbar .nav a.coffee-button,.app.dark .topbar .nav a.coffee-button,
+.hero-cta,.request-btn,.add-button,.download-button,.modal-action,
+.detail-contact>a,.newsletter-form .request-btn,.dev-home-quick .dev-home-cta,
+.tracker-promo-btn,.cat-pill.is-active,.trend-label,.pagination-all,
+button[type="submit"],.post-coffee .coffee-button,.coffee-card .coffee-button{
+  background:linear-gradient(145deg,rgba(20,95,196,.92),rgba(59,130,246,.78)) !important;
+  -webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);
+  border:1px solid rgba(147,197,253,.7) !important;color:#fff !important;
+  box-shadow:0 6px 18px rgba(20,95,196,.22),inset 0 1px 0 rgba(255,255,255,.35) !important;
+  text-shadow:none;
+}
+.topbar .nav a.support-button,.hero-cta-ghost,.post-share a,.post-share button,
+.cat-pill,.dev-filter,.dev-home-quick a,.pagination-neighbours>a,
+.back-resources,.social-button,.hero-search-clear,.theme-toggle,.menu-toggle{
+  background:linear-gradient(145deg,rgba(219,234,254,.62),rgba(191,219,254,.38)) !important;
+  -webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);
+  border:1px solid rgba(147,197,253,.75) !important;color:#0b3d91 !important;
+  box-shadow:0 4px 14px rgba(20,95,196,.12),inset 0 1px 0 rgba(255,255,255,.65) !important;
+}
+.app.dark .topbar .nav a.support-button,.app.dark .hero-cta-ghost,
+.app.dark .post-share a,.app.dark .post-share button,.app.dark .cat-pill,
+.app.dark .dev-filter,.app.dark .dev-home-quick a,
+.app.dark .pagination-neighbours>a,.app.dark .back-resources,
+.app.dark .social-button,.app.dark .hero-search-clear,
+.app.dark .theme-toggle,.app.dark .menu-toggle{
+  background:linear-gradient(145deg,rgba(30,64,175,.5),rgba(20,95,196,.32)) !important;
+  border-color:rgba(125,177,242,.55) !important;color:#dbeafe !important;
+  box-shadow:0 4px 14px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.14) !important;
+}
+.cat-pill.is-active span{background:rgba(255,255,255,.28);color:#fff}
+.whatsapp-cta{-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+.whatsapp-cta-blue{
+  background:linear-gradient(145deg,rgba(191,219,254,.72),rgba(147,197,253,.5)) !important;
+  border:1px solid rgba(96,165,250,.8) !important;color:#0b2a5b !important;
+  box-shadow:0 4px 14px rgba(20,95,196,.16),inset 0 1px 0 rgba(255,255,255,.65) !important;
+}
+.whatsapp-cta-green{
+  background:linear-gradient(145deg,rgba(187,247,208,.66),rgba(134,239,172,.42)) !important;
+  border:1px solid rgba(74,222,128,.65) !important;
+  box-shadow:0 4px 14px rgba(22,163,74,.14),inset 0 1px 0 rgba(255,255,255,.6) !important;
+}
+a.trend-pill{
+  background:linear-gradient(145deg,rgba(219,234,254,.55),rgba(191,219,254,.32));
+  -webkit-backdrop-filter:blur(10px) saturate(135%);backdrop-filter:blur(10px) saturate(135%);
+  border:1px solid rgba(147,197,253,.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
+}
+.app.dark a.trend-pill{
+  background:linear-gradient(145deg,rgba(30,64,175,.42),rgba(20,95,196,.26));
+  border-color:rgba(125,177,242,.5);
+}
+@media (prefers-reduced-motion:reduce){
+  .topbar .nav a.coffee-button,.hero-cta,.request-btn{transition:none}
+}
