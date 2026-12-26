@@ -1472,7 +1472,7 @@ a.blog-tag{min-height:40px;align-items:center;padding-top:8px;padding-bottom:8px
 /* Usama approved prototype (hosting article) ab har article table par */
 .table-scroll{margin:26px 0;border-radius:22px;border:1px solid var(--lg-border);background:var(--lg-bg-strong);box-shadow:var(--lg-shadow-sm);overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;max-width:100%}
 .table-scroll table{display:table !important;width:100%;min-width:720px;max-width:none;border-collapse:separate;border-spacing:0;border:0 !important;border-radius:0;background:transparent !important;box-shadow:none !important;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:14.5px;line-height:1.5;color:var(--lg-text) !important;margin:0}
-.table-scroll th{padding:14px;text-align:left;vertical-align:middle;font-weight:800;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--lg-text) !important;background:linear-gradient(135deg,rgba(64,145,255,.30),rgba(109,75,216,.24) 55%,rgba(201,79,158,.22)) !important;border-bottom:1px solid rgba(31,58,120,.18) !important}
+.table-scroll th{padding:14px;text-align:left;vertical-align:middle;font-weight:800;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--lg-text) !important;background:#dbeafe !important;border-bottom:1px solid rgba(31,58,120,.18) !important}
 .table-scroll td{padding:13px 14px;text-align:left;vertical-align:top;background:transparent !important;border-bottom:1px solid rgba(31,58,120,.10) !important;font-variant-numeric:tabular-nums}
 .table-scroll tbody tr:nth-child(even) td{background:rgba(64,145,255,.07) !important}
 .table-scroll tbody tr:last-child td{border-bottom:0 !important}
@@ -1492,10 +1492,10 @@ a.blog-tag{min-height:40px;align-items:center;padding-top:8px;padding-bottom:8px
   .table-scroll th:first-child,.table-scroll td:first-child{position:sticky;left:0;min-width:132px;max-width:132px;box-shadow:10px 0 14px -10px rgba(31,58,120,.35)}
   .table-scroll td:first-child{background:#edf3ff !important;z-index:2}
   .table-scroll tbody tr:nth-child(even) td:first-child{background:#e3edff !important}
-  .table-scroll th:first-child{background:linear-gradient(135deg,rgba(64,145,255,.30),rgba(109,75,216,.24)),#dbe8ff !important;z-index:3}
+  .table-scroll th:first-child{background:#dbeafe !important;z-index:3}
   .app.dark .table-scroll td:first-child{background:#1b2949 !important}
   .app.dark .table-scroll tbody tr:nth-child(even) td:first-child{background:#212f52 !important}
-  .app.dark .table-scroll th:first-child{background:linear-gradient(135deg,rgba(64,145,255,.35),rgba(109,75,216,.30)),#24345c !important}
+  .app.dark .table-scroll th:first-child{background:#24345c !important}
   .omiro-table-hint{display:block;margin:0 0 22px;font-size:12.5px;font-weight:600;color:var(--lg-blue);text-align:right}
 }
 
@@ -1907,7 +1907,7 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{
 .dev-table-wrap{overflow-x:auto;margin:18px 0 24px;border-radius:24px;border:1px solid var(--lg-border-soft)}
 .dev-table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 .dev-table th,.dev-table td{padding:12px 16px;text-align:left;vertical-align:top}
-.dev-table thead th{background:linear-gradient(120deg,rgba(59,130,246,.18),rgba(167,139,250,.18));font-family:Manrope,sans-serif}
+.dev-table thead th{background:#dbeafe;font-family:Manrope,sans-serif}
 .dev-table tbody tr:nth-child(even){background:rgba(255,255,255,.35)}
 .dev-repo-facts{margin:6px 0 0;display:grid;gap:6px;font-size:14px}
 .dev-repo-facts div{display:flex;gap:8px;flex-wrap:wrap}
@@ -2035,3 +2035,18 @@ body:has(.app.dark) .gallery-card{border-color:rgba(147,197,253,.35);box-shadow:
 /* tables accessibility 2026-12-26: visible captions + keyboard focus */
 .table-scroll caption,.dev-table caption{caption-side:top;text-align:left;position:sticky;left:0;max-width:calc(100vw - 72px);padding:14px 14px 10px;font-weight:800;font-size:14px;line-height:1.4;color:var(--lg-text)}
 .table-scroll:focus-visible,.dev-table-wrap:focus-visible{outline:3px solid var(--lg-blue);outline-offset:3px}
+
+/* responsive tables approved preview applied 2026-12-26: one soft light blue header colour, no gradient */
+.table-scroll th,.dev-table thead th{background:#dbeafe !important;color:#13233f !important}
+.app.dark .table-scroll th,.app.dark .dev-table thead th{background:#24345c !important;color:#f2f6ff !important}
+.table-scroll tbody tr:hover td{background:rgba(96,165,250,.12) !important}
+.app.dark .table-scroll tbody tr:hover td{background:rgba(147,197,253,.12) !important}
+.dev-table-wrap{max-width:100%;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;background:var(--lg-bg-strong)}
+.dev-table tbody tr:hover td{background:rgba(96,165,250,.12)}
+@media (max-width:700px){
+  .table-scroll,.dev-table-wrap{box-shadow:inset -18px 0 18px -14px rgba(96,165,250,.45),var(--lg-shadow-sm)}
+  .table-scroll th:first-child{background:#dbeafe !important}
+  .app.dark .table-scroll th:first-child{background:#24345c !important}
+  .omiro-table-hint{font-weight:700}
+}
+@media (prefers-reduced-motion:reduce){.table-scroll,.dev-table-wrap{scroll-behavior:auto}}
