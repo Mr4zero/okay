@@ -2401,3 +2401,28 @@ a.trend-pill{
 @media (prefers-reduced-motion:reduce){
   .topbar .nav a.coffee-button,.hero-cta,.request-btn{transition:none}
 }
+
+/* ui48 proactive audit (2026-12-26)
+   Header nav ab har page par ek jaisa hai (11 links), is liye
+   tablet par squeeze rokne ke liye hamburger breakpoint 1100px.
+   Footer exact preserve: footer selector nahi hai. */
+@media (max-width:1280px) and (min-width:1101px){
+  .topbar .nav{gap:2px}
+  .topbar .nav a{padding:8px 9px;font-size:13px}
+}
+@media (max-width:1100px){
+  .topbar{gap:8px}
+  .topbar .menu-toggle{display:grid;margin-left:auto}
+  .topbar .nav{
+    display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;z-index:80;
+    flex-direction:column;align-items:stretch;justify-content:flex-start;
+    gap:8px;padding:12px;border-radius:16px;
+    background:rgba(255,255,255,.97) !important;
+    -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+    border:1px solid var(--om-line);box-shadow:0 18px 40px rgba(15,35,70,.14);
+  }
+  .app.dark .topbar .nav{background:rgba(20,30,52,.97) !important;border-color:rgba(125,177,242,.35)}
+  .topbar .nav.open{display:flex}
+  .topbar .nav a{width:100%;justify-content:center;text-align:center;padding:13px 16px;font-size:14px}
+}
+.section-label{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--om-accent)}

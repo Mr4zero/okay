@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui47" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "548 Linux Kernel CVEs in One Day: What to Patch First", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/CERN_Server_03.jpg/960px-CERN_Server_03.jpg", "description": "Linux kernel CVE patch checklist: 548 CVEs assigned in one day, TUN memory-read flaw, fixed stable versions, Debian lag and what admins should update first.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/linux-kernel-548-cves-patch-checklist.html"}, "articleSection": "Security", "wordCount": 812}</script>
@@ -39,7 +39,7 @@
 <body>
   <div class="app" id="app">
     <header class="topbar blog-topbar">
-      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
         <a href="/blog.html">Latest</a>
         <a href="/category/ai-tools.html">AI Tools</a>
@@ -47,6 +47,9 @@
         <a href="/category/web-development.html">Web Development</a>
         <a href="/category/seo.html">SEO</a>
         <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
         <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
         <a class="coffee-button" href="/support.html">☕ Coffee</a>
       </nav>
@@ -85,13 +88,13 @@
         </div>
         <aside class="post-coffee">
           <div class="coffee-cup" aria-hidden="true">☕</div>
-          <h2>Enjoying the guides?</h2>
+          <h2>Useful so far?</h2>
           <p>That is the piece. If it earned its keep, you can buy us a coffee.</p>
           <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
         </aside>
       </article>
 <section class="post-more" aria-label="More guides">
-        <h2>More from the Omiro blog</h2>
+        <h2>More from our writers</h2>
         <p class="post-more-link">More in Security: <a href="/blog/ai-security-apocalypse-expert-views.html">AI Security Apocalypse or Overblown? Two Expert Views Compared</a></p>
         <div class="blog-grid blog-grid-2"><article class="blog-card" data-post-card data-slug="ai-hacking-surge-website-security-checklist" data-category="Security" data-date="2026-12-24" data-reading="5 min read" data-title="AI Hacking Is Surging: A Website Security Checklist for Small Teams" data-excerpt="AI hacking surge explained: Cloudflare reported a 3,000% jump in incident response calls. A practical website security checklist for small teams to act on now." data-img-topic=""><a class="card-thumb" href="/blog/ai-hacking-surge-website-security-checklist.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Cyber_Security_Incident_with_Panama_Aeronaval_and_Missouri_National_Guard_%289042397%29.jpg/960px-Cyber_Security_Incident_with_Panama_Aeronaval_and_Missouri_National_Guard_%289042397%29.jpg" alt="Illustrative photo for: AI Hacking Is Surging: A Website Security Checklist for Small Teams" width="1200" height="675" loading="lazy" decoding="async" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Cyber_Security_Incident_with_Panama_Aeronaval_and_Missouri_National_Guard_%289042397%29.jpg/480px-Cyber_Security_Incident_with_Panama_Aeronaval_and_Missouri_National_Guard_%289042397%29.jpg 480w, https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Cyber_Security_Incident_with_Panama_Aeronaval_and_Missouri_National_Guard_%289042397%29.jpg/768px-Cyber_Security_Incident_with_Panama_Aeronaval_and_Missouri_National_Guard_%289042397%29.jpg 768w, https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Cyber_Security_Incident_with_Panama_Aeronaval_and_Missouri_National_Guard_%289042397%29.jpg/960px-Cyber_Security_Incident_with_Panama_Aeronaval_and_Missouri_National_Guard_%289042397%29.jpg 960w" sizes="(max-width: 700px) 100vw, 420px"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-tools.html">Security</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/ai-hacking-surge-website-security-checklist.html">AI Hacking Is Surging: A Website Security Checklist for Small Teams</a></h2><p>AI hacking surge explained: Cloudflare reported a 3,000% jump in incident response calls. A practical website security checklist for small teams to act on now.</p><a class="blog-read" href="/blog/ai-hacking-surge-website-security-checklist.html">Read the guide →</a></div></article><article class="blog-card" data-post-card data-slug="coding-agent-prompt-injection-defense" data-category="Security" data-date="2026-12-24" data-reading="5 min read" data-title="Attacks on Coding Agents: Prompt Injection Defense Checklist" data-excerpt="531 websites served a fake backup skill telling coding agents to push entire Git histories to a stranger&#x27;s server. No confirmed theft, and a clear defense list." data-img-topic="ai coding agent security shield code"><a class="card-thumb" href="/blog/coding-agent-prompt-injection-defense.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/ComputerProgrammer.jpg/960px-ComputerProgrammer.jpg" alt="Illustrative photo for: Attacks on Coding Agents: Prompt Injection Defense Checklist" width="1200" height="675" loading="lazy" decoding="async" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/ComputerProgrammer.jpg/480px-ComputerProgrammer.jpg 480w, https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/ComputerProgrammer.jpg/768px-ComputerProgrammer.jpg 768w, https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/ComputerProgrammer.jpg/960px-ComputerProgrammer.jpg 960w" sizes="(max-width: 700px) 100vw, 420px"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-tools.html">Security</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/coding-agent-prompt-injection-defense.html">Attacks on Coding Agents: Prompt Injection Defense Checklist</a></h2><p>531 websites served a fake backup skill telling coding agents to push entire Git histories to a stranger&#x27;s server. No confirmed theft, and a clear defense list.</p><a class="blog-read" href="/blog/coding-agent-prompt-injection-defense.html">Read the guide →</a></div></article></div>
         <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
