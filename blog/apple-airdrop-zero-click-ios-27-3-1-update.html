@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirDrop Zero-Click Flaw: Update iPhone to iOS 27.3.1 Now | Omiro Blog</title>
+  <meta name="description" content="Apple fixed a certificate flaw in iOS 27.3.1. Calif says it enabled a zero-click AirDrop attack bypassing Contacts Only. Here is what to update and switch off." />
+  <link rel="canonical" href="https://omiro.site.je/blog/apple-airdrop-zero-click-ios-27-3-1-update.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="AirDrop Zero-Click Flaw: Update iPhone to iOS 27.3.1 Now | Omiro Blog" />
+  <meta property="og:description" content="Apple fixed a certificate flaw in iOS 27.3.1. Calif says it enabled a zero-click AirDrop attack bypassing Contacts Only. Here is what to update and switch off." />
+  <meta property="og:url" content="https://omiro.site.je/blog/apple-airdrop-zero-click-ios-27-3-1-update.html" />
+  <meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Apple_logo_black.svg/960px-Apple_logo_black.svg.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AirDrop Zero-Click Flaw: Update iPhone to iOS 27.3.1 Now | Omiro Blog" />
+  <meta name="twitter:description" content="Apple fixed a certificate flaw in iOS 27.3.1. Calif says it enabled a zero-click AirDrop attack bypassing Contacts Only. Here is what to update and switch off." />
+  <meta name="twitter:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Apple_logo_black.svg/960px-Apple_logo_black.svg.png" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui23" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui2"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AirDrop Zero-Click Flaw: Update iPhone to iOS 27.3.1 Now", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Apple_logo_black.svg/960px-Apple_logo_black.svg.png", "description": "Apple fixed a certificate flaw in iOS 27.3.1. Calif says it enabled a zero-click AirDrop attack bypassing Contacts Only. Here is what to update and switch off.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/apple-airdrop-zero-click-ios-27-3-1-update.html"}, "articleSection": "Security", "wordCount": 1031}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Contacts Only protect me?", "acceptedAnswer": {"@type": "Answer", "text": "Not on unpatched software, according to Calif's demonstration. Update, or use Receiving Off."}}, {"@type": "Question", "name": "Did Apple confirm the AirDrop attack?", "acceptedAnswer": {"@type": "Answer", "text": "No. Apple's advisory describes only traffic interception. The AirDrop chain is Calif's research claim."}}, {"@type": "Question", "name": "Was this used against real users?", "acceptedAnswer": {"@type": "Answer", "text": "No public reports of the AirDrop technique in the wild as of 25 December 2026. Apple separately noted possible targeted exploitation of a different bug, CVE-2026-145459."}}, {"@type": "Question", "name": "Does updating fully protect me?", "acceptedAnswer": {"@type": "Answer", "text": "It fixes CVE-2026-114015. Calif claims a separate stolen-keys route from an already-compromised device still works on 27.3.1; Apple has not confirmed this."}}, {"@type": "Question", "name": "Should I enable Lockdown Mode?", "acceptedAnswer": {"@type": "Answer", "text": "Calif found it restored the AirDrop prompt. It is aimed at people at high risk of targeting; most users should update and manage AirDrop receiving instead."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Security", "item": "https://omiro.site.je/category/security.html"}, {"@type": "ListItem", "position": 4, "name": "AirDrop Zero-Click Flaw: Update iPhone to iOS 27.3.1 Now", "item": "https://omiro.site.je/blog/apple-airdrop-zero-click-ios-27-3-1-update.html"}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><img src="/omiro-logo.png" alt="Omiro logo" width="192" height="192"><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main class="post-wrap">
+      <article class="post-panel" data-category="Security" data-tags="Apple, iPhone, iPad, AirDrop, iOS 27.3.1, CVE-2026-114015, zero-click, Calif, cybersecurity" data-img-topic="apple airdrop zero click ios 27.3.1 update iphone security">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/security.html">Security</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Security</span>
+          <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-26">26 December 2026</time><span aria-hidden="true">·</span><span>Updated 26 December 2026</span><span aria-hidden="true">·</span><span>6 min read</span></p>
+        <h1>AirDrop Zero-Click Flaw: Update iPhone to iOS 27.3.1 Now</h1><figure class="post-hero-img"><img class="post-hero-photo img-logo" data-img-fit="logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Apple_logo_black.svg/960px-Apple_logo_black.svg.png" alt="Black Apple logo on a white background" width="1200" height="675" loading="eager" decoding="async"><figcaption>Apple logo by Rob Janoff via <a href="https://commons.wikimedia.org/wiki/File:Apple_logo_black.svg" target="_blank" rel="noopener">Wikimedia Commons</a> (public domain in the US; Apple trademark shown for identification).</figcaption></figure>
+        <div class="post-body">
+<p>Update your iPhone and iPad to <strong>iOS 27.3.1</strong> and iPadOS 27.3.1 now, and update every other Apple device signed in to the same Apple Account. Apple released the update on 21 December 2026 to fix, among other issues, a certificate validation flaw tracked as CVE-2026-114015. On 24 December, security research firm Calif published a demonstration showing that this same flaw could be used for a zero-click AirDrop attack: a nearby laptop sent a PDF to an iPhone set to Contacts Only, and the phone accepted and opened it without anyone touching it. Apple has not publicly confirmed the AirDrop angle — its advisory describes the flaw only as a traffic-interception risk — so the two accounts need to be read separately.</p>
+<h2>What Apple confirmed in its advisory</h2>
+<p><a href="https://support.apple.com/en-asia/150281" target="_blank" rel="noopener">Apple's security document for iOS 27.3.1 and iPadOS 27.3.1</a>, released 21 December 2026, lists three fixes. The one at the centre of this story is CVE-2026-114015, described by Apple as a certificate validation issue "addressed with improved certificate validation." Apple's stated impact is narrow: an attacker in a privileged network position may be able to intercept network traffic. The update is available for iPhone 11 and later and a range of recent iPad models. Apple credits the report to Substrate, with subsequent reports from OpenAI Codex Security, Anthropic Research and Katherine Joan Leaver.</p>
+<p>That is the full extent of Apple's public statement on this flaw. The advisory does not mention AirDrop, does not mention zero-click attacks, and does not say whether CVE-2026-114015 was exploited in the wild. A separate fix in the same update, CVE-2026-145459 in MobileBackup, does carry an Apple note that it may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions before iOS 27.3 — but that is a different bug, and readers should not merge the two. The AirDrop story comes entirely from Calif's research, published three days after the patch. Treat it the way we treated <a href="/blog/linux-kernel-548-cves-patch-checklist.html">the Linux kernel CVE wave</a>: patch first, then read the claims carefully.</p>
+<h2>What Calif demonstrated on 24 December</h2>
+<p>In <a href="https://calif.io/research/airdrop" target="_blank" rel="noopener">a research post titled "AirDrop Me If You Can,"</a> Calif researcher Stefan Esser described a five-stage chain built on the patched TLS flaw. According to Calif, a malformed first certificate in the TLS handshake was dropped by Apple's certificate-conversion code, so the next certificate in the chain — a genuine one belonging to the victim's own account — was treated as the sender's identity. Because iOS automatically accepts and opens files arriving from the owner's own devices, the test iPhone running iOS 27.3 accepted a PDF sent from a laptop and opened it with no prompt, even though AirDrop was set to Contacts Only, the default setting. Calif says it saw the same behaviour on an iPhone 15 Pro running iOS 27.2.1, and that the remaining stages of its chain are its own undisclosed bugs for iOS 27.3.</p>
+<p>Two preconditions matter. First, the attacker needs the victim's AirDrop certificate and validation record, which Calif says are not secret: a saved contact can collect them through ordinary AirDrop discovery without anything appearing on the victim's screen. Second, it is a nearby attack — the sender must be within AirDrop range. Calif also says Lockdown Mode stopped the automatic acceptance in its tests, replacing it with the ordinary prompt, although the forged identity still worked. None of this has been confirmed by Apple, and there were no public reports of this AirDrop technique being used against real users as of 25 December. It is a researcher demonstration against unpatched software, which is precisely why updating matters.</p>
+<h2>The stolen-keys claim Apple has not confirmed</h2>
+<p>Calif described a second, separate attack that it says iOS 27.3.1 does not fix, and this claim should be treated with more caution. According to Calif, the private key a device uses for AirDrop is an ordinary 2048-bit RSA key stored in the keychain rather than the Secure Enclave, and is not marked non-exportable. Calif says that after running code inside the sharingd process on its own test phone, it extracted that key and the validation record, then used them to send a PDF to a second phone on the same account running iOS 27.3.1, which accepted and opened it automatically. Calif says the stolen material works for 30 days, matching the validation record's lifetime.</p>
+<p>Apple has made no public statement confirming or denying any of this. The stolen-keys route also starts from a much stronger position: the attacker must already have code execution on one of the victim's devices. That makes it a device-to-device escalation risk for already-compromised hardware, not a way to attack a stranger's updated phone from scratch. File it as an unconfirmed researcher claim about a design weakness, not proof that patched iPhones are defenceless — while taking the practical lesson seriously: one weak or compromised device on an account can endanger the rest, the same principle behind <a href="/blog/ai-hacking-surge-website-security-checklist.html">our website security checklist</a>.</p>
+<h2>What to do on your devices today</h2>
+<p>The fix for the confirmed flaw is simple: install iOS 27.3.1 or iPadOS 27.3.1 through Settings, General, Software Update — <a href="https://support.apple.com/en-qa/118575" target="_blank" rel="noopener">Apple's update guide</a> walks through it. Calif's advice, which follows from its own research, is to update every device on the account, not just your phone, because an unpatched device can leak the identity material used against a patched one. If a device cannot be updated, set AirDrop to Receiving Off — Calif is explicit that Contacts Only does not protect an unpatched device from this bug. Receiving Off also helps in the stolen-keys scenario, because a phone that is not receiving cannot auto-accept anything. Lockdown Mode is a further option for people who believe they may be targeted, since Calif found it restored the acceptance prompt, but it restricts features and is not necessary for most users.</p>
+<p>Finally, build one habit that costs nothing: never accept an AirDrop request you did not expect, even if it appears to come from your own iPad or a known contact, because Calif's research shows the displayed identity can be forged on unpatched software. Keep automatic updates turned on so the next patch of this kind arrives without you having to read about it first.</p>
+<div class="table-scroll"><table><thead><tr><th>Item</th><th>What is known</th><th>Source</th></tr></thead><tbody><tr><td>Flaw</td><td>Certificate validation issue, CVE-2026-114015</td><td>Apple advisory</td></tr><tr><td>Apple-stated impact</td><td>Traffic interception from a privileged network position</td><td>Apple advisory</td></tr><tr><td>Fixed in</td><td>iOS / iPadOS 27.3.1, released 21 Dec 2026</td><td>Apple advisory</td></tr><tr><td>Devices</td><td>iPhone 11 and later; listed iPad models and later</td><td>Apple advisory</td></tr><tr><td>AirDrop zero-click demo</td><td>Contacts Only bypass, PDF auto-opened, iOS 27.3</td><td>Calif research, 24 Dec</td></tr><tr><td>Stolen-keys route on 27.3.1</td><td>Claimed by Calif; not confirmed by Apple</td><td>Calif research, 24 Dec</td></tr></tbody></table></div><p class="omiro-table-hint" aria-hidden="true">Scroll to see full table →</p>
+
+<h2>Device checklist for today</h2><ul><li>Update iPhone/iPad to 27.3.1 via Settings &gt; General &gt; Software Update</li><li>Update every other device on the same Apple Account</li><li>On any device that cannot update, set AirDrop to Receiving Off</li><li>Turn on automatic updates so future patches install on their own</li><li>Never accept an unexpected AirDrop request, even from your own device</li></ul>
+<p>Keep reading: <a href="/blog/linux-kernel-548-cves-patch-checklist.html">548 Linux Kernel CVEs in One Day: What to Patch First</a> and <a href="/blog/ai-hacking-surge-website-security-checklist.html">AI Hacking Is Surging: A Website Security Checklist for Small Teams</a>. More in <a href="/category/security.html">Security</a>.</p>
+<h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Does Contacts Only protect me?</summary><p>Not on unpatched software, according to Calif&#x27;s demonstration. Update, or use Receiving Off.</p></details><details><summary>Did Apple confirm the AirDrop attack?</summary><p>No. Apple&#x27;s advisory describes only traffic interception. The AirDrop chain is Calif&#x27;s research claim.</p></details><details><summary>Was this used against real users?</summary><p>No public reports of the AirDrop technique in the wild as of 25 December 2026. Apple separately noted possible targeted exploitation of a different bug, CVE-2026-145459.</p></details><details><summary>Does updating fully protect me?</summary><p>It fixes CVE-2026-114015. Calif claims a separate stolen-keys route from an already-compromised device still works on 27.3.1; Apple has not confirmed this.</p></details><details><summary>Should I enable Lockdown Mode?</summary><p>Calif found it restored the AirDrop prompt. It is aimed at people at high risk of targeting; most users should update and manage AirDrop receiving instead.</p></details></div>
+<h2>Sources</h2><ul><li><a href="https://support.apple.com/en-asia/150281" target="_blank" rel="noopener">Apple Support — Security content of iOS 27.3.1 and iPadOS 27.3.1</a></li><li><a href="https://calif.io/research/airdrop" target="_blank" rel="noopener">Calif — AirDrop Me If You Can</a></li><li><a href="https://support.apple.com/en-qa/118575" target="_blank" rel="noopener">Apple Support — Update your iPhone or iPad</a></li></ul>
+<p>Figures and claims above are attributed to the sources listed. Company-reported numbers, reported plans and pricing can change; check the original source before making business or investment decisions.</p>
+<div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=AirDrop%20Zero-Click%20Flaw%3A%20Update%20iPhone%20to%20iOS%2027.3.1%20Now&amp;url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fapple-airdrop-zero-click-ios-27-3-1-update.html" target="_blank" rel="noopener">Share on X</a>
+          <a href="https://wa.me/?text=AirDrop%20Zero-Click%20Flaw%3A%20Update%20iPhone%20to%20iOS%2027.3.1%20Now%20https://omiro.site.je/blog/apple-airdrop-zero-click-ios-27-3-1-update.html" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/apple-airdrop-zero-click-ios-27-3-1-update.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the guides?</h2>
+          <p>Omiro articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+      </article>
+<section class="post-more" aria-label="More guides">
+        <h2>More from the Omiro blog</h2>
+        <div class="blog-grid blog-grid-2"><article class="blog-card" data-post-card data-slug="linux-kernel-548-cves-patch-checklist" data-category="Security" data-date="2026-12-25" data-reading="5 min read" data-title="548 Linux Kernel CVEs in One Day: What to Patch First" data-excerpt="Linux kernel CVE patch checklist: 548 CVEs assigned in one day, TUN memory-read flaw, fixed stable versions, Debian lag and what admins should update first." data-img-topic="linux server room network cables security patch update terminal"><a class="card-thumb" href="/blog/linux-kernel-548-cves-patch-checklist.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/CERN_Server_03.jpg/1280px-CERN_Server_03.jpg" alt="Illustrative photo for: 548 Linux Kernel CVEs in One Day: What to Patch First" width="1200" height="675" loading="lazy" decoding="async"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/security.html">Security</a><time datetime="2026-12-25">25 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/linux-kernel-548-cves-patch-checklist.html">548 Linux Kernel CVEs in One Day: What to Patch First</a></h2><p>Linux kernel CVE patch checklist: 548 CVEs assigned in one day, TUN memory-read flaw, fixed stable versions, Debian lag and what admins should update first.</p><a class="blog-read" href="/blog/linux-kernel-548-cves-patch-checklist.html">Read the guide →</a></div></article><article class="blog-card" data-post-card data-slug="ai-hacking-surge-website-security-checklist" data-category="Security" data-date="2026-12-24" data-reading="5 min read" data-title="AI Hacking Is Surging: A Website Security Checklist for Small Teams" data-excerpt="AI hacking surge explained: Cloudflare reported a 3,000% jump in incident response calls. A practical website security checklist for small teams to act on now." data-img-topic=""><a class="card-thumb" href="/blog/ai-hacking-surge-website-security-checklist.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Cyber_Security_Incident_with_Panama_Aeronaval_and_Missouri_National_Guard_%289042397%29.jpg/1280px-Cyber_Security_Incident_with_Panama_Aeronaval_and_Missouri_National_Guard_%289042397%29.jpg" alt="Illustrative photo for: AI Hacking Is Surging: A Website Security Checklist for Small Teams" width="1200" height="675" loading="lazy" decoding="async"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/security.html">Security</a><time datetime="2026-12-24">24 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/ai-hacking-surge-website-security-checklist.html">AI Hacking Is Surging: A Website Security Checklist for Small Teams</a></h2><p>AI hacking surge explained: Cloudflare reported a 3,000% jump in incident response calls. A practical website security checklist for small teams to act on now.</p><a class="blog-read" href="/blog/ai-hacking-surge-website-security-checklist.html">Read the guide →</a></div></article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+</main>
+    <footer>
+      <a class="brand" href="/"><img src="/omiro-logo.png" alt="Omiro logo" width="192" height="192"><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+    <div class="footer-extra"><span class="footer-trending">Trending topics:</span><a href="/category/ai-tools.html">AI Tools</a><a href="/category/ui-design.html">UI Design</a><a href="/category/web-development.html">Web Development</a><a href="/category/seo.html">SEO</a><span class="footer-dot" aria-hidden="true">·</span><a href="/about.html">About</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/privacy.html">Privacy</a><a href="/feed.xml">RSS</a></div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui16"></script>
+</body>
+</html>

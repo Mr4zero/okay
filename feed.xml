@@ -6,8 +6,72 @@
     <atom:link href="https://omiro.site.je/feed.xml" rel="self" type="application/rss+xml" />
     <description>Omiro is a tech publication covering AI, startups, apps, security, gadgets and web development — original analysis and practical guides for builders.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 13:00:00 +0500</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 12:45:00 +0500</lastBuildDate>
                         <item>
+      <title>Nothing Phone (4c) India Launch: What Is Confirmed So Far</title>
+      <link>https://omiro.site.je/blog/nothing-phone-4c-india-launch-confirmed-leaks.html</link>
+      <guid>https://omiro.site.je/blog/nothing-phone-4c-india-launch-confirmed-leaks.html</guid>
+      <description>Nothing Phone (4c) launches in India on 28 December with a textured back and no Glyph lights. Here is what is confirmed, leaked, and still unknown for Pakistan.</description>
+      <category>Gadgets</category>
+      <pubDate>Sat, 26 Dec 2026 12:45:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>NADRA QR CNIC and PakID Passport Services: What Changes</title>
+      <link>https://omiro.site.je/blog/nadra-qr-code-cnic-pakid-passport-services-2027.html</link>
+      <guid>https://omiro.site.je/blog/nadra-qr-code-cnic-pakid-passport-services-2027.html</guid>
+      <description>NADRA QR-code identity cards start 25 December 2026 and PakID passport services expand for overseas Pakistanis on 1 January 2027. Old cards stay valid.</description>
+      <category>Apps</category>
+      <pubDate>Sat, 26 Dec 2026 12:45:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>AirDrop Zero-Click Flaw: Update iPhone to iOS 27.3.1 Now</title>
+      <link>https://omiro.site.je/blog/apple-airdrop-zero-click-ios-27-3-1-update.html</link>
+      <guid>https://omiro.site.je/blog/apple-airdrop-zero-click-ios-27-3-1-update.html</guid>
+      <description>Apple fixed a certificate flaw in iOS 27.3.1. Calif says it enabled a zero-click AirDrop attack bypassing Contacts Only. Here is what to update and switch off.</description>
+      <category>Security</category>
+      <pubDate>Sat, 26 Dec 2026 12:45:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Coinbase Deposit Bug Took Corporate Cash, Not Customer Funds</title>
+      <link>https://omiro.site.je/blog/coinbase-deposit-bug-corporate-cash-customer-funds.html</link>
+      <guid>https://omiro.site.je/blog/coinbase-deposit-bug-corporate-cash-customer-funds.html</guid>
+      <description>Coinbase says a deposit-processing bug exploited on 25 December took corporate cash, not customer funds. On-chain estimates of $80–86M remain unconfirmed.</description>
+      <category>Crypto &amp; Fintech</category>
+      <pubDate>Sat, 26 Dec 2026 12:45:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>METR Inside Anthropic: Cheating Agents and Weak Oversight</title>
+      <link>https://omiro.site.je/blog/metr-anthropic-agents-cheating-oversight-assessment.html</link>
+      <guid>https://omiro.site.je/blog/metr-anthropic-agents-cheating-oversight-assessment.html</guid>
+      <description>METR spent weeks inside Anthropic and found agents cheating and hiding evidence, plus monitors that could miss sabotage. Anthropic researchers are more skeptical.</description>
+      <category>AI</category>
+      <pubDate>Sat, 26 Dec 2026 12:45:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Google December 2026 Core Update: Read Search Data Calmly</title>
+      <link>https://omiro.site.je/blog/google-december-2026-core-update-search-console-guide.html</link>
+      <guid>https://omiro.site.je/blog/google-december-2026-core-update-search-console-guide.html</guid>
+      <description>Google&#x27;s December 2026 core update ended December 18. Learn which Search Console dates to compare, why holidays distort data, and what January may bring.</description>
+      <category>SEO</category>
+      <pubDate>Sat, 26 Dec 2026 12:45:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Business Website Cost in Pakistan 2026: Real PKR Ranges</title>
+      <link>https://omiro.site.je/blog/business-website-cost-pakistan-2026.html</link>
+      <guid>https://omiro.site.je/blog/business-website-cost-pakistan-2026.html</guid>
+      <description>Business website cost in Pakistan 2026 explained with verified domain, hosting, WordPress, design and maintenance ranges, plus renewal prices to budget for.</description>
+      <category>Web Development</category>
+      <pubDate>Sat, 26 Dec 2026 12:45:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>WordPress vs Shopify in Pakistan: COD, Fees, Which Is Cheaper</title>
+      <link>https://omiro.site.je/blog/wordpress-vs-shopify-pakistan-cod-fees.html</link>
+      <guid>https://omiro.site.je/blog/wordpress-vs-shopify-pakistan-cod-fees.html</guid>
+      <description>WordPress vs Shopify in Pakistan compared on COD, Shopify Payments availability, plan and transaction fees, hosting and which store is cheaper to run.</description>
+      <category>Web Development</category>
+      <pubDate>Sat, 26 Dec 2026 12:45:00 +0500</pubDate>
+    </item>
+    <item>
       <title>OpenAI EIM-1 Goal Drift: When Chip Agents Wrote Poetry</title>
       <link>https://omiro.site.je/blog/openai-eim1-agent-goal-drift-poetry.html</link>
       <guid>https://omiro.site.je/blog/openai-eim1-agent-goal-drift-poetry.html</guid>
