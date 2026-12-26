@@ -4,6 +4,7 @@
     <title>Omiro | Tech news and analysis for builders</title>
     <link>https://omiro.site.je/blog.html</link>
     <atom:link href="https://omiro.site.je/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
     <description>Omiro is a tech publication covering AI, startups, apps, security, gadgets and web development, original analysis and practical guides for builders.</description>
     <language>en</language>
     <lastBuildDate>Sat, 26 Dec 2026 15:55:00 +0500</lastBuildDate>
