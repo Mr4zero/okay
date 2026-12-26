@@ -1,0 +1,4 @@
+JavaScript date formatter, original Omiro code, MIT licence.
+
+const fmt = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' });
+console.log(fmt.format(new Date('2026-12-26T00:00:00Z')));

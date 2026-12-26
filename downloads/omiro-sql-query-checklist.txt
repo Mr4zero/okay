@@ -1,0 +1,6 @@
+SQL query review checklist, original Omiro content, MIT licence.
+
+EXPLAIN ANALYZE
+SELECT id, total FROM orders
+WHERE customer_id = 42
+ORDER BY created_at DESC LIMIT 20;
