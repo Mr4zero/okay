@@ -2569,3 +2569,16 @@ body:has(.app.dark) .prompt-filter.is-active{background:linear-gradient(135deg,r
 .prompts-panel .prompt-grid{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}
 @media(max-width:700px){.prompts-main{width:calc(100% - 24px);margin-top:16px}.prompts-panel{padding:24px 18px}.prompts-panel>h1,.prompts-panel>.dev-lead{max-width:none}}
 @media(max-width:560px){.prompt-card-img{margin:-14px -14px 4px}.prompt-card-img img{height:170px}.prompt-card .prompt-block pre{max-height:210px}}
+
+/* ui53 owner rule: More stories section shows 5 cards sitewide.
+   Desktop one row of 5 compact cards, tablet 3+2, mobile stacked.
+   Footer exact preserve: no footer selector. */
+.post-more .blog-grid-5{grid-template-columns:repeat(5,minmax(0,1fr));max-width:none;gap:14px}
+.post-more .blog-grid-5 .blog-card-body{padding:14px}
+.post-more .blog-grid-5 .blog-card h2{font-size:16px;line-height:1.35}
+.post-more .blog-grid-5 .blog-card p{font-size:13.5px}
+.post-more .blog-grid-5 .card-thumb-img{aspect-ratio:16/10;object-fit:cover}
+@media(max-width:1100px){.post-more .blog-grid-5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.post-more .blog-grid-5{grid-template-columns:minmax(0,1fr)}}
+.post-more .blog-grid-5 .blog-card-body h2{font-size:17px;line-height:1.35}
+.post-more .blog-grid-5 .blog-meta{flex-wrap:wrap;gap:6px}
