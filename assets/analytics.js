@@ -1,4 +1,4 @@
-/* Omiro.pk — Google Analytics 4 (ready to switch on)
+/* Omiro.pk | Google Analytics 4 (ready to switch on)
    ID assets/site-config.js mein likho. Events:
    page_view (har page + SPA route change), button_click (har button/link,
    label + location ke saath), coffee_click, support_click, download_click,

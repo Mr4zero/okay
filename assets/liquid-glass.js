@@ -1,4 +1,4 @@
-/* Omiro.pk — Liquid Glass runtime (blog-only)
+/* Omiro.pk | Liquid Glass runtime (blog-only)
    - coffee popup once per session after 10s (never repeats/blocks)
    - homepage sections rendered from /blog.html (single source of truth,
      licensed external thumbnails parsed from blog cards; no generated/stored images)

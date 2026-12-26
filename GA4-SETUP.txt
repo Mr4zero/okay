@@ -1,4 +1,4 @@
-Omiro.pk — Google Analytics 4 setup
+Omiro.pk ,  Google Analytics 4 setup
 ====================================
 
 1) analytics.google.com par GA4 property banao, Web data stream mein
@@ -7,7 +7,7 @@ Omiro.pk — Google Analytics 4 setup
 2) Website ki file assets/site-config.js kholo aur ID yahan likh do:
    GA4_MEASUREMENT_ID: "G-XXXXXXXXXX"
 
-3) File upload kar do. Bas, analytics chal jayega — aur kuch lagane ki
+3) File upload kar do. Bas, analytics chal jayega ,  aur kuch lagane ki
    zaroorat nahi, poori website pehle se setup hai.
 
 Kya kya track hoga:

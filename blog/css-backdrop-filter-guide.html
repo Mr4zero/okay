@@ -81,11 +81,11 @@
 
 <h2>Filter functions you will actually use</h2>
 <ul>
-<li><strong>blur()</strong> — the frosted effect itself. Values around 8px to 20px suit panels; more blur hides background detail but costs more to render.</li>
-<li><strong>saturate()</strong> — boosts colour behind the glass. Values like 150% to 180% stop pastel backgrounds from looking washed out through the panel.</li>
-<li><strong>brightness()</strong> — lightens or darkens the backdrop. Slightly above 100% brightens light themes; below 100% deepens dark glass.</li>
-<li><strong>contrast()</strong> and <strong>grayscale()</strong> — useful for modal overlays that should push the page behind them into the background visually.</li>
-<li><strong>hue-rotate()</strong> and <strong>sepia()</strong> — rarely needed for UI, but available for creative effects.</li>
+<li><strong>blur()</strong>, the frosted effect itself. Values around 8px to 20px suit panels; more blur hides background detail but costs more to render.</li>
+<li><strong>saturate()</strong>, boosts colour behind the glass. Values like 150% to 180% stop pastel backgrounds from looking washed out through the panel.</li>
+<li><strong>brightness()</strong>, lightens or darkens the backdrop. Slightly above 100% brightens light themes; below 100% deepens dark glass.</li>
+<li><strong>contrast()</strong> and <strong>grayscale()</strong>, useful for modal overlays that should push the page behind them into the background visually.</li>
+<li><strong>hue-rotate()</strong> and <strong>sepia()</strong>, rarely needed for UI, but available for creative effects.</li>
 </ul>
 <p>Functions combine in one declaration and apply in order, so <em>blur(12px) saturate(160%) brightness(1.05)</em> is a complete, practical glass recipe. Start there and adjust one value at a time over your real background, not over a plain colour.</p>
 
@@ -99,7 +99,7 @@
   -webkit-backdrop-filter: blur(16px) saturate(170%);
   border-bottom: 1px solid rgba(120, 150, 210, 0.25);
 }</code></pre>
-<p>Test it by scrolling your brightest and busiest sections underneath. If link text loses contrast anywhere, raise the background opacity before you raise the blur — opacity fixes readability, blur only softens detail. This is the same discipline described in our <a href="/blog/liquid-glass-ui-design-guide.html">Liquid Glass UI design guide</a>, and the difference from older frosted styles is covered in <a href="/blog/liquid-glass-vs-glassmorphism.html">Liquid Glass vs glassmorphism</a>.</p>
+<p>Test it by scrolling your brightest and busiest sections underneath. If link text loses contrast anywhere, raise the background opacity before you raise the blur, opacity fixes readability, blur only softens detail. This is the same discipline described in our <a href="/blog/liquid-glass-ui-design-guide.html">Liquid Glass UI design guide</a>, and the difference from older frosted styles is covered in <a href="/blog/liquid-glass-vs-glassmorphism.html">Liquid Glass vs glassmorphism</a>.</p>
 
 <h2>Fallbacks and accessibility</h2>
 <p>Modern Chrome, Edge, Firefox and Safari support <em>backdrop-filter</em>, but you should still design a graceful fallback. Use an <em>@supports</em> query to raise background opacity where the property is missing, so text never sits on a nearly transparent panel:</p>
