@@ -1919,3 +1919,9 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{
 .dev-home{max-width:980px;margin:56px auto 36px;padding:14px 16px}.dev-home h2{font-size:24px;margin:0 0 6px}.dev-home>p{margin:0 0 12px;font-size:15px}.dev-home .dev-grid{gap:10px;margin:10px 0 12px;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))}.dev-home .dev-card{padding:12px 14px;border-radius:18px;gap:4px}.dev-home .dev-card h3{font-size:16px;margin:0}.dev-home .dev-card p{font-size:13px;margin:0}@media(max-width:560px){.dev-home{margin:40px auto 28px;padding:12px}}
 
 .post-inline-img{margin:22px 0}.post-inline-img img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:22px;display:block}.post-inline-img figcaption{margin-top:8px;font-size:13px;line-height:1.5;color:var(--lg-muted)}
+
+/* Developer sections spacing fix (ui35): appended batch sections must never touch or overlay the panel above or below */
+section.dev-card{max-width:880px;margin:24px auto 0;box-sizing:border-box}
+main>section.dev-card{width:100%}
+.app>section.dev-card{width:min(880px,calc(100% - 28px))}
+@media (max-width:560px){section.dev-card{margin-top:18px}.app>section.dev-card{width:calc(100% - 16px)}}
