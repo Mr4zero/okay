@@ -52,7 +52,6 @@
       .replace(/\s+/g, " ").trim().slice(0, 80);
   }
   function locationOf(el) {
-    if (el.closest(".coffee-popup")) return "coffee_popup";
     if (el.closest(".topbar")) return "header";
     if (el.closest("footer")) return "footer";
     if (el.closest(".card")) return "resource_card";

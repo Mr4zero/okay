@@ -1,11 +1,9 @@
 /* Omiro.pk | Liquid Glass runtime (blog-only)
-   - coffee popup once per session after 10s (never repeats/blocks)
    - homepage sections rendered from /blog.html (single source of truth,
      licensed external thumbnails parsed from blog cards; no generated/stored images)
    - specular highlight follows the pointer on glass surfaces */
 (function () {
   "use strict";
-  var COFFEE_HREF = "/support.html";
   var GLASS_SELECTOR = ".topbar,.hero,.faq,footer,.blog-card,.blog-hero,.post-panel,.featured-story,.side-story,.headlines-panel,.inbrief,.newsletter,button,.nav a,.support-button,.coffee-button";
 
   function track(name, params) {
@@ -46,59 +44,7 @@
       '<a class="blog-read" href="' + escHtml(p.url) + '">Read the guide →</a></div></article>';
   }
 
-  /* ---------- coffee popup ---------- */
-  var BANK = { title: "Usama", account: "024775266592",
-    iban: "PK57RQMI0000024775266592", bank: "Raqami Bank PK" };
-  function detailRow(label, value) {
-    return '<div class="coffee-row"><span>' + label + "</span><strong>" + value + "</strong>" +
-      '<button type="button" class="coffee-copy" data-copy="' + value +
-      '" aria-label="Copy ' + label + '">Copy</button></div>';
-  }
-  function buildPopup() {
-    var wrap = document.createElement("div");
-    wrap.className = "coffee-popup-backdrop";
-    wrap.innerHTML =
-      '<section class="coffee-popup" role="dialog" aria-modal="true" aria-labelledby="coffee-title">' +
-        '<button type="button" class="coffee-close" aria-label="Close">✕</button>' +
-        '<div class="coffee-brand"><span class="omiro-logo-wrap"><video class="omiro-logo-anim coffee-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback coffee-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32"></span><b>omiro.pk</b></div>' +
-        '<div class="coffee-cup" aria-hidden="true">☕</div>' +
-        '<h2 id="coffee-title">Buy us a coffee</h2>' +
-        "<p>If Omiro&rsquo;s articles helped you and you find it appropriate, " +
-        "you can support us with a coffee. Every contribution helps us keep " +
-        "publishing independent tech coverage for everyone. Thank you!</p>" +
-        '<div class="coffee-bank">' +
-          '<div class="coffee-bank-logo"><img src="/raqami-logo.webp" alt="Raqami Islamic Digital Bank logo"></div>' +
-          detailRow("Account title", BANK.title) +
-          detailRow("Account number", BANK.account) +
-          detailRow("IBAN", BANK.iban) +
-          detailRow("Bank", BANK.bank) +
-        "</div>" +
-        '<a class="coffee-open-page" href="' + COFFEE_HREF + '" target="_blank" rel="noopener">Open support page</a>' +
-      "</section>";
-    return wrap;
-  }
-  var popupEl = null;
-  function closePopup(reason) {
-    if (!popupEl) return;
-    popupEl.remove(); popupEl = null;
-    document.documentElement.style.overflow = "";
-    track("popup_closed", { popup_name: "coffee", close_reason: reason || "close_button" });
-  }
-  function showPopup(trigger) {
-    if (popupEl) return;
-    if (/support\.html$/.test(location.pathname)) return;
-    popupEl = buildPopup();
-    document.body.appendChild(popupEl);
-    document.documentElement.style.overflow = "hidden";
-    popupEl.querySelector(".coffee-close").addEventListener("click", function () { closePopup("close_button"); });
-    popupEl.addEventListener("click", function (e) { if (e.target === popupEl) closePopup("backdrop"); });
-    popupEl.querySelectorAll(".coffee-copy").forEach(function (btn) {
-      btn.addEventListener("click", function () { copyText(btn.getAttribute("data-copy"), btn); });
-    });
-    var closeBtn = popupEl.querySelector(".coffee-close");
-    if (closeBtn) closeBtn.focus({ preventScroll: true });
-    track("popup_shown", { popup_name: "coffee", trigger: trigger || "load" });
-  }
+  /* ---------- copy helper for support details ---------- */
   function copyText(text, btn) {
     function done() {
       var old = btn.textContent;
@@ -271,18 +217,6 @@
   function init() {
     document.documentElement.classList.add("lg-on");
     initHome();
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && popupEl) closePopup("escape");
-    });
-    /* coffee popup: once per browser session, after a 10s delay.
-       Never repeats, so it cannot repeatedly interrupt or block content. */
-    setTimeout(function () {
-      try {
-        if (sessionStorage.getItem("omiro-coffee-shown")) return;
-        sessionStorage.setItem("omiro-coffee-shown", "1");
-      } catch (e) { /* storage unavailable: still show only this once */ }
-      showPopup("session_once");
-    }, 10000);
     if (window.matchMedia && window.matchMedia("(pointer:fine)").matches) {
       var raf = 0, last = null;
       document.addEventListener("pointermove", function (e) {
@@ -300,7 +234,7 @@
         });
       }, { passive: true });
     }
-    window.__LIQUID_GLASS__ = { version: "ios27-glass-blog-4.0", showCoffeePopup: showPopup };
+    window.__LIQUID_GLASS__ = { version: "ios27-glass-blog-4.1" };
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
