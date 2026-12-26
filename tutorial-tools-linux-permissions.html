@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui47" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Linux Permissions: chmod, chown and umask Explained", "image": "https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop", "description": "Read permission strings, set chmod safely, and understand why 777 is almost always wrong.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-tools-linux-permissions.html"}, "articleSection": "Tools and Career"}</script>
@@ -36,7 +36,7 @@
 <body>
   <div class="app" id="app">
     <header class="topbar blog-topbar">
-      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
         <a href="/blog.html">Latest</a>
         <a href="/category/ai-tools.html">AI Tools</a>
@@ -45,6 +45,7 @@
         <a href="/category/seo.html">SEO</a>
         <a href="/blog.html">Blog</a>
         <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
         <a href="/developers.html">Developers</a>
         <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
         <a class="coffee-button" href="/support.html">☕ Coffee</a>
@@ -71,9 +72,9 @@ chmod u+x deploy.sh</code></pre></div>
 <h2 id="sources">Sources and course</h2><ul><li>Official source: <a href="https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html" rel="noopener">GNU coreutils chmod</a></li><li>Free course path: <a href="https://linuxjourney.com/" rel="noopener">Linux Journey</a></li></ul>
 <h2>Troubleshooting</h2><ul><li><strong>Nothing runs:</strong> check the file name, working folder and tool version before changing code.</li><li><strong>Strange output</strong> usually means strange input. Print it before changing logic.</li><li><strong>Intermittent failure</strong> usually has a memory. Look for cached or leftover state.</li></ul>
 <h2 id="faq">Frequently asked questions</h2><div class="post-faq"><details><summary>What does umask do?</summary><p>It subtracts default permissions from new files, usually keeping them private.</p></details><details><summary>What do I need before starting Linux Permissions?</summary><p>Check the prerequisites at the top of this Linux Permissions guide first. Set aside half an hour. The listed tools are the only setup. The guide costs nothing. Original Omiro downloads state their licence plainly.</p></details><details><summary>How should I practise Linux Permissions after reading?</summary><p>Build the small example from this Linux Permissions guide yourself, change one input or setting, and run it again. Then take the same idea into a small project of your own, even an ugly one.</p></details></div>
-<h2>Keep learning</h2><ul><li>Previous: <a href="/tutorial-integration-redis-caching.html">Redis Caching Patterns: Cache Aside Done Right</a></li><li>Next: <a href="/tutorial-tools-env-variables.html">Environment Variables and .env Files Without Leaks</a></li><li>Category: <a href="/developers-tools-career.html">Tools and Career guide</a></li><li><a href="/developers.html">Omiro Developer Hub</a></li></ul>
+<h2>Continue exploring</h2><ul><li>Previous: <a href="/tutorial-integration-redis-caching.html">Redis Caching Patterns: Cache Aside Done Right</a></li><li>Next: <a href="/tutorial-tools-env-variables.html">Environment Variables and .env Files Without Leaks</a></li><li>Category: <a href="/developers-tools-career.html">Tools and Career guide</a></li><li><a href="/developers.html">Omiro Developer Hub</a></li></ul>
 </div>
-<div class="dev-cta"><h2>Want this built for your business?</h2><p>We also build for clients. Scope and price are written down before anything begins. See <a href="/services.html">Omiro services</a>.</p><p><a class="dev-btn" href="/services.html">See Omiro services</a></p></div>
+<div class="dev-cta"><h2>Building something like this?</h2><p>We also build for clients. Scope and price are written down before anything begins. See <a href="/services.html">Omiro services</a>.</p><p><a class="dev-btn" href="/services.html">See Omiro services</a></p></div>
 </article></main>
     <footer>
       <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>

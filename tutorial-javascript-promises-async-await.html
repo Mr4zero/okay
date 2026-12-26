@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui47" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "JavaScript Promises and async/await, Step by Step", "image": "https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop", "description": "Handle asynchronous JavaScript with promises and async/await, including error handling that does not swallow failures.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-javascript-promises-async-await.html"}, "articleSection": "Languages"}</script>
@@ -36,7 +36,7 @@
 <body>
   <div class="app" id="app">
     <header class="topbar blog-topbar">
-      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
         <a href="/blog.html">Latest</a>
         <a href="/category/ai-tools.html">AI Tools</a>
@@ -45,6 +45,7 @@
         <a href="/category/seo.html">SEO</a>
         <a href="/blog.html">Blog</a>
         <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
         <a href="/developers.html">Developers</a>
         <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
         <a class="coffee-button" href="/support.html">☕ Coffee</a>
@@ -77,9 +78,9 @@ loadUser(1, async () =&gt; ({name: &#x27;Ayesha&#x27;})).then(console.log);</cod
 <h2 id="sources">Sources and course</h2><ul><li>Official source: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function" rel="noopener">MDN, async function</a></li><li>Free course path: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide" rel="noopener">MDN JavaScript guide</a></li></ul>
 <h2>Troubleshooting</h2><ul><li><strong>Nothing runs:</strong> check the file name, working folder and tool version before changing code.</li><li><strong>Output mismatch:</strong> check the actual values going in, not the ones you expect.</li><li><strong>Run it twice on purpose.</strong> The difference between runs points at the bug.</li></ul>
 <h2 id="faq">Frequently asked questions</h2><div class="post-faq"><details><summary>Should I use .then or await?</summary><p>Use await for sequential steps and Promise.all for parallel work. Mixing both in one flow hurts readability.</p></details><details><summary>What do I need before starting JavaScript Promises and async/await, Step by Step?</summary><p>Check the prerequisites at the top of this JavaScript Promises and async/await, Step by Step guide first. You need the tools below and roughly thirty quiet minutes. The guide costs nothing. Original Omiro downloads state their licence plainly.</p></details><details><summary>How should I practise JavaScript Promises and async/await, Step by Step after reading?</summary><p>Build the small example from this JavaScript Promises and async/await, Step by Step guide yourself, change one input or setting, and run it again. Next, change the example until it breaks. Fixing your own break teaches more than rereading.</p></details></div>
-<h2>Keep learning</h2><ul><li>Previous: <a href="/tutorial-javascript-array-map-filter-reduce.html">JavaScript map, filter and reduce Without the Confusion</a></li><li>Next: <a href="/tutorial-python-generators-yield.html">Python Generators and yield, Explained with Examples</a></li><li>Category: <a href="/developers-languages.html">Languages guide</a></li><li><a href="/developers.html">Omiro Developer Hub</a></li></ul>
+<h2>Keep going</h2><ul><li>Previous: <a href="/tutorial-javascript-array-map-filter-reduce.html">JavaScript map, filter and reduce Without the Confusion</a></li><li>Next: <a href="/tutorial-python-generators-yield.html">Python Generators and yield, Explained with Examples</a></li><li>Category: <a href="/developers-languages.html">Languages guide</a></li><li><a href="/developers.html">Omiro Developer Hub</a></li></ul>
 </div>
-<div class="dev-cta"><h2>Want this built for your business?</h2><p>We also build for clients. Scope and price are written down before anything begins. See <a href="/services.html">Omiro services</a>.</p><p><a class="dev-btn" href="/services.html">See Omiro services</a></p></div>
+<div class="dev-cta"><h2>Need this built for your business?</h2><p>We also build for clients. Scope and price are written down before anything begins. See <a href="/services.html">Omiro services</a>.</p><p><a class="dev-btn" href="/services.html">See Omiro services</a></p></div>
 </article></main>
     <footer>
       <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
