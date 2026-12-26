@@ -1998,3 +1998,253 @@ body:has(.app.dark) .gallery-card{border-color:rgba(147,197,253,.35);box-shadow:
   .omiro-table-hint{font-weight:700}
 }
 @media (prefers-reduced-motion:reduce){.table-scroll,.dev-table-wrap{scroll-behavior:auto}}
+
+/* ============================================================
+   ui45 minimal glass, mature professional (2026-12-26)
+   Approved preview direction applied sitewide.
+   Glass halka sa sirf sticky header par. Cards solid, hairline
+   border, ek flat accent, radius kam, gradient text/buttons
+   khatam, emoji icon ki jagah text label feel.
+   Footer exact preserve: is layer mein footer selector nahi hai,
+   footer ke andar kuch change nahi hota.
+   Containers wide: blog/article side margins kam, desktop
+   space use hota hai, mobile padding saaf.
+   ============================================================ */
+:root{
+  --om-ink:#101826;--om-muted:#4d5a70;--om-paper:#f4f6f9;--om-card:#ffffff;
+  --om-line:#d9e0ea;--om-accent:#145fc4;--om-accent-soft:#e8f0fc;
+  --om-radius:12px;--om-wrap:1280px;
+  --lg-text:var(--om-ink);--lg-muted:var(--om-muted);--lg-blue:var(--om-accent);
+  --lg-violet:var(--om-accent);--lg-pink:var(--om-accent);
+  --lg-border:var(--om-line);--lg-border-soft:var(--om-line);
+  --lg-bg:#ffffff;--lg-bg-strong:#ffffff;--lg-bg-soft:#f8fafc;
+  --lg-bg-tinted:var(--om-accent);
+  --lg-shadow:none;--lg-shadow-sm:none;
+  --lg-filter:none;--lg-filter-strong:none;
+  --line:var(--om-line);--blue:var(--om-accent);--shadow:none;
+}
+:root:has(.app.dark),.app.dark{
+  --om-ink:#eef2f8;--om-muted:#a9b6c9;--om-paper:#0d1420;--om-card:#141d2c;
+  --om-line:#26334a;--om-accent:#7db1f2;--om-accent-soft:#182a47;
+  --lg-text:var(--om-ink);--lg-muted:var(--om-muted);--lg-blue:var(--om-accent);
+  --lg-border:var(--om-line);--lg-border-soft:var(--om-line);
+  --lg-bg:#141d2c;--lg-bg-strong:#141d2c;--lg-bg-soft:#101827;
+  --lg-bg-tinted:#145fc4;--lg-shadow:none;--lg-shadow-sm:none;
+  --line:var(--om-line);--blue:var(--om-accent);--shadow:none;
+}
+/* page background: flat paper, aurora aur sheen khatam */
+body{background:var(--om-paper) !important;background-attachment:scroll}
+body:has(.app.dark){background:var(--om-paper) !important}
+body::before,body::after,.lg-ambient{display:none !important}
+::selection{background:#c9dcf6;color:#101826}
+
+/* containers: side margins kam, desktop width use */
+.blog-wrap,.post-wrap,.home-wrap{
+  width:min(var(--om-wrap),calc(100% - 48px));margin-left:auto;margin-right:auto;
+}
+.topbar{width:min(var(--om-wrap),calc(100% - 48px))}
+.hero,.catalog,.upload-panel,.faq,.home-blog,.detail-bottom{
+  width:min(var(--om-wrap),calc(100% - 48px));margin-left:auto;margin-right:auto;
+}
+.blog-wrap .blog-hero,.blog-wrap .news-section,.home-wrap .blog-hero,
+.home-wrap .news-section,.post-wrap .post-panel{width:auto}
+/* article: panel wide, reading column comfortable, margins kam */
+.post-panel{
+  max-width:1040px;margin:22px auto 0;border-radius:var(--om-radius);
+  padding:clamp(28px,4vw,52px) clamp(24px,5vw,72px);
+}
+.post-panel .post-body,.post-panel .post-intro{max-width:78ch}
+.post-panel h1{max-width:22ch}
+section.dev-card{max-width:1040px}
+.dev-home{max-width:1120px}
+
+/* header: halka glass sirf yahan, mature */
+.topbar{
+  background:rgba(244,246,249,.86) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);
+  border:1px solid var(--om-line) !important;border-radius:16px !important;
+  box-shadow:none !important;top:10px;margin-top:10px;
+}
+.app.dark .topbar{background:rgba(13,20,32,.86) !important}
+.topbar .nav a,.topbar .brand,.topbar .theme-toggle,.topbar .menu-toggle{
+  background:transparent !important;border:1px solid transparent !important;
+  box-shadow:none !important;-webkit-backdrop-filter:none;backdrop-filter:none;
+  border-radius:10px;color:var(--om-ink);
+}
+.topbar .nav a:hover{background:var(--om-accent-soft) !important;filter:none;transform:none}
+.topbar .brand img{box-shadow:none;border:1px solid var(--om-line)}
+.topbar .nav a.coffee-button,.app.dark .topbar .nav a.coffee-button{
+  background:var(--om-accent) !important;color:#fff !important;
+  border:1px solid var(--om-accent) !important;border-radius:10px;
+}
+.topbar .nav a.support-button{background:var(--om-card) !important;
+  border:1px solid var(--om-line) !important;color:var(--om-ink) !important;border-radius:10px}
+
+/* surfaces: solid card, hairline, shadow nahi, radius kam */
+.blog-hero,.blog-card,.post-panel,.blog-cta,.post-resource,.post-coffee,
+.post-faq details,.featured-story,.side-story,.headlines-panel,.inbrief,
+.newsletter,.request-card,.dev-card,.gallery-card,.card,.catalog,.hero,
+.upload-panel,.faq,.faq-list details,.empty,.detail-page-editorial,
+.detail-art,.detail-specs,.detail-runbook,.detail-pagination,.detail-bottom,
+.detail-crumbbar,.guide-modal,.about-card,.tracker-promo,.author-box,
+.post-toc,.help-item,.coffee-card,.search-result,.search-empty{
+  background:var(--om-card) !important;
+  border:1px solid var(--om-line) !important;
+  border-radius:var(--om-radius) !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.blog-card:hover,.card:hover,.request-card:hover,.side-story:hover{
+  transform:none;filter:none;border-color:#b7c6da !important;
+}
+.card::after,.hero::before,.catalog::before,.faq::before,.upload-panel::before{display:none !important}
+.cover,.post-cover,.post-hero-img,.card-thumb,.featured-cover,.side-story-cover{
+  border-radius:10px !important;box-shadow:none !important;border-color:var(--om-line) !important;
+}
+.cover::after{display:none}
+.card-thumb img,.featured-cover img,.side-story-cover img,.blog-card-cover img{
+  background:var(--om-accent-soft);
+}
+
+/* hero: left aligned, gradient text khatam, centered AI feel khatam */
+.blog-hero,.home-hero{text-align:left;padding:clamp(34px,4.5vw,56px) clamp(22px,4vw,52px)}
+.blog-hero h1 span,.hero h1 span{
+  background:none !important;-webkit-background-clip:initial;background-clip:initial;
+  color:var(--om-accent) !important;
+}
+.blog-hero-lead,.hero p{margin-left:0;margin-right:0;max-width:68ch;color:var(--om-muted)}
+.home-hero .hero-ctas,.hero-ctas{justify-content:flex-start}
+.hero-search{margin-left:0;margin-right:0}
+.eyebrow{
+  background:transparent !important;border:0 !important;box-shadow:none !important;
+  -webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;
+  padding:0;color:var(--om-accent) !important;font-size:12px;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.category-hero .post-crumb{text-align:left}
+
+/* section heads: newspaper rule line */
+.news-head{border-bottom:2px solid var(--om-ink);padding-bottom:12px;align-items:flex-end}
+.news-head h2{font-size:clamp(24px,3vw,32px)}
+.news-more,.home-blog-all{
+  background:transparent !important;border:0 !important;border-radius:0;
+  padding:10px 2px;color:var(--om-accent);box-shadow:none !important;
+}
+.news-more:hover,.home-blog-all:hover{text-decoration:underline;transform:none}
+
+/* buttons: ek flat accent, gradient khatam, footer buttons untouched */
+.hero-cta,.request-btn,.add-button,.download-button,.modal-action,
+.detail-contact>a,.newsletter-form .request-btn,.dev-home-quick .dev-home-cta,
+.tracker-promo-btn,.cat-pill.is-active{
+  background:var(--om-accent) !important;color:#fff !important;
+  border:1px solid var(--om-accent) !important;border-radius:10px !important;
+  box-shadow:none !important;text-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.hero-cta-ghost,.post-share a,.post-share button,.card-foot>a,.card-foot>button,
+.cat-pill,.blog-tag,.tag,.free,.dev-filter,.dev-home-quick a,.pagination-all,
+.pagination-neighbours>a,.back-resources,.social-button,.filelist>div{
+  background:var(--om-card) !important;color:var(--om-ink) !important;
+  border:1px solid var(--om-line) !important;border-radius:999px;
+  box-shadow:none !important;-webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.blog-tag,.tag,.free{color:var(--om-accent) !important;background:var(--om-accent-soft) !important;border-color:transparent !important}
+.cat-pill span{background:var(--om-accent-soft);color:var(--om-accent)}
+.cat-pill.is-active span{background:rgba(255,255,255,.25);color:#fff}
+.hero-cta:hover,.request-btn:hover{transform:none;filter:brightness(1.06)}
+button:active,[role="button"]:active,.topbar .nav a:active{transform:none}
+:focus-visible{outline:2px solid var(--om-accent) !important;outline-offset:2px;box-shadow:none !important}
+
+/* marquee pills: flat, peach gradient khatam */
+.trend-pill{
+  background:var(--om-card);color:var(--om-ink);
+  border:1px solid var(--om-line);box-shadow:none;border-radius:999px;
+}
+a.trend-pill:hover{transform:none;box-shadow:none;border-color:#b7c6da}
+.trend-cat{color:var(--om-accent)}
+.trend-label{background:var(--om-accent);color:#fff;border-color:var(--om-accent)}
+.hero-search-box{
+  background:var(--om-card);border:1px solid var(--om-line);border-radius:12px;
+  box-shadow:none;backdrop-filter:none;color:var(--om-ink);
+}
+.hero-search-box:focus-within{outline:2px solid var(--om-accent);outline-offset:1px}
+.hero-search-icon{color:var(--om-muted)}
+.hero-search-clear{background:var(--om-accent-soft);color:var(--om-accent);border:1px solid var(--om-line)}
+.search-result-cat{color:var(--om-accent)}
+.search-result:hover{transform:none;border-color:#b7c6da !important}
+.search{
+  background:var(--om-card) !important;border:1px solid var(--om-line) !important;
+  border-radius:12px !important;box-shadow:none !important;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.search:focus-within{filter:none;box-shadow:0 0 0 2px var(--om-accent) !important}
+
+/* inputs */
+.newsletter-email input,.newsletter-topics,input[type="text"],input[type="email"],
+input[type="search"],select,textarea{
+  background:var(--om-card);border:1px solid var(--om-line);border-radius:10px;
+  box-shadow:none;color:var(--om-ink);
+}
+.newsletter-email input{border-radius:10px}
+.newsletter-topics{background:var(--om-card);border-radius:var(--om-radius)}
+
+/* headlines number: flat soft, gradient nahi */
+.headlines-list li::before{background:var(--om-accent-soft);color:var(--om-accent);border:0;border-radius:8px}
+.headline-cat,.blog-read,.post-crumb a,.post-body a,.dev-card-link{color:var(--om-accent)}
+
+/* request/dev/gallery icon boxes: emoji ki jagah text label feel, flat */
+.request-icon{
+  background:var(--om-accent-soft);border:0;box-shadow:none;border-radius:10px;
+  font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--om-accent);
+}
+.dev-home-emoji,.dev-emoji-link-wrap{display:none !important}
+.dev-home-bottom{
+  background:var(--om-card);border:1px solid var(--om-line);border-radius:var(--om-radius);
+  box-shadow:none;
+}
+.dev-home .dev-card,.dev-home .dev-card:hover{box-shadow:none;border:1px solid var(--om-line);border-radius:var(--om-radius)}
+.gallery-card{box-shadow:none}
+.help-urdu{background:var(--om-accent-soft);border-radius:10px}
+
+/* tables: hairline, ek soft header pehle se approved */
+.table-scroll,.dev-table-wrap{
+  background:var(--om-card);border:1px solid var(--om-line);border-radius:var(--om-radius);
+  box-shadow:none;
+}
+
+/* whatsapp CTA flat mature, split design barqarar */
+.whatsapp-cta{border-radius:10px !important;box-shadow:none !important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.whatsapp-cta-blue{background:#e3edfb !important;border:1px solid #b9cfe9 !important;color:#0b2a5b !important}
+.whatsapp-cta-green{background:#e2f2e7 !important;border:1px solid #a9d8bc !important;color:#0b3d2e !important}
+.whatsapp-cta-blue:hover,.whatsapp-cta-green:hover{transform:none;box-shadow:none !important;filter:brightness(.985)}
+
+/* responsive containers: tablet aur mobile padding saaf, margins kam */
+@media (max-width:1100px){
+  .blog-wrap,.post-wrap,.home-wrap,.topbar{width:calc(100% - 36px)}
+  .hero,.catalog,.upload-panel,.faq,.home-blog,.detail-bottom{width:calc(100% - 36px)}
+  .blog-wrap .blog-hero,.home-wrap .blog-hero,.post-wrap .post-panel{width:auto}
+}
+@media (max-width:700px){
+  .blog-wrap,.post-wrap,.home-wrap,.topbar{width:calc(100% - 24px)}
+  .hero,.catalog,.upload-panel,.faq,.home-blog,.detail-bottom{width:calc(100% - 24px)}
+  .blog-wrap .blog-hero,.home-wrap .blog-hero,.post-wrap .post-panel{width:auto}
+  .post-panel{padding:24px 18px;border-radius:var(--om-radius)}
+  .blog-hero,.home-hero{padding:28px 18px}
+  .topbar{border-radius:14px !important}
+  .news-head{padding-bottom:10px}
+}
+@media (max-width:430px){
+  .blog-wrap,.post-wrap,.home-wrap,.topbar{width:calc(100% - 20px)}
+  .hero,.catalog,.upload-panel,.faq,.home-blog,.detail-bottom{width:calc(100% - 20px)}
+  .blog-wrap .blog-hero,.home-wrap .blog-hero,.post-wrap .post-panel{width:auto}
+  .post-panel{padding:22px 16px}
+  .blog-hero,.home-hero{padding:24px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .trend-track{animation:none}
+}
+/* ui45 polish: coffee text white on flat accent, hero logo left, search emoji icon off */
+.app .topbar .nav a.coffee-button,.app.dark .topbar .nav a.coffee-button{color:#fff !important}
+.hero-search-icon{display:none}
+.home-hero .omiro-logo-wrap{display:block;text-align:left;margin:0 0 18px}
+.home-hero .hero-logo-anim{margin:0}
