@@ -1997,3 +1997,10 @@ body:has(.app.dark) .dev-home .dev-card:hover{box-shadow:0 14px 32px rgba(59,130
 @keyframes dev-emoji-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.dev-emoji-link span{animation:none}}
 body:has(.app.dark) .dev-emoji-link{border-color:rgba(147,197,253,.35);box-shadow:0 10px 26px rgba(59,130,246,.22),0 3px 10px rgba(139,92,246,.16)}
+@media (max-width:560px){.dev-emoji-link-wrap{margin-top:10px}.dev-emoji-link{font-size:28px;gap:4px;padding:5px 10px}}
+/* Keep Developer Hub emoji animation inside its pill and section on desktop and mobile */
+.dev-home{overflow:clip}
+.dev-emoji-link-wrap{overflow:clip;padding:8px 4px 12px;margin-bottom:0}
+.dev-emoji-link{overflow:hidden;max-width:100%;padding:9px 14px}
+@keyframes dev-emoji-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+@media (max-width:560px){.dev-emoji-link-wrap{padding:6px 4px 10px}.dev-emoji-link{font-size:28px;padding:7px 10px}}
