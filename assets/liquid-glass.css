@@ -1649,3 +1649,54 @@ main .omiro-logo-wrap:has(.notfound-logo-anim){display:flex;justify-content:cent
 @media (max-width:700px){
   .hero-logo-anim{width:128px;height:128px}
 }
+
+/* ===== ui25: newsletter contrast fix + tracker promo (2026-12-26) =====
+   Root cause: generic button glass rule background !important tha, is liye
+   newsletter ka dark gradient kabhi lagta hi nahi tha, safed text halke
+   glass par reh gaya. Ab specific rule !important ke saath jeetega. */
+.newsletter-form .request-btn{
+  background:linear-gradient(135deg,#0f47a8,#43309f 55%,#85276d) !important;
+  color:#fff !important;min-height:52px;width:100%;justify-content:center;align-items:center;
+  border:1px solid rgba(255,255,255,.55) !important;border-radius:999px;
+  font-size:15px;font-weight:800;letter-spacing:.01em;cursor:pointer;
+  box-shadow:0 14px 30px rgba(67,48,159,.38),inset 0 1px 0 rgba(255,255,255,.45) !important;
+  transition:transform .3s var(--lg-spring),box-shadow .25s ease,filter .2s ease !important}
+.newsletter-form .request-btn:hover{filter:brightness(1.10);transform:translateY(-2px);
+  box-shadow:0 18px 38px rgba(67,48,159,.45),inset 0 1px 0 rgba(255,255,255,.55) !important}
+.newsletter-form .request-btn:active{transform:scale(.98)}
+.newsletter-form .request-btn:focus-visible{outline:3px solid rgba(15,71,168,.65) !important;outline-offset:3px}
+.app.dark .newsletter-form .request-btn{
+  background:linear-gradient(135deg,#1a5fc4,#5538c4 55%,#a02d7e) !important;
+  box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35) !important}
+/* section polish: topics tap targets, legend, input focus */
+.newsletter-topics{gap:6px 18px;padding:16px 18px 12px}
+.newsletter-topics legend{color:var(--lg-text)}
+.newsletter-topics label{min-height:44px;padding:4px 6px;border-radius:999px}
+.newsletter-topics label:hover{background:rgba(80,150,255,.12)}
+.newsletter-topics input{width:19px;height:19px;flex:0 0 auto}
+.newsletter-email input{min-height:52px}
+.newsletter-email input:focus{border-color:#1767d8;box-shadow:0 0 0 3px rgba(23,103,216,.30)}
+.newsletter-email input::placeholder{color:rgba(28,44,74,.62)}
+.app.dark .newsletter-email input::placeholder{color:rgba(224,235,255,.62)}
+/* tracker promo strip: readers ko price tracker tak le jana */
+.tracker-promo{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;
+  margin:26px 0 0;padding:22px 26px;border-radius:32px;
+  background:linear-gradient(140deg,rgba(140,220,200,.34),rgba(140,190,255,.30) 55%,rgba(200,180,250,.30));
+  border:1px solid var(--lg-border);box-shadow:var(--lg-shadow-sm)}
+.app.dark .tracker-promo{background:linear-gradient(140deg,rgba(40,110,100,.42),rgba(70,92,142,.42) 55%,rgba(90,70,140,.38))}
+.tracker-promo-copy{flex:1 1 320px;min-width:0}
+.tracker-promo-copy h2{margin:4px 0 6px}
+.tracker-promo-copy p{margin:0;font-size:14.5px;line-height:1.65;color:var(--lg-muted)}
+.tracker-promo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;
+  padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;
+  color:#07332a !important;
+  background:linear-gradient(135deg,rgba(187,247,208,.97),rgba(110,231,183,.94) 55%,rgba(74,222,128,.92)) !important;
+  border:1px solid rgba(255,255,255,.88);box-shadow:0 12px 28px rgba(16,160,110,.34),inset 0 1px 0 #fff;
+  transition:transform .3s var(--lg-spring),box-shadow .25s ease}
+.tracker-promo-btn:hover{transform:translateY(-2px) scale(1.02)}
+.tracker-promo-btn:active{transform:scale(.98)}
+@media (max-width:560px){
+  .tracker-promo{padding:20px 18px;border-radius:26px}
+  .tracker-promo-btn{width:100%}
+  .newsletter-topics{gap:2px 12px;padding:14px 14px 10px}
+}
