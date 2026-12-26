@@ -2017,3 +2017,17 @@ body:has(.app.dark) .dev-home-bottom{background:linear-gradient(135deg,rgba(30,6
 body:has(.app.dark) .dev-home-quick a{background:rgba(15,23,42,.55)}
 @media(max-width:560px){.dev-home-bottom{padding:12px;gap:12px}.dev-home-emoji{font-size:18px}.dev-home-quick{width:100%}.dev-home-quick a{flex:1 1 auto;text-align:center}.dev-home-quick .dev-home-cta{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.dev-home-emoji{animation:none}}
+
+/* AI Website Gallery (2026-12-26) */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:18px;margin:18px 0 8px}
+.gallery-card{box-sizing:border-box;min-width:0;border-radius:24px;padding:16px;border:1px solid rgba(147,197,253,.55);background:var(--lg-bg-soft);box-shadow:0 10px 26px rgba(96,165,250,.16),0 3px 10px rgba(167,139,250,.10);display:flex;flex-direction:column;gap:8px;overflow:clip}
+.gallery-card h3{margin:0;font:700 20px/1.3 Manrope,sans-serif}
+.gallery-card p{margin:0;font-size:15px;line-height:1.65;color:var(--lg-muted)}
+.gallery-fig{margin:0}
+.gallery-fig img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}
+.gallery-fig figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--lg-muted)}
+.gallery-card .dev-code{margin:4px 0}
+.gallery-card .dev-code pre{max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.gallery-actions{margin-top:auto;padding-top:6px}
+body:has(.app.dark) .gallery-card{border-color:rgba(147,197,253,.35);box-shadow:0 10px 26px rgba(59,130,246,.20),0 3px 10px rgba(139,92,246,.14)}
+@media(max-width:560px){.gallery-card{padding:14px;border-radius:20px}.gallery-grid{gap:14px}}
