@@ -2508,3 +2508,43 @@ a.trend-pill{
   .hero-feature .hero-feature-excerpt,
   .hero-feature .hero-feature-more{transition:none}
 }
+
+/* AI Website Prompts hub + homepage prompt block (ui51, 2026-12-26) */
+.prompt-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:12px;margin:16px 0 8px}
+.prompt-cat-block{display:flex;flex-direction:column;gap:2px;padding:16px;border-radius:14px;border:1px solid #d9e0ea;background:#fff;text-decoration:none;color:var(--lg-text);transition:transform .15s ease,border-color .15s ease}
+.prompt-cat-block:hover{transform:translateY(-2px);border-color:var(--lg-blue)}
+.prompt-cat-block strong{font:700 16px/1.3 Manrope,sans-serif}
+.prompt-cat-block span{font-size:13px;color:var(--lg-muted)}
+.prompt-controls{margin:14px 0 18px;display:flex;flex-direction:column;gap:10px}
+.prompt-search-label{font-weight:700;font-size:14px}
+.prompt-search{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid #d9e0ea;background:#fff;color:var(--lg-text);font:inherit;font-size:15px}
+.prompt-search:focus-visible{outline:3px solid var(--lg-blue);outline-offset:2px}
+.prompt-filters{display:flex;flex-wrap:wrap;gap:8px}
+.prompt-filter{cursor:pointer;border:1px solid rgba(20,95,196,.35);background:rgba(219,234,254,.55);color:#13233f;border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:700;min-height:40px}
+.prompt-filter:hover{border-color:var(--lg-blue)}
+.prompt-filters .prompt-filter.is-active{background:linear-gradient(135deg,rgba(37,99,235,.94),rgba(20,95,196,.94)) !important;color:#fff !important;border-color:transparent !important}
+.prompt-filter:focus-visible{outline:3px solid var(--lg-blue);outline-offset:2px}
+.prompt-count{margin:0;font-size:13.5px;color:var(--lg-muted)}
+.prompt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:18px;margin:8px 0}
+.prompt-card{box-sizing:border-box;min-width:0;border-radius:16px;padding:18px;border:1px solid #d9e0ea;background:#fff;display:flex;flex-direction:column;gap:8px;overflow:clip}
+.prompt-card[hidden]{display:none}
+.prompt-card h3{margin:0;font:700 20px/1.3 Manrope,sans-serif}
+.prompt-card p{margin:0;font-size:15px;line-height:1.65;color:var(--lg-muted)}
+.prompt-card-meta{font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--lg-blue)}
+.prompt-tools{font-size:13.5px;font-weight:600}
+.prompt-card .dev-code{margin:4px 0 0}
+.prompt-card .dev-code pre{max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.prompt-empty{padding:18px;border:1px dashed #d9e0ea;border-radius:14px;color:var(--lg-muted)}
+.prompt-home{max-width:1280px;margin:0 auto;padding:8px 24px 40px;box-sizing:border-box}
+.prompt-home-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;border-top:2px solid var(--lg-text);padding-top:18px;margin-bottom:14px}
+.prompt-home-head h2{margin:0}
+.prompt-home-head p{margin:4px 0 0;color:var(--lg-muted);max-width:640px}
+.prompt-home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:12px}
+.prompt-home-cta{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,rgba(37,99,235,.94),rgba(20,95,196,.94));color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 20px rgba(20,95,196,.28)}
+.prompt-home-cta:hover{transform:translateY(-1px)}
+.prompt-home-cta:focus-visible{outline:3px solid var(--lg-blue);outline-offset:2px}
+body:has(.app.dark) .prompt-cat-block,body:has(.app.dark) .prompt-card,body:has(.app.dark) .prompt-search{background:#131e30;border-color:#2a3a55}
+body:has(.app.dark) .prompt-filter{background:rgba(36,52,92,.65);color:#dbeafe;border-color:rgba(147,197,253,.4)}
+body:has(.app.dark) .prompt-filter.is-active{background:linear-gradient(135deg,rgba(37,99,235,.95),rgba(29,78,216,.95));color:#fff}
+@media(max-width:560px){.prompt-card{padding:14px}.prompt-grid{gap:14px}.prompt-home{padding:8px 16px 32px}.prompt-home-cta{display:block;text-align:center}}
+@media(prefers-reduced-motion:reduce){.prompt-cat-block:hover,.prompt-home-cta:hover{transform:none}}
