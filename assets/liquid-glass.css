@@ -1723,3 +1723,59 @@ main .omiro-logo-wrap:has(.notfound-logo-anim){display:flex;justify-content:cent
   .headline-thumb{width:56px;height:46px;border-radius:12px}
   .headline-title{font-size:14px}
 }
+
+/* ---------- FAQ click affordance (owner defect fix 2026-12-26) ----------
+   Article FAQ summaries were plain text: no hint they open. Now every FAQ
+   question shows a glass plus button on the right, hover lift, pointer,
+   open state rotates plus to x and answer sits on a soft tinted panel. */
+.post-faq summary,.faq-list summary{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  list-style:none;cursor:pointer;min-height:44px;
+}
+.post-faq summary::-webkit-details-marker{display:none}
+.post-faq summary::marker{content:""}
+.post-faq summary::after{
+  content:"+";flex:0 0 auto;margin-left:auto;
+  width:34px;height:34px;display:grid;place-items:center;border-radius:50%;
+  font:700 20px/1 Manrope,sans-serif;color:#2f6fb8;
+  background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(214,231,255,.55));
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(31,58,120,.16);
+  transition:transform .25s ease,background .25s ease;
+}
+.app.dark .post-faq summary::after{
+  color:#a9ccff;
+  background:linear-gradient(150deg,rgba(96,124,180,.55),rgba(56,76,128,.45));
+  border-color:rgba(255,255,255,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 16px rgba(0,0,0,.35);
+}
+.post-faq details{transition:box-shadow .25s ease,border-color .25s ease}
+.post-faq details:hover,.faq-list details:hover{
+  box-shadow:inset 0 1px 0 #fff,0 22px 46px rgba(31,58,120,.20);
+}
+.app.dark .post-faq details:hover,.app.dark .faq-list details:hover{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 22px 46px rgba(0,0,0,.42);
+}
+.post-faq details[open] summary::after{transform:rotate(45deg)}
+.faq-list summary span{transition:transform .25s ease}
+.faq-list details[open] summary span{transform:rotate(45deg)}
+.post-faq details[open],.faq-list details[open]{
+  border-color:rgba(120,170,255,.65);
+}
+.post-faq details[open] p,.faq-list details[open] p{
+  background:linear-gradient(150deg,rgba(214,231,255,.45),rgba(235,226,255,.35));
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:16px;padding:14px 16px;
+}
+.app.dark .post-faq details[open] p,.app.dark .faq-list details[open] p{
+  background:linear-gradient(150deg,rgba(70,98,160,.35),rgba(84,70,140,.30));
+  border-color:rgba(255,255,255,.22);
+}
+.post-faq summary:focus-visible,.faq-list summary:focus-visible{
+  outline:3px solid rgba(90,150,235,.75);outline-offset:3px;border-radius:14px;
+}
+@media (max-width:560px){
+  .post-faq details{padding:12px 16px}
+  .post-faq summary{font-size:15px;min-height:48px}
+  .post-faq summary::after{width:36px;height:36px}
+}
