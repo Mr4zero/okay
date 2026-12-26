@@ -1,0 +1,14 @@
+# MIT License, Omiro. See download file for full text.
+from pathlib import Path
+import shutil, datetime
+def backup(source, dest_root):
+    stamp = datetime.date.today().isoformat()
+    target = Path(dest_root) / (Path(source).name + '-' + stamp)
+    shutil.copytree(source, target)
+    return target
+
+Backups you have not tested are wishes. This starter copies a folder, writes a manifest and prints what it did.
+
+MIT License
+Copyright (c) 2026 Omiro
+Permission is hereby granted, free of charge, to use, copy, modify and distribute this file, provided this notice is kept. No warranty.

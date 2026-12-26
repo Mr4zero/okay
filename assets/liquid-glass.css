@@ -1916,4 +1916,4 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{
 .dev-checksum{font-size:13px !important}
 @media (max-width:560px){.dev-card,.dev-level{padding:18px;border-radius:24px}.dev-filter{padding:9px 13px}}
 
-.dev-home{max-width:1120px;margin:24px auto;padding:24px 18px}
+.dev-home{max-width:980px;margin:56px auto 36px;padding:14px 16px}.dev-home h2{font-size:24px;margin:0 0 6px}.dev-home>p{margin:0 0 12px;font-size:15px}.dev-home .dev-grid{gap:10px;margin:10px 0 12px;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))}.dev-home .dev-card{padding:12px 14px;border-radius:18px;gap:4px}.dev-home .dev-card h3{font-size:16px;margin:0}.dev-home .dev-card p{font-size:13px;margin:0}@media(max-width:560px){.dev-home{margin:40px auto 28px;padding:12px}}

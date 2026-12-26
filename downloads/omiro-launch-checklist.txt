@@ -1,0 +1,12 @@
+# MIT License, Omiro.
+[ ] Titles and descriptions unique
+[ ] Forms tested end to end
+[ ] Backup taken and restore tested
+[ ] Analytics receiving data
+[ ] Privacy and terms linked
+
+Launch day forgets the boring parts. This checklist keeps titles, forms, backups and analytics from slipping.
+
+MIT License
+Copyright (c) 2026 Omiro
+Permission is hereby granted, free of charge, to use, copy, modify and distribute this file, provided this notice is kept. No warranty.
