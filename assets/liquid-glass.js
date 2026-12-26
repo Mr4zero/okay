@@ -125,13 +125,24 @@
     var seen = {}, posts = [];
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i], slug = el.getAttribute("data-slug");
-      if (!slug || seen[slug]) continue;
-      seen[slug] = true;
+      if (!slug) continue;
+      if (seen[slug]) {
+        /* headline <li> pehle ata hai baghair image ke; baad wala card
+           usi slug ki asal thumbnail deta hai, wo merge kar lo */
+        var dup = seen[slug], dupImg = el.querySelector("img");
+        if (!dup.img && dupImg) {
+          dup.img = dupImg.getAttribute("src") || "";
+          dup.imgAlt = dupImg.getAttribute("alt") || "";
+          dup.imgFit = dupImg.getAttribute("data-img-fit") ||
+            (dupImg.classList.contains("img-logo") ? "logo" : "");
+        }
+        continue;
+      }
       var titleEl = el.querySelector("h2 a, h3 a, .headline-title");
       var excerptEl = el.querySelector(".blog-card-body > p:not(.blog-meta), .featured-body > p:not(.blog-meta), .side-story > div > p:not(.blog-meta)");
       var timeEl = el.querySelector("time");
       var imgEl = el.querySelector("img");
-      posts.push({
+      var post = {
         slug: slug, url: "/blog/" + slug + ".html",
         title: el.getAttribute("data-title") || (titleEl ? titleEl.textContent.trim() : slug),
         excerpt: el.getAttribute("data-excerpt") || (excerptEl ? excerptEl.textContent.trim() : ""),
@@ -143,7 +154,9 @@
         imgAlt: imgEl ? imgEl.getAttribute("alt") : "",
         imgFit: imgEl ? (imgEl.getAttribute("data-img-fit") ||
           (imgEl.classList.contains("img-logo") ? "logo" : "")) : ""
-      });
+      };
+      seen[slug] = post;
+      posts.push(post);
     }
     return posts;
   }
@@ -167,10 +180,16 @@
         }).join("") + "</div>" +
         '<aside class="headlines-panel" aria-label="Top headlines"><h3>Top Headlines</h3>' +
         '<ol class="headlines-list">' + headlines.map(function (p) {
-          return "<li>" +
+          var thumb = p.img ?
+            '<a class="headline-thumb" href="' + escHtml(p.url) + '" aria-hidden="true" tabindex="-1">' +
+            '<img class="headline-thumb-img' + (p.imgFit === "logo" ? " img-logo" : "") + '"' +
+            (p.imgFit === "logo" ? ' data-img-fit="logo"' : "") +
+            ' src="' + escHtml(p.img) + '" alt="' + escHtml(p.imgAlt || ("Illustrative photo for: " + p.title)) +
+            '" width="160" height="120" loading="lazy" decoding="async"></a>' : "";
+          return "<li>" + thumb + '<div class="headline-body">' +
             '<a class="headline-cat" href="/category/' + catSlug(p.category) + '.html">' + escHtml(p.category) + "</a>" +
             '<a class="headline-title" href="' + escHtml(p.url) + '">' + escHtml(p.title) + "</a>" +
-            '<span class="headline-meta">' + escHtml(formatDate(p)) + " · " + escHtml(p.reading) + "</span></li>";
+            '<span class="headline-meta">' + escHtml(formatDate(p)) + " · " + escHtml(p.reading) + "</span></div></li>";
         }).join("") + "</ol>" +
         '<a class="blog-read headlines-all" href="/blog.html">View all articles →</a></aside>';
     }

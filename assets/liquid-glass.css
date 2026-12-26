@@ -1700,3 +1700,26 @@ main .omiro-logo-wrap:has(.notfound-logo-anim){display:flex;justify-content:cent
   .tracker-promo-btn{width:100%}
   .newsletter-topics{gap:2px 12px;padding:14px 14px 10px}
 }
+
+/* ===== ui26: Top Headlines left thumbnail (owner 2026-12-26) =====
+   Number badge barqarar, us ke baad left side chhoti pic (article ki
+   apni card image), phir category + title + meta. */
+.headlines-list li{display:grid;grid-template-columns:27px 72px minmax(0,1fr);
+  gap:10px;align-items:start;padding:12px 0}
+.headlines-list li::before{position:static;margin-top:2px}
+.headline-thumb{display:block;width:72px;height:56px;border-radius:14px;
+  overflow:hidden;line-height:0;flex:0 0 auto;
+  border:1px solid var(--lg-border);
+  background:linear-gradient(135deg,rgba(140,190,255,.35),rgba(200,180,250,.32));
+  box-shadow:var(--lg-shadow-sm)}
+.headline-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.headline-thumb img.img-logo{object-fit:contain !important;box-sizing:border-box;
+  padding:7% 9%;background:#ffffff !important}
+.headline-body{min-width:0}
+.headline-body .headline-cat{min-height:0;padding:1px 0 2px}
+@media (max-width:560px){
+  .headlines-list li{grid-template-columns:24px 56px minmax(0,1fr);gap:9px;padding:11px 0}
+  .headlines-list li::before{width:24px;height:24px;border-radius:8px;font-size:12px}
+  .headline-thumb{width:56px;height:46px;border-radius:12px}
+  .headline-title{font-size:14px}
+}
