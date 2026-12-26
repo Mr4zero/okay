@@ -100,3 +100,38 @@
     pageView();
   }
 })();
+
+/* Omiro image resilience (2026-12-26): external licensed images sometimes
+   fail on first load (Wikimedia 429 rate-limit when many cards load at
+   once, slow network). Retry once with a smaller variant, then once more
+   after a delay, so cards do not stay blank. Same licensed image, only
+   the CDN size parameter changes. */
+(function () {
+  function smaller(src) {
+    if (src.indexOf("thumb.wikimedia.org") > -1) return src.replace(/\/\d+px-/, "/500px-");
+    if (src.indexOf("images.unsplash.com") > -1) return src.replace(/w=\d+/, "w=640");
+    if (src.indexOf("images.pexels.com") > -1) return src.replace(/w=\d+/, "w=640");
+    return src;
+  }
+  function retry(img) {
+    var n = parseInt(img.getAttribute("data-img-retry") || "0", 10);
+    if (n >= 2 || !/^https:\/\//.test(img.src)) return;
+    img.setAttribute("data-img-retry", String(n + 1));
+    var src = img.src;
+    setTimeout(function () {
+      img.src = n === 0 ? smaller(src) : src.split("#")[0] + "#retry" + n;
+    }, n === 0 ? 400 : 2500);
+  }
+  document.addEventListener("error", function (e) {
+    if (e.target && e.target.tagName === "IMG") retry(e.target);
+  }, true);
+  function scan() {
+    var imgs = document.querySelectorAll("img");
+    for (var i = 0; i < imgs.length; i++) {
+      if (imgs[i].complete && imgs[i].naturalWidth === 0 && imgs[i].src) retry(imgs[i]);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan);
+  else scan();
+  setTimeout(scan, 4000);
+})();
