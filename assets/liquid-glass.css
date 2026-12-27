@@ -2595,3 +2595,13 @@ pre:focus-visible{outline:3px solid var(--lg-blue);outline-offset:-3px}
 .prompt-block pre,.gallery-card .dev-code pre,.prompt-card .prompt-block pre{max-height:300px;overflow-y:auto;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
 .prompt-block code,.gallery-card .dev-code code{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:560px){pre,.dev-code pre{max-height:280px}.prompt-block pre,.gallery-card .dev-code pre,.prompt-card .prompt-block pre{max-height:240px}}
+
+/* ui55 owner rule reasserted 2026-12-27: More stories / related section
+   always shows 5 cards sitewide (screenshot showed only 2 large cards on
+   live, stale CSS/HTML). Stronger selector at end of file so no earlier
+   blog-grid rule can shrink it to 2 columns. Desktop 5 in one row,
+   tablet 3+2, mobile stacked. Footer exact: no footer selector. */
+.post-more>.blog-grid.blog-grid-5{display:grid;width:100%;max-width:none;margin-left:0;margin-right:0;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.post-more>.blog-grid.blog-grid-5>.blog-card{min-width:0}
+@media(max-width:1100px){.post-more>.blog-grid.blog-grid-5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.post-more>.blog-grid.blog-grid-5{grid-template-columns:minmax(0,1fr)}}
