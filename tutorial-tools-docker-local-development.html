@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Docker for Local Web Development: Dockerfile, Compose, Volumes and .dockerignore | Omiro Developers</title>
+<meta name="description" content="Run a web app and database locally with Docker: Dockerfile layer caching, Compose services, bind mounts, volumes and .dockerignore." />
+<link rel="canonical" href="https://omiro.site.je/tutorial-tools-docker-local-development.html" />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Omiro" />
+<meta name="theme-color" content="#dbeafe" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Omiro.pk" />
+<meta property="og:title" content="Docker for Local Web Development: Dockerfile, Compose, Volumes and .dockerignore" />
+<meta property="og:description" content="Run a web app and database locally with Docker: Dockerfile layer caching, Compose services, bind mounts, volumes and .dockerignore." />
+<meta property="og:url" content="https://omiro.site.je/tutorial-tools-docker-local-development.html" />
+<meta property="og:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Docker for Local Web Development: Dockerfile, Compose, Volumes and .dockerignore" />
+<meta name="twitter:description" content="Run a web app and database locally with Docker: Dockerfile layer caching, Compose services, bind mounts, volumes and .dockerignore." />
+<meta name="twitter:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+<link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+<link rel="icon" href="/omiro-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
+<script src="/assets/site-config.js?v=ui2"></script>
+<script defer src="/assets/analytics.js?v=ui4"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Docker for Local Web Development: Dockerfile, Compose, Volumes and .dockerignore", "image": "https://omiro.site.je/omiro-logo-poster-v3.png", "description": "Run a web app and database locally with Docker: Dockerfile layer caching, Compose services, bind mounts, volumes and .dockerignore.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-tools-docker-local-development.html"}, "articleSection": "Tools and Career"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Developers", "item": "https://omiro.site.je/developers.html"}, {"@type": "ListItem", "position": 3, "name": "Docker for Local Web Development: Dockerfile, Compose, Volumes and .dockerignore", "item": "https://omiro.site.je/tutorial-tools-docker-local-development.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Container or virtual machine?", "acceptedAnswer": {"@type": "Answer", "text": "A container shares the host kernel and packages the app environment. It starts in seconds and is not a full machine."}}, {"@type": "Question", "name": "Why can my app not reach localhost database?", "acceptedAnswer": {"@type": "Answer", "text": "Inside a container, localhost is the container itself. Use the Compose service name, such as db, as the host."}}, {"@type": "Question", "name": "Should secrets go in the Dockerfile?", "acceptedAnswer": {"@type": "Answer", "text": "Never. Use environment variables at runtime, and rotate any secret that entered a shared image."}}, {"@type": "Question", "name": "Why is my image so large?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the build context included dependency folders or data. Add .dockerignore and consider a multi stage build."}}, {"@type": "Question", "name": "Is this guide free to follow?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Omiro developer guides are free to read, and Docker documentation is linked below."}}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+    <main class="dev-main"><article class="dev-card" data-category="Tools and Career">
+<nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/developers.html">Developers</a> <span aria-hidden="true">›</span> <a href="/developers-tools-career.html">Tools and Career</a> <span aria-hidden="true">›</span> <span aria-current="page">Docker for Local Web Development: Dockerfile, Compose, Volumes and .dockerignore</span></nav>
+<p class="blog-meta"><span class="blog-tag">Tools and Career</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span><time datetime="2026-12-27">27 December 2026</time></p>
+<h1>Docker for Local Web Development: Dockerfile, Compose, Volumes and .dockerignore</h1><p class="dev-lead">It works on my machine is usually a versions problem: a different runtime, a missing system library, a database that is not quite the same. Docker packages the environment with the app, so every laptop runs the same thing.</p>
+<div class="dev-meta"><p><strong>Difficulty:</strong> Intermediate <span aria-hidden="true">·</span> <strong>Reading time:</strong> 12 min read <span aria-hidden="true">·</span> <strong>Published:</strong> 27 December 2026 <span aria-hidden="true">·</span> <strong>Last reviewed:</strong> 27 December 2026</p></div>
+<nav class="dev-toc" aria-label="Table of contents"><p><strong>On this page</strong></p><ol><li><a href="#s0">Image, container and volume in plain words</a></li><li><a href="#s1">Your first Dockerfile</a></li><li><a href="#s2">The .dockerignore file</a></li><li><a href="#s3">Compose for app plus database</a></li><li><a href="#s4">Bind mounts and environment variables</a></li><li><a href="#s5">Smaller images and common errors</a></li><li><a href="#practice">Practice checklist</a></li><li><a href="#sources">Sources and free course</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></nav>
+<div class="post-body"><h2 id="s0">Image, container and volume in plain words</h2><p>An image is a frozen filesystem plus a start command, built from a Dockerfile. A container is a running instance of an image, with its own writable layer that disappears when the container is removed. A volume is storage that lives outside that layer, so database data survives restarts. Most beginner confusion comes from treating a container like a small virtual machine that remembers everything. It does not, and that forgetfulness is a feature: rebuilds are clean and reproducible.</p><p>If data matters, it belongs in a volume or a bind mount. If it is only in the container layer, plan to lose it.</p><h2 id="s1">Your first Dockerfile</h2><p>Start from an official slim base image for your runtime, set a working directory, copy dependency files first and install, then copy the application code. That order is not style, it is caching: Docker reuses layers whose inputs did not change, so editing application code should not reinstall every dependency. Run as a non root user where the base image supports it, expose the port your app listens on, and use an exec form command so signals reach your process for clean shutdown.</p><p>Pin base image tags to a specific version. The latest tag moves, and one morning your build changes without a single commit from you.</p><h2 id="s2">The .dockerignore file</h2><p>Everything in the build context can be copied into the image, including secrets, local databases and giant folders, unless .dockerignore excludes them. Treat it like .gitignore with higher stakes: exclude .git, dependency folders, environment files, logs and build output. A leaked .env inside an image layer stays leaked even if a later layer deletes it, because layers are history. If a secret ever entered an image you shared, rotate the secret; deleting the image is not enough.</p><p>Check image size after adding .dockerignore. A dramatic drop usually means you were shipping your whole project folder, including things nobody should see.</p><h2 id="code">The example</h2><p>Copy the code into a scratch project and run it. Change one value and run it again. That loop is where the learning happens.</p><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">YAML</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code># Dockerfile
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 8000
+CMD [&quot;python&quot;, &quot;app.py&quot;]
+
+# compose.yaml
+services:
+  web:
+    build: .
+    ports:
+      - &quot;8000:8000&quot;
+    environment:
+      DATABASE_URL: postgres://app:secret@db:5432/app
+    volumes:
+      - .:/app
+    depends_on:
+      - db
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: app
+    volumes:
+      - db-data:/var/lib/postgresql/data
+volumes:
+  db-data:</code></pre></div><h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>$ docker compose up --build
+[+] Building 12.4s
+web-1  | Listening on http://0.0.0.0:8000
+db-1   | database system is ready to accept connections</code></pre></div><h2 id="s3">Compose for app plus database</h2><p>Real projects are more than one process. Docker Compose describes services in one YAML file: your app, a database, maybe a cache, each with ports, environment and volumes. Services reach each other by service name, so the app connects to host db, not localhost. That single fact explains half of all first day Compose errors. Declare a named volume for database data, and a healthcheck or retry loop so the app tolerates the database taking a few seconds to accept connections.</p><p>Keep local Compose close to production shapes, but not identical. Local wants fast rebuilds and visible logs; production wants the opposite.</p><h2 id="s4">Bind mounts and environment variables</h2><p>For development, bind mount your source folder into the container so edits appear without rebuilding the image. Keep dependency folders inside the container, because host installed binaries may not match the container platform. Pass configuration through environment variables, with a committed example file listing names and dummy values, and real values in an uncommitted local file. Never bake secrets into the image with build arguments either; build history can reveal them.</p><p>When a bind mount seems to hide files, check whether the container path shadows a folder the image populated, such as node_modules. That is the classic empty folder mystery.</p><h2 id="s5">Smaller images and common errors</h2><p>Multi stage builds compile in a heavy builder image and copy only the result into a slim runtime image. The final image is smaller, starts faster and carries less attack surface. Common errors worth memorising: port already in use means something local owns that port, permission denied on a volume usually means user id mismatch, and a stale image means you edited code but ran an old build, so rebuild explicitly. Read container logs first; the app usually already told you what is wrong.</p><p>Prune old images occasionally. Docker is generous with disk until the day it is not.</p>
+<h2 id="summary">At a glance</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Guide summary table"><table><caption>Guide summary</caption><thead><tr><th scope="col">Piece</th><th scope="col">What it is</th><th scope="col">Remember</th></tr></thead><tbody><tr><td>Image</td><td>Frozen filesystem plus command</td><td>Pin version tags</td></tr><tr><td>Container</td><td>Running instance, forgetful layer</td><td>Data inside is temporary</td></tr><tr><td>Volume</td><td>Storage outside the container</td><td>Database data lives here</td></tr><tr><td>Bind mount</td><td>Host folder inside container</td><td>Great for live code edits</td></tr><tr><td>.dockerignore</td><td>Build context exclusions</td><td>Secrets must never enter</td></tr></tbody></table></div>
+<h2 id="practice">Practice checklist</h2><ul><li>Dockerise a small app you already have</li><li>Reorder the Dockerfile and watch the cache work</li><li>Add .dockerignore and compare image size</li><li>Add a database service with a named volume</li><li>Break the port mapping and read the error</li></ul>
+<h2 id="sources">Sources and free course</h2><p>Official sources used to verify this guide, reviewed 27 December 2026:</p><ul><li><a href="https://docs.docker.com/build/building/best-practices/" rel="noopener">Dockerfile best practices</a></li><li><a href="https://docs.docker.com/build/cache/" rel="noopener">Docker build cache</a></li></ul><p>Free course to continue: <a href="https://docs.docker.com/get-started/" rel="noopener">Docker documentation</a>.</p>
+<h2 id="faq">Frequently asked questions</h2><div class="post-faq"><details><summary>Container or virtual machine?</summary><p>A container shares the host kernel and packages the app environment. It starts in seconds and is not a full machine.</p></details><details><summary>Why can my app not reach localhost database?</summary><p>Inside a container, localhost is the container itself. Use the Compose service name, such as db, as the host.</p></details><details><summary>Should secrets go in the Dockerfile?</summary><p>Never. Use environment variables at runtime, and rotate any secret that entered a shared image.</p></details><details><summary>Why is my image so large?</summary><p>Usually the build context included dependency folders or data. Add .dockerignore and consider a multi stage build.</p></details><details><summary>Is this guide free to follow?</summary><p>Yes. Omiro developer guides are free to read, and Docker documentation is linked below.</p></details></div>
+<h2>Keep learning</h2><ul><li>Previous: <a href="/tutorial-python-pytest-fixtures-mocking.html">pytest Fixtures, Parametrize and Monkeypatch: Testing Python Without Real APIs</a></li><li>Next: <a href="/tutorial-ai-llm-observability-tracing.html">LLM Observability: Tracing Cost, Latency and Answer Quality in Production</a></li><li>Category: <a href="/developers-tools-career.html">Tools and Career guides</a></li><li><a href="/developers.html">Omiro Developer Hub</a></li></ul>
+</div>
+<div class="dev-cta"><h2>Want this built for your business?</h2><p>Omiro builds software, websites and automations with a written quote before work starts. See <a href="/services.html">Omiro services</a>.</p><p><a class="dev-btn" href="/services.html">See Omiro services</a></p></div>
+</article></main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script>
+    document.querySelectorAll("[data-copy-code]").forEach(function (btn) {
+      if (btn.dataset.copyBound) return;
+      btn.dataset.copyBound = "1";
+      btn.addEventListener("click", function () {
+        var block = btn.closest(".dev-code");
+        var code = block ? block.querySelector("pre code") : null;
+        if (!code) return;
+        function done() {
+          var old = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = old; }, 1800);
+          if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "tutorial_code" });
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code.textContent).then(done).catch(done);
+        } else { done(); }
+      });
+    });
+  </script>
+  <script defer src="/assets/article.js?v=ui17"></script>
+</body>
+</html>
