@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Git Branches Without Fear: A Daily Workflow", "image": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&amp;fit=crop&amp;w=900&amp;q=80", "description": "Create, switch, merge and clean Git branches with a calm daily workflow and safe recovery steps.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-tools-git-branches.html"}, "articleSection": "Tools and Career"}</script>
@@ -62,13 +62,13 @@
 <h2 id="why">Why it matters</h2><p>Work on a short lived branch per task, commit small, merge back and delete the branch. If something goes wrong, reflog remembers where you were, so almost nothing is truly lost.</p>
 <h2 id="concepts">Key concepts</h2><ul><li>Branch is a label</li><li>Small commits, clear messages</li><li>Merge and delete branches</li><li>Reflog rescues mistakes</li></ul>
 <h2 id="code">The example</h2><p>Copy the code, save it in a scratch project and run it. Change one value and run it again. That loop is where the learning happens.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Shell</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>git switch -c feature/login-form
+<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Shell</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>git switch -c feature/login-form
 git add -p
 git commit -m &quot;Add login form validation&quot;
 git switch main
 git merge feature/login-form
 git branch -d feature/login-form</code></pre></div>
-<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>You branch, commit, merge back to main and clean up, with history preserved.</code></pre></div>
+<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>You branch, commit, merge back to main and clean up, with history preserved.</code></pre></div>
 <p>If your output differs, compare inputs and versions first. Small differences explain most surprises.</p>
 
 <h2 id="practice">Practice checklist</h2><ul><li>Create a practice branch</li><li>Cause and fix a merge conflict</li><li>Recover with git reflog</li><li>Review history with git log --graph</li></ul>

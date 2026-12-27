@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Prompt Regression Tests for LLM Features", "image": "https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop", "description": "Protect LLM features with a small regression test set that runs before every prompt or model change.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-ai-prompt-regression-tests.html"}, "articleSection": "AI and ML"}</script>
@@ -63,7 +63,7 @@
 <h2 id="why">Why it matters</h2><p>Keep twenty to fifty representative cases with checks that can run automatically: contains a required fact, valid JSON, no forbidden claim, length limits. Run them on every prompt edit and model upgrade, and record pass rates over time instead of trusting vibes.</p>
 <h2 id="concepts">Key concepts</h2><ul><li>Representative cases, not easy ones</li><li>Automatic checks over opinions</li><li>Run on prompt and model changes</li><li>Track pass rate over time</li></ul>
 <h2 id="code">The example</h2><p>Copy the code, save it in a scratch project and run it. Change one value and run it again. That loop is where the learning happens.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Python</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>CASES = [
+<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Python</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>CASES = [
     {&quot;input&quot;: &quot;Price of hosting?&quot;, &quot;must&quot;: [&quot;renewal&quot;]},
     {&quot;input&quot;: &quot;Write JSON&quot;, &quot;must&quot;: [&quot;{&quot;, &quot;}&quot;]},
 ]
@@ -74,7 +74,7 @@ def check(answer, case):
 answers = [&quot;Check the renewal price too.&quot;, &#x27;{&quot;ok&quot;: true}&#x27;]
 results = [check(a, c) for a, c in zip(answers, CASES)]
 print(results, sum(results), &quot;of&quot;, len(CASES))</code></pre></div>
-<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>[True, True] 2 of 2</code></pre></div>
+<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>[True, True] 2 of 2</code></pre></div>
 <p>If your output differs, compare inputs and versions first. Small differences explain most surprises.</p>
 
 <h2 id="practice">Practice checklist</h2><ul><li>Add a forbidden word check</li><li>Add a real failing case</li><li>Run before a model upgrade</li><li>Chart pass rate weekly</li></ul>

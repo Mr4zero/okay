@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui53" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui4"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Free Glassmorphism CSS Generators and Code Snippets", "image": "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=900&q=80", "description": "Free glassmorphism CSS generators explained, plus copy-ready glass card, navbar and dark glass snippets with fallbacks and performance rules that work.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/glassmorphism-css-generators.html"}, "articleSection": "Free Tools", "wordCount": 1155}</script>
@@ -71,7 +71,7 @@
 <h2>What a glass generator actually outputs</h2>
 <p>Almost every generator produces the same five ingredients: an rgba background with low opacity, backdrop-filter: blur() to frost whatever sits behind the panel, a one-pixel semi-transparent border for the edge highlight, a border-radius, and a soft shadow to lift the panel from the background. The sliders simply tune those values. Understanding the ingredients matters because the right values depend on your background: glass over a soft pastel gradient needs far less blur and opacity than glass over a busy photograph.</p>
 <h2>Snippet 1: the classic glass card</h2>
-<pre style="overflow-x:auto;padding:16px 18px;border-radius:16px;background:rgba(120,150,210,.14);font-size:13.5px;line-height:1.6"><code>.glass-card {
+<pre tabindex="0" style="overflow-x:auto;padding:16px 18px;border-radius:16px;background:rgba(120,150,210,.14);font-size:13.5px;line-height:1.6"><code>.glass-card {
   background: rgba(255, 255, 255, 0.35);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   backdrop-filter: blur(14px) saturate(160%);
@@ -81,7 +81,7 @@
 }</code></pre>
 <p>The saturate() boost stops blurred colors looking grey, and the bright border fakes the light catching a glass edge. Our <a href="/blog/css-backdrop-filter-guide.html">backdrop-filter beginner guide</a> explains each function and its browser support in detail.</p>
 <h2>Snippet 2: glass navbar</h2>
-<pre style="overflow-x:auto;padding:16px 18px;border-radius:16px;background:rgba(120,150,210,.14);font-size:13.5px;line-height:1.6"><code>.glass-nav {
+<pre tabindex="0" style="overflow-x:auto;padding:16px 18px;border-radius:16px;background:rgba(120,150,210,.14);font-size:13.5px;line-height:1.6"><code>.glass-nav {
   position: sticky;
   top: 12px;
   background: rgba(255, 255, 255, 0.55);
@@ -93,7 +93,7 @@
 }</code></pre>
 <p>Navbars are the safest place for real backdrop blur: one sticky element, small area, high visual payoff. Keep the background opacity high enough that links stay readable over every section they scroll across, including photos and dark blocks.</p>
 <h2>Snippet 3: dark glass panel</h2>
-<pre style="overflow-x:auto;padding:16px 18px;border-radius:16px;background:rgba(120,150,210,.14);font-size:13.5px;line-height:1.6"><code>.glass-dark {
+<pre tabindex="0" style="overflow-x:auto;padding:16px 18px;border-radius:16px;background:rgba(120,150,210,.14);font-size:13.5px;line-height:1.6"><code>.glass-dark {
   background: rgba(18, 24, 40, 0.45);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   backdrop-filter: blur(16px) saturate(140%);
@@ -104,7 +104,7 @@
 }</code></pre>
 <p>Dark glass needs a darker, more opaque tint than light glass, because light text over a bright blurred background disappears. Test it over the brightest part of your page, not the average part.</p>
 <h2>Fallbacks generators forget</h2>
-<pre style="overflow-x:auto;padding:16px 18px;border-radius:16px;background:rgba(120,150,210,.14);font-size:13.5px;line-height:1.6"><code>@supports not (backdrop-filter: blur(1px)) {
+<pre tabindex="0" style="overflow-x:auto;padding:16px 18px;border-radius:16px;background:rgba(120,150,210,.14);font-size:13.5px;line-height:1.6"><code>@supports not (backdrop-filter: blur(1px)) {
   .glass-card, .glass-nav { background: rgba(255,255,255,0.92); }
   .glass-dark { background: rgba(18,24,40,0.94); }
 }

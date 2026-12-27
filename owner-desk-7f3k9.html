@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Omiro Owner Desk</title>
+<style>
+/* Omiro Owner Desk. To update daily numbers, edit the DATA object in the
+   script at the bottom. Design tokens below control the whole panel. */
+:root{--bg:#f4f6f9;--panel:#fff;--ink:#13233f;--muted:#5b6b82;--line:#d9e0ea;--blue:#145fc4;--blue-soft:#dbeafe;--green:#15803d;--amber:#b45309;--radius:14px}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 "DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 56px}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:20px}
+h1{font:800 34px/1.15 Manrope,system-ui,sans-serif;margin:0}
+.sub{color:var(--muted);margin:4px 0 0}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;border:1px solid rgba(20,95,196,.35);background:linear-gradient(135deg,rgba(37,99,235,.94),rgba(20,95,196,.94));color:#fff;font-weight:700;text-decoration:none;cursor:pointer;min-height:44px}
+.btn.ghost{background:rgba(219,234,254,.6);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:14px;margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h2{font:800 20px/1.3 Manrope,system-ui,sans-serif;margin:0 0 10px}
+.big{font:800 40px/1.1 Manrope,system-ui,sans-serif}
+.label{color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.card p{margin:6px 0;color:var(--muted)}
+.card ul{margin:8px 0;padding-left:18px}.card li{margin:5px 0}
+a{color:var(--blue)} .ok{color:var(--green);font-weight:700}.warn{color:var(--amber);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}th{background:var(--blue-soft)}
+.scroll{overflow-x:auto}
+#gate{max-width:420px;margin:12vh auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+#gate input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;margin:10px 0}
+#gate .btn{width:100%}
+.note{font-size:13.5px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:640px){h1{font-size:27px}.wrap{padding:20px 14px 44px}.big{font-size:32px}}
+</style>
+</head>
+<body>
+<div id="gate">
+  <h1>Omiro Owner Desk</h1>
+  <p class="sub">Private progress panel. Enter the owner password.</p>
+  <form id="gateForm">
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Open dashboard</button>
+    <p id="gateError" class="warn" role="alert"></p>
+  </form>
+  <p class="note">Honest note: this is a static website with no server login. This password gate and private link only stop casual visitors. They are not real security, so never store secrets, passwords or private customer data on this page.</p>
+</div>
+
+<main class="wrap" id="desk" hidden>
+  <header>
+    <div>
+      <h1>Omiro Owner Desk</h1>
+      <p class="sub" id="updatedLine"></p>
+    </div>
+    <div>
+      <a class="btn ghost" href="/">View website</a>
+      <button class="btn" id="lockBtn" type="button">Lock</button>
+    </div>
+  </header>
+
+  <section class="grid" id="statGrid" aria-label="Key numbers"></section>
+
+  <section class="grid">
+    <article class="card">
+      <h2>Today at a glance</h2>
+      <ul id="todayList"></ul>
+    </article>
+    <article class="card">
+      <h2>Analytics snapshot</h2>
+      <div id="analyticsBox"></div>
+      <p><a href="https://analytics.google.com/" target="_blank" rel="noopener">Open Google Analytics</a></p>
+    </article>
+    <article class="card">
+      <h2>Backlink queue</h2>
+      <div id="backlinkBox"></div>
+    </article>
+    <article class="card">
+      <h2>Owner decisions pending</h2>
+      <ul id="decisionList"></ul>
+    </article>
+  </section>
+
+  <section class="card">
+    <h2>Latest articles</h2>
+    <div class="scroll"><table><thead><tr><th>Article</th><th>Category</th><th>Date</th></tr></thead><tbody id="latestRows"></tbody></table></div>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <h2>Quick links</h2>
+      <ul>
+        <li><a href="/blog.html">Blog</a></li>
+        <li><a href="/developers.html">Developer Hub</a></li>
+        <li><a href="/ai-website-prompts.html">AI Website Prompts</a></li>
+        <li><a href="/ai-website-gallery.html">AI Website Gallery</a></li>
+        <li><a href="/services.html">Services</a></li>
+        <li><a href="/hosting-domain-price-tracker.html">Price Tracker</a></li>
+      </ul>
+    </article>
+    <article class="card">
+      <h2>Search and indexing</h2>
+      <ul>
+        <li><a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a></li>
+        <li><a href="https://www.bing.com/webmasters" target="_blank" rel="noopener">Bing Webmaster Tools</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+        <li><a href="/feed.xml">RSS feed</a></li>
+      </ul>
+      <p class="warn">Google sitemap fetch is blocked by the current free host. Hosting shift is the unlock.</p>
+    </article>
+    <article class="card">
+      <h2>Daily system</h2>
+      <ul>
+        <li>Articles: daily about 1:00 pm PKT, 8 to 10 original posts</li>
+        <li>Backlink engine: daily about 2:16 pm PKT, drafts only</li>
+        <li>Hosting and domain blogs: 1, 8, 15 and 22 of each month</li>
+        <li>Nothing is sent to anyone without owner approval</li>
+      </ul>
+    </article>
+  </section>
+
+  <p class="note">This panel is a static snapshot updated during daily work. Live numbers always come from Google Analytics, Search Console and Bing. The password gate is casual protection only, not real security.</p>
+</main>
+
+<script>
+/* DATA: edit these values during daily work. Everything renders from here,
+   so future design changes only touch the CSS above. */
+const DATA = {
+  updated: "27 December 2026",
+  stats: [
+    ["Articles published", "193", "26 added today"],
+    ["Prompts in hub", "30", "Master depth, copy ready"],
+    ["Developer guides", "100", "Across 8 topic areas"],
+    ["Earned backlinks", "0", "Verified live links only"]
+  ],
+  today: [
+    "9 morning articles published and live verified",
+    "9 extra articles in the double batch",
+    "8 trending articles: Pakistan IoT, AI readiness, Jazz 5G, phone assembly, HBM4E, AI citations, Plaud, Roshan Digital",
+    "Prompts and code blocks made professional scrollable master blocks sitewide",
+    "Gallery prompts expanded to about 490 words each"
+  ],
+  analytics: {
+    date: "27 December 2026",
+    activeUsers: 31, views: 1235, sessions: 73, engagement: "3m 13s",
+    note: "Traffic is mostly direct. Google organic is blocked by host indexing limits."
+  },
+  backlinks: [
+    "Approval queue: first outreach wave, recommended PakWired, TechEngage, Shareable.pk",
+    "Drafts ready, nothing sent without owner approval",
+    "Earned backlinks verified: 0"
+  ],
+  decisions: [
+    "Approve first backlink outreach wave",
+    "Google Signals on or off in Analytics",
+    "Hosting and domain purchase timing",
+    "Instagram posting connection for @omiro.pk"
+  ],
+  latest: [
+    ["Pakistan IoT LPWAN Network: What Dynasys Launch Means", "Policy", "/blog/pakistan-iot-lpwan-network-dynasys-pta.html"],
+    ["Pakistan AI Readiness Index 2026: Rank 76 Explained", "AI", "/blog/pakistan-ai-readiness-index-2026-rank-76.html"],
+    ["Jazz 5G 2000 Sites in Pakistan: Target Check", "Policy", "/blog/jazz-5g-2000-sites-pakistan-target.html"],
+    ["SK hynix HBM4E Mass Production: AI Memory Race", "AI", "/blog/sk-hynix-hbm4e-mass-production-ai-memory.html"],
+    ["Roshan Digital Account Inflows Hit $251 Million", "Crypto and Fintech", "/blog/roshan-digital-account-november-2026-inflows.html"]
+  ]
+};
+/* SHA-256 of the owner password. Change the password by replacing this hash. */
+const PW_HASH = "01de9421eeedc4d69c0360f0a956aa28a77746f39b93b45d943ed4557d2144d1";
+const $ = id => document.getElementById(id);
+function render(){
+  $("updatedLine").textContent = "Daily progress snapshot, updated " + DATA.updated + ".";
+  $("statGrid").innerHTML = DATA.stats.map(s =>
+    `<article class="card"><div class="label">${s[0]}</div><div class="big">${s[1]}</div><p>${s[2]}</p></article>`).join("");
+  $("todayList").innerHTML = DATA.today.map(t => `<li>${t}</li>`).join("");
+  const a = DATA.analytics;
+  $("analyticsBox").innerHTML = `<p><strong>${a.activeUsers}</strong> active users, <strong>${a.views.toLocaleString()}</strong> views, <strong>${a.sessions}</strong> sessions, engagement <strong>${a.engagement}</strong> (${a.date}).</p><p>${a.note}</p>`;
+  $("backlinkBox").innerHTML = "<ul>" + DATA.backlinks.map(t => `<li>${t}</li>`).join("") + "</ul>";
+  $("decisionList").innerHTML = DATA.decisions.map(t => `<li>${t}</li>`).join("");
+  $("latestRows").innerHTML = DATA.latest.map(r =>
+    `<tr><td><a href="${r[2]}">${r[0]}</a></td><td>${r[1]}</td><td>${DATA.updated}</td></tr>`).join("");
+}
+async function sha256(text){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function unlock(){ $("gate").hidden = true; $("desk").hidden = false; render(); }
+if (sessionStorage.getItem("omiroDesk") === "1") unlock();
+$("gateForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (await sha256($("pw").value) === PW_HASH) {
+    sessionStorage.setItem("omiroDesk", "1"); unlock();
+  } else { $("gateError").textContent = "Wrong password. Try again."; }
+});
+$("lockBtn").addEventListener("click", () => {
+  sessionStorage.removeItem("omiroDesk"); location.reload();
+});
+</script>
+</body>
+</html>

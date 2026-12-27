@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Build an Accessible Modal Dialog", "image": "https://images.pexels.com/photos/6347570/pexels-photo-6347570.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop", "description": "Use the native dialog element for focus handling, Escape to close and labelled controls.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-web-accessible-modal.html"}, "articleSection": "Web"}</script>
@@ -65,14 +65,14 @@
 <figure class="post-inline-img"><img src="https://images.pexels.com/photos/6347570/pexels-photo-6347570.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop" alt="A woman in a room with delivery packages (illustrative photo)" width="900" height="720" loading="lazy" decoding="async" srcset="https://images.pexels.com/photos/6347570/pexels-photo-6347570.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=384&amp;fit=crop 480w, https://images.pexels.com/photos/6347570/pexels-photo-6347570.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=768&amp;h=614&amp;fit=crop 768w, https://images.pexels.com/photos/6347570/pexels-photo-6347570.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop 900w" sizes="(max-width: 900px) 100vw, 880px"><figcaption>Ten minutes of planning saves an afternoon of fixing. Photo: Pexels contributor via <a href="https://www.pexels.com/photo/6347570/" target="_blank" rel="noopener">Pexels</a> (Pexels License). Illustrative image.</figcaption></figure>
 
 <h2 id="code">The example</h2><p>Copy the code, save it in a scratch project and run it. The example avoids dependencies on purpose. Fewer moving parts, clearer lesson.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">HTML</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>&lt;button id=&quot;openBtn&quot;&gt;Open&lt;/button&gt;
+<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">HTML</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>&lt;button id=&quot;openBtn&quot;&gt;Open&lt;/button&gt;
 &lt;dialog id=&quot;box&quot; aria-labelledby=&quot;boxTitle&quot;&gt;
   &lt;h2 id=&quot;boxTitle&quot;&gt;Confirm order&lt;/h2&gt;
   &lt;p&gt;Review the details before continuing.&lt;/p&gt;
   &lt;form method=&quot;dialog&quot;&gt;&lt;button&gt;Close&lt;/button&gt;&lt;/form&gt;
 &lt;/dialog&gt;
 &lt;script&gt;openBtn.onclick = () =&gt; box.showModal();&lt;/script&gt;</code></pre></div>
-<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>Modal opens, Escape closes, focus returns to the button.</code></pre></div>
+<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>Modal opens, Escape closes, focus returns to the button.</code></pre></div>
 <p>If your output differs, compare inputs first. Nine times out of ten it is the environment, not the logic.</p>
 <h2 id="practice">Practice checklist</h2><ul><li><strong>Native dialog first:</strong> apply it once in your own small project and note what changed.</li><li><strong>Label with aria:</strong> apply it once in your own small project and note what changed.</li><li><strong>Visible close button:</strong> apply it once in your own small project and note what changed.</li><li><strong>Return focus:</strong> apply it once in your own small project and note what changed.</li></ul>
 <h2 id="troubleshooting">Troubleshooting</h2><ul><li><strong>Nothing runs:</strong> check the file name, working folder and tool version before changing code.</li><li><strong>Wrong output?</strong> Print the inputs first. The bug is usually sitting there.</li><li><strong>Works once, then fails?</strong> Something changed between runs: data, cache or state.</li></ul>
