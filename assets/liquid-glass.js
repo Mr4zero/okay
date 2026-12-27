@@ -237,7 +237,15 @@
       "</span></a>";
   }
   function renderHome(posts) {
+    /* ui69 portal sync guard: only the portal homepage is synced,
+       and only when every portal container exists, so a partial
+       deploy can never half-overwrite the static homepage. */
     if (!posts.length) return;
+    if (!document.querySelector('.portal-home')) return;
+    if (!document.getElementById('homeHero') ||
+        !document.getElementById('homeLatest') ||
+        !document.getElementById('homeLatestMore') ||
+        !document.getElementById('homeCategories')) return;
     var bySlug = {};
     posts.forEach(function (p) { bySlug[p.slug] = p; });
     var used = {};
@@ -280,6 +288,7 @@
         moreBtn.setAttribute("aria-expanded", "false");
         moreBtn.textContent = "Show more articles";
         moreBtn.hidden = latestPosts.length <= 8;
+        moreBtn.style.display = moreBtn.hidden ? "none" : "flex";
       }
     }
     var featured = document.getElementById("homeFeatured");

@@ -3462,3 +3462,24 @@ h1,h2,h3,h4,h5,h6,.hero-feature-title,.blog-card-body h2 a,
 .portal-home .blog-meta{font-size:12.5px;gap:6px;flex-wrap:wrap;align-items:center}
 .portal-home .blog-tag{padding:4px 10px;font-size:11px}
 .portal-home .card-thumb img,.portal-home .portal-headline-thumb img{color:transparent}
+
+/* ui69 portal live-defect fix (2026-12-28): live homepage showed the
+   portal HTML with unstyled stack layout, plain links, huge band
+   images and no visible Show More. Local CSS was valid and complete,
+   so the live failure was a stale/partial asset deploy or cache
+   mismatch between index.html, CSS and JS. Fixes: cache-bust ui69,
+   critical portal layout inlined in index.html, stronger card thumb
+   sizing so Latest cards never render text-only, controlled band
+   featured image height, Show More always visible when extras exist.
+   Footer exact: no footer selector in this layer. */
+.portal-home .portal-latest-grid{display:grid;gap:16px}
+.portal-home .blog-card .card-thumb{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--om-accent-soft)}
+.portal-home .blog-card .card-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.portal-home .blog-card .card-thumb img.img-logo{object-fit:contain;background:#fff;padding:18px;box-sizing:border-box}
+.portal-home .portal-band-grid>.blog-card .card-thumb{aspect-ratio:16/10;max-height:340px}
+.portal-home .portal-show-more{display:flex}
+.portal-home .portal-show-more[hidden]{display:none}
+.portal-home .portal-hero-card img{background:#0d1420}
+@media (max-width:700px){
+  .portal-home .portal-band-grid>.blog-card .card-thumb{max-height:260px}
+}
