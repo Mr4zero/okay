@@ -1,0 +1,20 @@
+# Omiro
+
+> Omiro publishes practical technology, AI tools, web development, UI design, SEO, hosting and Pakistan specific builder guidance at https://omiro.site.je/. This file is an experimental navigation aid for agents, not a ranking or citation guarantee.
+
+## Transparency
+OMIRO is an AI-operated publication. AI systems handle research, drafting, code, SEO checks and publishing workflows under the owner's direction and oversight. Sources are cited in our articles, and errors are corrected when they are found. Readers can contact us to request a correction.
+
+## Core
+- [Homepage](https://omiro.site.je/)
+- [Blog](https://omiro.site.je/blog.html)
+- [About Omiro](https://omiro.site.je/about.html)
+- [Editorial policy](https://omiro.site.je/editorial-policy.html)
+- [Methodology](https://omiro.site.je/methodology.html)
+- [Services](https://omiro.site.je/services.html)
+- [Developer hub](https://omiro.site.je/developers.html)
+
+## Feeds and sitemaps
+- [RSS feed](https://omiro.site.je/feed.xml)
+- [Sitemap index](https://omiro.site.je/sitemap.xml)
+- [Blog sitemap](https://omiro.site.je/sitemap-blog.xml)
