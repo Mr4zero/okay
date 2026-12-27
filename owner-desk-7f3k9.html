@@ -350,10 +350,11 @@ body.folded #lockBtn::after{content:"Lock";font-size:14px}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content" style="position:fixed;left:16px;top:-80px;z-index:9999;min-height:44px;display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;background:#fff;color:#13233f;font-weight:800;text-decoration:none" onfocus="this.style.top='14px'" onblur="this.style.top='-80px'">Skip to main content</a>
 <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <div id="gate" class="glass">
-  <img class="mark" src="/omiro-logo-poster-v3.png" alt="" width="56" height="56">
+  <img class="mark" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="56" height="56" decoding="async">
   <h1>Omiro Owner Desk</h1>
   <p class="sub">Private progress panel. Enter the owner password.</p>
   <form id="gateForm">
@@ -368,7 +369,7 @@ body.folded #lockBtn::after{content:"Lock";font-size:14px}
 <div class="frame" id="desk" hidden>
   <aside class="sidebar glass">
     <a class="brand" href="/">
-      <img src="/omiro-logo-poster-v3.png" alt="" width="42" height="42">
+      <img src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="42" height="42" decoding="async">
       <span><b>omiro.pk</b><small>Owner Desk</small></span>
     </a>
     <nav class="side-nav" aria-label="Dashboard sections">
@@ -394,11 +395,11 @@ body.folded #lockBtn::after{content:"Lock";font-size:14px}
     </div>
   </aside>
 
-  <main class="main">
+  <main id="main-content" tabindex="-1" class="main">
     <header class="topbar glass" id="overview">
       <div>
         <p class="label">Omiro control room</p>
-        <h1>Owner Desk</h1>
+        <h2>Owner Desk</h2>
         <p class="sub" id="updatedLine"></p>
         <span class="mode-badge">Module 1 reporting dashboard. Static hosting, so no live editing and no server security.</span>
       </div>
@@ -413,10 +414,10 @@ body.folded #lockBtn::after{content:"Lock";font-size:14px}
     <section class="grid stats" id="statGrid" aria-label="Key numbers"></section>
 
     <section class="card glass timeline" aria-label="Articles growth timeline">
-      <div class="timeline-head"><div><p class="label">Control room timeline</p><h2>Articles growth, day by day</h2><p class="note">Drag the timeline. Every number below is a real reported total.</p></div><div><span class="live-dot"><i></i>Live total</span><div class="timeline-value" id="timelineValue">209 articles</div><p class="note" id="timelineDate">27 December 2026</p></div></div>
+      <div class="timeline-head"><div><p class="label">Control room timeline</p><h2>Articles growth, day by day</h2><p class="note">Drag the timeline. Every number below is a real reported total.</p></div><div><span class="live-dot"><i></i>Live total</span><div class="timeline-value" id="timelineValue">233 articles</div><p class="note" id="timelineDate">27 December 2026</p></div></div>
       <input id="timelineRange" type="range" min="0" max="3" step="1" value="3" aria-label="Choose growth date">
       <div class="timeline-days"><span>24 Dec</span><span>25 Dec</span><span>26 Dec</span><span>27 Dec</span></div>
-      <div class="activity-grid"><div class="activity-item"><span class="label">Published today</span><b>42 articles</b><span class="note">Five batches, quality gates on</span></div><div class="activity-item"><span class="label">Developer guides</span><b>106 total</b><span class="note">6 new deep guides today</span></div><div class="activity-item"><span class="label">Support promise</span><b>24/7</b><span class="note">Urdu, Punjabi and English, first response within 5 minutes</span></div></div>
+      <div class="activity-grid"><div class="activity-item"><span class="label">Published today</span><b>66 articles</b><span class="note">Six batches, quality gates on</span></div><div class="activity-item"><span class="label">Developer guides</span><b>106 total</b><span class="note">6 new deep guides today</span></div><div class="activity-item"><span class="label">Support promise</span><b>24/7</b><span class="note">Urdu, Punjabi and English, first response within 5 minutes</span></div></div>
     </section>
 <section class="grid cols-2">
       <article class="card glass">
@@ -438,14 +439,14 @@ body.folded #lockBtn::after{content:"Lock";font-size:14px}
       <article class="card glass">
         <h2>Analysis: articles growth</h2>
         <p>Real published article totals reported at the end of each day. The jump on 27 December is the five batches published that day.</p>
-        <div class="chart-wrap" id="growthChart" role="img" aria-label="Articles growth chart: 137 on 24 December, 148 on 25 December, 167 on 26 December, 209 on 27 December 2026"></div>
+        <div class="chart-wrap" id="growthChart" role="img" aria-label="Articles growth chart: 137 on 24 December, 148 on 25 December, 167 on 26 December, 233 on 27 December 2026"></div>
         <div class="scroll"><table class="om-data-table"><thead><tr><th scope="col">Date</th><th scope="col">Articles total</th><th scope="col">Change</th></tr></thead>
         <tbody id="growthRows"></tbody></table></div>
         <p class="note">Source: daily publish reports, 24 to 27 December 2026. Totals count real articles only, not the 2 old redirect stubs.</p>
       </article>
       <article class="card glass">
         <h2>Analysis: today batches</h2>
-        <p>42 articles published on 27 December 2026 across five batches.</p>
+        <p>66 articles published on 27 December 2026 across six batches, including fifty-per-category Batch 1.</p>
         <div class="vbars" id="batchBars" role="img" aria-label="Today batches bar chart: morning 9, extra 9, trending 8, ecommerce 6, hosting 10"></div>
         <div class="vlabels" id="batchLabels"></div>
         <p class="note">Plus 6 developer guides and 6 prompts the same day. Quality gates stayed on: original text, licensed images, listings sync, integration tests errors 0.</p>
@@ -466,8 +467,8 @@ body.folded #lockBtn::after{content:"Lock";font-size:14px}
         <h2>Overall website details</h2>
         <div class="kv">
           <div><span class="label">Website</span><b>omiro.site.je</b><span class="note">Tech news, startups and AI publication, English only</span></div>
-          <div><span class="label">Total pages</span><b>409</b><span class="note">209 articles, 24 categories, hubs and service pages</span></div>
-          <div><span class="label">Discovery files</span><b>403</b><span class="note">Sitemap URLs, feed 209 items, search index 399 entries</span></div>
+          <div><span class="label">Total pages</span><b>433</b><span class="note">233 articles, 24 categories, hubs and service pages</span></div>
+          <div><span class="label">Discovery files</span><b>427</b><span class="note">Sitemap URLs, feed 233 items, search index 427 entries</span></div>
           <div><span class="label">Developer Hub</span><b>106 guides</b><span class="note">82 tutorials, 24 resources, 6 new guides daily in the system</span></div>
           <div><span class="label">Prompts hub</span><b>30 prompts</b><span class="note">Master depth, image on every card, copy ready</span></div>
           <div><span class="label">Services</span><b>5 services</b><span class="note">Software, websites, hosting and domain setup, automations, graphic design</span></div>
@@ -497,7 +498,7 @@ body.folded #lockBtn::after{content:"Lock";font-size:14px}
 
     <section class="card glass" id="latest">
       <h2>Latest articles</h2>
-      <p class="note">Showing the 42 articles published on 27 December 2026, taken from the site feed. Search, filter by category, sort, then page through the list. This is a report view only; editing still happens in the site files and deploy.</p>
+      <p class="note">Showing the 66 articles published on 27 December 2026, taken from the site feed. Search, filter by category, sort, then page through the list. This is a report view only; editing still happens in the site files and deploy.</p>
       <div class="toolbar" role="search">
         <input class="search" id="latestSearch" type="search" placeholder="Search title or category" aria-label="Search latest articles">
         <label class="label" for="latestCategory">Category
@@ -514,7 +515,7 @@ body.folded #lockBtn::after{content:"Lock";font-size:14px}
       <div class="scroll"><table class="om-data-table om-table-wide latest-table"><thead><tr><th scope="col">Article</th><th scope="col">Category</th><th scope="col">Date</th></tr></thead><tbody id="latestRows"></tbody></table></div>
       <div class="empty-state" id="latestEmpty" hidden>
         <strong>No articles match these filters.</strong>
-        <p>Try a shorter search word, or clear the filters to see all 42 articles from 27 December 2026.</p>
+        <p>Try a shorter search word, or clear the filters to see all 66 articles from 27 December 2026.</p>
       </div>
       <nav class="pager" aria-label="Latest articles pages">
         <button class="btn ghost" id="latestPrev" type="button">Previous</button>
@@ -561,12 +562,12 @@ body.folded #lockBtn::after{content:"Lock";font-size:14px}
       <article class="card glass">
         <h2>Content inventory detail</h2>
         <div class="kv">
-          <div><span class="label">Blog articles</span><b id="kvArticles">209</b><span class="note">Feed items 209, plus 2 old redirect stubs not counted</span></div>
-          <div><span class="label">Added today</span><b>42</b><span class="note">9 morning, 9 extra, 8 trending, 6 ecommerce Pakistan, 10 hosting and domain Pakistan</span></div>
+          <div><span class="label">Blog articles</span><b id="kvArticles">233</b><span class="note">Feed items 233, plus 2 old redirect stubs not counted</span></div>
+          <div><span class="label">Added today</span><b>66</b><span class="note">9 morning, 9 extra, 8 trending, 6 ecommerce Pakistan, 10 hosting and domain Pakistan, 24 fifty-per-category Batch 1</span></div>
           <div><span class="label">Developer guides</span><b>106</b><span class="note">82 tutorials plus 24 resources and spotlights, 6 added today</span></div>
           <div><span class="label">AI prompts</span><b>30</b><span class="note">Master depth, image on every card, scrollable block</span></div>
           <div><span class="label">Category pages</span><b>24</b><span class="note">Thin categories have original intro content</span></div>
-          <div><span class="label">Total HTML pages</span><b>409</b><span class="note">Sitemap <span id="kvSitemap">403</span> URLs, search index <span id="kvSearch">399</span> entries, feed <span id="kvFeed">209</span> items</span></div>
+          <div><span class="label">Total HTML pages</span><b>433</b><span class="note">Sitemap <span id="kvSitemap">427</span> URLs, search index <span id="kvSearch">427</span> entries, feed <span id="kvFeed">233</span> items</span></div>
         </div>
         <p class="note">Source: local site files counted 27 December 2026 evening. Use Refresh live counts to re-read feed, sitemap and search index from the live site. Every article needs title, content and image match, internal links, official sources and listings sync before it counts as published.</p>
       </article>
@@ -609,7 +610,7 @@ body.folded #lockBtn::after{content:"Lock";font-size:14px}
     <section class="grid cols-3" id="tasks">
       <article class="card glass">
         <h2>Done today</h2>
-        <ul><li>42 articles published in 5 batches, including 10 hosting and domain Pakistan blogs</li><li>Responsive table cards, full wide theme, fonts, buttons and More stories 5 cards fixed sitewide</li><li>Agency audit small fixes pushed, major items waiting for owner approval</li><li>6 developer guides, total 106</li><li>6 new prompts, total 30</li><li>Analytics report checked in owner Chrome</li><li>Backlink prospects and drafts prepared, nothing sent</li><li>Admin panel research and completion</li></ul>
+        <ul><li>66 articles published in 6 batches, including 10 hosting and domain Pakistan blogs and fifty-per-category Batch 1</li><li>Responsive table cards, full wide theme, fonts, buttons and More stories 5 cards fixed sitewide</li><li>Agency audit small fixes pushed, major items waiting for owner approval</li><li>6 developer guides, total 106</li><li>6 new prompts, total 30</li><li>Analytics report checked in owner Chrome</li><li>Backlink prospects and drafts prepared, nothing sent</li><li>Admin panel research and completion</li></ul>
       </article>
       <article class="card glass">
         <h2>Daily system</h2>
@@ -625,7 +626,7 @@ body.folded #lockBtn::after{content:"Lock";font-size:14px}
       <article class="card glass">
         <h2>System health</h2>
         <ul>
-          <li><span class="pill ok">Pass</span> Integration tests 27 Dec: 409 HTML, 1,223 schema blocks, errors 0</li>
+          <li><span class="pill ok">Pass</span> Integration tests 27 Dec: 433 HTML, 1,295 schema blocks, errors 0</li>
           <li><span class="pill ok">Pass</span> Images with dimensions: 2,540 checked, 0 missing dimensions</li>
           <li><span class="pill warn">Watch</span> Live phone rendering and field Core Web Vitals: NOT TESTED</li>
           <li><span class="pill warn">Watch</span> Security headers and Brotli live serving: NOT TESTED after deploy</li>
@@ -691,14 +692,14 @@ body.folded #lockBtn::after{content:"Lock";font-size:14px}
 
 <p class="note foot-note">This panel is a static snapshot updated during daily work. Live numbers always come from Google Analytics, Search Console and Bing. The password gate is casual protection only, not real security.</p>
 <section class="card glass" id="depth"><h2>Control room depth</h2><p>Every operating area in one place, with current status and next action.</p><div id="depthGrid">
-<article><h3>Content</h3><p>209 articles, 24 categories, feed 209, More stories 5 cards, tables mobile cards.</p><p><strong>Next:</strong> daily 8 to 10 original articles.</p></article>
+<article><h3>Content</h3><p>233 articles, 24 categories, feed 233, More stories 5 cards, tables mobile cards.</p><p><strong>Next:</strong> daily 8 to 10 original articles.</p></article>
 <article><h3>Developer Hub</h3><p>106 guides, 30 prompts, code blocks vertical scroll, master depth.</p><p><strong>Next:</strong> 6 deep guides daily.</p></article>
 <article><h3>Analytics</h3><p>31 users, 1,235 views, 73 sessions, engagement 3m 13s, key events 0.</p><p><strong>Next:</strong> Google Signals owner decision.</p></article>
-<article><h3>SEO and indexing</h3><p>Bing healthy, Google host blocker, sitemap 403, search index 399.</p><p><strong>Next:</strong> hosting shift unlock.</p></article>
+<article><h3>SEO and indexing</h3><p>Bing healthy, Google host blocker, sitemap 427, search index 427.</p><p><strong>Next:</strong> hosting shift unlock.</p></article>
 <article><h3>Backlinks</h3><p>Earned 0 verified, prospects and drafts in approval queue, nothing sent.</p><p><strong>Next:</strong> first wave approval.</p></article>
 <article><h3>Clients and services</h3><p>5 service pages, hosting support Urdu Punjabi English, 24/7 WhatsApp, 5 minute first response.</p><p><strong>Next:</strong> quote funnel watch.</p></article>
 <article><h3>Design system</h3><p>Minimal mature glass, full wide, dark light same design, fonts fixed, buttons visible.</p><p><strong>Next:</strong> QA every release.</p></article>
-<article><h3>Health and security</h3><p>409 HTML, 1,223 schema, errors 0, footer exact, static panel casual protection.</p><p><strong>Next:</strong> delete GA4 setup file, rotate passwords.</p></article>
+<article><h3>Health and security</h3><p>433 HTML, 1,295 schema, errors 0, footer exact, static panel casual protection.</p><p><strong>Next:</strong> delete GA4 setup file, rotate passwords.</p></article>
 <article><h3>Reports and skills</h3><p>Daily Roman Urdu report, agency workflow, 10 domain skills, research first.</p><p><strong>Next:</strong> apply skills every task.</p></article>
 </div></section>
   </main>
@@ -710,15 +711,15 @@ body.folded #lockBtn::after{content:"Lock";font-size:14px}
 const DATA = {
   updated: "27 December 2026",
   stats: [
-    ["Articles published", "209", "42 added today"],
+    ["Articles published", "233", "66 added today"],
     ["Prompts in hub", "30", "Master depth, copy ready"],
     ["Developer guides", "106", "Across 8 topic areas"],
     ["Earned backlinks", "0", "Verified live links only"]
   ],
 
   analysis: {
-    growth: [["24 Dec", 137], ["25 Dec", 148], ["26 Dec", 167], ["27 Dec", 209]],
-    batches: [["Morning", 9], ["Extra", 9], ["Trending", 8], ["Ecommerce", 6], ["Hosting", 10]],
+    growth: [["24 Dec", 137], ["25 Dec", 148], ["26 Dec", 167], ["27 Dec", 233]],
+    batches: [["Morning", 9], ["Extra", 9], ["Trending", 8], ["Ecommerce", 6], ["Hosting", 10], ["Fifty Batch 1", 24]],
     channels: [["Direct", 58, "#4da3ff"], ["Referral", 12, "#3ddc97"], ["Paid search", 2, "#ffb454"], ["Unassigned", 1, "#a78bfa"]]
   },
   today: [
@@ -732,7 +733,8 @@ const DATA = {
     "10 hosting and domain Pakistan blogs with Urdu, Punjabi and English 24/7 support sections",
     "Responsive table cards, full wide theme, fonts and button text fixed sitewide",
     "Agency audit done, small fixes pushed, major items in approval queue",
-    "Admin Module 1: reporting dashboard with real counts, search, filters and pagination"
+    "Admin Module 1: reporting dashboard with real counts, search, filters and pagination",
+    "Fifty-per-category Batch 1: 24 articles, one per category, total 233"
   ],
   analytics: {
     date: "27 December 2026",
@@ -751,6 +753,30 @@ const DATA = {
     "Instagram posting connection for @omiro.pk"
   ],
   latest: [
+    ["How to Check an AI Answer Before You Use It at Work", "AI", "/blog/check-ai-answer-before-work-pakistan-guide.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["AI Agent vs Chatbot: What a Pakistani Business Actually Needs", "AI Agents", "/blog/ai-agent-vs-chatbot-business-pakistan-guide.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["AI Coding Assistant Code Review Checklist for Small Teams", "AI Coding", "/blog/ai-coding-assistant-code-review-checklist.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["AI Meeting Notes Tools: Privacy Checklist Before You Record", "AI Tools", "/blog/ai-meeting-notes-tools-privacy-checklist.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["Apple ID Security in Pakistan: Protect Your iPhone Account", "Apple", "/blog/apple-id-security-pakistan-iphone-guide.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["How to Choose Offline Apps for Travel and Work in Pakistan", "Apps", "/blog/choose-offline-apps-pakistan-travel-work.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["Heatwave Alerts in Pakistan: Set Up Your Phone Before Summer", "Climate", "/blog/heatwave-alerts-pakistan-phone-guide.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["Checkout Form Friction: Why Pakistani Shoppers Drop Off", "Conversion UX", "/blog/checkout-form-friction-pakistan-ecommerce.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["Crypto Scams in Pakistan: Red Flags Before You Send Money", "Crypto/Fintech", "/blog/crypto-scams-pakistan-red-flags-guide.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["Free PDF Tools: Privacy Risks With CNIC and Bank Documents", "Free Tools", "/blog/free-pdf-tools-privacy-risks-guide.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["USB-C Charger Watts Explained: Buy the Right One in Pakistan", "Gadgets", "/blog/usb-c-charger-watt-guide-pakistan.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["Shared vs VPS Hosting in Pakistan for a Small Business Website", "Hosting", "/blog/shared-vs-vps-hosting-pakistan-small-business.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["Podcast Recording With a Phone in Pakistan: Beginner Setup", "Media", "/blog/podcast-recording-phone-pakistan-beginner-guide.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["How to Read a Tech Policy Announcement Without Getting Misled", "Policy", "/blog/how-to-read-tech-policy-announcement-pakistan.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["Passkeys Explained: Safer Login for Your Pakistani Accounts", "Security", "/blog/passkeys-explained-pakistan-accounts-guide.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["Local SEO in Pakistan: Checklist for a Service Business", "SEO", "/blog/local-seo-pakistan-service-business-checklist.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["AI Overviews and Citations: What a Small Website Can Do", "SEO & AI Search", "/blog/ai-overviews-citations-small-website-guide.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["GA4 Events for a Small Website: Measure What Matters", "SEO & Analytics", "/blog/ga4-events-small-website-measure-guide.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["Instagram Reels Hooks for a Small Business in Pakistan", "Social", "/blog/instagram-reels-hooks-small-business-pakistan.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["Startup Pitch Deck Mistakes Pakistani Founders Keep Making", "Startups", "/blog/startup-pitch-deck-mistakes-pakistan-founders.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["Mobile Button Size and Thumb Reach: A Practical UI Guide", "UI Design", "/blog/mobile-button-size-thumb-reach-ui-guide.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["User Testing With Five Users on a Small Budget in Pakistan", "UX Design", "/blog/user-testing-five-users-small-budget-pakistan.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["Term Sheet Basics for a Pakistani Startup Founder", "Venture", "/blog/term-sheet-basics-pakistan-startup-guide.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
+    ["Website Maintenance Monthly Checklist for Pakistani Businesses", "Web Development", "/blog/website-maintenance-monthly-checklist-pakistan.html", "27 Dec 2026", "2026-12-27T22:13:00+05:00"],
     ["GoDaddy in Pakistan: Domain Renewal, Card Payment and Support Problems", "Hosting", "/blog/godaddy-pakistan-domain-renewal-payment-problems.html", "27 Dec 2026", "2026-12-27T17:45:00+05:00"],
     ["Hostinger Pakistan: JazzCash, 48 Month Prepay and Renewal Problems", "Hosting", "/blog/hostinger-pakistan-jazzcash-renewal-problems.html", "27 Dec 2026", "2026-12-27T17:45:00+05:00"],
     ["Namecheap vs GoDaddy in Pakistan: Which Domain Renewal Hurts Less?", "Hosting", "/blog/namecheap-vs-godaddy-pakistan-domain-renewal.html", "27 Dec 2026", "2026-12-27T17:45:00+05:00"],
@@ -967,7 +993,7 @@ themeBtn.addEventListener("click", () => {
 });
 const copyBtn=$("copyReport");
 if(copyBtn) copyBtn.addEventListener("click", async()=>{
-  const text="Omiro today: 209 articles (42 added), 106 developer guides, 30 prompts, earned backlinks 0 verified, analytics 31 active users, 1,235 views, 73 sessions. Blocked: Google indexing on current host. Waiting: outreach approval, Google Signals decision, hosting timing.";
+  const text="Omiro today: 233 articles (66 added), 106 developer guides, 30 prompts, earned backlinks 0 verified, analytics 31 active users, 1,235 views, 73 sessions. Blocked: Google indexing on current host. Waiting: outreach approval, Google Signals decision, hosting timing.";
   try{ await navigator.clipboard.writeText(text); setStatus($("copyMsg"), "Success: today summary copied.", "success"); }
   catch(e){ setStatus($("copyMsg"), "Copy failed in this browser. Summary: " + text, "error"); }
 });
