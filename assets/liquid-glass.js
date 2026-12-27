@@ -140,6 +140,7 @@
       seen[slug] = post;
       posts.push(post);
     }
+    posts.sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""));});
     return posts;
   }
   /* ---------- Top Story rotation: a new latest article every 10 minutes ----------
@@ -275,13 +276,7 @@
     var hero = take(posts, 5);
     var latestPosts = take(posts, 16);
     var headlinePosts = take(posts, 5);
-    var picks = ["liquid-glass-ui-design-guide", "best-free-ai-ui-design-tools",
-      "otp-verification-screen-design", "signup-form-design-tips"];
-    var popularPosts = [];
-    picks.forEach(function (s) {
-      if (bySlug[s] && !used[s] && bySlug[s].img) { used[s] = true; popularPosts.push(bySlug[s]); }
-    });
-    if (popularPosts.length < 4) popularPosts = popularPosts.concat(take(posts, 4 - popularPosts.length));
+    var popularPosts = take(posts, 4); /* Latest first. Old articles are promoted only with verified demand data, which is not available here. */
     var cats = ["AI", "Startups", "Hosting", "Web Development", "SEO", "Security"];
     var bands = cats.map(function (cat) {
       return { cat: cat, items: take(posts.filter(function (p) { return p.category === cat; }), 4) };
