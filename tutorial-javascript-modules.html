@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "JavaScript Modules: import and export That Scale", "image": "https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop", "description": "Split JavaScript into modules with named and default exports, and avoid circular import traps.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-javascript-modules.html"}, "articleSection": "Languages"}</script>
@@ -62,12 +62,12 @@
 <div class="post-body">
 <h2 id="why">Why it matters</h2><p>Split JavaScript into modules with named and default exports, and avoid circular import traps. By the end you should have something running, not just notes. Copy, run, tweak one thing, run again. That loop is the lesson. That loop is where the learning happens.</p>
 <h2 id="code">The example</h2><p>Copy the code, save it in a scratch project and run it. No extra libraries hiding the point. What you see is the mechanism.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">JavaScript</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>// math.js
+<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">JavaScript</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>// math.js
 export const add = (a, b) =&gt; a + b;
 // app.js
 import { add } from &#x27;./math.js&#x27;;
 console.log(add(4, 5));</code></pre></div>
-<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>9</code></pre></div>
+<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>9</code></pre></div>
 <p>If your output differs, compare inputs first. Check versions and folders before doubting the code. That is usually it.</p>
 <h2 id="practice">Practice checklist</h2><ul><li><strong>Named exports make refactoring safer:</strong> Named exports make refactoring safer</li><li><strong>One responsibility per module:</strong> One responsibility per module</li><li><strong>Circular imports signal tangled design:</strong> Circular imports signal tangled design</li></ul>
 

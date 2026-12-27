@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Image Generation Prompt Guide: Subject, Scene, Style, Limits", "description": "Write image prompts with subject, action, scene, lighting, composition, style and negative constraints that actually control output.", "image": "https://images.pexels.com/photos/4219134/pexels-photo-4219134.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/image-generation-prompt-guide.html"}, "articleSection": "Prompt Engineering", "keywords": "image generation prompts, AI image prompt examples, text to image prompt, image prompts, AI art, prompt examples"}</script>
@@ -78,7 +78,15 @@
 <li><strong>Check quality.</strong> Test every form yourself. Then read the page aloud; awkward lines announce themselves.</li>
 <li><strong>Publish and measure.</strong> Add analytics, submit the sitemap, and let real searches tell you what to fix next.</li></ol>
 <h2 id="prompt">Copy ready prompt</h2><p>Replace every bracket before sending. Leave a bracket in and the tool will invent a fact to fill it.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Prompt</span><button type="button" class="dev-copy" data-copy-code>Copy prompt</button></div><pre><code>Create an image prompt: subject [subject], action [action], setting [setting], composition [framing], lighting [light], style [style], aspect ratio [ratio]. Avoid: [list]. Give three variations changing only composition.</code></pre></div>
+<div class="dev-code prompt-block"><div class="dev-code-head"><span class="dev-code-lang">Prompt</span><button type="button" class="dev-copy" data-copy-code>Copy prompt</button></div><pre tabindex="0"><code>Create an image of [subject] in [scene and setting], [action or pose], lit by [lighting], shot or rendered in [style and medium], colour palette [colours], composition [framing and focal point], mood [mood].
+
+Structure your work in this order: subject first, then environment, then light, then style, then technical details such as lens, aspect ratio and resolution. Negative instructions listed separately: no text, no watermark, no extra limbs, no distorted hands. Keep each part clearly labelled so I can reuse the pieces separately, and do not merge steps that I need to review individually.
+
+Depth requirements: this is a master prompt, not a shortcut. Specify quantities, lengths and formats instead of leaving them vague. Where a choice matters, give me the recommended option first with one line of reasoning, then the alternative. Use only facts I supplied; anything you must assume goes into a separate assumptions list at the end, never blended into the deliverable as if it were true. Placeholders stay in [brackets] so I can find and replace them.
+
+Quality gates before you finish: check the output against every constraint above, remove filler and repeated phrases, confirm names, numbers and prices match what I gave you, and flag anything unsupported with [NEEDS PROOF]. give me three variations: one safe, one bolder composition, one different lighting. For each, note what changed so I can iterate deliberately instead of randomly.
+
+Deliverable format: the finished work first, then a short checklist titled Before you use this, covering assumptions, placeholders to replace, and checks I should run. If my inputs are missing something essential, ask for it in one grouped list instead of guessing.</code></pre></div>
 <p><strong>Expected output:</strong> a structured draft or plan that names assumptions, placeholders and verification tasks separately from finished content. If assumptions are hidden, ask for them in plain list form.</p>
 <h2 id="checks">Quality checks</h2><ul><li>Subject clarity</li><li>composition</li><li>lighting</li><li>lens or style</li><li>aspect ratio</li><li>text in image risk and rights for commercial use.</li><li>Title, meta description, canonical and social tags match the page promise</li><li>Internal links point to the hub, category, services and one related guide</li><li>Forms, buttons and WhatsApp or email links tested on a real phone</li></ul>
 <h2 id="mistakes">Mistakes to avoid</h2><ul>

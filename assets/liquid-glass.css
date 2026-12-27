@@ -2582,3 +2582,16 @@ body:has(.app.dark) .prompt-filter.is-active{background:linear-gradient(135deg,r
 @media(max-width:700px){.post-more .blog-grid-5{grid-template-columns:minmax(0,1fr)}}
 .post-more .blog-grid-5 .blog-card-body h2{font-size:17px;line-height:1.35}
 .post-more .blog-grid-5 .blog-meta{flex-wrap:wrap;gap:6px}
+
+/* ui54 owner rule 2026-12-27: prompts and code are professional master
+   blocks. Prompt text wraps and scrolls up and down inside its block, never
+   one left-scrolling line. Code blocks get a max height with vertical scroll.
+   Applies sitewide to every pre. Footer exact preserve: no footer selector. */
+pre{max-height:360px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(20,95,196,.55) transparent}
+pre::-webkit-scrollbar{width:8px;height:8px}
+pre::-webkit-scrollbar-thumb{background:rgba(20,95,196,.45);border-radius:8px}
+pre:focus-visible{outline:3px solid var(--lg-blue);outline-offset:-3px}
+.dev-code pre{max-height:360px;overflow-y:auto;overflow-x:auto}
+.prompt-block pre,.gallery-card .dev-code pre,.prompt-card .prompt-block pre{max-height:300px;overflow-y:auto;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
+.prompt-block code,.gallery-card .dev-code code{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:560px){pre,.dev-code pre{max-height:280px}.prompt-block pre,.gallery-card .dev-code pre,.prompt-card .prompt-block pre{max-height:240px}}

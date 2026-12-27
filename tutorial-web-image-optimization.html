@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Optimise Web Images Without Losing Quality", "image": "https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop", "description": "Size, compress and lazy load images correctly, with width and height to prevent layout shift.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-web-image-optimization.html"}, "articleSection": "Web"}</script>
@@ -63,12 +63,12 @@
 <div class="post-body">
 <h2 id="why">Why it matters</h2><p>Size, compress and lazy load images correctly, with width and height to prevent layout shift. The aim is modest: one working result you understand. Run it as written first. Then change one value and watch what moves. That loop is where the learning happens.</p>
 <h2 id="code">The example</h2><p>Copy the code, save it in a scratch project and run it. We kept dependencies out where we could, so the idea is visible.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">HTML</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>&lt;img src=&quot;hero-960.jpg&quot;
+<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">HTML</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>&lt;img src=&quot;hero-960.jpg&quot;
      srcset=&quot;hero-480.jpg 480w, hero-960.jpg 960w&quot;
      sizes=&quot;(max-width: 700px) 100vw, 960px&quot;
      width=&quot;960&quot; height=&quot;540&quot; loading=&quot;lazy&quot;
      alt=&quot;Developer workspace with a laptop&quot;&gt;</code></pre></div>
-<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>Browser picks the smallest suitable image and reserves space.</code></pre></div>
+<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>Browser picks the smallest suitable image and reserves space.</code></pre></div>
 <p>If your output differs, compare inputs first. Most surprises here are boring: a different version, folder or input file.</p>
 <h2 id="practice">Practice checklist</h2><ul><li><strong>Right size first:</strong> apply it once in your own small project and note what changed.</li><li><strong>Srcset and sizes:</strong> apply it once in your own small project and note what changed.</li><li><strong>Width and height always:</strong> apply it once in your own small project and note what changed.</li><li><strong>Lazy below the fold:</strong> apply it once in your own small project and note what changed.</li></ul>
 <h2 id="troubleshooting">Troubleshooting</h2><ul><li><strong>Nothing runs:</strong> check the file name, working folder and tool version before changing code.</li><li><strong>Strange output</strong> usually means strange input. Print it before changing logic.</li><li><strong>Intermittent failure</strong> usually has a memory. Look for cached or leftover state.</li></ul>

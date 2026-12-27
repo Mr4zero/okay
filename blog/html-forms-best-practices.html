@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui53" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui4"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "HTML Forms Best Practices: Inputs, Labels and Validation", "image": "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=900&q=80", "description": "HTML forms best practices that convert: labels, input types, autocomplete, grouping, native validation, accessible errors and mobile keyboards, with code.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/html-forms-best-practices.html"}, "articleSection": "Web Development", "wordCount": 1139}</script>
@@ -70,7 +70,7 @@
           <p class="post-intro">Good HTML forms are mostly semantics: every input has a visible label tied to it with for and id, the input type matches the data so mobile devices open the right keyboard, autocomplete attributes let browsers fill known details, and validation explains problems next to the field in words a screen reader can announce. Get those foundations right and the form feels effortless; skip them and no amount of styling rescues completion rates.</p>
 <h2>Labels: visible, clickable, connected</h2>
 <p>Every input needs a real label element whose for attribute matches the input id. Clicking the label then focuses the field, screen readers announce the name correctly, and the tap target grows on mobile. Placeholder text is not a label: it disappears while typing, often fails contrast, and leaves people guessing what the field wanted. Keep labels above fields for fast scanning, and mark required fields in words, not color alone.</p>
-<pre style="overflow-x:auto;padding:16px 18px;border-radius:16px;background:rgba(120,150,210,.14);font-size:13.5px;line-height:1.6"><code>&lt;label for="email"&gt;Email address&lt;/label&gt;
+<pre tabindex="0" style="overflow-x:auto;padding:16px 18px;border-radius:16px;background:rgba(120,150,210,.14);font-size:13.5px;line-height:1.6"><code>&lt;label for="email"&gt;Email address&lt;/label&gt;
 &lt;input id="email" name="email" type="email"
        autocomplete="email" required
        aria-describedby="email-hint"&gt;
@@ -83,7 +83,7 @@
 <p>Radio groups, checkbox sets and address blocks belong inside a fieldset with a legend describing the group. Assistive technology announces the legend with each option, so "Delivery speed: Standard" makes sense out of context. Visually, grouping with spacing and a short heading also helps sighted users chunk a long form into manageable parts instead of facing one intimidating wall of fields.</p>
 <h2>Validation that helps instead of scolding</h2>
 <p>Start with native validation: required, type, minlength, pattern and min/max give you browser messages for free. Then improve the experience. Validate on blur or submit rather than on every keystroke, keep the user's input after an error, place the message beside the field, and describe the fix ("Enter an email like name@example.com") instead of the failure ("Invalid input"). On submit with errors, move focus to an error summary or the first problem field so keyboard and screen-reader users land where the work is.</p>
-<pre style="overflow-x:auto;padding:16px 18px;border-radius:16px;background:rgba(120,150,210,.14);font-size:13.5px;line-height:1.6"><code>&lt;label for="code"&gt;Verification code&lt;/label&gt;
+<pre tabindex="0" style="overflow-x:auto;padding:16px 18px;border-radius:16px;background:rgba(120,150,210,.14);font-size:13.5px;line-height:1.6"><code>&lt;label for="code"&gt;Verification code&lt;/label&gt;
 &lt;input id="code" name="code" type="text"
        inputmode="numeric" autocomplete="one-time-code"
        aria-invalid="true" aria-describedby="code-error"&gt;

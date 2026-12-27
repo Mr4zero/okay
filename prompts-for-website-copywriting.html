@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Prompts for Website Copywriting That Sounds Human", "description": "Write website copy with AI without fake claims: voice rules, proof boundaries, section prompts and editing passes.", "image": "https://images.pexels.com/photos/7552720/pexels-photo-7552720.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/prompts-for-website-copywriting.html"}, "articleSection": "Prompt Engineering", "keywords": "website copywriting prompts, AI copywriting prompts, landing page copy prompt, copywriting prompts, website copy, marketing"}</script>
@@ -78,7 +78,15 @@
 <li><strong>Check quality.</strong> Before publishing, send yourself a test enquiry. Broken forms lose quiet money.</li>
 <li><strong>Publish and measure.</strong> Connect the tracking, then improve from actual enquiries, not hunches.</li></ol>
 <h2 id="prompt">Copy ready prompt</h2><p>Replace every bracket before sending. Check brackets twice. The model will happily invent what you forgot.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Prompt</span><button type="button" class="dev-copy" data-copy-code>Copy prompt</button></div><pre><code>Write homepage copy for [business]. Voice: [three adjectives]. Facts you may use: [facts]. Never claim: [banned]. Sections: hero, services, process, FAQ. Short sentences. Flag anything needing proof.</code></pre></div>
+<div class="dev-code prompt-block"><div class="dev-code-head"><span class="dev-code-lang">Prompt</span><button type="button" class="dev-copy" data-copy-code>Copy prompt</button></div><pre tabindex="0"><code>Act as a website copywriter who writes like a person. Business: [what and where]. Customers: [who]. Voice: [three adjectives]. Facts: [services, prices, proof].
+
+Structure your work in this order: homepage hero, services section, about section and contact call to action. Short sentences mixed with longer ones, specific nouns over adjectives, no filler words like seamless, leverage or delve. Keep each part clearly labelled so I can reuse the pieces separately, and do not merge steps that I need to review individually.
+
+Depth requirements: this is a master prompt, not a shortcut. Specify quantities, lengths and formats instead of leaving them vague. Where a choice matters, give me the recommended option first with one line of reasoning, then the alternative. Use only facts I supplied; anything you must assume goes into a separate assumptions list at the end, never blended into the deliverable as if it were true. Placeholders stay in [brackets] so I can find and replace them.
+
+Quality gates before you finish: check the output against every constraint above, remove filler and repeated phrases, confirm names, numbers and prices match what I gave you, and flag anything unsupported with [NEEDS PROOF]. read it back and cut every sentence that could belong to any competitor. Flag claims needing proof instead of inventing them.
+
+Deliverable format: the finished work first, then a short checklist titled Before you use this, covering assumptions, placeholders to replace, and checks I should run. If my inputs are missing something essential, ask for it in one grouped list instead of guessing.</code></pre></div>
 <p><strong>Expected output:</strong> a structured draft or plan that names assumptions, placeholders and verification tasks separately from finished content. Ask what it assumed. Then decide which guesses you accept.</p>
 <h2 id="checks">Quality checks</h2><ul><li>Voice examples</li><li>proof list</li><li>banned claims</li><li>reading level</li><li>section goal and call to action wording.</li><li>Title, meta description, canonical and social tags match the page promise</li><li>Internal links point to the hub, category, services and one related guide</li><li>Forms, buttons and WhatsApp or email links tested on a real phone</li></ul>
 <h2 id="mistakes">Mistakes to avoid</h2><ul>

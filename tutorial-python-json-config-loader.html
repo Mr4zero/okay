@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Load App Config from JSON in Python Safely", "image": "https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop", "description": "Read settings from a JSON file with defaults, clear errors and no secrets in code.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-python-json-config-loader.html"}, "articleSection": "Languages"}</script>
@@ -63,7 +63,7 @@
 <h2 id="why">Why it matters</h2><p>Config files separate what changes per machine from logic that stays the same. Validating early means a typo fails at startup with a clear message, not halfway through a customer request. Secrets still belong in environment variables, never in a committed JSON file.</p>
 <h2 id="concepts">Key concepts</h2><ul><li>Path.read_text plus json.loads</li><li>Defaults merged under file values</li><li>Validate required keys at startup</li><li>Secrets stay in environment variables</li></ul>
 <h2 id="code">The example</h2><p>Copy the code, save it in a scratch project and run it. Change one value and run it again. That loop is where the learning happens.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Python</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>import json
+<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Python</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>import json
 from pathlib import Path
 
 DEFAULTS = {&quot;host&quot;: &quot;127.0.0.1&quot;, &quot;port&quot;: 8000, &quot;debug&quot;: False}
@@ -77,7 +77,7 @@ def load_config(path):
 
 Path(&quot;config.json&quot;).write_text(json.dumps({&quot;port&quot;: 9000}))
 print(load_config(&quot;config.json&quot;))</code></pre></div>
-<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>{&#x27;host&#x27;: &#x27;127.0.0.1&#x27;, &#x27;port&#x27;: 9000, &#x27;debug&#x27;: False}</code></pre></div>
+<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>{&#x27;host&#x27;: &#x27;127.0.0.1&#x27;, &#x27;port&#x27;: 9000, &#x27;debug&#x27;: False}</code></pre></div>
 <p>If your output differs, compare inputs and versions first. Small differences explain most surprises.</p>
 
 <h2 id="practice">Practice checklist</h2><ul><li>Add a debug flag to the file</li><li>Break the JSON and read the error</li><li>Reject a string port</li><li>Move a secret to an environment variable</li></ul>

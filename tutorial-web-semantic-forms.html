@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Semantic HTML Forms That Work Without JavaScript", "image": "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&amp;fit=crop&amp;w=900&amp;q=80", "description": "Build forms with labels, correct input types and native validation that work before any JavaScript loads.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-web-semantic-forms.html"}, "articleSection": "Web"}</script>
@@ -62,7 +62,7 @@
 <h2 id="why">Why it matters</h2><p>Correct input types open the right mobile keyboard and enable browser autofill, which directly raises completion rates. Labels linked with for and id make every field clickable and screen reader friendly. Native required and pattern checks catch mistakes instantly.</p>
 <h2 id="concepts">Key concepts</h2><ul><li>Label every field with for and id</li><li>Type email, tel and number correctly</li><li>Autocomplete attributes help autofill</li><li>Native validation first, JavaScript second</li></ul>
 <h2 id="code">The example</h2><p>Copy the code, save it in a scratch project and run it. Change one value and run it again. That loop is where the learning happens.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">HTML</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>&lt;form action=&quot;/contact&quot; method=&quot;post&quot;&gt;
+<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">HTML</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>&lt;form action=&quot;/contact&quot; method=&quot;post&quot;&gt;
   &lt;label for=&quot;name&quot;&gt;Your name&lt;/label&gt;
   &lt;input id=&quot;name&quot; name=&quot;name&quot; autocomplete=&quot;name&quot; required&gt;
   &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
@@ -71,7 +71,7 @@
   &lt;input id=&quot;phone&quot; name=&quot;phone&quot; type=&quot;tel&quot; autocomplete=&quot;tel&quot; inputmode=&quot;tel&quot;&gt;
   &lt;button type=&quot;submit&quot;&gt;Send message&lt;/button&gt;
 &lt;/form&gt;</code></pre></div>
-<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>A labelled form with email validation, the phone keyboard on mobile and autofill support, with zero JavaScript.</code></pre></div>
+<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>A labelled form with email validation, the phone keyboard on mobile and autofill support, with zero JavaScript.</code></pre></div>
 <p>If your output differs, compare inputs and versions first. Small differences explain most surprises.</p>
 
 <h2 id="practice">Practice checklist</h2><ul><li>Submit empty and read native errors</li><li>Test with keyboard only</li><li>Add a textarea with rows</li><li>Group fields with fieldset and legend</li></ul>

@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Chunk Documents for RAG Retrieval", "image": "https://images.pexels.com/photos/7679826/pexels-photo-7679826.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop", "description": "Split documents into overlapping chunks that keep answers grounded and citations honest.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-ai-rag-chunking.html"}, "articleSection": "AI and ML"}</script>
@@ -65,12 +65,12 @@
 <figure class="post-inline-img"><img src="https://images.pexels.com/photos/7679826/pexels-photo-7679826.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop" alt="A woman unpacking an online order beside a laptop (illustrative photo)" width="900" height="720" loading="lazy" decoding="async" srcset="https://images.pexels.com/photos/7679826/pexels-photo-7679826.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=384&amp;fit=crop 480w, https://images.pexels.com/photos/7679826/pexels-photo-7679826.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=768&amp;h=614&amp;fit=crop 768w, https://images.pexels.com/photos/7679826/pexels-photo-7679826.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop 900w" sizes="(max-width: 900px) 100vw, 880px"><figcaption>Plan first. The build gets honest quickly after that. Photo: MART PRODUCTION via <a href="https://www.pexels.com/photo/7679826/" target="_blank" rel="noopener">Pexels</a> (Pexels License). Illustrative image.</figcaption></figure>
 
 <h2 id="code">The example</h2><p>Copy the code, save it in a scratch project and run it. The example avoids dependencies on purpose. Fewer moving parts, clearer lesson.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Python</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>def chunk(text, size=500, overlap=80):
+<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Python</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>def chunk(text, size=500, overlap=80):
     words = text.split()
     step = size - overlap
     return [&#x27; &#x27;.join(words[i:i+size]) for i in range(0, len(words), step)]
 print(len(chunk(&#x27;word &#x27; * 1200)))</code></pre></div>
-<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>3</code></pre></div>
+<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>3</code></pre></div>
 <p>If your output differs, compare inputs first. Nine times out of ten it is the environment, not the logic.</p>
 <h2 id="practice">Practice checklist</h2><ul><li><strong>Overlap keeps context:</strong> apply it once in your own small project and note what changed.</li><li><strong>Chunk by meaning:</strong> apply it once in your own small project and note what changed.</li><li><strong>Keep source metadata:</strong> apply it once in your own small project and note what changed.</li><li><strong>Test retrieval:</strong> apply it once in your own small project and note what changed.</li></ul>
 <h2 id="troubleshooting">Troubleshooting</h2><ul><li><strong>Nothing runs:</strong> check the file name, working folder and tool version before changing code.</li><li><strong>Output mismatch:</strong> check the actual values going in, not the ones you expect.</li><li><strong>Run it twice on purpose.</strong> The difference between runs points at the bug.</li></ul>

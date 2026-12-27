@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "bat Spotlight: cat with Syntax Highlighting", "image": "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=675&amp;fit=crop", "description": "bat by sharkdp prints files with syntax highlighting and Git integration, written in Rust. Owner, licence and language reviewed.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/github-bat-spotlight.html"}, "articleSection": "GitHub"}</script>
@@ -63,10 +63,10 @@
 <h2 id="why">Why it matters</h2><p>Use bat for reviewing files, config and logs where highlighting prevents mistakes. It pages automatically and respects your terminal theme. For piping into other tools, plain cat still wins because highlighting codes pollute output.</p>
 <h2 id="concepts">Key concepts</h2><ul><li>Syntax highlighting in terminal</li><li>Git change markers</li><li>Automatic paging</li><li>Theme support</li></ul>
 <h2 id="code">The example</h2><p>Copy the code, save it in a scratch project and run it. Change one value and run it again. That loop is where the learning happens.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Shell</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>bat src/app.py
+<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Shell</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>bat src/app.py
 bat --style=numbers,changes README.md
 bat --list-languages | head</code></pre></div>
-<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>Highlighted file output with line numbers and Git markers in the gutter.</code></pre></div>
+<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>Highlighted file output with line numbers and Git markers in the gutter.</code></pre></div>
 <p>If your output differs, compare inputs and versions first. Small differences explain most surprises.</p>
 
 <h2 id="practice">Practice checklist</h2><ul><li>Set a theme you like</li><li>Alias cat carefully</li><li>Compare with plain cat in pipes</li><li>Check config file support</li></ul>

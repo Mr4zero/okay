@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Webhook Retry Queues That Do Not Lose Events", "image": "https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop", "description": "Receive webhooks fast, process in a queue and retry failures with backoff and a dead letter list.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-integration-webhook-retry-queue.html"}, "articleSection": "Integrations"}</script>
@@ -63,7 +63,7 @@
 <h2 id="why">Why it matters</h2><p>Return 200 after storing the raw event, then process from a queue with exponential backoff. After the final attempt, park the event in a dead letter list with the error, so a human can replay it. Idempotent handlers make replays safe.</p>
 <h2 id="concepts">Key concepts</h2><ul><li>Acknowledge after storing</li><li>Process from a queue</li><li>Backoff with jitter</li><li>Dead letter and replay</li></ul>
 <h2 id="code">The example</h2><p>Copy the code, save it in a scratch project and run it. Change one value and run it again. That loop is where the learning happens.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Python</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>import time
+<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Python</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>import time
 
 def process_with_retry(event, handler, attempts=3):
     delay = 1
@@ -78,7 +78,7 @@ def process_with_retry(event, handler, attempts=3):
             delay *= 2
 
 print(process_with_retry({&quot;id&quot;: 1}, lambda e: None))</code></pre></div>
-<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>{&#x27;status&#x27;: &#x27;done&#x27;, &#x27;attempt&#x27;: 1}</code></pre></div>
+<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>{&#x27;status&#x27;: &#x27;done&#x27;, &#x27;attempt&#x27;: 1}</code></pre></div>
 <p>If your output differs, compare inputs and versions first. Small differences explain most surprises.</p>
 
 <h2 id="practice">Practice checklist</h2><ul><li>Make the handler fail twice</li><li>Add jitter to delays</li><li>Store raw events first</li><li>Build a replay command</li></ul>

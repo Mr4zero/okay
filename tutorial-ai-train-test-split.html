@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Train and Test Split Without Leakage", "image": "https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop", "description": "Split data honestly so model scores mean something, with a deterministic shuffle.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-ai-train-test-split.html"}, "articleSection": "AI and ML"}</script>
@@ -63,7 +63,7 @@
 <div class="post-body">
 <h2 id="why">Why it matters</h2><p>Split data honestly so model scores mean something, with a deterministic shuffle. Small and working beats long and theoretical. You should end with something you can run. Do not just read it. Run it, then break one value on purpose. That loop is where the learning happens.</p>
 <h2 id="code">The example</h2><p>Copy the code, save it in a scratch project and run it. The example avoids dependencies on purpose. Fewer moving parts, clearer lesson.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Python</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>import random
+<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Python</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>import random
 def split(rows, ratio=0.8, seed=42):
     data = rows[:]
     random.Random(seed).shuffle(data)
@@ -71,7 +71,7 @@ def split(rows, ratio=0.8, seed=42):
     return data[:cut], data[cut:]
 train, test = split(list(range(10)))
 print(len(train), len(test))</code></pre></div>
-<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>8 2</code></pre></div>
+<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>8 2</code></pre></div>
 <p>If your output differs, compare inputs first. Nine times out of ten it is the environment, not the logic.</p>
 <h2 id="practice">Practice checklist</h2><ul><li><strong>Shuffle with seed:</strong> apply it once in your own small project and note what changed.</li><li><strong>Split before fitting:</strong> apply it once in your own small project and note what changed.</li><li><strong>No leakage:</strong> apply it once in your own small project and note what changed.</li><li><strong>Report test score:</strong> apply it once in your own small project and note what changed.</li></ul>
 <h2 id="troubleshooting">Troubleshooting</h2><ul><li><strong>Nothing runs:</strong> check the file name, working folder and tool version before changing code.</li><li><strong>Result looks off:</strong> compare your input values with the example, one by one.</li><li><strong>Second run different?</strong> Ask what the first run left behind.</li></ul>
