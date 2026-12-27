@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Omiro Owner Desk</title>
+<meta name="description" content="Private Omiro owner reporting dashboard for website progress, analytics, backlinks and daily work.">
+<link rel="canonical" href="https://omiro.site.je/owner-desk-7f3k9.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omiro.pk">
+<meta property="og:title" content="Omiro Owner Desk">
+<meta property="og:description" content="Private Omiro owner reporting dashboard.">
+<meta property="og:url" content="https://omiro.site.je/owner-desk-7f3k9.html">
+<meta property="og:image" content="https://omiro.site.je/omiro-logo-poster-v3.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Omiro Owner Desk">
+<meta name="twitter:description" content="Private Omiro owner reporting dashboard.">
+<meta name="twitter:image" content="https://omiro.site.je/omiro-logo-poster-v3.png">
 <link rel="icon" href="/omiro-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -281,6 +293,35 @@ body.light .pill.bad{color:#b42318}
 .donut-legend li:last-child{border-bottom:0}
 .donut-legend i{width:12px;height:12px;border-radius:4px;flex:none}
 .donut-legend b{margin-left:auto;color:var(--ink);font-family:Manrope,system-ui,sans-serif}
+
+/* Sidebar viewport fix 27 Dec 2026: owner screenshot buttons screen
+   se bahar ja rahe thay. Sidebar ab hamesha viewport ke andar hai,
+   nav apni jagah scroll hota hai aur scrollbar hamesha nazar ata hai
+   taake pata chale neeche aur options hain. */
+.frame{align-items:start}
+.sidebar{height:calc(100dvh - 36px);max-height:calc(100dvh - 36px);
+  min-height:0;padding:16px 14px;gap:4px}
+.sidebar .brand{padding:0 6px 10px}
+.sidebar .brand img{width:36px;height:36px}
+.side-nav{gap:2px;scrollbar-width:auto;scrollbar-color:var(--blue) transparent;
+  -webkit-mask-image:linear-gradient(180deg,#000 94%,transparent);
+  mask-image:linear-gradient(180deg,#000 94%,transparent)}
+.side-nav::-webkit-scrollbar{width:8px}
+.side-nav::-webkit-scrollbar-thumb{background:var(--blue);border-radius:999px}
+.side-nav a{min-height:40px;padding:7px 11px}
+.side-foot{padding-top:10px}
+.status-pill{padding:8px 10px;font-size:12.5px}
+@media(max-height:700px){
+  .sidebar{padding:12px}
+  .sidebar .brand small{display:none}
+  .side-nav a{min-height:36px;padding:5px 10px;font-size:14px}
+  .status-pill{display:none}
+}
+@media(max-width:860px){
+  .sidebar{height:auto;max-height:none}
+  .side-nav{-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);
+    mask-image:linear-gradient(90deg,#000 92%,transparent)}
+}
 </style>
 </head>
 <body>
