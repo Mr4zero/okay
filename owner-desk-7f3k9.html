@@ -21,12 +21,15 @@
   --radius:20px; --shadow:0 18px 44px rgba(2,8,28,.42);
   --sidebar:248px;
 }
+/* Theme parity (owner rule): ONE static design for dark and light.
+   Layout, spacing, radius, blur and shadow geometry are identical in both
+   themes. The light theme below changes colours and alpha only. */
 body.light{
-  --ink:#13233f; --muted:#46587a; --faint:#64769a;
+  --ink:#13233f; --muted:#46587a; --faint:#5b6f96;
   --glass:rgba(255,255,255,.58); --glass-strong:rgba(255,255,255,.78);
   --line:rgba(19,35,63,.14); --line-soft:rgba(19,35,63,.08);
   --blue:#145fc4; --green:#0c7a45; --amber:#9a5205;
-  --shadow:0 18px 40px rgba(19,35,63,.16);
+  --shadow:0 18px 44px rgba(19,35,63,.16);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -41,11 +44,13 @@ body.light .ambient{background:linear-gradient(150deg,#eaf1fc 0%,#d7e6fa 48%,#e6
 .ambient i:nth-child(1){width:520px;height:520px;left:-140px;top:-160px;background:#145fc4}
 .ambient i:nth-child(2){width:440px;height:440px;right:-120px;top:6%;background:#6d4bd8;opacity:.4}
 .ambient i:nth-child(3){width:380px;height:380px;left:38%;bottom:-200px;background:#0e7c86;opacity:.38}
-body.light .ambient i{opacity:.35}
+body.light .ambient i:nth-child(1){background:#7db3f2}
+body.light .ambient i:nth-child(2){background:#b3a1ec;opacity:.4}
+body.light .ambient i:nth-child(3){background:#7fc6cd;opacity:.38}
 .glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);
   box-shadow:var(--shadow);backdrop-filter:blur(18px) saturate(150%);
   -webkit-backdrop-filter:blur(18px) saturate(150%)}
-a{color:var(--blue)} a:focus-visible,button:focus-visible,input:focus-visible{
+a{color:var(--blue)} a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
   outline:3px solid var(--blue);outline-offset:2px}
 [hidden]{display:none!important}
 h1,h2,.big{font-family:Manrope,system-ui,sans-serif}
@@ -185,6 +190,43 @@ background:var(--glass-strong);border:1px solid var(--line);border-radius:14px}
 .kv div{padding:10px 0;border-bottom:1px solid var(--line-soft)}
 .kv b{display:block;font-family:Manrope,system-ui,sans-serif;font-size:20px}
 @media(max-width:560px){.kv{grid-template-columns:minmax(0,1fr)}}
+
+/* Module 1 (27 Dec 2026): reporting dashboard toolbar, pagination, status.
+   Reporting only on static hosting: no live editing, no fake security. */
+.toolbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin:0 0 12px}
+.toolbar .search{margin:0}
+.select{width:100%;min-height:46px;padding:11px 14px;font:inherit;color:var(--ink);
+  background:var(--glass-strong);border:1px solid var(--line);border-radius:14px}
+.select option{color:#13233f}
+.results-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 10px}
+.pager{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.pager .btn{min-height:44px;padding:9px 16px}
+.pager .btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+.page-info{color:var(--muted);font-weight:700}
+.empty-state{padding:26px 18px;text-align:center;color:var(--muted);
+  border:1px dashed var(--line);border-radius:16px;margin-top:6px}
+.status-msg{min-height:1.4em;margin:10px 0 0;font-weight:700}
+.status-msg.success{color:var(--green)}
+.status-msg.error{color:#ff8a8a}
+body.light .status-msg.error{color:#b42318}
+body.light .pill.bad{color:#b42318}
+.mode-badge{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:999px;
+  border:1px solid rgba(255,180,84,.45);color:var(--amber);font-size:13px;font-weight:700}
+@media(max-width:860px){.toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .toolbar .search{grid-column:1/-1}}
+@media(max-width:640px){
+  .toolbar{grid-template-columns:minmax(0,1fr)}
+  .pager{justify-content:center}.page-info{width:100%;text-align:center;order:-1}
+  /* Latest articles: row cards on mobile, no horizontal scroll */
+  .latest-table{min-width:0}
+  .latest-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .latest-table,.latest-table tbody,.latest-table tr,.latest-table td{display:block;width:100%}
+  .latest-table tr{border:1px solid var(--line-soft);border-radius:16px;padding:8px 14px;margin:0 0 12px;background:var(--glass-strong)}
+  .latest-table td{border-bottom:1px solid var(--line-soft);padding:9px 2px}
+  .latest-table td:last-child{border-bottom:0}
+  .latest-table td::before{content:attr(data-label);display:block;color:var(--faint);
+    font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.fill{transition:none}
 }
@@ -240,13 +282,16 @@ background:var(--glass-strong);border:1px solid var(--line);border-radius:14px}
         <p class="label">Omiro control room</p>
         <h1>Owner Desk</h1>
         <p class="sub" id="updatedLine"></p>
+        <span class="mode-badge">Module 1 reporting dashboard. Static hosting, so no live editing and no server security.</span>
       </div>
       <div class="top-actions">
+        <button class="btn ghost" id="refreshCounts" type="button">Refresh live counts</button>
         <button class="btn ghost" id="themeBtn" type="button" aria-pressed="false">Light glass</button>
         <a class="btn" href="/">View website</a>
       </div>
     </header>
 
+    <p class="status-msg" id="refreshMsg" role="status" aria-live="polite"></p>
     <section class="grid stats" id="statGrid" aria-label="Key numbers"></section>
 
     <section class="grid cols-2">
@@ -282,8 +327,31 @@ background:var(--glass-strong);border:1px solid var(--line);border-radius:14px}
     </section>
 
     <section class="card glass" id="latest">
-      <h2>Latest articles</h2><input class="search" id="latestSearch" type="search" placeholder="Search latest articles" aria-label="Search latest articles">
-      <div class="scroll"><table class="om-data-table om-table-wide"><thead><tr><th>Article</th><th>Category</th><th>Date</th></tr></thead><tbody id="latestRows"></tbody></table></div>
+      <h2>Latest articles</h2>
+      <p class="note">Showing the 42 articles published on 27 December 2026, taken from the site feed. Search, filter by category, sort, then page through the list. This is a report view only; editing still happens in the site files and deploy.</p>
+      <div class="toolbar" role="search">
+        <input class="search" id="latestSearch" type="search" placeholder="Search title or category" aria-label="Search latest articles">
+        <label class="label" for="latestCategory">Category
+          <select class="select" id="latestCategory" aria-label="Filter by category"></select></label>
+        <label class="label" for="latestSort">Sort
+          <select class="select" id="latestSort" aria-label="Sort articles">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="title">Title A to Z</option>
+          </select></label>
+        <button class="btn ghost" id="latestClear" type="button">Clear filters</button>
+      </div>
+      <div class="results-line"><span class="note" id="latestCount" role="status" aria-live="polite"></span></div>
+      <div class="scroll"><table class="om-data-table om-table-wide latest-table"><thead><tr><th scope="col">Article</th><th scope="col">Category</th><th scope="col">Date</th></tr></thead><tbody id="latestRows"></tbody></table></div>
+      <div class="empty-state" id="latestEmpty" hidden>
+        <strong>No articles match these filters.</strong>
+        <p>Try a shorter search word, or clear the filters to see all 42 articles from 27 December 2026.</p>
+      </div>
+      <nav class="pager" aria-label="Latest articles pages">
+        <button class="btn ghost" id="latestPrev" type="button">Previous</button>
+        <span class="page-info" id="latestPageInfo" aria-live="polite"></span>
+        <button class="btn ghost" id="latestNext" type="button">Next</button>
+      </nav>
     </section>
 
     <section class="grid cols-3" id="links">
@@ -324,14 +392,14 @@ background:var(--glass-strong);border:1px solid var(--line);border-radius:14px}
       <article class="card glass">
         <h2>Content inventory detail</h2>
         <div class="kv">
-          <div><span class="label">Blog articles</span><b>209</b><span class="note">Feed items 209, plus 2 old redirect stubs not counted</span></div>
-          <div><span class="label">Added today</span><b>32</b><span class="note">9 morning, 9 extra, 8 trending, 6 ecommerce Pakistan</span></div>
+          <div><span class="label">Blog articles</span><b id="kvArticles">209</b><span class="note">Feed items 209, plus 2 old redirect stubs not counted</span></div>
+          <div><span class="label">Added today</span><b>42</b><span class="note">9 morning, 9 extra, 8 trending, 6 ecommerce Pakistan, 10 hosting and domain Pakistan</span></div>
           <div><span class="label">Developer guides</span><b>106</b><span class="note">82 tutorials plus 24 resources and spotlights, 6 added today</span></div>
           <div><span class="label">AI prompts</span><b>30</b><span class="note">Master depth, image on every card, scrollable block</span></div>
           <div><span class="label">Category pages</span><b>24</b><span class="note">Thin categories have original intro content</span></div>
-          <div><span class="label">Total HTML pages</span><b>399</b><span class="note">Sitemap 403 URLs, search index 389 entries</span></div>
+          <div><span class="label">Total HTML pages</span><b>409</b><span class="note">Sitemap <span id="kvSitemap">403</span> URLs, search index <span id="kvSearch">399</span> entries, feed <span id="kvFeed">209</span> items</span></div>
         </div>
-        <p class="note">Source: local site files counted 27 December 2026. Every article needs title, content and image match, internal links, official sources and listings sync before it counts as published.</p>
+        <p class="note">Source: local site files counted 27 December 2026 evening. Use Refresh live counts to re-read feed, sitemap and search index from the live site. Every article needs title, content and image match, internal links, official sources and listings sync before it counts as published.</p>
       </article>
       <article class="card glass">
         <h2>Content quality gates</h2>
@@ -372,7 +440,7 @@ background:var(--glass-strong);border:1px solid var(--line);border-radius:14px}
     <section class="grid cols-3" id="tasks">
       <article class="card glass">
         <h2>Done today</h2>
-        <ul><li>32 articles published in 4 batches</li><li>6 developer guides, total 106</li><li>6 new prompts, total 30</li><li>Analytics report checked in owner Chrome</li><li>Backlink prospects and drafts prepared, nothing sent</li><li>Admin panel research and completion</li></ul>
+        <ul><li>42 articles published in 5 batches, including 10 hosting and domain Pakistan blogs</li><li>Responsive table cards, full wide theme, fonts, buttons and More stories 5 cards fixed sitewide</li><li>Agency audit small fixes pushed, major items waiting for owner approval</li><li>6 developer guides, total 106</li><li>6 new prompts, total 30</li><li>Analytics report checked in owner Chrome</li><li>Backlink prospects and drafts prepared, nothing sent</li><li>Admin panel research and completion</li></ul>
       </article>
       <article class="card glass">
         <h2>Daily system</h2>
@@ -388,7 +456,7 @@ background:var(--glass-strong);border:1px solid var(--line);border-radius:14px}
       <article class="card glass">
         <h2>System health</h2>
         <ul>
-          <li><span class="pill ok">Pass</span> Integration tests 27 Dec: 409 HTML, 1,193 schema blocks, errors 0</li>
+          <li><span class="pill ok">Pass</span> Integration tests 27 Dec: 409 HTML, 1,223 schema blocks, errors 0</li>
           <li><span class="pill ok">Pass</span> Images with dimensions: 2,540 checked, 0 missing dimensions</li>
           <li><span class="pill warn">Watch</span> Live phone rendering and field Core Web Vitals: NOT TESTED</li>
           <li><span class="pill warn">Watch</span> Security headers and Brotli live serving: NOT TESTED after deploy</li>
@@ -417,7 +485,7 @@ background:var(--glass-strong);border:1px solid var(--line);border-radius:14px}
           <li>Every number carries source and date. No fake views, rankings or revenue.</li>
         </ul>
         <p><button class="btn ghost" id="copyReport" type="button">Copy today summary</button></p>
-        <p class="note" id="copyMsg" role="status"></p>
+        <p class="status-msg" id="copyMsg" role="status" aria-live="polite"></p>
       </article>
       <article class="card glass" id="settings">
         <h2>Settings and access</h2>
@@ -425,7 +493,8 @@ background:var(--glass-strong);border:1px solid var(--line);border-radius:14px}
           <li>Theme: light or dark glass toggle at the top, saved on this device</li>
           <li>Lock panel: sidebar button clears this session</li>
           <li>Password change: replace the password hash in this file during a deploy</li>
-          <li>Data update: edit the DATA object in this file during daily work</li>
+          <li>Data update: edit the DATA object in this file during daily work, or use Refresh live counts for feed, sitemap and search index totals</li>
+          <li>Module 1 is reporting only. Posts, media, users, comments and settings editing need backend hosting and are not faked here</li>
           <li>Access: private link, noindex, not in sitemap, search index or public navigation</li>
         </ul>
         <p class="warn">Static hosting has no server login. This gate stops casual visitors only. Real secure admin needs backend hosting.</p>
@@ -461,7 +530,7 @@ background:var(--glass-strong);border:1px solid var(--line);border-radius:14px}
 const DATA = {
   updated: "27 December 2026",
   stats: [
-    ["Articles published", "209", "32 added today"],
+    ["Articles published", "209", "42 added today"],
     ["Prompts in hub", "30", "Master depth, copy ready"],
     ["Developer guides", "106", "Across 8 topic areas"],
     ["Earned backlinks", "0", "Verified live links only"]
@@ -474,7 +543,10 @@ const DATA = {
     "Gallery prompts expanded to about 490 words each",
     "6 Pakistani ecommerce deep articles: Daraz, PriceOye, Telemart, PostEx, LAAM, Bazaar",
     "6 new developer guides, total 106",
-    "Admin panel completed after dashboard research: content, SEO, tasks, health, reports, settings"
+    "10 hosting and domain Pakistan blogs with Urdu, Punjabi and English 24/7 support sections",
+    "Responsive table cards, full wide theme, fonts and button text fixed sitewide",
+    "Agency audit done, small fixes pushed, major items in approval queue",
+    "Admin Module 1: reporting dashboard with real counts, search, filters and pagination"
   ],
   analytics: {
     date: "27 December 2026",
@@ -493,22 +565,59 @@ const DATA = {
     "Instagram posting connection for @omiro.pk"
   ],
   latest: [
-    ["Bazaar Technologies Pakistan: B2B Kiryana and Bazaar Pro", "Startups", "/blog/bazaar-technologies-pakistan-b2b-kiryana-guide.html"],
-    ["LAAM Pakistan Fashion Marketplace: Brands, Selling, Prices", "Web Development", "/blog/laam-pakistan-fashion-marketplace-brands-guide.html"],
-    ["PostEx Pakistan for Sellers: COD, Upfront Payouts, Costs", "Web Development", "/blog/postex-pakistan-cod-logistics-sellers-guide.html"],
-    ["Telemart and TeleX Pakistan: Safe Buying, Warranty, Refunds", "Apps", "/blog/telemart-telex-pakistan-online-shopping-guide.html"],
-    ["PriceOye Pakistan Guide: Warranty, Open Parcel and Returns", "Apps", "/blog/priceoye-pakistan-electronics-buying-guide-warranty.html"],
-    ["Daraz Pakistan Seller Guide: Commission, Fees and Setup", "Web Development", "/blog/daraz-pakistan-seller-guide-commission-fees.html"],
-    ["Pakistan IoT LPWAN Network: What Dynasys Launch Means", "Policy", "/blog/pakistan-iot-lpwan-network-dynasys-pta.html"],
-    ["Pakistan AI Readiness Index 2026: Rank 76 Explained", "AI", "/blog/pakistan-ai-readiness-index-2026-rank-76.html"],
-    ["Jazz 5G 2000 Sites in Pakistan: Target Check", "Policy", "/blog/jazz-5g-2000-sites-pakistan-target.html"],
-    ["SK hynix HBM4E Mass Production: AI Memory Race", "AI", "/blog/sk-hynix-hbm4e-mass-production-ai-memory.html"],
-    ["Roshan Digital Account Inflows Hit $251 Million", "Crypto and Fintech", "/blog/roshan-digital-account-november-2026-inflows.html"]
+    ["GoDaddy in Pakistan: Domain Renewal, Card Payment and Support Problems", "Hosting", "/blog/godaddy-pakistan-domain-renewal-payment-problems.html", "27 Dec 2026", "2026-12-27T17:45:00+05:00"],
+    ["Hostinger Pakistan: JazzCash, 48 Month Prepay and Renewal Problems", "Hosting", "/blog/hostinger-pakistan-jazzcash-renewal-problems.html", "27 Dec 2026", "2026-12-27T17:45:00+05:00"],
+    ["Namecheap vs GoDaddy in Pakistan: Which Domain Renewal Hurts Less?", "Hosting", "/blog/namecheap-vs-godaddy-pakistan-domain-renewal.html", "27 Dec 2026", "2026-12-27T17:45:00+05:00"],
+    ["Bluehost and SiteGround in Pakistan: Great Names, Renewal Reality", "Hosting", "/blog/bluehost-siteground-pakistan-hosting-renewal-cost.html", "27 Dec 2026", "2026-12-27T17:45:00+05:00"],
+    ["Cloudways in Pakistan for WooCommerce: Cost, Speed and Card Reality", "Hosting", "/blog/cloudways-pakistan-woocommerce-hosting-cost-speed.html", "27 Dec 2026", "2026-12-27T17:45:00+05:00"],
+    ["WordPress Hosting in Pakistan: WebSouls, HosterPK and HostBreak Compared", "Hosting", "/blog/wordpress-hosting-pakistan-websouls-hosterpk-hostbreak.html", "27 Dec 2026", "2026-12-27T17:45:00+05:00"],
+    ["Domain Transfer in Pakistan: Move From GoDaddy to a Local Registrar Safely", "Hosting", "/blog/domain-transfer-pakistan-godaddy-local-registrar-guide.html", "27 Dec 2026", "2026-12-27T17:45:00+05:00"],
+    ["Website Migration in Pakistan: Move Hosting Without Downtime or Email Loss", "Hosting", "/blog/website-migration-pakistan-hosting-downtime-email-guide.html", "27 Dec 2026", "2026-12-27T17:45:00+05:00"],
+    ["Domain Ownership in Pakistan: If Your Developer Holds Your Domain", "Hosting", "/blog/domain-ownership-pakistan-developer-holding-domain.html", "27 Dec 2026", "2026-12-27T17:45:00+05:00"],
+    ["Best Hosting and Domain Services in Pakistan: What Good Help Looks Like", "Hosting", "/blog/best-hosting-domain-services-pakistan-omiro-guide.html", "27 Dec 2026", "2026-12-27T17:45:00+05:00"],
+    ["Daraz Pakistan Seller Guide: Commission, Fees and Setup", "Web Development", "/blog/daraz-pakistan-seller-guide-commission-fees.html", "27 Dec 2026", "2026-12-27T16:33:00+05:00"],
+    ["PriceOye Pakistan Guide: Warranty, Open Parcel and Returns", "Apps", "/blog/priceoye-pakistan-electronics-buying-guide-warranty.html", "27 Dec 2026", "2026-12-27T16:33:00+05:00"],
+    ["Telemart and TeleX Pakistan: Safe Buying, Warranty, Refunds", "Apps", "/blog/telemart-telex-pakistan-online-shopping-guide.html", "27 Dec 2026", "2026-12-27T16:33:00+05:00"],
+    ["PostEx Pakistan for Sellers: COD, Upfront Payouts, Costs", "Startups", "/blog/postex-pakistan-cod-logistics-sellers-guide.html", "27 Dec 2026", "2026-12-27T16:33:00+05:00"],
+    ["LAAM Pakistan Fashion Marketplace: Brands, Selling, Prices", "Startups", "/blog/laam-pakistan-fashion-marketplace-brands-guide.html", "27 Dec 2026", "2026-12-27T16:33:00+05:00"],
+    ["Bazaar Technologies Pakistan: B2B Kiryana and Bazaar Pro", "Startups", "/blog/bazaar-technologies-pakistan-b2b-kiryana-guide.html", "27 Dec 2026", "2026-12-27T16:33:00+05:00"],
+    ["Pakistan IoT LPWAN Network: What Dynasys Launch Means", "Policy", "/blog/pakistan-iot-lpwan-network-dynasys-pta.html", "27 Dec 2026", "2026-12-27T16:00:00+05:00"],
+    ["Pakistan AI Readiness Index 2026: Rank 76 Explained", "AI", "/blog/pakistan-ai-readiness-index-2026-rank-76.html", "27 Dec 2026", "2026-12-27T16:00:00+05:00"],
+    ["Jazz 5G 2000 Sites in Pakistan: Target Check", "Policy", "/blog/jazz-5g-2000-sites-pakistan-target.html", "27 Dec 2026", "2026-12-27T16:00:00+05:00"],
+    ["Pakistan Phone Assembly Fell in November: PTA Data", "Gadgets", "/blog/pakistan-phone-assembly-november-2026-fall.html", "27 Dec 2026", "2026-12-27T16:00:00+05:00"],
+    ["SK hynix HBM4E Mass Production: AI Memory Race", "AI", "/blog/sk-hynix-hbm4e-mass-production-ai-memory.html", "27 Dec 2026", "2026-12-27T16:00:00+05:00"],
+    ["AI Hallucinated Citations: Nature Study Warning", "AI", "/blog/ai-hallucinated-citations-nature-study-2026.html", "27 Dec 2026", "2026-12-27T16:00:00+05:00"],
+    ["Plaud AI Recorder Raises $73 Million Series A", "Startups", "/blog/plaud-ai-recorder-series-a-73-million.html", "27 Dec 2026", "2026-12-27T16:00:00+05:00"],
+    ["Roshan Digital Account Inflows Hit $251 Million", "Crypto & Fintech", "/blog/roshan-digital-account-november-2026-inflows.html", "27 Dec 2026", "2026-12-27T16:00:00+05:00"],
+    ["Easypaisa vs JazzCash for Online Sellers in Pakistan", "Web Development", "/blog/easypaisa-vs-jazzcash-online-sellers-pakistan.html", "27 Dec 2026", "2026-12-27T16:00:00+05:00"],
+    ["Google Business Profile Pakistan: Local Business Setup Guide", "SEO", "/blog/google-business-profile-pakistan-local-business-guide.html", "27 Dec 2026", "2026-12-27T16:00:00+05:00"],
+    ["WhatsApp Business Catalog Setup Guide for Pakistan Sellers", "Apps", "/blog/whatsapp-business-catalog-setup-pakistan-guide.html", "27 Dec 2026", "2026-12-27T16:00:00+05:00"],
+    ["Choose a Domain Name for a Pakistan Business: .pk or .com?", "Hosting", "/blog/choose-domain-name-pakistan-business-guide.html", "27 Dec 2026", "2026-12-27T16:00:00+05:00"],
+    ["Website Speed Test Tools: A PageSpeed Insights Guide", "SEO", "/blog/website-speed-test-tools-pagespeed-guide.html", "27 Dec 2026", "2026-12-27T16:00:00+05:00"],
+    ["WordPress Backup Guide: A Restore Checklist That Works", "Security", "/blog/wordpress-backup-guide-restore-checklist.html", "27 Dec 2026", "2026-12-27T16:00:00+05:00"],
+    ["Sell Digital Products in Pakistan: Payment and Payout Guide", "Web Development", "/blog/sell-digital-products-pakistan-payment-guide.html", "27 Dec 2026", "2026-12-27T16:00:00+05:00"],
+    ["Laptop Battery Health Check on Windows: Battery Report Guide", "Gadgets", "/blog/laptop-battery-health-check-windows-guide.html", "27 Dec 2026", "2026-12-27T16:00:00+05:00"],
+    ["Instagram Shop in Pakistan: Small Business Selling Guide", "Social", "/blog/instagram-shop-pakistan-small-business-guide.html", "27 Dec 2026", "2026-12-27T16:00:00+05:00"],
+    ["PTA SIM Validation CNIC Deadline: Check by 31 December 2026", "Policy", "/blog/pta-sim-validation-cnic-deadline-december-2026.html", "27 Dec 2026", "2026-12-27T13:30:00+05:00"],
+    ["Pakistan 5G Speed Availability: 119.85 Mbps, Rarely Reached", "Policy", "/blog/pakistan-5g-speed-availability-pta-benchmark.html", "27 Dec 2026", "2026-12-27T13:30:00+05:00"],
+    ["Bot Traffic for Website Owners: Cloudflare Radar at 60%", "SEO & AI Search", "/blog/cloudflare-radar-bots-60-percent-html-requests.html", "27 Dec 2026", "2026-12-27T13:30:00+05:00"],
+    ["Gemini Skills Free Guide: Gems Transition Explained Simply", "AI Tools", "/blog/gemini-gems-becoming-skills-free-guide.html", "27 Dec 2026", "2026-12-27T13:30:00+05:00"],
+    ["Shopify Cost in Pakistan: Monthly Fees Explained for 2026", "Web Development", "/blog/shopify-cost-pakistan-monthly-fees-guide.html", "27 Dec 2026", "2026-12-27T13:30:00+05:00"],
+    ["App Development Cost in Pakistan: A Practical 2026 Guide", "Apps", "/blog/app-development-cost-pakistan-guide.html", "27 Dec 2026", "2026-12-27T13:30:00+05:00"],
+    ["WordPress Hacked What to Do: Full Recovery Steps Guide 2026", "Security", "/blog/wordpress-hacked-what-to-do-recovery-guide.html", "27 Dec 2026", "2026-12-27T13:30:00+05:00"],
+    ["Used Phone Buy Pakistan PTA Check: IMEI Steps to Follow", "Gadgets", "/blog/used-phone-buy-pakistan-pta-imei-check.html", "27 Dec 2026", "2026-12-27T13:30:00+05:00"],
+    ["COD vs Online Payment Pakistan: What Local Stores Should Use", "Web Development", "/blog/cod-vs-online-payment-pakistan-stores.html", "27 Dec 2026", "2026-12-27T13:30:00+05:00"]
   ]
 };
 /* SHA-256 of the owner password. Change the password by replacing this hash. */
 const PW_HASH = "01de9421eeedc4d69c0360f0a956aa28a77746f39b93b45d943ed4557d2144d1";
 const $ = id => document.getElementById(id);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function setStatus(el, text, kind){
+  if(!el) return;
+  el.textContent = text;
+  el.className = "status-msg" + (kind ? " " + kind : "");
+}
 const BAR_TONES = ["", "teal", "violet", "amber"];
 function bars(rows){
   const max = Math.max(...rows.map(r => r[1]), 1);
@@ -520,7 +629,9 @@ function bars(rows){
       `<span class="val">${r[1].toLocaleString()}</span></div>`;
   }).join("");
 }
+let latestReady = false;
 function render(){
+  if (!latestReady) { initLatestFilters(); latestReady = true; }
   $("updatedLine").textContent = "Daily progress snapshot, updated " + DATA.updated + ".";
   $("statGrid").innerHTML = DATA.stats.map(s =>
     `<article class="card glass stat"><div class="label">${s[0]}</div><div class="big">${s[1]}</div><span class="chip">${s[2]}</span></article>`).join("");
@@ -534,8 +645,59 @@ function render(){
   $("backlinkBox").innerHTML = "<ul>" + DATA.backlinks.map(t => `<li>${t}</li>`).join("") + "</ul>";
   $("decisionList").innerHTML = DATA.decisions.map((t, i) =>
     `<li><span class="n">${i + 1}</span><span>${t}</span></li>`).join("");
-  $("latestRows").innerHTML = DATA.latest.map(r =>
-    `<tr><td><a href="${r[2]}">${r[0]}</a></td><td>${r[1]}</td><td>${DATA.updated}</td></tr>`).join("");
+  renderLatest();
+}
+
+/* Latest articles report: search, category filter, sort, pagination.
+   Data comes from DATA.latest (site feed snapshot). No editing here. */
+const PAGE_SIZE = 10;
+let latestPage = 1;
+function filteredLatest(){
+  const q = ($("latestSearch").value || "").trim().toLowerCase();
+  const cat = $("latestCategory").value || "all";
+  const sort = $("latestSort").value || "newest";
+  let rows = DATA.latest.filter(r =>
+    (cat === "all" || r[1] === cat) &&
+    (!q || (r[0] + " " + r[1]).toLowerCase().includes(q)));
+  if (sort === "oldest") rows = [...rows].reverse();
+  if (sort === "title") rows = [...rows].sort((a, b) => a[0].localeCompare(b[0]));
+  return rows;
+}
+function renderLatest(){
+  const rows = filteredLatest();
+  const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  latestPage = Math.min(Math.max(1, latestPage), pages);
+  const start = (latestPage - 1) * PAGE_SIZE;
+  const pageRows = rows.slice(start, start + PAGE_SIZE);
+  $("latestRows").innerHTML = pageRows.map(r =>
+    `<tr><td data-label="Article"><a href="${esc(r[2])}">${esc(r[0])}</a></td>` +
+    `<td data-label="Category">${esc(r[1])}</td><td data-label="Date">${esc(r[3])}</td></tr>`).join("");
+  $("latestEmpty").hidden = rows.length > 0;
+  $("latestCount").textContent = rows.length === 0
+    ? "No matching articles."
+    : `Showing ${start + 1} to ${start + pageRows.length} of ${rows.length} matching articles (${DATA.latest.length} published on 27 December 2026).`;
+  $("latestPageInfo").textContent = `Page ${latestPage} of ${pages}`;
+  $("latestPrev").disabled = latestPage <= 1;
+  $("latestNext").disabled = latestPage >= pages;
+}
+function initLatestFilters(){
+  const cats = [...new Set(DATA.latest.map(r => r[1]))].sort();
+  $("latestCategory").innerHTML = '<option value="all">All categories</option>' +
+    cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  let timer;
+  $("latestSearch").addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { latestPage = 1; renderLatest(); }, 150);
+  });
+  $("latestCategory").addEventListener("change", () => { latestPage = 1; renderLatest(); });
+  $("latestSort").addEventListener("change", () => { latestPage = 1; renderLatest(); });
+  $("latestClear").addEventListener("click", () => {
+    $("latestSearch").value = ""; $("latestCategory").value = "all";
+    $("latestSort").value = "newest"; latestPage = 1; renderLatest();
+    $("latestSearch").focus();
+  });
+  $("latestPrev").addEventListener("click", () => { latestPage--; renderLatest(); });
+  $("latestNext").addEventListener("click", () => { latestPage++; renderLatest(); });
 }
 async function sha256(text){
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -565,14 +727,45 @@ themeBtn.addEventListener("click", () => {
   localStorage.setItem("omiroDeskTheme", light ? "light" : "dark");
   applyTheme(light);
 });
-const ls=$("latestSearch");
-if(ls) ls.addEventListener("input",()=>{const q=ls.value.toLowerCase();
-document.querySelectorAll("#latestRows tr").forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?"":"none";});});
 const copyBtn=$("copyReport");
 if(copyBtn) copyBtn.addEventListener("click", async()=>{
-  const text="Omiro today: 209 articles (32 added), 106 developer guides, 30 prompts, earned backlinks 0 verified, analytics 31 active users, 1,235 views, 73 sessions. Blocked: Google indexing on current host. Waiting: outreach approval, Google Signals decision, hosting timing.";
-  try{ await navigator.clipboard.writeText(text); $("copyMsg").textContent="Summary copied."; }
-  catch(e){ $("copyMsg").textContent=text; }
+  const text="Omiro today: 209 articles (42 added), 106 developer guides, 30 prompts, earned backlinks 0 verified, analytics 31 active users, 1,235 views, 73 sessions. Blocked: Google indexing on current host. Waiting: outreach approval, Google Signals decision, hosting timing.";
+  try{ await navigator.clipboard.writeText(text); setStatus($("copyMsg"), "Success: today summary copied.", "success"); }
+  catch(e){ setStatus($("copyMsg"), "Copy failed in this browser. Summary: " + text, "error"); }
+});
+
+/* Refresh live counts from the site's own public files. If the fetch fails
+   (offline, local file, host down) the snapshot stays and an error is shown.
+   This reads counts only; it cannot edit the website. */
+const refreshBtn = $("refreshCounts");
+if (refreshBtn) refreshBtn.addEventListener("click", async () => {
+  const msg = $("refreshMsg");
+  refreshBtn.disabled = true;
+  setStatus(msg, "Reading live feed, sitemap and search index...", "");
+  try {
+    const opts = { cache: "no-store" };
+    const [feedRes, mapRes, idxRes] = await Promise.all([
+      fetch("/feed.xml", opts), fetch("/sitemap.xml", opts), fetch("/assets/search-index.json", opts)
+    ]);
+    if (!feedRes.ok || !mapRes.ok || !idxRes.ok) throw new Error("bad response");
+    const [feedText, mapText, idx] = await Promise.all([feedRes.text(), mapRes.text(), idxRes.json()]);
+    const feedCount = (feedText.match(/<item>/g) || []).length;
+    const mapCount = (mapText.match(/<url>/g) || []).length;
+    const idxCount = Array.isArray(idx) ? idx.length : 0;
+    if (!feedCount || !mapCount || !idxCount) throw new Error("empty data");
+    DATA.stats[0][1] = String(feedCount);
+    if ($("kvArticles")) $("kvArticles").textContent = feedCount;
+    if ($("kvFeed")) $("kvFeed").textContent = feedCount;
+    if ($("kvSitemap")) $("kvSitemap").textContent = mapCount;
+    if ($("kvSearch")) $("kvSearch").textContent = idxCount;
+    render();
+    const when = new Date().toLocaleString("en-GB", { timeZone: "Asia/Karachi" });
+    setStatus(msg, `Success: live counts refreshed at ${when} PKT. Articles ${feedCount}, sitemap ${mapCount} URLs, search index ${idxCount} entries.`, "success");
+  } catch (e) {
+    setStatus(msg, "Error: live counts could not be read, so the saved snapshot above is still shown. Check the connection or open this panel on the live website.", "error");
+  } finally {
+    refreshBtn.disabled = false;
+  }
 });
 /* Sidebar active state follows the section in view. */
 const navLinks = [...document.querySelectorAll(".side-nav a")];
