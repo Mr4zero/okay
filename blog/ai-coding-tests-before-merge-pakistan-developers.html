@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Wrote the Code. Tests Decide Whether It Can Merge | Omiro Blog</title>
+  <meta name="description" content="AI coding tools write fast, but speed is not proof. A practical testing routine helps Pakistan developers merge generated code with confidence." />
+  <link rel="canonical" href="https://omiro.site.je/blog/ai-coding-tests-before-merge-pakistan-developers.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="AI Wrote the Code. Tests Decide Whether It Can Merge | Omiro Blog" />
+  <meta property="og:description" content="AI coding tools write fast, but speed is not proof. A practical testing routine helps Pakistan developers merge generated code with confidence." />
+  <meta property="og:url" content="https://omiro.site.je/blog/ai-coding-tests-before-merge-pakistan-developers.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/34804008/pexels-photo-34804008.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Wrote the Code. Tests Decide Whether It Can Merge | Omiro Blog" />
+  <meta name="twitter:description" content="AI coding tools write fast, but speed is not proof. A practical testing routine helps Pakistan developers merge generated code with confidence." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/34804008/pexels-photo-34804008.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui75" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI Wrote the Code. Tests Decide Whether It Can Merge", "image": "https://images.pexels.com/photos/34804008/pexels-photo-34804008.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop", "description": "AI coding tools write fast, but speed is not proof. A practical testing routine helps Pakistan developers merge generated code with confidence.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/ai-coding-tests-before-merge-pakistan-developers.html"}, "articleSection": "AI Coding", "wordCount": 828}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I merge AI generated code without tests if it looks right?", "acceptedAnswer": {"@type": "Answer", "text": "No. Readable code can still fail on edge cases. A passing test that would have failed before the change is the minimum proof for a merge. Keep a short written note of what you checked, because that record helps if questions arise later."}}, {"@type": "Question", "name": "What should I test first in a client project?", "acceptedAnswer": {"@type": "Answer", "text": "Start with money, login, form submission and data saving, because failures there hurt users immediately. Then add edge cases around duplicates and interruptions. Keep a short written note of what you checked, because that record helps if questions arise later."}}, {"@type": "Question", "name": "How do I check if an AI suggested function really exists?", "acceptedAnswer": {"@type": "Answer", "text": "Search the official documentation for that library and version. If the function is not documented, treat the suggestion as invented until proven otherwise. Keep a short written note of what you checked, because that record helps if questions arise later."}}, {"@type": "Question", "name": "Does testing slow down AI assisted development?", "acceptedAnswer": {"@type": "Answer", "text": "It slows the merge by minutes and prevents support work that can take days. Teams usually recover the time through fewer client reported defects. Keep a short written note of what you checked, because that record helps if questions arise later."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "AI Coding", "item": "https://omiro.site.je/category/ai-coding.html"}, {"@type": "ListItem", "position": 4, "name": "AI Wrote the Code. Tests Decide Whether It Can Merge", "item": "https://omiro.site.je/blog/ai-coding-tests-before-merge-pakistan-developers.html"}]}</script>
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+</head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="AI Coding" data-tags="[&#x27;AI coding&#x27;, &#x27;testing&#x27;, &#x27;developers&#x27;, &#x27;code review&#x27;]">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span>
+          <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/ai-coding.html">AI Coding</a></nav>
+        <p class="blog-meta"><span class="blog-tag">AI Coding</span>
+          <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span>
+          <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>AI Wrote the Code. Tests Decide Whether It Can Merge</h1><figure class="post-hero-img"><img class="post-hero-photo" src="https://images.pexels.com/photos/34804008/pexels-photo-34804008.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop" srcset="https://images.pexels.com/photos/34804008/pexels-photo-34804008.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=384&amp;fit=crop 480w, https://images.pexels.com/photos/34804008/pexels-photo-34804008.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=576&amp;fit=crop 720w, https://images.pexels.com/photos/34804008/pexels-photo-34804008.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop 900w" sizes="(max-width: 700px) 100vw, 1100px" alt="Laptop on a wooden desk displaying code in a development environment" width="1200" height="675" loading="eager" decoding="async" fetchpriority="high"><figcaption>Photo via <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (Pexels License). Illustrative image.</figcaption></figure>
+        <div class="post-body">
+<h2>The short answer: treat generated code like a junior draft</h2><p>AI generated code should enter your project the way a junior developer draft would: welcome, readable and unproven until tests pass. The model can produce clean looking functions that fail on empty input, duplicate records or a timezone edge case. Fluency is not correctness. Your merge rule should be simple enough to survive a deadline: no tests, no merge, no matter how confident the explanation sounds.</p><p>This matters for freelancers and small teams in Pakistan who ship client work under time pressure. A broken checkout form or a silent data loss bug costs trust that took months to build. Testing is not bureaucracy here. It is the cheapest way to prove that fast generated code still respects the business rules your client actually cares about.</p><h2>Write the failing test before you accept the fix</h2><p>When AI proposes a bug fix, first write a small test that reproduces the bug with the old code. Then apply the change and watch the same test pass. That sequence proves the fix addresses the real problem instead of a nearby symptom. If you cannot reproduce the issue in a test, you do not yet understand it well enough to merge a change, however elegant the generated patch appears.</p><p>Cover the boring edges on purpose. Test empty fields, very long text, duplicate submissions, expired sessions and amounts that include paisa level rounding. Pakistani users often arrive on slow connections and older Android phones, so test double taps and interrupted requests too. Generated code tends to handle the happy path first. Your tests should defend the paths real customers actually take.</p><figure class="post-inline-img"><img src="https://images.pexels.com/photos/38791403/pexels-photo-38791403.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop" srcset="https://images.pexels.com/photos/38791403/pexels-photo-38791403.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=384&amp;fit=crop 480w, https://images.pexels.com/photos/38791403/pexels-photo-38791403.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=576&amp;fit=crop 720w, https://images.pexels.com/photos/38791403/pexels-photo-38791403.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop 900w" sizes="(max-width: 700px) 100vw, 880px" alt="Hand writing in an open notebook at a desk with monitors in the background" width="900" height="720" loading="lazy" decoding="async"><figcaption>Photo via <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (Pexels License). Illustrative image.</figcaption></figure><h2>Review for the mistakes models repeat</h2><p>Read generated code looking for familiar failure patterns. Check for invented library functions, missing error handling, hard coded values that should be settings, and security shortcuts such as trusting user input. Confirm that database queries use safe parameters and that passwords, tokens and personal data never appear in logs. Ask the tool to explain any line you cannot defend in review, then verify that explanation against official documentation.</p><p>Vendor claims about productivity should be labelled as claims, not measurements of your team. Your real measure is escaped defects: bugs found by clients after release. Track them for a month and compare with your previous pace. If generated code doubles output but triples support calls, the tool is not saving money. It is moving cost from development time to reputation.</p><h2>Build a merge routine the team can keep</h2><p>Keep the routine short. Run unit tests, run one end to end check on the main user journey, review the diff line by line, and test on a real phone before release. Automate what you can in your repository so the checks happen even when someone is tired or rushed. A short routine followed every time beats a long policy that everyone skips during launch week.</p><p>Record why generated code was changed during review. A one line note in the pull request teaches the next developer and improves your future prompts. Over time your team builds a local library of prompts, tests and known traps for your own stack. That library is worth more than any single tool subscription because it reflects your clients, your hosting and your users.</p><h2>Keep prompts and tests together in the repository</h2><p>Save the prompt that produced accepted code beside the tests that proved it, in a short note inside the pull request. Future developers can then see the intent, the constraints and the edge cases considered. When a similar task arrives, the team starts from a tested pattern instead of a blank chat. This habit turns individual tool use into shared engineering knowledge.</p><p>Review that library during onboarding. New developers learn your stack, your client rules and your known traps faster from real examples than from generic tutorials. They also learn the team standard early: generated code is a draft, tests are evidence, and the person who merges owns the result completely.</p><h2>AI Wrote the Code. Tests Decide Whether It Can Merge checklist</h2><ul><li>Reproduce the bug in a failing test before applying an AI fix</li><li>Test empty, duplicate, long and interrupted inputs</li><li>Check for invented functions and unsafe handling of user input</li><li>Keep secrets and personal data out of logs and prompts</li><li>Run unit tests plus one main journey check before merge</li><li>Test the release on a real phone and a slow connection</li><li>Track client reported defects to judge real productivity</li></ul><p>Keep reading: <a href="/blog/ai-coding-assistant-code-review-checklist.html">AI Coding Assistant Code Review Checklist for Small Teams</a> and <a href="/blog/best-free-ai-coding-tools.html">Best Free AI Coding Tools for Beginners in 2026</a> and <a href="/blog/coding-agent-prompt-injection-defense.html">Attacks on Coding Agents: Prompt Injection Defense Checklist</a>. More in <a href="/category/ai-coding.html">AI Coding</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Can I merge AI generated code without tests if it looks right?</summary><p>No. Readable code can still fail on edge cases. A passing test that would have failed before the change is the minimum proof for a merge. Keep a short written note of what you checked, because that record helps if questions arise later.</p></details><details><summary>What should I test first in a client project?</summary><p>Start with money, login, form submission and data saving, because failures there hurt users immediately. Then add edge cases around duplicates and interruptions. Keep a short written note of what you checked, because that record helps if questions arise later.</p></details><details><summary>How do I check if an AI suggested function really exists?</summary><p>Search the official documentation for that library and version. If the function is not documented, treat the suggestion as invented until proven otherwise. Keep a short written note of what you checked, because that record helps if questions arise later.</p></details><details><summary>Does testing slow down AI assisted development?</summary><p>It slows the merge by minutes and prevents support work that can take days. Teams usually recover the time through fewer client reported defects. Keep a short written note of what you checked, because that record helps if questions arise later.</p></details></div><h2>Sources</h2><ul><li><a href="https://docs.github.com/en/copilot" target="_blank" rel="noopener">GitHub Copilot documentation</a></li><li><a href="https://code.visualstudio.com/docs" target="_blank" rel="noopener">Visual Studio Code documentation</a></li><li><a href="https://docs.python.org/3/library/unittest.html" target="_blank" rel="noopener">Python unittest documentation</a></li></ul>
+<div class="post-share">
+          <span>Share this guide</span>
+          <a href="https://twitter.com/intent/tweet?text=AI%20Wrote%20the%20Code.%20Tests%20Decide%20Whether%20It%20Can%20Merge&amp;url=https%3A//omiro.site.je/blog/ai-coding-tests-before-merge-pakistan-developers.html" target="_blank" rel="noopener">Share on X</a>
+          <a href="https://wa.me/?text=AI%20Wrote%20the%20Code.%20Tests%20Decide%20Whether%20It%20Can%20Merge%20https://omiro.site.je/blog/ai-coding-tests-before-merge-pakistan-developers.html" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" data-copy-link="https://omiro.site.je/blog/ai-coding-tests-before-merge-pakistan-developers.html">Copy link</button>
+        </div>
+        <aside class="post-coffee">
+          <div class="coffee-cup" aria-hidden="true">☕</div>
+          <h2>Enjoying the guides?</h2>
+          <p>Omiro articles are free for everyone. If this guide saved you time,
+             a small coffee helps us keep creating more.</p>
+          <a class="coffee-button" href="/support.html">☕ Buy us a coffee</a>
+        </aside>
+        <p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+      </article>
+<section class="post-more" aria-label="More guides">
+        <h2>More stories from Omiro</h2>
+        <div class="blog-grid blog-grid-5"><article class="blog-card" data-post-card data-slug="ai-context-window-explained-pakistan-guide" data-category="AI" data-date="2026-12-28" data-reading="5 min read" data-title="Why AI Answers Change When the Conversation Gets Longer" data-excerpt="A longer chat does not always mean a smarter answer. Learn how AI context windows work, why details get lost, and how to brief tools clearly."><a class="card-thumb" href="/blog/ai-context-window-explained-pakistan-guide.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://images.pexels.com/photos/16094047/pexels-photo-16094047.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop" srcset="https://images.pexels.com/photos/16094047/pexels-photo-16094047.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=384&amp;fit=crop 480w, https://images.pexels.com/photos/16094047/pexels-photo-16094047.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=576&amp;fit=crop 720w, https://images.pexels.com/photos/16094047/pexels-photo-16094047.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop 900w" sizes="(max-width: 700px) 100vw, 420px" alt="Hands typing on a laptop displaying an AI chatbot interface" width="1200" height="675" loading="lazy" decoding="async"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai.html">AI</a><time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/ai-context-window-explained-pakistan-guide.html">Why AI Answers Change When the Conversation Gets Longer</a></h2><p>A longer chat does not always mean a smarter answer. Learn how AI context windows work, why details get lost, and how to brief tools clearly.</p><a class="blog-read" href="/blog/ai-context-window-explained-pakistan-guide.html">Read the guide →</a></div></article><article class="blog-card" data-post-card data-slug="ai-agent-approval-checkpoints-small-business-guide" data-category="AI Agents" data-date="2026-12-28" data-reading="5 min read" data-title="AI Agents Need Approval Checkpoints Before They Touch Real Work" data-excerpt="An AI agent that can send, buy or delete needs human checkpoints. Here is a practical approval design for small businesses in Pakistan and beyond."><a class="card-thumb" href="/blog/ai-agent-approval-checkpoints-small-business-guide.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://images.pexels.com/photos/34092083/pexels-photo-34092083.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop" srcset="https://images.pexels.com/photos/34092083/pexels-photo-34092083.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=384&amp;fit=crop 480w, https://images.pexels.com/photos/34092083/pexels-photo-34092083.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=576&amp;fit=crop 720w, https://images.pexels.com/photos/34092083/pexels-photo-34092083.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop 900w" sizes="(max-width: 700px) 100vw, 420px" alt="Shopkeeper looking at his phone while seated inside his store" width="1200" height="675" loading="lazy" decoding="async"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-agents.html">AI Agents</a><time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/ai-agent-approval-checkpoints-small-business-guide.html">AI Agents Need Approval Checkpoints Before They Touch Real Work</a></h2><p>An AI agent that can send, buy or delete needs human checkpoints. Here is a practical approval design for small businesses in Pakistan and beyond.</p><a class="blog-read" href="/blog/ai-agent-approval-checkpoints-small-business-guide.html">Read the guide →</a></div></article><article class="blog-card" data-post-card data-slug="whatsapp-website-button-placement-pakistan-guide" data-category="Conversion UX" data-date="2026-12-28" data-reading="5 min read" data-title="WhatsApp Button on Your Website: Placement That Gets Real Enquiries in Pakistan" data-excerpt="Place a WhatsApp button on your Pakistan business website where visitors are ready to ask, with a clear label, a helpful first message and no clutter."><a class="card-thumb" href="/blog/whatsapp-website-button-placement-pakistan-guide.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://images.pexels.com/photos/12355752/pexels-photo-12355752.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop" srcset="https://images.pexels.com/photos/12355752/pexels-photo-12355752.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=384&amp;fit=crop 480w, https://images.pexels.com/photos/12355752/pexels-photo-12355752.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=576&amp;fit=crop 720w, https://images.pexels.com/photos/12355752/pexels-photo-12355752.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop 900w" sizes="(max-width: 700px) 100vw, 420px" alt="Small business owner checking customer chat enquiries on a phone beside a laptop" width="1200" height="675" loading="lazy" decoding="async"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/conversion-ux.html">Conversion UX</a><time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/whatsapp-website-button-placement-pakistan-guide.html">WhatsApp Button on Your Website: Placement That Gets Real Enquiries in Pakistan</a></h2><p>Place a WhatsApp button on your Pakistan business website where visitors are ready to ask, with a clear label, a helpful first message and no clutter.</p><a class="blog-read" href="/blog/whatsapp-website-button-placement-pakistan-guide.html">Read the guide →</a></div></article><article class="blog-card" data-post-card data-slug="search-console-impressions-no-clicks-pakistan-guide" data-category="SEO &amp; Analytics" data-date="2026-12-28" data-reading="5 min read" data-title="Search Console Impressions but No Clicks: What a Pakistan Website Should Fix First" data-excerpt="Search Console impressions with few clicks usually point to position, title or intent problems. Here is how a Pakistan website can find and fix the cause."><a class="card-thumb" href="/blog/search-console-impressions-no-clicks-pakistan-guide.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://images.pexels.com/photos/577195/pexels-photo-577195.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop" srcset="https://images.pexels.com/photos/577195/pexels-photo-577195.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=384&amp;fit=crop 480w, https://images.pexels.com/photos/577195/pexels-photo-577195.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=576&amp;fit=crop 720w, https://images.pexels.com/photos/577195/pexels-photo-577195.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop 900w" sizes="(max-width: 700px) 100vw, 420px" alt="Laptop showing an analytics dashboard with charts" width="1200" height="675" loading="lazy" decoding="async"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/seo-analytics.html">SEO &amp; Analytics</a><time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/search-console-impressions-no-clicks-pakistan-guide.html">Search Console Impressions but No Clicks: What a Pakistan Website Should Fix First</a></h2><p>Search Console impressions with few clicks usually point to position, title or intent problems. Here is how a Pakistan website can find and fix the cause.</p><a class="blog-read" href="/blog/search-console-impressions-no-clicks-pakistan-guide.html">Read the guide →</a></div></article><article class="blog-card" data-post-card data-slug="compress-website-images-free-squoosh-pakistan-guide" data-category="Free Tools" data-date="2026-12-28" data-reading="4 min read" data-title="Compress Website Images Free With Squoosh: A Pakistan Builder Guide" data-excerpt="Compress website images free with Squoosh before uploading them to a Pakistan business site, so pages load faster on mobile data without looking blurry."><a class="card-thumb" href="/blog/compress-website-images-free-squoosh-pakistan-guide.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://images.pexels.com/photos/3584996/pexels-photo-3584996.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop" srcset="https://images.pexels.com/photos/3584996/pexels-photo-3584996.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=384&amp;fit=crop 480w, https://images.pexels.com/photos/3584996/pexels-photo-3584996.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=576&amp;fit=crop 720w, https://images.pexels.com/photos/3584996/pexels-photo-3584996.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop 900w" sizes="(max-width: 700px) 100vw, 420px" alt="Designer editing a photo on a laptop" width="1200" height="675" loading="lazy" decoding="async"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/free-resources.html">Free Tools</a><time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>4 min read</span></p><h2><a href="/blog/compress-website-images-free-squoosh-pakistan-guide.html">Compress Website Images Free With Squoosh: A Pakistan Builder Guide</a></h2><p>Compress website images free with Squoosh before uploading them to a Pakistan business site, so pages load faster on mobile data without looking blurry.</p><a class="blog-read" href="/blog/compress-website-images-free-squoosh-pakistan-guide.html">Read the guide →</a></div></article></div>
+        <p class="post-all"><a href="/blog.html">← All blog posts</a></p>
+      </section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui64"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

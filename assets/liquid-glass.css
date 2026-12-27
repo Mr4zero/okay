@@ -3616,3 +3616,15 @@ button.dev-copy{justify-content:center}
  .portal-home .portal-band-thumb{width:96px;height:76px}
 }
 @media(prefers-reduced-motion:reduce){.portal-home .portal-whatsapp-btn:hover{filter:none}}
+
+/* ui75 batch2 polish (2026-12-28): fill headline rows and band lead cards,
+   popular card read link pinned bottom. Footer exact: no footer selector. */
+.portal-home .portal-headlines-list li{align-items:stretch}
+.portal-home .portal-headline-thumb{height:100%;min-height:96px;object-fit:cover}
+.portal-home .portal-headline-body{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.portal-home .portal-band-grid>.blog-card .blog-card-body>p{-webkit-line-clamp:5}
+.portal-home .portal-popular-grid .blog-card{display:flex;flex-direction:column;height:100%}
+.portal-home .portal-popular-grid .blog-card-body{flex:1;display:flex;flex-direction:column}
+.portal-home .portal-popular-grid .blog-read{margin-top:auto}
+.portal-home .portal-band-list a{min-height:116px}
+@media(max-width:700px){.portal-home .portal-band-list a{min-height:96px}.portal-home .portal-headline-thumb{min-height:80px}}
