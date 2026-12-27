@@ -20,12 +20,26 @@
     /* The Free Tools category page lives at the older free-resources slug. */
     return slug === "free-tools" ? "free-resources" : slug;
   }
+  function freshnessLabel(p) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(p.date || "");
+    if (!m) return "";
+    var then = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    var now = new Date();
+    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((today - then) / 86400000);
+    if (days === 0) return "Today";
+    if (days === 1) return "Yesterday";
+    if (days > 1 && days <= 14) return days + " days ago";
+    return "";
+  }
   function formatDate(p) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(p.date || "");
     if (!m) return p.dateText || p.date || "";
     var months = ["January","February","March","April","May","June","July",
       "August","September","October","November","December"];
-    return parseInt(m[3], 10) + " " + months[parseInt(m[2], 10) - 1] + " " + m[1];
+    var base = parseInt(m[3], 10) + " " + months[parseInt(m[2], 10) - 1] + " " + m[1];
+    var fresh = freshnessLabel(p);
+    return fresh ? base + " · " + fresh : base;
   }
   function metaHTML(p) {
     return '<p class="blog-meta"><a class="blog-tag" href="/category/' + catSlug(p.category) + '.html">' +

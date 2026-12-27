@@ -3570,3 +3570,49 @@ button.dev-copy{justify-content:center}
 @media(max-width:700px){.dev-card-media{margin:-18px -18px 2px}.dev-hero-media img{aspect-ratio:16/9}}
 .dev-card h3 a{min-height:44px;display:flex;align-items:center}.dev-card-link{min-height:44px}
 .dev-card-visual{margin:-22px -22px 4px;aspect-ratio:16/9;border-radius:22px 22px 14px 14px;background:linear-gradient(145deg,rgba(20,95,196,.92),rgba(59,130,246,.72));color:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:18px;box-sizing:border-box}.dev-card-visual b{font:800 24px/1.2 Manrope,sans-serif}.dev-card-visual span{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.9}@media(max-width:700px){.dev-card-visual{margin:-18px -18px 2px}}
+
+/* ui73 ProPakistani audit feasible items (2026-12-28): freshness labels,
+   Guides and Tools media block, WhatsApp opt-in band, category tools row,
+   author trust panel, sponsored policy page, balance fixes.
+   Footer exact: no footer selector in this layer. */
+.portal-home .portal-fresh-note{margin:8px 0 0;color:var(--om-muted);font-size:13.5px;line-height:1.6}
+.portal-home .portal-guides{margin-top:38px}
+.portal-home .portal-guides-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.portal-home .portal-guide-card{display:flex;flex-direction:column;background:var(--om-card);border:1px solid var(--om-line);border-radius:12px;overflow:hidden;text-decoration:none;min-width:0}
+.portal-home .portal-guide-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--om-accent-soft)}
+.portal-home .portal-guide-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.portal-home .portal-guide-meta{color:var(--om-accent);font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.portal-home .portal-guide-card strong{font-family:Manrope,sans-serif;font-size:19px;line-height:1.3;color:var(--om-ink)}
+.portal-home .portal-guide-card span:last-child{color:var(--om-muted);font-size:14.5px;line-height:1.6}
+.portal-home .portal-guide-card:hover{border-color:var(--om-accent)}
+.portal-home .portal-whatsapp{margin-top:38px;display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:20px;align-items:center;padding:24px;border-radius:16px;background:linear-gradient(160deg,var(--om-panel-1,rgba(255,255,255,.78)),var(--om-panel-2,rgba(219,234,254,.38)));border:1px solid var(--om-panel-border,rgba(147,197,253,.65))}
+.portal-home .portal-whatsapp h2{margin:6px 0 8px}
+.portal-home .portal-whatsapp p{margin:0;color:var(--om-muted);line-height:1.65;max-width:68ch}
+.portal-home .portal-whatsapp-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:10px;background:#128c4a;color:#fff !important;text-decoration:none;font-weight:800;white-space:nowrap}
+.portal-home .portal-whatsapp-btn:hover{filter:brightness(1.06)}
+.portal-home .portal-headlines-list li{min-height:112px}
+.portal-home .portal-headline-thumb{height:100%;min-height:92px}
+.portal-home .portal-band-list a{grid-template-columns:128px minmax(0,1fr)}
+.portal-home .portal-band-thumb{width:128px;height:96px}
+.portal-home .portal-band-grid>.blog-card .blog-card-body>p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.category-tools-row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+.category-tools-row a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--om-line);background:var(--om-card);color:var(--om-ink) !important;text-decoration:none;font-weight:800;font-size:13.5px}
+.category-tools-row a:hover{border-color:var(--om-accent);text-decoration:underline}
+.author-trust-panel{margin:22px 0;padding:22px;border-radius:16px;background:var(--om-card);border:1px solid var(--om-line)}
+.author-trust-panel h2{margin-top:0}
+.author-trust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.author-trust-grid a{display:block;padding:16px;border-radius:12px;border:1px solid var(--om-line);text-decoration:none;color:var(--om-ink) !important;background:var(--om-paper,transparent)}
+.author-trust-grid a:hover{border-color:var(--om-accent)}
+.author-trust-grid strong{display:block;font-family:Manrope,sans-serif;margin-bottom:6px}
+.author-trust-grid span{color:var(--om-muted);font-size:14px;line-height:1.6}
+.trust-crosslinks{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.trust-crosslinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--om-line);background:var(--om-card);color:var(--om-ink) !important;text-decoration:none;font-weight:800;font-size:13.5px}
+@media(max-width:1100px){.portal-home .portal-guides-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.author-trust-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ .portal-home .portal-guides-grid{grid-template-columns:minmax(0,1fr)}
+ .portal-home .portal-whatsapp{grid-template-columns:minmax(0,1fr);padding:20px}
+ .portal-home .portal-whatsapp-btn{width:100%;white-space:normal;text-align:center}
+ .portal-home .portal-band-list a{grid-template-columns:96px minmax(0,1fr)}
+ .portal-home .portal-band-thumb{width:96px;height:76px}
+}
+@media(prefers-reduced-motion:reduce){.portal-home .portal-whatsapp-btn:hover{filter:none}}
