@@ -40,6 +40,9 @@ RedirectMatch 301 ^/blog/things-app-mcp-chatgpt-claude\.html$ /blog/todo-app-ai-
 <FilesMatch "^GA4-SETUP\.txt$">
   Require all denied
 </FilesMatch>
+<FilesMatch "^(admin|admin-tool\.local)\.html$">
+  Require all denied
+</FilesMatch>
 
 # Proper 404 (static site: unknown URLs must not soft-404 as homepage 200)
 ErrorDocument 404 /404.html
