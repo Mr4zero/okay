@@ -14,20 +14,20 @@
 <meta property="og:title" content="SQL Joins and Indexes in SQLite: From Slow Queries to EXPLAIN QUERY PLAN" />
 <meta property="og:description" content="Learn inner and left joins, group by totals and indexes in SQLite, and read EXPLAIN QUERY PLAN to prove a query got faster." />
 <meta property="og:url" content="https://omiro.site.je/tutorial-sql-joins-indexes-sqlite.html" />
-<meta property="og:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+<meta property="og:image" content="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&amp;fit=crop&amp;w=900&amp;q=80" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="SQL Joins and Indexes in SQLite: From Slow Queries to EXPLAIN QUERY PLAN" />
 <meta name="twitter:description" content="Learn inner and left joins, group by totals and indexes in SQLite, and read EXPLAIN QUERY PLAN to prove a query got faster." />
-<meta name="twitter:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&amp;fit=crop&amp;w=900&amp;q=80" />
 <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
 <link rel="icon" href="/omiro-logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui70" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui71" />
 <script src="/assets/site-config.js?v=ui2"></script>
-<script defer src="/assets/analytics.js?v=ui4"></script>
+<script defer src="/assets/analytics.js?v=ui5"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SQL Joins and Indexes in SQLite: From Slow Queries to EXPLAIN QUERY PLAN", "image": "https://omiro.site.je/omiro-logo-poster-v3.png", "description": "Learn inner and left joins, group by totals and indexes in SQLite, and read EXPLAIN QUERY PLAN to prove a query got faster.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-sql-joins-indexes-sqlite.html"}, "articleSection": "Languages"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Developers", "item": "https://omiro.site.je/developers.html"}, {"@type": "ListItem", "position": 3, "name": "SQL Joins and Indexes in SQLite: From Slow Queries to EXPLAIN QUERY PLAN", "item": "https://omiro.site.je/tutorial-sql-joins-indexes-sqlite.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why did my left join lose rows?", "acceptedAnswer": {"@type": "Answer", "text": "A WHERE condition on the right table removes NULL rows. Move that condition into the ON clause."}}, {"@type": "Question", "name": "Should every foreign key have an index?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes in SQLite, because joins and lookups on it are common and SQLite does not create one automatically."}}, {"@type": "Question", "name": "Do indexes slow down inserts?", "acceptedAnswer": {"@type": "Answer", "text": "Slightly, because each index must be updated. The read gain normally outweighs it on searched columns."}}, {"@type": "Question", "name": "What does SCAN mean in a query plan?", "acceptedAnswer": {"@type": "Answer", "text": "SQLite reads every row. Fine on small tables, a warning sign on large filtered ones."}}, {"@type": "Question", "name": "Is this guide free to follow?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Omiro developer guides are free to read, and SQLite itself is public domain."}}]}</script>
@@ -36,7 +36,7 @@
   <div class="app" id="app">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="topbar blog-topbar">
-      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
         <a href="/blog.html">Latest</a>
         <a href="/category/ai-tools.html">AI Tools</a>
@@ -86,7 +86,7 @@ SEARCH orders USING INDEX idx_orders_customer (customer_id=?)</code></pre></div>
 <div class="dev-cta"><h2>Want this built for your business?</h2><p>Omiro builds software, websites and automations with a written quote before work starts. See <a href="/services.html">Omiro services</a>.</p><p><a class="dev-btn" href="/services.html">See Omiro services</a></p></div>
 </article></main>
     <footer>
-      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
       <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
       <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
       <a href="/blog.html">Blog</a>
@@ -184,5 +184,5 @@ SEARCH orders USING INDEX idx_orders_customer (customer_id=?)</code></pre></div>
     });
   </script>
   <script defer src="/assets/article.js?v=ui64"></script>
-</body>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
 </html>

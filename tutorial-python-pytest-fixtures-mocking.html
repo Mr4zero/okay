@@ -14,20 +14,20 @@
 <meta property="og:title" content="pytest Fixtures, Parametrize and Monkeypatch: Testing Python Without Real APIs" />
 <meta property="og:description" content="Use pytest fixtures, parametrize and monkeypatch to test Python code that touches APIs, files and environment variables, without the network." />
 <meta property="og:url" content="https://omiro.site.je/tutorial-python-pytest-fixtures-mocking.html" />
-<meta property="og:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+<meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Official_CSS_Logo.svg/960px-Official_CSS_Logo.svg.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="pytest Fixtures, Parametrize and Monkeypatch: Testing Python Without Real APIs" />
 <meta name="twitter:description" content="Use pytest fixtures, parametrize and monkeypatch to test Python code that touches APIs, files and environment variables, without the network." />
-<meta name="twitter:image" content="https://omiro.site.je/omiro-logo-poster-v3.png" />
+<meta name="twitter:image" content="https://images.pexels.com/photos/270769/pexels-photo-270769.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop" />
 <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
 <link rel="icon" href="/omiro-logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui70" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui71" />
 <script src="/assets/site-config.js?v=ui2"></script>
-<script defer src="/assets/analytics.js?v=ui4"></script>
+<script defer src="/assets/analytics.js?v=ui5"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "pytest Fixtures, Parametrize and Monkeypatch: Testing Python Without Real APIs", "image": "https://omiro.site.je/omiro-logo-poster-v3.png", "description": "Use pytest fixtures, parametrize and monkeypatch to test Python code that touches APIs, files and environment variables, without the network.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-python-pytest-fixtures-mocking.html"}, "articleSection": "Languages"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Developers", "item": "https://omiro.site.je/developers.html"}, {"@type": "ListItem", "position": 3, "name": "pytest Fixtures, Parametrize and Monkeypatch: Testing Python Without Real APIs", "item": "https://omiro.site.je/tutorial-python-pytest-fixtures-mocking.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Fixture or plain helper function?", "acceptedAnswer": {"@type": "Answer", "text": "Use a fixture when setup needs teardown or injection. A plain helper is fine for building simple values."}}, {"@type": "Question", "name": "Why did monkeypatch not affect my code?", "acceptedAnswer": {"@type": "Answer", "text": "You patched where the name is defined, not where it is looked up. Patch the attribute on the module that uses it."}}, {"@type": "Question", "name": "How wide should fixture scope be?", "acceptedAnswer": {"@type": "Answer", "text": "Function scope unless setup is expensive and read only. Wider scope risks order dependent tests."}}, {"@type": "Question", "name": "Can parametrize test error cases?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, combine it with pytest.raises, or write a separate parametrized test for invalid inputs."}}, {"@type": "Question", "name": "Is this guide free to follow?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Omiro developer guides are free to read, and pytest is open source."}}]}</script>
@@ -36,7 +36,7 @@
   <div class="app" id="app">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="topbar blog-topbar">
-      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
         <a href="/blog.html">Latest</a>
         <a href="/category/ai-tools.html">AI Tools</a>
@@ -95,7 +95,7 @@ def test_api_key_from_env(monkeypatch):
 <div class="dev-cta"><h2>Want this built for your business?</h2><p>Omiro builds software, websites and automations with a written quote before work starts. See <a href="/services.html">Omiro services</a>.</p><p><a class="dev-btn" href="/services.html">See Omiro services</a></p></div>
 </article></main>
     <footer>
-      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
       <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
       <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
       <a href="/blog.html">Blog</a>
@@ -193,5 +193,5 @@ def test_api_key_from_env(monkeypatch):
     });
   </script>
   <script defer src="/assets/article.js?v=ui64"></script>
-</body>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
 </html>

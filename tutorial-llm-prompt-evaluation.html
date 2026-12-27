@@ -14,20 +14,20 @@
   <meta property="og:title" content="Evaluate LLM Prompts with a Small Deterministic Test Suite" />
   <meta property="og:description" content="Build a small Python evaluation suite for LLM prompts: required phrases, banned phrases, word limits and JSON checks with clear pass rates." />
   <meta property="og:url" content="https://omiro.site.je/tutorial-llm-prompt-evaluation.html" />
-  <meta property="og:image" content="https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&amp;fit=crop&amp;w=900&amp;q=80" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Evaluate LLM Prompts with a Small Deterministic Test Suite" />
   <meta name="twitter:description" content="Build a small Python evaluation suite for LLM prompts: required phrases, banned phrases, word limits and JSON checks with clear pass rates." />
-  <meta name="twitter:image" content="https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop" />
+  <meta name="twitter:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Official_CSS_Logo.svg/960px-Official_CSS_Logo.svg.png" />
   <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
   <link rel="icon" href="/omiro-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui70" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui71" />
   <script src="/assets/site-config.js?v=ui2"></script>
-  <script defer src="/assets/analytics.js?v=ui4"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Evaluate LLM Prompts with a Small Deterministic Test Suite", "image": "https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop", "description": "Build a small Python evaluation suite for LLM prompts: required phrases, banned phrases, word limits and JSON checks with clear pass rates.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-llm-prompt-evaluation.html"}, "articleSection": "Developer Tutorials"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Developers", "item": "https://omiro.site.je/developers.html"}, {"@type": "ListItem", "position": 3, "name": "Evaluate LLM Prompts with a Small Deterministic Test Suite", "item": "https://omiro.site.je/tutorial-llm-prompt-evaluation.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many cases does a useful suite need?", "acceptedAnswer": {"@type": "Answer", "text": "Start with ten to twenty cases covering your most common and most risky prompts. A small suite you run on every change beats a huge one you run twice a year."}}, {"@type": "Question", "name": "Are keyword checks too crude for LLM output?", "acceptedAnswer": {"@type": "Answer", "text": "They are right for facts, policy phrases, banned promises and format. For quality and tone, layer a model-graded rubric on top, but keep deterministic checks as the foundation because they never drift."}}, {"@type": "Question", "name": "Should evaluation run in CI?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, once cases call the live model. Run the deterministic layer on every prompt change, and the full model-calling suite on a schedule so cost and latency stay predictable."}}]}</script>
@@ -37,7 +37,7 @@
   <div class="app" id="app">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="topbar blog-topbar">
-      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
         <a href="/blog.html">Latest</a>
         <a href="/category/ai-tools.html">AI Tools</a>
@@ -158,7 +158,7 @@ Overall: 8/12 checks passed</code></pre></div><p>That overall line is your regre
       </article>
     </main>
     <footer>
-      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
       <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
       <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
       <a href="/blog.html">Blog</a>
@@ -256,5 +256,5 @@ Overall: 8/12 checks passed</code></pre></div><p>That overall line is your regre
     });
   </script>
   <script defer src="/assets/article.js?v=ui64"></script>
-</body>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
 </html>
