@@ -230,6 +230,57 @@ body.light .pill.bad{color:#b42318}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.fill{transition:none}
 }
+
+/* Admin fix 27 Dec 2026 evening (owner: left options scroll nahi,
+   neeche 2-3 gayab, analysis graphs nahi, overall details nahi).
+   Sidebar nav ab apni jagah scroll hota hai, brand aur footer hamesha
+   visible rehte hain, koi option gayab nahi hota. */
+.sidebar{overflow:hidden}
+.sidebar .brand,.sidebar .side-foot{flex:none}
+.side-nav{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+  padding-right:4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+  overscroll-behavior:contain}
+.side-nav::-webkit-scrollbar{width:6px}
+.side-nav::-webkit-scrollbar-thumb{background:var(--line);border-radius:999px}
+.side-nav::-webkit-scrollbar-track{background:transparent}
+.side-nav a{flex:none}
+@media(max-width:860px){
+  .side-nav{overflow-x:auto;overflow-y:hidden;padding-right:0;padding-bottom:6px;
+    scroll-snap-type:x proximity;
+    -webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);
+    mask-image:linear-gradient(90deg,#000 92%,transparent)}
+  .side-nav a{scroll-snap-align:start}
+}
+/* Analysis graphs: SVG charts rendered from DATA.analysis real numbers */
+.chart-wrap{margin-top:8px}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.chart-axis{stroke:var(--line);stroke-width:1}
+.chart-grid{stroke:var(--line-soft);stroke-width:1}
+.chart-line{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chart-area{fill:rgba(77,163,255,.16)}
+.chart-dot{fill:var(--blue);stroke:var(--ink);stroke-width:1.5}
+.chart-label{fill:var(--muted);font-size:12px;font-weight:600}
+.chart-value{fill:var(--ink);font-size:13px;font-weight:800;font-family:Manrope,system-ui,sans-serif}
+.vbars{display:flex;align-items:flex-end;gap:14px;height:190px;margin-top:14px;
+  border-bottom:1px solid var(--line);padding:0 4px}
+.vbar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;height:100%}
+.vbar .col{width:min(54px,100%);border-radius:10px 10px 0 0;min-height:6px;
+  background:linear-gradient(180deg,#4da3ff,#145fc4)}
+.vbar:nth-child(2) .col{background:linear-gradient(180deg,#3ddc97,#0e7c86)}
+.vbar:nth-child(3) .col{background:linear-gradient(180deg,#a78bfa,#6d4bd8)}
+.vbar:nth-child(4) .col{background:linear-gradient(180deg,#ffb454,#b45309)}
+.vbar:nth-child(5) .col{background:linear-gradient(180deg,#4da3ff,#145fc4)}
+.vbar .v{font-family:Manrope,system-ui,sans-serif;font-weight:800}
+.vlabels{display:flex;gap:14px;padding:8px 4px 0}
+.vlabels span{flex:1;text-align:center;color:var(--muted);font-size:13px;font-weight:600}
+.donut-row{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:8px}
+.donut-row svg{width:180px;height:180px;flex:none}
+.donut-legend{list-style:none;margin:0;padding:0;flex:1;min-width:200px}
+.donut-legend li{display:flex;align-items:center;gap:10px;margin:0;padding:8px 0;
+  border-bottom:1px solid var(--line-soft);color:var(--muted)}
+.donut-legend li:last-child{border-bottom:0}
+.donut-legend i{width:12px;height:12px;border-radius:4px;flex:none}
+.donut-legend b{margin-left:auto;color:var(--ink);font-family:Manrope,system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -256,6 +307,7 @@ body.light .pill.bad{color:#b42318}
     </a>
     <nav class="side-nav" aria-label="Dashboard sections">
       <a href="#overview" class="active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Overview</a>
+      <a href="#analysis">Analysis graphs</a>
       <a href="#today"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Today</a>
       <a href="#analytics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Analytics</a>
       <a href="#backlinks"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Backlinks</a>
@@ -306,6 +358,51 @@ body.light .pill.bad{color:#b42318}
         <div class="bars" id="analyticsBars"></div>
         <div id="analyticsBox"></div>
         <p><a href="https://analytics.google.com/" target="_blank" rel="noopener">Open Google Analytics</a></p>
+      </article>
+    </section>
+
+
+    <section class="grid cols-2" id="analysis">
+      <article class="card glass">
+        <h2>Analysis: articles growth</h2>
+        <p>Real published article totals reported at the end of each day. The jump on 27 December is the five batches published that day.</p>
+        <div class="chart-wrap" id="growthChart" role="img" aria-label="Articles growth chart: 137 on 24 December, 148 on 25 December, 167 on 26 December, 209 on 27 December 2026"></div>
+        <div class="scroll"><table class="om-data-table"><thead><tr><th scope="col">Date</th><th scope="col">Articles total</th><th scope="col">Change</th></tr></thead>
+        <tbody id="growthRows"></tbody></table></div>
+        <p class="note">Source: daily publish reports, 24 to 27 December 2026. Totals count real articles only, not the 2 old redirect stubs.</p>
+      </article>
+      <article class="card glass">
+        <h2>Analysis: today batches</h2>
+        <p>42 articles published on 27 December 2026 across five batches.</p>
+        <div class="vbars" id="batchBars" role="img" aria-label="Today batches bar chart: morning 9, extra 9, trending 8, ecommerce 6, hosting 10"></div>
+        <div class="vlabels" id="batchLabels"></div>
+        <p class="note">Plus 6 developer guides and 6 prompts the same day. Quality gates stayed on: original text, licensed images, listings sync, integration tests errors 0.</p>
+      </article>
+    </section>
+
+    <section class="grid cols-2">
+      <article class="card glass">
+        <h2>Analysis: traffic channels</h2>
+        <p>73 sessions in Google Analytics, checked 27 December 2026. Google organic is missing because indexing is blocked on the current host.</p>
+        <div class="donut-row">
+          <div id="channelDonut" role="img" aria-label="Traffic channels donut chart: direct 58 sessions, referral 12, paid search 2, unassigned 1"></div>
+          <ul class="donut-legend" id="channelLegend"></ul>
+        </div>
+        <p class="note">Source: Google Analytics channel report, 20 to 26 December 2026 period read on 27 December. Direct traffic is mostly the owner, team and shared links, not search growth yet.</p>
+      </article>
+      <article class="card glass">
+        <h2>Overall website details</h2>
+        <div class="kv">
+          <div><span class="label">Website</span><b>omiro.site.je</b><span class="note">Tech news, startups and AI publication, English only</span></div>
+          <div><span class="label">Total pages</span><b>409</b><span class="note">209 articles, 24 categories, hubs and service pages</span></div>
+          <div><span class="label">Discovery files</span><b>403</b><span class="note">Sitemap URLs, feed 209 items, search index 399 entries</span></div>
+          <div><span class="label">Developer Hub</span><b>106 guides</b><span class="note">82 tutorials, 24 resources, 6 new guides daily in the system</span></div>
+          <div><span class="label">Prompts hub</span><b>30 prompts</b><span class="note">Master depth, image on every card, copy ready</span></div>
+          <div><span class="label">Services</span><b>5 services</b><span class="note">Software, websites, hosting and domain setup, automations, graphic design</span></div>
+          <div><span class="label">Hosting</span><b>Free host</b><span class="note">InfinityFree today. Google cannot fetch the sitemap, so a hosting shift is the main unlock</span></div>
+          <div><span class="label">Support promise</span><b>24/7</b><span class="note">Urdu, Punjabi and English on WhatsApp, first response within 5 minutes maximum</span></div>
+        </div>
+        <p class="note">Counts counted from local site files on 27 December 2026 evening and reconciled with feed, sitemap and search index. Refresh live counts at the top re-reads the live files.</p>
       </article>
     </section>
 
@@ -535,6 +632,12 @@ const DATA = {
     ["Developer guides", "106", "Across 8 topic areas"],
     ["Earned backlinks", "0", "Verified live links only"]
   ],
+
+  analysis: {
+    growth: [["24 Dec", 137], ["25 Dec", 148], ["26 Dec", 167], ["27 Dec", 209]],
+    batches: [["Morning", 9], ["Extra", 9], ["Trending", 8], ["Ecommerce", 6], ["Hosting", 10]],
+    channels: [["Direct", 58, "#4da3ff"], ["Referral", 12, "#3ddc97"], ["Paid search", 2, "#ffb454"], ["Unassigned", 1, "#a78bfa"]]
+  },
   today: [
     "9 morning articles published and live verified",
     "9 extra articles in the double batch",
@@ -646,6 +749,58 @@ function render(){
   $("decisionList").innerHTML = DATA.decisions.map((t, i) =>
     `<li><span class="n">${i + 1}</span><span>${t}</span></li>`).join("");
   renderLatest();
+  renderAnalysis();
+}
+
+
+/* Analysis graphs from DATA.analysis. Real reported numbers only,
+   every chart carries source and date in the card text. */
+function renderAnalysis(){
+  const g = DATA.analysis.growth;
+  const W = 640, H = 260, padL = 44, padR = 18, padT = 30, padB = 36;
+  const max = Math.max(...g.map(r => r[1])) * 1.12;
+  const x = i => padL + i * (W - padL - padR) / (g.length - 1);
+  const y = v => H - padB - (v / max) * (H - padT - padB);
+  const pts = g.map((r, i) => x(i).toFixed(1) + "," + y(r[1]).toFixed(1)).join(" ");
+  let grid = "";
+  [0, .5, 1].forEach(f => {
+    const gy = (H - padB - f * (H - padT - padB)).toFixed(1);
+    grid += `<line class="chart-grid" x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}"/>`;
+  });
+  $("growthChart").innerHTML =
+    `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${grid}` +
+    `<polygon class="chart-area" points="${padL},${H - padB} ${pts} ${x(g.length - 1)},${H - padB}"/>` +
+    `<polyline class="chart-line" points="${pts}"/>` +
+    g.map((r, i) => `<circle class="chart-dot" cx="${x(i)}" cy="${y(r[1])}" r="5"/>` +
+      `<text class="chart-value" x="${x(i)}" y="${y(r[1]) - 12}" text-anchor="middle">${r[1]}</text>` +
+      `<text class="chart-label" x="${x(i)}" y="${H - 12}" text-anchor="middle">${r[0]}</text>`).join("") +
+    `<line class="chart-axis" x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}"/></svg>`;
+  $("growthRows").innerHTML = g.map((r, i) =>
+    `<tr><td data-label="Date">${r[0]} 2026</td><td data-label="Articles total">${r[1]}</td>` +
+    `<td data-label="Change">${i === 0 ? "Start of count" : "+" + (r[1] - g[i - 1][1])}</td></tr>`).join("");
+  const b = DATA.analysis.batches;
+  const bmax = Math.max(...b.map(r => r[1]));
+  $("batchBars").innerHTML = b.map(r =>
+    `<div class="vbar"><span class="v">${r[1]}</span><span class="col" style="height:${Math.round(r[1] / bmax * 78)}%"></span></div>`).join("");
+  $("batchLabels").innerHTML = b.map(r => `<span>${r[0]}</span>`).join("");
+  const ch = DATA.analysis.channels;
+  const total = ch.reduce((s, r) => s + r[1], 0);
+  const R = 72, C = 2 * Math.PI * R;
+  let off = 0;
+  const arcs = ch.map(r => {
+    const len = r[1] / total * C;
+    const s = `<circle cx="90" cy="90" r="${R}" fill="none" stroke="${r[2]}" stroke-width="26" ` +
+      `stroke-dasharray="${Math.max(0, len - 3).toFixed(1)} ${(C - len + 3).toFixed(1)}" ` +
+      `stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 90 90)"/>`;
+    off += len;
+    return s;
+  }).join("");
+  $("channelDonut").innerHTML =
+    `<svg viewBox="0 0 180 180" aria-hidden="true">${arcs}` +
+    `<text class="chart-value" x="90" y="88" text-anchor="middle" font-size="26">${total}</text>` +
+    `<text class="chart-label" x="90" y="108" text-anchor="middle">sessions</text></svg>`;
+  $("channelLegend").innerHTML = ch.map(r =>
+    `<li><i style="background:${r[2]}"></i>${r[0]}<b>${r[1]} (${Math.round(r[1] / total * 100)}%)</b></li>`).join("");
 }
 
 /* Latest articles report: search, category filter, sort, pagination.
