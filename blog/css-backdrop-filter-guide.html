@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui53" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui4"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CSS backdrop-filter: Complete Beginner Guide with Examples", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Official_CSS_Logo.svg/960px-Official_CSS_Logo.svg.png", "description": "Learn CSS backdrop-filter with clear examples: blur, saturate, brightness, fallbacks, performance tips and how to build readable glass panels step by step.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/blog/css-backdrop-filter-guide.html"}, "articleSection": "Web Development", "wordCount": 1137}</script>
@@ -73,7 +73,7 @@
 
 <h2>The basic syntax</h2>
 <p>You write <em>backdrop-filter</em> followed by one or more filter functions, exactly like the regular <em>filter</em> property. The difference is the target: <em>filter</em> affects the element and its children, while <em>backdrop-filter</em> affects only the area behind the element. A minimal frosted panel looks like this:</p>
-<pre style="overflow-x:auto;padding:16px 18px;border-radius:16px;background:rgba(120,150,210,.14);font-size:13.5px;line-height:1.6"><code>.glass-panel {
+<pre tabindex="0" style="overflow-x:auto;padding:16px 18px;border-radius:16px;background:rgba(120,150,210,.14);font-size:13.5px;line-height:1.6"><code>.glass-panel {
   background: rgba(255, 255, 255, 0.55);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
@@ -94,7 +94,7 @@
 
 <h2>Building a readable glass navigation bar</h2>
 <p>The most common production use is a sticky header that content scrolls underneath. The pattern is a translucent background, a modest blur, a hairline bottom border and enough opacity that links stay readable over every section:</p>
-<pre style="overflow-x:auto;padding:16px 18px;border-radius:16px;background:rgba(120,150,210,.14);font-size:13.5px;line-height:1.6"><code>.site-header {
+<pre tabindex="0" style="overflow-x:auto;padding:16px 18px;border-radius:16px;background:rgba(120,150,210,.14);font-size:13.5px;line-height:1.6"><code>.site-header {
   position: sticky;
   top: 0;
   background: rgba(255, 255, 255, 0.62);
@@ -106,7 +106,7 @@
 
 <h2>Fallbacks and accessibility</h2>
 <p>Modern Chrome, Edge, Firefox and Safari support <em>backdrop-filter</em>, but you should still design a graceful fallback. Use an <em>@supports</em> query to raise background opacity where the property is missing, so text never sits on a nearly transparent panel:</p>
-<pre style="overflow-x:auto;padding:16px 18px;border-radius:16px;background:rgba(120,150,210,.14);font-size:13.5px;line-height:1.6"><code>@supports not (backdrop-filter: blur(1px)) {
+<pre tabindex="0" style="overflow-x:auto;padding:16px 18px;border-radius:16px;background:rgba(120,150,210,.14);font-size:13.5px;line-height:1.6"><code>@supports not (backdrop-filter: blur(1px)) {
   .glass-panel { background: rgba(255, 255, 255, 0.92); }
 }
 @media (prefers-reduced-transparency: reduce) {

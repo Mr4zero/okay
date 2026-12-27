@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Prompt Templates for Marketing: Ads, Email and Social", "description": "Use marketing prompt templates with audience, offer, proof and compliance rules for ads, email and social content.", "image": "https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/prompt-templates-for-marketing.html"}, "articleSection": "Prompt Engineering", "keywords": "marketing prompt templates, AI marketing prompts, ad copy prompts, marketing prompts, ads, email, social media"}</script>
@@ -76,7 +76,15 @@
 <li><strong>Check quality.</strong> Before publishing, send yourself a test enquiry. Broken forms lose quiet money.</li>
 <li><strong>Publish and measure.</strong> Connect the tracking, then improve from actual enquiries, not hunches.</li></ol>
 <h2 id="prompt">Copy ready prompt</h2><p>Replace every bracket before sending. Check brackets twice. The model will happily invent what you forgot.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Prompt</span><button type="button" class="dev-copy" data-copy-code>Copy prompt</button></div><pre><code>Write 5 ad variants for [offer] targeting [audience]. Pain: [pain]. Proof: [proof]. Character limit [limit]. No unverifiable claims. Label each variant with the angle it tests.</code></pre></div>
+<div class="dev-code prompt-block"><div class="dev-code-head"><span class="dev-code-lang">Prompt</span><button type="button" class="dev-copy" data-copy-code>Copy prompt</button></div><pre tabindex="0"><code>Act as a direct response copywriter for [product] sold to [audience]. Offer: [offer and price]. Proof: [proof]. Channel: [ad, email or social].
+
+Structure your work in this order: produce three angles: problem led, outcome led, and proof led. Each with headline, body under the channel limit, and one call to action. No claims beyond my supplied proof, no fake urgency, no invented discounts. Keep each part clearly labelled so I can reuse the pieces separately, and do not merge steps that I need to review individually.
+
+Depth requirements: this is a master prompt, not a shortcut. Specify quantities, lengths and formats instead of leaving them vague. Where a choice matters, give me the recommended option first with one line of reasoning, then the alternative. Use only facts I supplied; anything you must assume goes into a separate assumptions list at the end, never blended into the deliverable as if it were true. Placeholders stay in [brackets] so I can find and replace them.
+
+Quality gates before you finish: check the output against every constraint above, remove filler and repeated phrases, confirm names, numbers and prices match what I gave you, and flag anything unsupported with [NEEDS PROOF]. flag any line that needs legal or factual checking, and give me one compliant alternative for each flagged line.
+
+Deliverable format: the finished work first, then a short checklist titled Before you use this, covering assumptions, placeholders to replace, and checks I should run. If my inputs are missing something essential, ask for it in one grouped list instead of guessing.</code></pre></div>
 <p><strong>Expected output:</strong> a structured draft or plan that names assumptions, placeholders and verification tasks separately from finished content. Ask what it assumed. Then decide which guesses you accept.</p>
 <h2 id="checks">Quality checks</h2><ul><li>Audience segment</li><li>offer clarity</li><li>proof</li><li>channel limits</li><li>claim compliance and variant testing plan.</li><li>Title, meta description, canonical and social tags match the page promise</li><li>Internal links point to the hub, category, services and one related guide</li><li>Forms, buttons and WhatsApp or email links tested on a real phone</li></ul>
 <h2 id="mistakes">Mistakes to avoid</h2><ul>
