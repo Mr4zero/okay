@@ -15,8 +15,10 @@
     });
   }
   function catSlug(cat) {
-    return String(cat || "").toLowerCase().replace(/&/g, " ")
+    var slug = String(cat || "").toLowerCase().replace(/&/g, " ")
       .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    /* The Free Tools category page lives at the older free-resources slug. */
+    return slug === "free-tools" ? "free-resources" : slug;
   }
   function formatDate(p) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(p.date || "");
@@ -30,15 +32,33 @@
       escHtml(p.category) + '</a><time datetime="' + escHtml(p.date) + '">' + escHtml(formatDate(p)) +
       '</time><span aria-hidden="true">·</span><span>' + escHtml(p.reading) + "</span></p>";
   }
+  /* ui68 portal: keep the licensed thumbnail srcset from blog.html, but
+     Wikimedia thumbnails only exist at standard widths (500/960/1280);
+     any other width returns HTTP 400 and blanks the card. */
+  function cleanSrcset(ss) {
+    return String(ss || "").split(",").map(function (e) { return e.trim(); })
+      .filter(function (e) {
+        if (!e) return false;
+        var url = e.split(/\s+/)[0];
+        return url.indexOf("wikimedia.org") === -1 ||
+          /\/(500|960|1280)px-/.test(url);
+      }).join(", ");
+  }
+  function imgAttrs(p, eager) {
+    var ss = cleanSrcset(p.imgSrcset);
+    return (p.imgFit === "logo" ? ' class="img-logo" data-img-fit="logo"' : "") +
+      ' src="' + escHtml(p.img) + '" alt="' + escHtml(p.imgAlt || ("Illustrative photo for: " + p.title)) +
+      '" width="1200" height="675" loading="' + (eager ? "eager" : "lazy") + '" decoding="async"' +
+      (ss ? ' srcset="' + escHtml(ss) + '" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"' : "");
+  }
   function thumbHTML(p, cls) {
     if (!p.img) return "";
     return '<a class="' + cls + '" href="' + escHtml(p.url) + '" aria-hidden="true" tabindex="-1">' +
-      '<img' + (p.imgFit === "logo" ? ' class="img-logo" data-img-fit="logo"' : "") +
-      ' src="' + escHtml(p.img) + '" alt="' + escHtml(p.imgAlt || ("Illustrative photo for: " + p.title)) +
-      '" width="1200" height="675" loading="lazy" decoding="async"></a>';
+      "<img" + imgAttrs(p, false) + "></a>";
   }
-  function cardHTML(p) {
-    return '<article class="blog-card text-card">' + thumbHTML(p, "card-thumb") + '<div class="blog-card-body">' + metaHTML(p) +
+  function cardHTML(p, extra) {
+    return '<article class="blog-card text-card' + (extra ? " portal-extra" : "") + '"' +
+      (extra ? " hidden" : "") + ">" + thumbHTML(p, "card-thumb") + '<div class="blog-card-body">' + metaHTML(p) +
       '<h3><a href="' + escHtml(p.url) + '">' + escHtml(p.title) + "</a></h3>" +
       "<p>" + escHtml(p.excerpt) + "</p>" +
       '<a class="blog-read" href="' + escHtml(p.url) + '">Read the guide →</a></div></article>';
@@ -79,6 +99,7 @@
         if (!dup.img && dupImg) {
           dup.img = dupImg.getAttribute("src") || "";
           dup.imgAlt = dupImg.getAttribute("alt") || "";
+          dup.imgSrcset = dupImg.getAttribute("srcset") || "";
           dup.imgFit = dupImg.getAttribute("data-img-fit") ||
             (dupImg.classList.contains("img-logo") ? "logo" : "");
         }
@@ -98,6 +119,7 @@
         reading: el.getAttribute("data-reading") || "",
         img: imgEl ? imgEl.getAttribute("src") : "",
         imgAlt: imgEl ? imgEl.getAttribute("alt") : "",
+        imgSrcset: imgEl ? (imgEl.getAttribute("srcset") || "") : "",
         imgFit: imgEl ? (imgEl.getAttribute("data-img-fit") ||
           (imgEl.classList.contains("img-logo") ? "logo" : "")) : ""
       };
@@ -202,63 +224,95 @@
     }
   });
 
+  /* ui68 portal homepage: hero 1+4, Latest grid with Show More, Top
+     Headlines, Popular, category bands (featured + list) and In Brief.
+     Each section is allocated distinct articles so no thumbnail repeats
+     on the homepage. Synced from /blog.html, the single source of truth. */
+  function heroCardHTML(p, big) {
+    return '<a class="portal-hero-card' + (big ? " portal-hero-big" : "") + '" href="' + escHtml(p.url) + '">' +
+      "<img" + imgAttrs(p, true).replace(/alt="[^"]*"/, 'alt=""') + '><span class="portal-hero-shade" aria-hidden="true"></span>' +
+      '<span class="portal-hero-text"><span class="portal-kicker">' + escHtml(p.category) + " · " +
+      escHtml(formatDate(p)) + " · " + escHtml(p.reading) + "</span><strong>" + escHtml(p.title) + "</strong>" +
+      (big ? '<span class="portal-hero-excerpt">' + escHtml((p.excerpt || "").slice(0, 150)) + "</span>" : "") +
+      "</span></a>";
+  }
   function renderHome(posts) {
     if (!posts.length) return;
-    initTopStory(posts);
     var bySlug = {};
     posts.forEach(function (p) { bySlug[p.slug] = p; });
-    var featured = document.getElementById("homeFeatured");
-    if (featured) {
-      var f = posts[0], side = posts.slice(1, 3), headlines = posts.slice(3, 8);
-      featured.innerHTML =
-        '<article class="featured-story text-featured">' + thumbHTML(f, "featured-cover") + '<div class="featured-body">' + metaHTML(f) +
-          '<h3><a href="' + escHtml(f.url) + '">' + escHtml(f.title) + "</a></h3>" +
-          "<p>" + escHtml(f.excerpt) + "</p>" +
-          '<a class="blog-read" href="' + escHtml(f.url) + '">Read the guide →</a></div></article>' +
-        '<div class="side-stories">' + side.map(function (p) {
-          return '<article class="side-story text-side">' + thumbHTML(p, "side-story-cover") + '<div>' + metaHTML(p) +
-            '<h3><a href="' + escHtml(p.url) + '">' + escHtml(p.title) + "</a></h3>" +
-            "<p>" + escHtml(p.excerpt) + "</p>" +
-            '<a class="blog-read" href="' + escHtml(p.url) + '">Read the guide →</a></div></article>';
-        }).join("") + "</div>" +
-        '<aside class="headlines-panel" aria-label="Top headlines"><h3>Top Headlines</h3>' +
-        '<ol class="headlines-list">' + headlines.map(function (p) {
-          var thumb = p.img ?
-            '<a class="headline-thumb" href="' + escHtml(p.url) + '" aria-hidden="true" tabindex="-1">' +
-            '<img class="headline-thumb-img' + (p.imgFit === "logo" ? " img-logo" : "") + '"' +
-            (p.imgFit === "logo" ? ' data-img-fit="logo"' : "") +
-            ' src="' + escHtml(p.img) + '" alt="' + escHtml(p.imgAlt || ("Illustrative photo for: " + p.title)) +
-            '" width="160" height="120" loading="lazy" decoding="async"></a>' : "";
-          return "<li>" + thumb + '<div class="headline-body">' +
-            '<a class="headline-cat" href="/category/' + catSlug(p.category) + '.html">' + escHtml(p.category) + "</a>" +
-            '<a class="headline-title" href="' + escHtml(p.url) + '">' + escHtml(p.title) + "</a>" +
-            '<span class="headline-meta">' + escHtml(formatDate(p)) + " · " + escHtml(p.reading) + "</span></div></li>";
-        }).join("") + "</ol>" +
-        '<a class="blog-read headlines-all" href="/blog.html">View all articles →</a></aside>';
+    var used = {};
+    function take(items, n) {
+      var out = [];
+      for (var i = 0; i < items.length && out.length < n; i++) {
+        var p = items[i];
+        if (used[p.slug] || !p.img) continue;
+        used[p.slug] = true; out.push(p);
+      }
+      return out;
+    }
+    var hero = take(posts, 5);
+    var latestPosts = take(posts, 16);
+    var headlinePosts = take(posts, 5);
+    var picks = ["liquid-glass-ui-design-guide", "best-free-ai-ui-design-tools",
+      "otp-verification-screen-design", "signup-form-design-tips"];
+    var popularPosts = [];
+    picks.forEach(function (s) {
+      if (bySlug[s] && !used[s] && bySlug[s].img) { used[s] = true; popularPosts.push(bySlug[s]); }
+    });
+    if (popularPosts.length < 4) popularPosts = popularPosts.concat(take(posts, 4 - popularPosts.length));
+    var cats = ["AI", "Startups", "Hosting", "Web Development", "SEO", "Security"];
+    var bands = cats.map(function (cat) {
+      return { cat: cat, items: take(posts.filter(function (p) { return p.category === cat; }), 4) };
+    }).filter(function (b) { return b.items.length >= 2; });
+    var briefPosts = take(posts, 5);
+
+    var heroEl = document.getElementById("homeHero");
+    if (heroEl && hero.length === 5) {
+      heroEl.innerHTML = heroCardHTML(hero[0], true) +
+        '<div class="portal-hero-side">' +
+        hero.slice(1).map(function (p) { return heroCardHTML(p, false); }).join("") + "</div>";
     }
     var latest = document.getElementById("homeLatest");
-    if (latest) latest.innerHTML = posts.slice(0, 9).map(cardHTML).join(""); /* Latest = newest first, duplication with Top stories is intentional */
-    var popular = document.getElementById("homePopular");
-    if (popular) {
-      var picks = ["liquid-glass-ui-design-guide","best-free-ai-ui-design-tools",
-        "otp-verification-screen-design","signup-form-design-tips"];
-      popular.innerHTML = picks.map(function (s) { return bySlug[s] ? cardHTML(bySlug[s]) : ""; }).join("");
+    if (latest) {
+      latest.innerHTML = latestPosts.map(function (p, i) { return cardHTML(p, i >= 8); }).join("");
+      var moreBtn = document.getElementById("homeLatestMore");
+      if (moreBtn) {
+        moreBtn.setAttribute("aria-expanded", "false");
+        moreBtn.textContent = "Show more articles";
+        moreBtn.hidden = latestPosts.length <= 8;
+      }
     }
+    var featured = document.getElementById("homeFeatured");
+    if (featured) {
+      featured.innerHTML = '<ol class="portal-headlines-list">' + headlinePosts.map(function (p) {
+        return "<li>" + thumbHTML(p, "portal-headline-thumb") +
+          '<div class="portal-headline-body">' +
+          '<a class="portal-headline-cat" href="/category/' + catSlug(p.category) + '.html">' + escHtml(p.category) + "</a>" +
+          '<a class="portal-headline-title" href="' + escHtml(p.url) + '">' + escHtml(p.title) + "</a>" +
+          '<span class="portal-headline-meta"><time datetime="' + escHtml(p.date) + '">' +
+          escHtml(formatDate(p)) + "</time> · " + escHtml(p.reading) + "</span></div></li>";
+      }).join("") + "</ol>";
+    }
+    var popular = document.getElementById("homePopular");
+    if (popular) popular.innerHTML = popularPosts.map(function (p) { return cardHTML(p, false); }).join("");
     var blocks = document.getElementById("homeCategories");
     if (blocks) {
-      var cats = ["AI Tools","UI Design","Web Development","UX Design"];
-      blocks.innerHTML = cats.map(function (cat) {
-        var items = posts.filter(function (p) { return p.category === cat; }).slice(0, 3);
-        if (!items.length) return "";
-        return '<section class="home-cat-block" aria-label="' + escHtml(cat) + '">' +
-          '<div class="news-head"><div><p class="eyebrow">CATEGORY</p><h3>' + escHtml(cat) + "</h3></div>" +
-          '<a class="blog-read" href="/category/' + catSlug(cat) + '.html">See more →</a></div>' +
-          '<div class="blog-grid">' + items.map(cardHTML).join("") + "</div></section>";
+      blocks.innerHTML = bands.map(function (b) {
+        var rows = b.items.slice(1).map(function (p) {
+          return '<li><a href="' + escHtml(p.url) + '"><span class="portal-band-meta">' +
+            escHtml(p.category) + " · " + escHtml(formatDate(p)) + " · " + escHtml(p.reading) +
+            "</span><strong>" + escHtml(p.title) + "</strong></a></li>";
+        }).join("");
+        return '<section class="portal-band" aria-label="' + escHtml(b.cat) + '">' +
+          '<div class="news-head"><div><p class="eyebrow">CATEGORY</p><h2>' + escHtml(b.cat) + "</h2></div>" +
+          '<a class="blog-read" href="/category/' + catSlug(b.cat) + '.html">Read more →</a></div>' +
+          '<div class="portal-band-grid">' + cardHTML(b.items[0], false) +
+          '<ul class="portal-band-list">' + rows + "</ul></div></section>";
       }).join("");
     }
     var brief = document.getElementById("homeInBrief");
     if (brief) {
-      brief.innerHTML = posts.slice(0, 5).map(function (p) {
+      brief.innerHTML = briefPosts.map(function (p) {
         var short = p.excerpt.length > 110 ? p.excerpt.slice(0, 110).replace(/\s+\S*$/, "") + "…" : p.excerpt;
         return '<li><a href="' + escHtml(p.url) + '"><strong>' + escHtml(p.title) + "</strong></a><span>" +
           escHtml(short) + "</span></li>";
@@ -287,9 +341,6 @@
   function initHome() {
     var featured = document.getElementById("homeFeatured");
     if (!featured || homeFetch) return;
-    /* Start rotation from the static latest cards already on the page,
-       so it works even if the blog refresh below fails. */
-    initTopStory(parsePosts(document));
     if (!window.fetch || !window.DOMParser) return;
     homeFetch = fetchBlog(0)
       .then(function (html) {
@@ -316,6 +367,18 @@
 
   function init() {
     document.documentElement.classList.add("lg-on");
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("#homeLatestMore") : null;
+      if (!btn) return;
+      var grid = document.getElementById("homeLatest");
+      if (!grid) return;
+      var expanded = btn.getAttribute("aria-expanded") === "true";
+      var extras = grid.querySelectorAll(".portal-extra");
+      for (var i = 0; i < extras.length; i++) extras[i].hidden = expanded;
+      btn.setAttribute("aria-expanded", expanded ? "false" : "true");
+      btn.textContent = expanded ? "Show more articles" : "Show fewer articles";
+      track("home_latest_show_more", { expanded: expanded ? "false" : "true" });
+    });
     initHome();
     if (window.matchMedia && window.matchMedia("(pointer:fine)").matches) {
       var raf = 0, last = null;

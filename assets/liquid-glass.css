@@ -3357,3 +3357,108 @@ h1,h2,h3,h4,h5,h6,.hero-feature-title,.blog-card-body h2 a,
 @media (max-width:1100px){
   .topbar .nav a{min-height:44px;display:flex;align-items:center}
 }
+
+/* ui68 portal homepage (2026-12-28): approved portal system applied to the
+   homepage only. Every selector is scoped under .portal-home so other page
+   types are untouched even when they later load this stylesheet version.
+   Minimal mature glass: glass stays on the sticky header and blue buttons,
+   cards are solid, one flat blue accent, dark and light share one design
+   and only colors change through the existing --om tokens.
+   Footer exact: no footer selector in this layer. */
+.portal-home .portal-utility{width:calc(100% - 32px);max-width:none;margin:0 auto;box-sizing:border-box;border-bottom:1px solid var(--om-line)}
+.portal-home .portal-utility-in{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.portal-home .portal-utility-in::-webkit-scrollbar{display:none}
+.portal-home .portal-utility a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--om-muted);white-space:nowrap}
+.portal-home .portal-utility a:hover{color:var(--om-accent)}
+.portal-home .portal-intro{padding:30px 0 6px;text-align:left}
+.portal-home .portal-intro h1{font:800 clamp(34px,5vw,54px)/1.1 Manrope,sans-serif;letter-spacing:-.025em;margin:6px 0 12px;color:var(--om-ink)}
+.portal-home .portal-intro h1 span{color:var(--om-accent)}
+.portal-home .portal-lead{max-width:72ch;margin:0 0 18px;font-size:16px;line-height:1.7;color:var(--om-muted)}
+.portal-home .portal-intro .hero-search{max-width:720px;margin:0;text-align:left}
+.portal-home .portal-intro .hero-ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;margin-top:16px}
+.portal-home .portal-stats{margin:16px 0 0;color:var(--om-muted);font-size:14px}
+.portal-home .portal-stats strong{color:var(--om-ink)}
+.portal-home .portal-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:1px solid rgba(147,197,253,.7);background:linear-gradient(145deg,rgba(11,79,174,.96),rgba(20,95,196,.9));-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);color:#fff !important;text-decoration:none;font-weight:800;cursor:pointer;font:inherit}
+.portal-home .portal-btn:hover{filter:brightness(1.06)}
+.portal-home .portal-intro .hero-cta-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:1px solid var(--om-line);background:var(--om-card);color:var(--om-ink) !important;text-decoration:none;font-weight:800}
+.portal-home .news-head{border-bottom:2px solid var(--om-ink);padding-bottom:12px;text-align:left}
+.portal-home .news-head .blog-read{min-height:44px;display:inline-flex;align-items:center}
+.portal-home .portal-hero-section{margin-top:26px;min-width:0}
+.portal-home .portal-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+.portal-home .portal-hero-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-width:0}
+.portal-home .portal-hero-card{position:relative;display:block;border-radius:14px;overflow:hidden;min-height:252px;text-decoration:none;background:#0d1420;min-width:0}
+.portal-home .portal-hero-big{min-height:518px}
+.portal-home .portal-hero-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;color:transparent}
+.portal-home .portal-hero-card img.img-logo{object-fit:contain;background:#fff;padding:24px;box-sizing:border-box}
+.portal-home .portal-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,24,.04),rgba(5,12,24,.88))}
+.portal-home .portal-hero-text{position:absolute;left:0;right:0;bottom:0;padding:18px;color:#fff;display:block}
+.portal-home .portal-hero-text strong{display:block;font-family:Manrope,sans-serif;font-weight:800;font-size:19px;line-height:1.25}
+.portal-home .portal-hero-big .portal-hero-text strong{font-size:clamp(26px,3vw,38px);line-height:1.15}
+.portal-home .portal-kicker{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;color:#cfe2ff}
+.portal-home .portal-hero-excerpt{display:block;margin-top:10px;font-size:15px;line-height:1.6;color:#e6eefc;max-width:62ch}
+.portal-home .portal-hero-card:focus-visible,.portal-home .portal-util-card:focus-visible,.portal-home .portal-utility a:focus-visible{outline:3px solid var(--om-focus);outline-offset:2px}
+.portal-home .portal-latest-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.portal-home .portal-latest-grid .blog-card[hidden]{display:none}
+.portal-home .portal-show-more{display:flex;margin:22px auto 0}
+.portal-home .portal-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;align-items:start}
+.portal-home .portal-headlines,.portal-home .portal-popular{min-width:0}
+.portal-home .portal-popular-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.portal-home .portal-headlines-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.portal-home .portal-headlines-list li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;background:var(--om-card);border:1px solid var(--om-line);border-radius:12px;padding:10px;min-height:96px;box-sizing:border-box}
+.portal-home .portal-headline-thumb{display:block;border-radius:9px;overflow:hidden;aspect-ratio:16/10;background:var(--om-accent-soft)}
+.portal-home .portal-headline-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.portal-home .portal-headline-thumb img.img-logo{object-fit:contain;background:#fff;padding:6px;box-sizing:border-box}
+.portal-home .portal-headline-cat{display:block;color:var(--om-accent);font-weight:800;font-size:12px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;margin-bottom:4px}
+.portal-home .portal-headline-title{display:block;font-family:Manrope,sans-serif;font-weight:700;line-height:1.35;color:var(--om-ink);text-decoration:none}
+.portal-home .portal-headline-title:hover{text-decoration:underline}
+.portal-home .portal-headline-meta{display:block;margin-top:5px;color:var(--om-muted);font-size:13px}
+.portal-home .portal-headlines .headlines-all{min-height:44px;display:inline-flex;align-items:center;margin-top:12px}
+.portal-home .portal-band{margin-top:38px;min-width:0}
+.portal-home .portal-band-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.portal-home .portal-band-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.portal-home .portal-band-list li{background:var(--om-card);border:1px solid var(--om-line);border-radius:12px}
+.portal-home .portal-band-list a{display:block;min-height:44px;padding:14px 16px;text-decoration:none;box-sizing:border-box}
+.portal-home .portal-band-list strong{display:block;font-family:Manrope,sans-serif;font-weight:700;line-height:1.35;color:var(--om-ink)}
+.portal-home .portal-band-list a:hover strong{text-decoration:underline}
+.portal-home .portal-band-meta{display:block;color:var(--om-accent);font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:5px}
+.portal-home .portal-util-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.portal-home .portal-util-card{display:block;background:var(--om-card);border:1px solid var(--om-line);border-radius:12px;padding:18px;text-decoration:none;min-width:0;box-sizing:border-box}
+.portal-home .portal-util-card strong{display:block;font-family:Manrope,sans-serif;font-size:20px;color:var(--om-ink);margin-bottom:8px}
+.portal-home .portal-util-card span{color:var(--om-muted);font-size:14.5px;line-height:1.6}
+.portal-home .portal-util-card:hover{border-color:var(--om-accent)}
+.portal-home .prompt-home{width:auto;max-width:none;margin:38px 0 0;padding-left:0;padding-right:0;text-align:left}
+.portal-home .faq{text-align:left}
+.portal-home .tracker-promo-btn,.portal-home .request-btn{color:#fff !important}
+.portal-home .blog-card{text-align:left}
+@media (max-width:1100px){
+  .portal-home .portal-utility{width:calc(100% - 24px)}
+  .portal-home .portal-hero{grid-template-columns:minmax(0,1fr)}
+  .portal-home .portal-hero-big{min-height:420px}
+  .portal-home .portal-latest-grid,.portal-home .portal-util-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .portal-home .portal-two{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .portal-home .portal-utility{width:calc(100% - 16px)}
+  .portal-home .portal-intro{padding-top:22px}
+  .portal-home .portal-hero-side{grid-template-columns:minmax(0,1fr)}
+  .portal-home .portal-hero-card{min-height:230px}
+  .portal-home .portal-hero-big{min-height:340px}
+  .portal-home .portal-latest-grid,.portal-home .portal-util-grid,.portal-home .portal-band-grid,.portal-home .portal-popular-grid{grid-template-columns:minmax(0,1fr)}
+  .portal-home .portal-headlines-list li{grid-template-columns:96px minmax(0,1fr)}
+  .portal-home .portal-show-more{width:100%}
+  .portal-home .portal-intro .hero-ctas .hero-cta{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .portal-home .portal-btn:hover{filter:none}
+}
+
+/* ui68 portal fixes from screenshot QA: hero title white on image shade,
+   Show More blue glass with white text, card titles ink not blue. */
+.portal-home .portal-hero-text strong{color:#fff !important}
+.portal-home button.portal-btn{background:linear-gradient(145deg,rgba(11,79,174,.96),rgba(20,95,196,.9)) !important;color:#fff !important}
+.portal-home .blog-card h3{font-size:20px;line-height:1.3;margin:0 0 8px}
+.portal-home .blog-card h3 a{color:var(--om-ink) !important;text-decoration:none}
+.portal-home .blog-card h3 a:hover{color:var(--om-accent) !important;text-decoration:underline}
+.portal-home .blog-meta{font-size:12.5px;gap:6px;flex-wrap:wrap;align-items:center}
+.portal-home .blog-tag{padding:4px 10px;font-size:11px}
+.portal-home .card-thumb img,.portal-home .portal-headline-thumb img{color:transparent}
