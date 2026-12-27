@@ -6,3 +6,16 @@
 .portal-home .portal-headline-body{min-width:0;overflow-wrap:anywhere}
 .portal-home .portal-headline-title,.portal-home .portal-headline-meta{overflow-wrap:anywhere;word-break:normal}
 @media(max-width:700px){.portal-home .portal-headlines-list li{grid-template-columns:96px minmax(0,1fr)!important;gap:12px}.portal-home .portal-headline-thumb{max-width:96px;height:96px;min-height:96px}.portal-home .portal-headline-title{font-size:16px;line-height:1.35}}
+
+/* ui77 live defect fixes: byline column, header crowding, mobile headline containment */
+.post-panel>.news-note{max-width:920px;margin:10px 0 0;padding:0;box-sizing:border-box}
+.post-panel>h1{max-width:920px}
+.topbar .brand,.topbar .theme-toggle,.topbar .menu-toggle{flex:0 0 auto}
+.topbar .nav a{white-space:nowrap}
+@media (max-width:1280px){.topbar{flex-wrap:wrap;border-radius:20px !important}.topbar .nav{order:3;flex:1 1 100%;justify-content:center;flex-wrap:wrap}}
+.portal-headlines-list li{box-sizing:border-box;max-width:100%;overflow:hidden}
+.portal-headline-thumb{flex:0 0 112px;width:112px;max-width:112px;overflow:hidden}
+.portal-headline-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.portal-headline-body{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+.portal-headline-title,.portal-headline-meta,.portal-headline-cat{overflow-wrap:anywhere;max-width:100%}
+@media (max-width:700px){.portal-headline-thumb{flex-basis:96px;width:96px;max-width:96px}}

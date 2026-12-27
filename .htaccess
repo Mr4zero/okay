@@ -2,6 +2,7 @@
 # Merged duplicate guides (281 plan)
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteRule ^blog/?$ /blog.html [L,R=301]
   RewriteRule ^blog/ai\-generated\-code\-tests\-before\-merge\.html$ /blog/ai-coding-tests-before-merge-pakistan-developers.html [L,R=301]
   RewriteRule ^blog/javascript\-form\-validation\-accessible\-errors\-code\.html$ /blog/accessible-form-validation-html-first-javascript-guide.html [L,R=301]
   RewriteRule ^blog/empty\-state\-design\-first\-run\-ux\.html$ /blog/design-empty-states-help-users-ui-guide.html [L,R=301]

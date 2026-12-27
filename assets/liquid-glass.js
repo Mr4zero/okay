@@ -341,7 +341,7 @@
   function fetchBlog(attempt) {
     var controller = window.AbortController ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, 8000) : 0;
-    return fetch("/blog.html", { cache: "no-cache", signal: controller ? controller.signal : undefined })
+    return fetch("/blog.html", { cache: "no-store", signal: controller ? controller.signal : undefined })
       .then(function (r) {
         if (timer) clearTimeout(timer);
         if (!r.ok) throw new Error("HTTP " + r.status);
