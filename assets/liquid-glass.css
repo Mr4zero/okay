@@ -2633,3 +2633,24 @@ section.dev-card{max-width:none;width:100%}
   .prompts-main{width:calc(100% - 16px)}
   .dev-main{padding-left:0;padding-right:0}
 }
+
+/* ui57 button label fix (owner screenshot 2026-12-27): gallery demo
+   buttons were blank blue pills. Root cause: .post-body a (blue link
+   colour) outranked .dev-btn white text, blue on blue. Every primary
+   button now forces white readable text on blue glass, centred label,
+   sane height. Footer exact preserve: no footer selector. */
+a.dev-btn,.post-body a.dev-btn,.gallery-actions a.dev-btn,.dev-cta a.dev-btn,
+a.btn,.post-body a.btn,a.prompt-home-cta,.post-body a.prompt-home-cta{
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  min-height:48px;line-height:1.35;box-sizing:border-box;
+  background:linear-gradient(145deg,rgba(11,79,174,.96),rgba(20,95,196,.94)) !important;
+  -webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);
+  border:1px solid rgba(147,197,253,.7) !important;color:#fff !important;
+  box-shadow:0 6px 18px rgba(20,95,196,.22),inset 0 1px 0 rgba(255,255,255,.35) !important;
+  text-decoration:none !important;font-weight:700;
+}
+.gallery-actions{margin-top:auto;padding-top:10px}
+.gallery-actions a.dev-btn{width:100%;padding:12px 18px;border-radius:999px}
+a.dev-btn:hover,a.btn:hover{filter:brightness(1.06)}
+a.dev-btn:focus-visible,a.btn:focus-visible{outline:3px solid var(--lg-blue);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){a.dev-btn:hover,a.btn:hover{filter:none}}
