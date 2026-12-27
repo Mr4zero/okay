@@ -7,8 +7,200 @@
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
     <description>Omiro is a tech publication covering AI, startups, apps, security, gadgets and web development, original analysis and practical guides for builders.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 01:10:00 +0500</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 02:00:00 +0500</lastBuildDate>
                                 <item>
+      <title>Asia-Pacific Cyber Alert: What Pakistani Website Owners Should Lock Down Now</title>
+      <link>https://omiro.site.je/blog/asia-pacific-cyber-alert-pakistan-website-security.html</link>
+      <guid>https://omiro.site.je/blog/asia-pacific-cyber-alert-pakistan-website-security.html</guid>
+      <description>Asia-Pacific breaches hit payments, government and health in December. What Pakistani website owners should lock down before the next holiday week.</description>
+      <category>Security</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Gemini Cryptography Guardrails: What Developers Can Still Build</title>
+      <link>https://omiro.site.je/blog/gemini-cryptography-guardrails-developers.html</link>
+      <guid>https://omiro.site.je/blog/gemini-cryptography-guardrails-developers.html</guid>
+      <description>Google is adding Gemini cryptography guardrails on Carbon and Neon. What Pakistani developers can still build, and where refusals may appear.</description>
+      <category>AI</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>NADRA Proof of Life by December 31: A Family Guide to Pak Identity</title>
+      <link>https://omiro.site.je/blog/nadra-proof-of-life-pakid-deadline-guide.html</link>
+      <guid>https://omiro.site.je/blog/nadra-proof-of-life-pakid-deadline-guide.html</guid>
+      <description>NADRA says pensioners must submit Proof of Life by December 31, with most using Pak Identity. A calm guide for families helping elders finish.</description>
+      <category>Apps</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Reported AI Crypto Hacks: Why Fake Video Calls Are the Real Warning</title>
+      <link>https://omiro.site.je/blog/north-korean-crypto-hacks-ai-social-engineering.html</link>
+      <guid>https://omiro.site.je/blog/north-korean-crypto-hacks-ai-social-engineering.html</guid>
+      <description>Reported North Korean crypto hacks used AI and fake video calls to steal funds. Practical defences for Pakistani traders, founders and teams.</description>
+      <category>Crypto/Fintech</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Tesla Veterans Raised $20 Million for Urban Charging. Lessons for Pakistan</title>
+      <link>https://omiro.site.je/blog/tesla-supercharging-veterans-ev-charging-startup.html</link>
+      <guid>https://omiro.site.je/blog/tesla-supercharging-veterans-ev-charging-startup.html</guid>
+      <description>Tesla Supercharging veterans raised $20 million for Hubber&#x27;s urban PowerHubs. Lessons for Pakistani founders building EV charging infrastructure.</description>
+      <category>Startups</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Exa&#x27;s $500 Million Raise at $7 Billion: Lessons Without the Hype</title>
+      <link>https://omiro.site.je/blog/exa-500m-ai-search-valuation-lessons.html</link>
+      <guid>https://omiro.site.je/blog/exa-500m-ai-search-valuation-lessons.html</guid>
+      <description>Exa raised $500 million at a reported $7 billion valuation in seven months. What Pakistani AI founders should copy, and what to treat carefully.</description>
+      <category>Venture</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Redmi Turbo 6 Leak: Big Battery, 200MP Camera, and What Pakistan Buyers Should Wait For</title>
+      <link>https://omiro.site.je/blog/redmi-turbo-6-leak-pakistan-buyers.html</link>
+      <guid>https://omiro.site.je/blog/redmi-turbo-6-leak-pakistan-buyers.html</guid>
+      <description>A new leak, not an official announcement, points to a 6.59-inch 1.5K display, Snapdragon 7 Gen 4, a 9,000mAh-class battery and a 200MP main camera.</description>
+      <category>Gadgets</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>iPhone 20 Pro Curved Display Rumour: What the Four-Sided Glass Could Mean</title>
+      <link>https://omiro.site.je/blog/iphone-20-pro-curved-display-rumour.html</link>
+      <guid>https://omiro.site.je/blog/iphone-20-pro-curved-display-rumour.html</guid>
+      <description>Rumours link Apple&#x27;s 20th-anniversary Pro models to glass curving on all four sides, nearly invisible bezels and slightly larger screens. Apple has confirmed none of it.</description>
+      <category>Apple</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Pakistan&#x27;s $565.7 Billion Climate Financing Need by 2035, Explained</title>
+      <link>https://omiro.site.je/blog/pakistan-climate-financing-565-billion-explained.html</link>
+      <guid>https://omiro.site.je/blog/pakistan-climate-financing-565-billion-explained.html</guid>
+      <description>Pakistan&#x27;s NDC 3.0 targets are linked to an estimated $565.7 billion investment need by 2035. The figure is a financing requirement, not money already secured.</description>
+      <category>Climate</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Pakistan Electricity Pricing Reforms: What Consumers Know and Do Not Know Yet</title>
+      <link>https://omiro.site.je/blog/pakistan-electricity-pricing-reforms-consumers.html</link>
+      <guid>https://omiro.site.je/blog/pakistan-electricity-pricing-reforms-consumers.html</guid>
+      <description>A proposed post-privatisation framework would open electricity sales to competing suppliers and target subsidies better, but final approval and household tariffs are not settled.</description>
+      <category>Policy</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Influencer Income Is Getting Tougher as Budgets Shift to Meta and TikTok</title>
+      <link>https://omiro.site.je/blog/influencer-income-meta-tiktok-creators-pakistan.html</link>
+      <guid>https://omiro.site.je/blog/influencer-income-meta-tiktok-creators-pakistan.html</guid>
+      <description>TechCrunch summarised reporting that mid-tier creators are squeezed while more brand money goes to platforms. Pakistani creators should sell outcomes, not follower counts alone.</description>
+      <category>Social</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Meta Edits Paid Plan: Edits Plus, Cloud Storage and AI Limits for Creators</title>
+      <link>https://omiro.site.je/blog/meta-edits-paid-plan-creators.html</link>
+      <guid>https://omiro.site.je/blog/meta-edits-paid-plan-creators.html</guid>
+      <description>Meta told TechCrunch Edits Plus costs $4.99 a month for 200GB storage and higher AI limits, alongside a free 10GB Edits Cloud tier.</description>
+      <category>Media</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Instinct Brings Its AI Agent to Google Messages With RCS</title>
+      <link>https://omiro.site.je/blog/instinct-ai-agent-google-messages-rcs.html</link>
+      <guid>https://omiro.site.je/blog/instinct-ai-agent-google-messages-rcs.html</guid>
+      <description>Instinct is rolling out in Google Messages in the US with RCS support, joining iMessage and other channels while keeping accounts, tasks and memory connected.</description>
+      <category>AI Agents</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Muse Adds Adobe, HubSpot and More Business Integrations</title>
+      <link>https://omiro.site.je/blog/muse-adobe-hubspot-integrations-business.html</link>
+      <guid>https://omiro.site.je/blog/muse-adobe-hubspot-integrations-business.html</guid>
+      <description>Meta announced new Muse integrations with Adobe, Airtable, Gusto, Hootsuite, HubSpot, Xero and Zendesk, plus testing in eligible Meta One professional plans.</description>
+      <category>AI Tools</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Test AI-Generated Code Before You Merge It</title>
+      <link>https://omiro.site.je/blog/ai-generated-code-tests-before-merge.html</link>
+      <guid>https://omiro.site.je/blog/ai-generated-code-tests-before-merge.html</guid>
+      <description>Write a failing test first, run generated code in a sandbox, and check dependencies and secrets before merging AI-written changes.</description>
+      <category>AI Coding</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Accessible JavaScript Form Validation With Error Summaries</title>
+      <link>https://omiro.site.je/blog/javascript-form-validation-accessible-errors-code.html</link>
+      <guid>https://omiro.site.je/blog/javascript-form-validation-accessible-errors-code.html</guid>
+      <description>Build form validation with novalidate, aria-describedby, aria-invalid and a focused error summary so every user can find and fix mistakes.</description>
+      <category>Web Development</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Skeleton Loading Screens: Design and CSS Code</title>
+      <link>https://omiro.site.je/blog/skeleton-loading-screen-design-code.html</link>
+      <guid>https://omiro.site.je/blog/skeleton-loading-screen-design-code.html</guid>
+      <description>Design skeleton screens that match the final layout, reserve space to avoid layout shift, and respect prefers-reduced-motion with simple CSS.</description>
+      <category>UI Design</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Empty State Design for First-Run UX</title>
+      <link>https://omiro.site.je/blog/empty-state-design-first-run-ux.html</link>
+      <guid>https://omiro.site.je/blog/empty-state-design-first-run-ux.html</guid>
+      <description>Design first-run empty states that explain what belongs on a screen, teach one useful thing and offer a direct path to the first action.</description>
+      <category>UX Design</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Pricing Page Trust Signals for Pakistani Stores: COD, Delivery and Returns</title>
+      <link>https://omiro.site.je/blog/pricing-page-trust-signals-pakistan.html</link>
+      <guid>https://omiro.site.je/blog/pricing-page-trust-signals-pakistan.html</guid>
+      <description>Show total cost, cash on delivery, delivery time and returns beside the price so Pakistani shoppers can decide without messaging you first.</description>
+      <category>Conversion UX</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Why Google Rewrites Your Title Link and How to Fix It</title>
+      <link>https://omiro.site.je/blog/google-title-links-rewrite-fix.html</link>
+      <guid>https://omiro.site.je/blog/google-title-links-rewrite-fix.html</guid>
+      <description>Understand why Google changes page titles in search results and align your title element, heading and content to reduce unwanted rewrites.</description>
+      <category>SEO</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>UTM Tagging Hygiene for GA4: A Practical System for Pakistani Teams</title>
+      <link>https://omiro.site.je/blog/utm-tagging-hygiene-ga4-pakistan.html</link>
+      <guid>https://omiro.site.je/blog/utm-tagging-hygiene-ga4-pakistan.html</guid>
+      <description>Create consistent UTM source, medium and campaign names so GA4 reports stay readable across ads, WhatsApp, email and influencer links.</description>
+      <category>SEO &amp; Analytics</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>llms.txt Explained: What It Can and Cannot Do for AI Search</title>
+      <link>https://omiro.site.je/blog/llms-txt-ai-search-website-guide.html</link>
+      <guid>https://omiro.site.je/blog/llms-txt-ai-search-website-guide.html</guid>
+      <description>Learn what the proposed llms.txt file contains, why documentation sites use it, and why Google says it does not affect Search rankings.</description>
+      <category>SEO &amp; AI Search</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Static Website Uptime Monitoring Checklist for Pakistani Businesses</title>
+      <link>https://omiro.site.je/blog/static-website-uptime-monitoring-checklist.html</link>
+      <guid>https://omiro.site.je/blog/static-website-uptime-monitoring-checklist.html</guid>
+      <description>Monitor homepage, key pages, HTTPS and content from outside your host so outages are found before customers report them on WhatsApp.</description>
+      <category>Hosting</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
+      <title>Free Colour Palette Tools for Designers: Check Contrast Before You Publish</title>
+      <link>https://omiro.site.je/blog/free-color-palette-tools-designers-privacy.html</link>
+      <guid>https://omiro.site.je/blog/free-color-palette-tools-designers-privacy.html</guid>
+      <description>Build attractive palettes with free tools, then verify WCAG contrast ratios and privacy terms before using colours on client websites.</description>
+      <category>Free Tools</category>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0500</pubDate>
+    </item>
+    <item>
       <title>WhatsApp Button on Your Website: Placement That Gets Real Enquiries in Pakistan</title>
       <link>https://omiro.site.je/blog/whatsapp-website-button-placement-pakistan-guide.html</link>
       <guid>https://omiro.site.je/blog/whatsapp-website-button-placement-pakistan-guide.html</guid>
