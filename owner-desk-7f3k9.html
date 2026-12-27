@@ -283,7 +283,7 @@ background:var(--glass-strong);border:1px solid var(--line);border-radius:14px}
 
     <section class="card glass" id="latest">
       <h2>Latest articles</h2><input class="search" id="latestSearch" type="search" placeholder="Search latest articles" aria-label="Search latest articles">
-      <div class="scroll"><table><thead><tr><th>Article</th><th>Category</th><th>Date</th></tr></thead><tbody id="latestRows"></tbody></table></div>
+      <div class="scroll"><table class="om-data-table om-table-wide"><thead><tr><th>Article</th><th>Category</th><th>Date</th></tr></thead><tbody id="latestRows"></tbody></table></div>
     </section>
 
     <section class="grid cols-3" id="links">
@@ -324,12 +324,12 @@ background:var(--glass-strong);border:1px solid var(--line);border-radius:14px}
       <article class="card glass">
         <h2>Content inventory detail</h2>
         <div class="kv">
-          <div><span class="label">Blog articles</span><b>199</b><span class="note">Feed items 199, plus 2 old redirect stubs not counted</span></div>
+          <div><span class="label">Blog articles</span><b>209</b><span class="note">Feed items 209, plus 2 old redirect stubs not counted</span></div>
           <div><span class="label">Added today</span><b>32</b><span class="note">9 morning, 9 extra, 8 trending, 6 ecommerce Pakistan</span></div>
           <div><span class="label">Developer guides</span><b>106</b><span class="note">82 tutorials plus 24 resources and spotlights, 6 added today</span></div>
           <div><span class="label">AI prompts</span><b>30</b><span class="note">Master depth, image on every card, scrollable block</span></div>
           <div><span class="label">Category pages</span><b>24</b><span class="note">Thin categories have original intro content</span></div>
-          <div><span class="label">Total HTML pages</span><b>399</b><span class="note">Sitemap 393 URLs, search index 389 entries</span></div>
+          <div><span class="label">Total HTML pages</span><b>399</b><span class="note">Sitemap 403 URLs, search index 389 entries</span></div>
         </div>
         <p class="note">Source: local site files counted 27 December 2026. Every article needs title, content and image match, internal links, official sources and listings sync before it counts as published.</p>
       </article>
@@ -388,7 +388,7 @@ background:var(--glass-strong);border:1px solid var(--line);border-radius:14px}
       <article class="card glass">
         <h2>System health</h2>
         <ul>
-          <li><span class="pill ok">Pass</span> Integration tests 27 Dec: 399 HTML, 1,193 schema blocks, errors 0</li>
+          <li><span class="pill ok">Pass</span> Integration tests 27 Dec: 409 HTML, 1,193 schema blocks, errors 0</li>
           <li><span class="pill ok">Pass</span> Images with dimensions: 2,540 checked, 0 missing dimensions</li>
           <li><span class="pill warn">Watch</span> Live phone rendering and field Core Web Vitals: NOT TESTED</li>
           <li><span class="pill warn">Watch</span> Security headers and Brotli live serving: NOT TESTED after deploy</li>
@@ -435,18 +435,18 @@ background:var(--glass-strong);border:1px solid var(--line);border-radius:14px}
     <section class="card glass" id="skills">
       <h2>Skills system, and what each skill protects</h2>
       <p>Skills are written checklists and workflows. Their benefit is that the same mistakes are checked every time, even when work is fast: research first, separate making and checking passes, honest NOT TESTED labels, and owner-only decisions kept separate.</p>
-      <div class="scroll"><table><thead><tr><th>Skill</th><th>What it does on Omiro</th><th>Panel section it feeds</th></tr></thead><tbody>
-      <tr><td>Agency workflow</td><td>Tickets, sprints, definition of done, writer and checker passes separate</td><td>Tasks, Reports</td></tr>
-      <tr><td>UI/UX</td><td>Responsive widths, overflow, contrast, prototype first, AI-feel removal</td><td>System health</td></tr>
-      <tr><td>Web development</td><td>Listings sync, deploy batches, integration tests, rollback</td><td>Content, Health</td></tr>
-      <tr><td>Software engineering</td><td>Acceptance criteria, small reversible changes, tested code samples</td><td>Tasks, Health</td></tr>
-      <tr><td>SEO growth</td><td>Keyword first, white-hat backlinks, indexing blockers, no invented volume</td><td>SEO, Backlinks</td></tr>
-      <tr><td>Visual design</td><td>Logo gap rules, minimal mature glass, licensed topic images</td><td>Content quality</td></tr>
-      <tr><td>Content editorial</td><td>Original angles, primary sources, human voice, long and short mix</td><td>Content</td></tr>
-      <tr><td>Marketing distribution</td><td>Channel rules, approval before posting, paused channels stay paused</td><td>Approvals</td></tr>
-      <tr><td>Analytics data</td><td>Source and date beside every number, no fake metrics</td><td>Analytics, Reports</td></tr>
-      <tr><td>Security and performance</td><td>Credential safety, headers, image loading under real page load</td><td>System health, Settings</td></tr>
-      <tr><td>Client acquisition</td><td>Services funnel, verified prices, WhatsApp CTA exact format</td><td>Approvals, Reports</td></tr>
+      <div class="scroll"><table class="om-data-table om-table-wide"><thead><tr><th>Skill</th><th>What it does on Omiro</th><th>Panel section it feeds</th></tr></thead><tbody>
+      <tr><td data-label="Skill">Agency workflow</td><td data-label="What it does on Omiro">Tickets, sprints, definition of done, writer and checker passes separate</td><td data-label="Panel section it feeds">Tasks, Reports</td></tr>
+      <tr><td data-label="Skill">UI/UX</td><td data-label="What it does on Omiro">Responsive widths, overflow, contrast, prototype first, AI-feel removal</td><td data-label="Panel section it feeds">System health</td></tr>
+      <tr><td data-label="Skill">Web development</td><td data-label="What it does on Omiro">Listings sync, deploy batches, integration tests, rollback</td><td data-label="Panel section it feeds">Content, Health</td></tr>
+      <tr><td data-label="Skill">Software engineering</td><td data-label="What it does on Omiro">Acceptance criteria, small reversible changes, tested code samples</td><td data-label="Panel section it feeds">Tasks, Health</td></tr>
+      <tr><td data-label="Skill">SEO growth</td><td data-label="What it does on Omiro">Keyword first, white-hat backlinks, indexing blockers, no invented volume</td><td data-label="Panel section it feeds">SEO, Backlinks</td></tr>
+      <tr><td data-label="Skill">Visual design</td><td data-label="What it does on Omiro">Logo gap rules, minimal mature glass, licensed topic images</td><td data-label="Panel section it feeds">Content quality</td></tr>
+      <tr><td data-label="Skill">Content editorial</td><td data-label="What it does on Omiro">Original angles, primary sources, human voice, long and short mix</td><td data-label="Panel section it feeds">Content</td></tr>
+      <tr><td data-label="Skill">Marketing distribution</td><td data-label="What it does on Omiro">Channel rules, approval before posting, paused channels stay paused</td><td data-label="Panel section it feeds">Approvals</td></tr>
+      <tr><td data-label="Skill">Analytics data</td><td data-label="What it does on Omiro">Source and date beside every number, no fake metrics</td><td data-label="Panel section it feeds">Analytics, Reports</td></tr>
+      <tr><td data-label="Skill">Security and performance</td><td data-label="What it does on Omiro">Credential safety, headers, image loading under real page load</td><td data-label="Panel section it feeds">System health, Settings</td></tr>
+      <tr><td data-label="Skill">Client acquisition</td><td data-label="What it does on Omiro">Services funnel, verified prices, WhatsApp CTA exact format</td><td data-label="Panel section it feeds">Approvals, Reports</td></tr>
       </tbody></table></div>
       <p class="note">Honest limit: a skill only helps when it is read and applied before the work. The admin panel missed details because the first version was built before this dashboard research pass. This completion follows the research: scorecards first, then trend and detail tables, then health, blockers and next owner action.</p>
     </section>
@@ -461,7 +461,7 @@ background:var(--glass-strong);border:1px solid var(--line);border-radius:14px}
 const DATA = {
   updated: "27 December 2026",
   stats: [
-    ["Articles published", "199", "32 added today"],
+    ["Articles published", "209", "32 added today"],
     ["Prompts in hub", "30", "Master depth, copy ready"],
     ["Developer guides", "106", "Across 8 topic areas"],
     ["Earned backlinks", "0", "Verified live links only"]
@@ -570,7 +570,7 @@ if(ls) ls.addEventListener("input",()=>{const q=ls.value.toLowerCase();
 document.querySelectorAll("#latestRows tr").forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?"":"none";});});
 const copyBtn=$("copyReport");
 if(copyBtn) copyBtn.addEventListener("click", async()=>{
-  const text="Omiro today: 199 articles (32 added), 106 developer guides, 30 prompts, earned backlinks 0 verified, analytics 31 active users, 1,235 views, 73 sessions. Blocked: Google indexing on current host. Waiting: outreach approval, Google Signals decision, hosting timing.";
+  const text="Omiro today: 209 articles (32 added), 106 developer guides, 30 prompts, earned backlinks 0 verified, analytics 31 active users, 1,235 views, 73 sessions. Blocked: Google indexing on current host. Waiting: outreach approval, Google Signals decision, hosting timing.";
   try{ await navigator.clipboard.writeText(text); $("copyMsg").textContent="Summary copied."; }
   catch(e){ $("copyMsg").textContent=text; }
 });
