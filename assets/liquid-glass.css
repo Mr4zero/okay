@@ -3130,3 +3130,183 @@ pre,code{max-width:100%;overflow-wrap:anywhere}
 .table-scroll,.table-wrap,.dev-table-wrap{max-width:100%}
 .post-body table{max-width:100%}
 .post-body,.prompt-card,.gallery-card{min-width:0;max-width:100%}
+
+/* ui65 dark/light theme parity (2026-12-27 night): owner order,
+   ek static design dono themes mein, sirf colors farq. Layout,
+   spacing, radius, border width, shadow geometry, gradient angle,
+   backdrop blur aur hover behaviour dono mein bilkul same hain.
+   Theme sirf neeche wale color tokens badalta hai. Koi dark-only
+   ya light-only layout rule is layer mein nahi hai. Footer exact:
+   is layer mein koi footer selector nahi hai. */
+:root{
+  --om-shadow-color:rgba(15,23,42,.13);
+  --om-shadow-color-soft:rgba(15,23,42,.10);
+  --om-inset-highlight:rgba(255,255,255,.65);
+  --om-glass-1:rgba(219,234,254,.62);
+  --om-glass-2:rgba(191,219,254,.38);
+  --om-glass-border:rgba(147,197,253,.75);
+  --om-glass-text:#0b3d91;
+  --om-panel-1:rgba(255,255,255,.78);
+  --om-panel-2:rgba(219,234,254,.38);
+  --om-panel-border:rgba(147,197,253,.65);
+  --om-selection:#c9dcf6;
+  --om-selection-text:#101826;
+}
+:root:has(.app.dark),.app.dark{
+  --om-shadow-color:rgba(0,0,0,.30);
+  --om-shadow-color-soft:rgba(0,0,0,.22);
+  --om-inset-highlight:rgba(255,255,255,.14);
+  --om-glass-1:rgba(30,64,175,.50);
+  --om-glass-2:rgba(20,95,196,.32);
+  --om-glass-border:rgba(125,177,242,.55);
+  --om-glass-text:#dbeafe;
+  --om-panel-1:rgba(255,255,255,.05);
+  --om-panel-2:rgba(20,95,196,.14);
+  --om-panel-border:rgba(125,177,242,.35);
+  --om-selection:#1d3a68;
+  --om-selection-text:#eef2f8;
+}
+::selection{background:var(--om-selection);color:var(--om-selection-text)}
+/* header glass: blur, radius, border dono mein same, sirf rang farq */
+.topbar{
+  -webkit-backdrop-filter:blur(14px) saturate(130%);
+  backdrop-filter:blur(14px) saturate(130%);
+  border-radius:16px !important;box-shadow:none !important;
+}
+.topbar .brand img{border-radius:9px !important}
+.topbar .nav a,.topbar .brand,.topbar .theme-toggle,.topbar .menu-toggle{
+  border-radius:10px;box-shadow:none !important;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.topbar .nav a:hover{transform:none;filter:none}
+/* primary buttons: ek hi blue glass dono themes mein, same geometry */
+.topbar .nav a.coffee-button,.hero-cta,.request-btn,.add-button,
+.download-button,.modal-action,.detail-contact>a,
+.newsletter-form .request-btn,.dev-home-quick .dev-home-cta,
+.tracker-promo-btn,.cat-pill.is-active,.trend-label,.pagination-all,
+button[type="submit"],.post-coffee .coffee-button,.coffee-card .coffee-button{
+  background:linear-gradient(145deg,rgba(20,95,196,.92),rgba(59,130,246,.78)) !important;
+  -webkit-backdrop-filter:blur(12px) saturate(140%);
+  backdrop-filter:blur(12px) saturate(140%);
+  border:1px solid rgba(147,197,253,.7) !important;
+  border-radius:10px !important;color:#fff !important;
+  box-shadow:0 6px 18px rgba(20,95,196,.22),inset 0 1px 0 rgba(255,255,255,.35) !important;
+}
+/* secondary glass buttons: same angle, blur, radius, shadow geometry */
+.topbar .nav a.support-button,.hero-cta-ghost,.post-share a,
+.post-share button,.cat-pill,.dev-filter,.dev-home-quick a,
+.pagination-neighbours>a,.back-resources,.social-button,
+.hero-search-clear,.theme-toggle,.menu-toggle,a.trend-pill,
+.prompt-filter,.whatsapp-cta-blue,.whatsapp-cta-green{
+  -webkit-backdrop-filter:blur(12px) saturate(140%);
+  backdrop-filter:blur(12px) saturate(140%);
+  box-shadow:0 4px 14px var(--om-shadow-color-soft),inset 0 1px 0 var(--om-inset-highlight) !important;
+}
+.topbar .nav a.support-button,.hero-cta-ghost,.post-share a,
+.post-share button,.cat-pill,.dev-filter,.dev-home-quick a,
+.pagination-neighbours>a,.back-resources,.social-button,
+.hero-search-clear,.theme-toggle,.menu-toggle{
+  background:linear-gradient(145deg,var(--om-glass-1),var(--om-glass-2)) !important;
+  border:1px solid var(--om-glass-border) !important;
+  color:var(--om-glass-text) !important;
+}
+a.trend-pill{
+  background:linear-gradient(145deg,var(--om-glass-1),var(--om-glass-2));
+  border:1px solid var(--om-glass-border);
+}
+/* cards aur panels: solid surface, hairline, radius 12, shadow none,
+   dono themes mein bilkul same geometry */
+.blog-hero,.blog-card,.post-panel,.blog-cta,.post-resource,.post-coffee,
+.post-faq details,.featured-story,.side-story,.headlines-panel,.inbrief,
+.newsletter,.request-card,.dev-card,.gallery-card,.card,.catalog,.hero,
+.upload-panel,.faq,.faq-list details,.empty,.detail-page-editorial,
+.detail-art,.detail-specs,.detail-runbook,.detail-pagination,.detail-bottom,
+.detail-crumbbar,.guide-modal,.about-card,.tracker-promo,.author-box,
+.post-toc,.help-item,.coffee-card,.search-result,.search-empty,
+.prompt-cat-block,.prompt-card{
+  background:var(--om-card) !important;
+  border:1px solid var(--om-line) !important;
+  border-radius:var(--om-radius) !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.blog-card:hover,.card:hover,.request-card:hover,.side-story:hover,
+.dev-card:hover,.gallery-card:hover,.prompt-card:hover{
+  transform:none;filter:none;
+}
+/* hero top-story panel: pehle light mein shadow tha, dark mein none.
+   Ab dono mein same shadow geometry, sirf rang token farq hai. */
+.hero-feature{
+  border:1px solid var(--om-panel-border);border-radius:16px;
+  background:linear-gradient(160deg,var(--om-panel-1),var(--om-panel-2));
+  box-shadow:0 14px 34px var(--om-shadow-color-soft),inset 0 1px 0 var(--om-inset-highlight);
+  padding:18px;
+}
+/* developer home aur gallery cards: shadow geometry same dono mein */
+.dev-home .dev-card,.gallery-card,.dev-emoji-link,.dev-home-bottom{
+  box-shadow:0 10px 26px var(--om-shadow-color-soft),0 3px 10px var(--om-shadow-color-soft),inset 0 1px 0 var(--om-inset-highlight);
+}
+.dev-home .dev-card:hover{
+  box-shadow:0 14px 32px var(--om-shadow-color),0 4px 12px var(--om-shadow-color-soft),inset 0 1px 0 var(--om-inset-highlight);
+}
+/* headings: gradient text nahi, ek flat accent dono themes mein */
+.blog-hero h1 span,.hero h1 span{
+  background:none !important;-webkit-background-clip:initial;background-clip:initial;
+  color:var(--om-accent) !important;
+}
+/* mobile table stacking cards: shadow geometry same, rang token farq */
+@media (max-width:700px){
+  table.om-data-table tbody tr{
+    background:var(--om-card);
+    box-shadow:0 -8px 20px var(--om-shadow-color-soft),0 14px 28px var(--om-shadow-color);
+  }
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){
+  table.om-data-table tbody tr{
+    box-shadow:0 3px 12px var(--om-shadow-color-soft);
+  }
+}
+/* ui65 nav parity: dark mein nav links pill background le letay thay,
+   light mein plain thay, kyunke generic glass background light paper
+   par nazar nahi ata tha aur dark par saaf dikhta tha. Ab dono mein
+   nav aur brand plain hain, theme toggle dono mein ek jaisa glass
+   pill hai, headings dono mein ink rang mein hain. */
+.topbar .nav a:not(.coffee-button):not(.support-button),.topbar .brand{
+  background:transparent !important;border:1px solid transparent !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.topbar .nav a:not(.coffee-button):not(.support-button):hover{
+  background:var(--om-accent-soft) !important;transform:none;filter:none;
+}
+.topbar .theme-toggle,.topbar .menu-toggle{
+  background:linear-gradient(145deg,var(--om-glass-1),var(--om-glass-2)) !important;
+  border:1px solid var(--om-glass-border) !important;
+  color:var(--om-glass-text) !important;border-radius:999px !important;
+  -webkit-backdrop-filter:blur(12px) saturate(140%);
+  backdrop-filter:blur(12px) saturate(140%);
+  box-shadow:0 4px 14px var(--om-shadow-color-soft),inset 0 1px 0 var(--om-inset-highlight) !important;
+}
+h1,h2,h3,h4,h5,h6,.hero-feature-title,.blog-card-body h2 a,
+.featured-body h2 a,.featured-body h3 a,.side-story h3 a,
+.dev-card h3 a,.gallery-card h3 a,.prompt-card h3 a,.card h3 a,
+.hero-feature-title a{color:var(--om-ink)}
+.hero-feature-title a:hover,.blog-card-body h2 a:hover,
+.featured-body h2 a:hover,.side-story h3 a:hover{color:var(--om-accent)}
+/* ui65 nav parity strong selectors: purani .app.dark .brand rule ki
+   specificity zyada thi, is liye dark mein brand pill bacha raha tha */
+.app .topbar .nav a:not(.coffee-button):not(.support-button),
+.app .topbar .brand{
+  background:transparent !important;border:1px solid transparent !important;
+  box-shadow:none !important;color:var(--om-ink) !important;
+}
+.app .topbar .brand b{color:var(--om-ink) !important;background:transparent !important;border:0 !important;box-shadow:none !important}
+.hero-feature-title a,.blog-card-body h2 a,.featured-body h2 a,
+.featured-body h3 a,.side-story h3 a,.dev-card h3 a,
+.gallery-card h3 a,.prompt-card h3 a,.card h3 a{
+  color:var(--om-ink) !important;text-decoration:none;
+}
+.hero-feature-title a:hover,.blog-card-body h2 a:hover,
+.featured-body h2 a:hover,.side-story h3 a:hover{
+  color:var(--om-accent) !important;
+}
