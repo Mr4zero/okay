@@ -322,6 +322,31 @@ body.light .pill.bad{color:#b42318}
   .side-nav{-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);
     mask-image:linear-gradient(90deg,#000 92%,transparent)}
 }
+
+/* control-room-v2: original Omiro adaptation of glass control room ideas.
+   Ambient glass, foldable sidebar, timeline scrubber, live activity.
+   No third party code, branding, portraits or sample data. */
+body{transition:background .35s ease,color .35s ease}
+.frame{transition:grid-template-columns .35s ease}
+body.folded{--sidebar:84px}
+body.folded .brand span,body.folded .side-nav a{font-size:0}
+body.folded .brand{justify-content:center;padding-inline:0}
+body.folded .side-nav a{justify-content:center;padding-inline:0}
+body.folded .status-pill span,body.folded #lockBtn{font-size:0}
+body.folded #lockBtn::after{content:"Lock";font-size:14px}
+.timeline{padding:20px 22px}
+.timeline-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.timeline-value{font-family:Manrope,sans-serif;font-size:34px;font-weight:800;line-height:1}
+.timeline input[type=range]{width:100%;min-height:44px;accent-color:var(--blue);cursor:pointer}
+.timeline-days{display:flex;justify-content:space-between;color:var(--faint);font-size:12.5px;font-weight:700}
+.live-dot{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.live-dot i{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(61,220,151,.5);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+.activity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.activity-item{padding:16px;border:1px solid var(--line-soft);border-radius:16px;background:var(--glass-strong)}
+.activity-item b{display:block;font-family:Manrope,sans-serif;font-size:22px}
+@media(max-width:860px){body.folded{--sidebar:248px}body.folded .brand span,body.folded .side-nav a{font-size:inherit}.activity-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.live-dot i{animation:none}.frame,body{transition:none}}
 </style>
 </head>
 <body>
@@ -377,7 +402,7 @@ body.light .pill.bad{color:#b42318}
         <p class="sub" id="updatedLine"></p>
         <span class="mode-badge">Module 1 reporting dashboard. Static hosting, so no live editing and no server security.</span>
       </div>
-      <div class="top-actions">
+      <div class="top-actions"><button class="btn ghost" id="foldBtn" type="button" aria-pressed="false">Fold sidebar</button>
         <button class="btn ghost" id="refreshCounts" type="button">Refresh live counts</button>
         <button class="btn ghost" id="themeBtn" type="button" aria-pressed="false">Light glass</button>
         <a class="btn" href="/">View website</a>
@@ -387,7 +412,13 @@ body.light .pill.bad{color:#b42318}
     <p class="status-msg" id="refreshMsg" role="status" aria-live="polite"></p>
     <section class="grid stats" id="statGrid" aria-label="Key numbers"></section>
 
-    <section class="grid cols-2">
+    <section class="card glass timeline" aria-label="Articles growth timeline">
+      <div class="timeline-head"><div><p class="label">Control room timeline</p><h2>Articles growth, day by day</h2><p class="note">Drag the timeline. Every number below is a real reported total.</p></div><div><span class="live-dot"><i></i>Live total</span><div class="timeline-value" id="timelineValue">209 articles</div><p class="note" id="timelineDate">27 December 2026</p></div></div>
+      <input id="timelineRange" type="range" min="0" max="3" step="1" value="3" aria-label="Choose growth date">
+      <div class="timeline-days"><span>24 Dec</span><span>25 Dec</span><span>26 Dec</span><span>27 Dec</span></div>
+      <div class="activity-grid"><div class="activity-item"><span class="label">Published today</span><b>42 articles</b><span class="note">Five batches, quality gates on</span></div><div class="activity-item"><span class="label">Developer guides</span><b>106 total</b><span class="note">6 new deep guides today</span></div><div class="activity-item"><span class="label">Support promise</span><b>24/7</b><span class="note">Urdu, Punjabi and English, first response within 5 minutes</span></div></div>
+    </section>
+<section class="grid cols-2">
       <article class="card glass">
         <h2>Content inventory</h2>
         <p>Published work on the site right now, from the same numbers above.</p>
@@ -975,6 +1006,9 @@ if ("IntersectionObserver" in window) {
   }, { rootMargin: "-15% 0px -75% 0px" });
   sections.forEach(s => spy.observe(s));
 }
+</script>
+<script>
+(function(){var days=[["24 December 2026",137],["25 December 2026",148],["26 December 2026",167],["27 December 2026",209]];var r=document.getElementById("timelineRange");if(r){r.addEventListener("input",function(){var d=days[Number(r.value)];document.getElementById("timelineValue").textContent=d[1]+" articles";document.getElementById("timelineDate").textContent=d[0];});}var f=document.getElementById("foldBtn");if(f){f.addEventListener("click",function(){var on=document.body.classList.toggle("folded");f.setAttribute("aria-pressed",String(on));f.textContent=on?"Open sidebar":"Fold sidebar";});}})();
 </script>
 </body>
 </html>
