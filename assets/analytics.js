@@ -64,6 +64,7 @@
     var label = labelOf(el);
     var loc = locationOf(el);
     track("button_click", { button_label: label, button_location: loc, link_url: el.href || "" });
+    if (el.href && el.href.indexOf("wa.me/") > -1) track("whatsapp_click", { button_label: label, button_location: loc, link_url: el.href });
     if (el.classList.contains("coffee-button")) track("coffee_click", { button_location: loc });
     else if (el.classList.contains("support-button")) track("support_click", { button_location: loc });
     else if (el.classList.contains("download-button")) track("download_click", { button_label: label });

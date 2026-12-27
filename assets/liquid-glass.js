@@ -230,7 +230,7 @@
      on the homepage. Synced from /blog.html, the single source of truth. */
   function heroCardHTML(p, big) {
     return '<a class="portal-hero-card' + (big ? " portal-hero-big" : "") + '" href="' + escHtml(p.url) + '">' +
-      "<img" + imgAttrs(p, true).replace(/alt="[^"]*"/, 'alt=""') + '><span class="portal-hero-shade" aria-hidden="true"></span>' +
+      "<img" + imgAttrs(p, true) + '><span class="portal-hero-shade" aria-hidden="true"></span>' +
       '<span class="portal-hero-text"><span class="portal-kicker">' + escHtml(p.category) + " · " +
       escHtml(formatDate(p)) + " · " + escHtml(p.reading) + "</span><strong>" + escHtml(p.title) + "</strong>" +
       (big ? '<span class="portal-hero-excerpt">' + escHtml((p.excerpt || "").slice(0, 150)) + "</span>" : "") +
@@ -308,7 +308,7 @@
     if (blocks) {
       blocks.innerHTML = bands.map(function (b) {
         var rows = b.items.slice(1).map(function (p) {
-          return '<li><a href="' + escHtml(p.url) + '"><span class="portal-band-meta">' +
+          return '<li><a href="' + escHtml(p.url) + '"><img class="portal-band-thumb" src="' + escHtml(p.img) + '" alt="' + escHtml(p.alt || p.title) + '" width="224" height="168" loading="lazy" decoding="async"><span class="portal-band-meta">' +
             escHtml(p.category) + " · " + escHtml(formatDate(p)) + " · " + escHtml(p.reading) +
             "</span><strong>" + escHtml(p.title) + "</strong></a></li>";
         }).join("");

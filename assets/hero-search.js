@@ -7,6 +7,7 @@
   var clearBtn = document.getElementById('heroSearchClear');
   var form = document.getElementById('heroSearchForm');
   if (!input || !box || !form) return;
+  input.setAttribute('aria-expanded','false'); input.setAttribute('aria-controls','heroSearchResults'); box.setAttribute('role','listbox');
   var INDEX = null;
   var loading = null;
   function esc(s) {
@@ -27,7 +28,7 @@
   function run(q) {
     q = q.trim().toLowerCase();
     clearBtn.hidden = !q;
-    if (q.length < 2) { box.innerHTML = ''; return; }
+    if (q.length < 2) { box.innerHTML = ''; input.setAttribute('aria-expanded','false'); return; }
     if (!INDEX) {
       box.innerHTML = '<div class="search-empty">Loading search...</div>';
       loadIndex().then(function (data) {
@@ -57,8 +58,8 @@
       return;
     }
     var top = scored.slice(0, 8);
-    box.innerHTML = '<p class="search-count">' + scored.length + ' result' + (scored.length === 1 ? '' : 's') + ' found</p>' + top.map(function (r) {
-      return '<a class="search-result" href="' + esc(r.it.u) + '"><span class="search-result-cat">' + esc(r.it.c) + '</span><h3>' + esc(r.it.t) + '</h3><p>' + esc(r.it.d) + '</p></a>';
+    input.setAttribute('aria-expanded','true'); box.innerHTML = '<p class="search-count">' + scored.length + ' result' + (scored.length === 1 ? '' : 's') + ' found</p>' + top.map(function (r) {
+      return '<a role="option" class="search-result" href="' + esc(r.it.u) + '"><span class="search-result-cat">' + esc(r.it.c) + '</span><h3>' + esc(r.it.t) + '</h3><p>' + esc(r.it.d) + '</p></a>';
     }).join('');
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); run(input.value); });
@@ -70,6 +71,18 @@
   });
   input.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { input.value = ''; run(''); input.focus(); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      var items = box.querySelectorAll('.search-result'); if (!items.length) return;
+      e.preventDefault(); (e.key === 'ArrowDown' ? items[0] : items[items.length - 1]).focus();
+    }
+  });
+  box.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    var items = Array.prototype.slice.call(box.querySelectorAll('.search-result'));
+    var i = items.indexOf(document.activeElement); if (i < 0) return;
+    e.preventDefault();
+    var next = e.key === 'ArrowDown' ? items[i + 1] : items[i - 1];
+    if (next) next.focus(); else input.focus();
   });
   clearBtn.addEventListener('click', function () { input.value = ''; run(''); input.focus(); });
 
