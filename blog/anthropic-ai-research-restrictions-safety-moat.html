@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui62" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui64" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui4"></script>
 
@@ -56,8 +56,8 @@
         <a class="support-button" href="mailto:omiro.pk@aol.com?subject=Support%20Omiro">Support</a>
         <a class="coffee-button" href="/support.html">☕ Coffee</a>
       </nav>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
     </header>
 
     <main class="post-wrap">
@@ -78,12 +78,12 @@
 <h2>Practical checklist</h2><ul><li>Map which of your workflows depend on a single model&#x27;s permissions.</li><li>Test a fallback model for every critical prompt and agent task.</li><li>Keep prompts and evaluations portable across providers, not locked to one API.</li><li>Watch for visible blocks and log how often fallbacks trigger.</li><li>Read policy changes before renewing annual vendor commitments.</li></ul>
 <p>Keep reading: <a href="/blog/claude-opus-5-6-vs-sonnet-5-6.html">Claude Opus 5.6 vs Sonnet 5.6: Which One Should Developers Use?</a> and <a href="/blog/sam-altman-federal-ai-agency.html">Sam Altman Wants a Federal AI Agency: What It Could Mean for Builders</a>. You can also browse more <a href="/category/ai.html">AI guides</a> on the Omiro blog.</p>
 <h2>Frequently asked questions</h2><div class="post-faq"><details><summary>What exactly will Anthropic block?</summary><p>According to TechCrunch, the next Opus will block help with LLM pretraining research, including data, tokenizers, architectures, optimizers and scaling, for models of all sizes.</p></details><details><summary>Does this ban all AI research assistance?</summary><p>No. Anthropic reportedly said research on fraud, finance and recommendation systems is not targeted. The restriction focuses on pretraining large language models specifically.</p></details><details><summary>What happens when a request is blocked?</summary><p>The block is reportedly visible to the user, who then falls back to an older model. Anthropic admitted the blocking will be imperfect, so some requests may slip through or be wrongly refused.</p></details><details><summary>Why does Anthropic say this is necessary?</summary><p>The stated rationale is that AI help multiplies compute, could enable dangerous models and affect the gap with China. Anthropic reportedly prefers laws, such as a 60 to 90 day waiting period.</p></details><details><summary>How should builders respond?</summary><p>Treat it as vendor-dependence risk. Maintain a multi-model strategy with tested fallbacks so a single provider&#x27;s policy change cannot halt your product or research.</p></details></div>
-<h2>Sources</h2><ul><li><a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" target="_blank" rel="noreferrer">TechCrunch: Is Anthropic restricting AI research for safety or to kneecap competitors?</a></li><li><a href="https://davidchadderton.com/ai/when-safety-rules-look-like-a-competitive-moat/" target="_blank" rel="noreferrer">David Chadderton: When safety rules look like a competitive moat</a></li></ul><p>Figures and claims above are attributed to the sources listed. Our check is a snapshot. The official page is the final word on price and policy. Original Omiro reporting. Source imagery is missing because reuse permission was not clear enough to risk it.</p>
+<h2>Sources</h2><ul><li><a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" target="_blank" rel="noreferrer noopener">TechCrunch: Is Anthropic restricting AI research for safety or to kneecap competitors?</a></li><li><a href="https://davidchadderton.com/ai/when-safety-rules-look-like-a-competitive-moat/" target="_blank" rel="noreferrer noopener">David Chadderton: When safety rules look like a competitive moat</a></li></ul><p>Figures and claims above are attributed to the sources listed. Our check is a snapshot. The official page is the final word on price and policy. Original Omiro reporting. Source imagery is missing because reuse permission was not clear enough to risk it.</p>
         </div>
         <div class="post-share">
           <span>Share this guide</span>
-          <a href="https://twitter.com/intent/tweet?text=AI%20Research%20Restrictions%3A%20Safety%20Rule%20or%20Competitive%20Moat%3F&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fanthropic-ai-research-restrictions-safety-moat.html" target="_blank" rel="noreferrer">Share on X</a>
-          <a href="https://wa.me/?text=AI%20Research%20Restrictions%3A%20Safety%20Rule%20or%20Competitive%20Moat%3F%20https%3A//omiro.site.je/blog/anthropic-ai-research-restrictions-safety-moat.html" target="_blank" rel="noreferrer">WhatsApp</a>
+          <a href="https://twitter.com/intent/tweet?text=AI%20Research%20Restrictions%3A%20Safety%20Rule%20or%20Competitive%20Moat%3F&url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fanthropic-ai-research-restrictions-safety-moat.html" target="_blank" rel="noreferrer noopener">Share on X</a>
+          <a href="https://wa.me/?text=AI%20Research%20Restrictions%3A%20Safety%20Rule%20or%20Competitive%20Moat%3F%20https%3A//omiro.site.je/blog/anthropic-ai-research-restrictions-safety-moat.html" target="_blank" rel="noreferrer noopener">WhatsApp</a>
           <button type="button" data-copy-link="https://omiro.site.je/blog/anthropic-ai-research-restrictions-safety-moat.html">Copy link</button>
         </div>
         <aside class="post-coffee">
@@ -178,6 +178,6 @@
       });
     })();
   </script>
-  <script defer src="/assets/article.js?v=ui17"></script>
+  <script defer src="/assets/article.js?v=ui64"></script>
 </body>
 </html>

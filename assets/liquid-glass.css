@@ -3043,3 +3043,90 @@ code,pre,.dev-code code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,m
   table.om-data-table td:first-child{font-size:17px !important;gap:4px 10px;padding:13px 12px}
   table.om-data-table td:first-child::before{font-size:13.5px !important;padding-right:10px}
 }
+
+/* ui63 table card stacking scroll (2026-12-27 night): owner order,
+   mobile par table row cards scroll up par ek dusre ke upar overlay
+   hon, scroll down par waisa hi reverse. Har card header ke neeche
+   sticky rukta hai (topbar top 10px + height 64px + 12px gap = 86px),
+   next card us ke upar chadh jata hai. z-index row order mein barhta
+   hai taake baad wala card hamesha upar rahe. Shadow gehra rakha hai
+   taake overlay saaf nazar aye, aur jahan browser support kare wahan
+   scroll-driven halki si scale bhi hai. Desktop table bilkul normal
+   hai, ye layer sirf <=700px par hai. Reduced motion par sticky off,
+   cards normal flow mein rehte hain. Footer exact: no footer selector
+   in this layer. */
+@media (max-width:700px){
+  /* grid rows sticky card ko apni row tak mehdood kar deti hain,
+     is liye tbody block flow mein hai aur gap margin se banta hai */
+  table.om-data-table tbody{display:block !important}
+  table.om-data-table tbody tr{
+    position:sticky;top:86px;
+    margin:0 0 14px;z-index:1;
+    background:var(--om-card);
+    box-shadow:0 -8px 20px rgba(15,23,42,.10),0 14px 28px rgba(15,23,42,.13);
+    transform-origin:top center;
+  }
+  table.om-data-table tbody tr:last-child{margin-bottom:0}
+  /* dark mein card header label readable: ui62 strong selector ne
+     dark colour ko daba diya tha, is liye !important */
+  .app.dark table.om-data-table td:first-child::before{color:#c7d2e4 !important}
+  .app.dark table.om-data-table tbody tr{
+    background:#121c2e;
+    box-shadow:0 -8px 20px rgba(0,0,0,.45),0 14px 28px rgba(0,0,0,.5);
+  }
+  /* z-index order: baad wala card pehle wale ke upar */
+  table.om-data-table tbody tr:nth-child(1){z-index:1}
+  table.om-data-table tbody tr:nth-child(2){z-index:2}
+  table.om-data-table tbody tr:nth-child(3){z-index:3}
+  table.om-data-table tbody tr:nth-child(4){z-index:4}
+  table.om-data-table tbody tr:nth-child(5){z-index:5}
+  table.om-data-table tbody tr:nth-child(6){z-index:6}
+  table.om-data-table tbody tr:nth-child(7){z-index:7}
+  table.om-data-table tbody tr:nth-child(8){z-index:8}
+  table.om-data-table tbody tr:nth-child(9){z-index:9}
+  table.om-data-table tbody tr:nth-child(10){z-index:10}
+  table.om-data-table tbody tr:nth-child(11){z-index:11}
+  table.om-data-table tbody tr:nth-child(12){z-index:12}
+  table.om-data-table tbody tr:nth-child(13){z-index:13}
+  table.om-data-table tbody tr:nth-child(14){z-index:14}
+  table.om-data-table tbody tr:nth-child(15){z-index:15}
+  table.om-data-table tbody tr:nth-child(16){z-index:16}
+  table.om-data-table tbody tr:nth-child(n+17){z-index:17}
+  /* subtle scale: card upar se guzarte hue halka sa chhota hota hai,
+     sirf un browsers mein jo scroll-driven animation support karte hain */
+  @supports (animation-timeline:view()){
+    table.om-data-table tbody tr{
+      animation:om-card-stack linear both;
+      animation-timeline:view();
+      animation-range:cover 0% cover 100%;
+    }
+    @keyframes om-card-stack{0%{transform:scale(.985)}12%{transform:scale(1)}88%{transform:scale(1)}100%{transform:scale(.97)}}
+  }
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){
+  table.om-data-table tbody tr{
+    position:static;top:auto;z-index:auto;
+    transform:none;animation:none;
+    box-shadow:0 3px 12px rgba(15,23,42,.06);
+  }
+  .app.dark table.om-data-table tbody tr{box-shadow:none}
+}
+
+/* ui64 overflow + safety audit fixes (2026-12-27 night): small bug
+   fixes only, no design change. Homepage hero media, prompt code
+   blocks, price tracker and hosting article tables could push past
+   the viewport on mobile. Everything is capped at the container
+   width, long code/URLs wrap instead of stretching the page, and
+   images never exceed their box. Footer exact: no footer selector
+   in this layer. Minimal mature glass unchanged. */
+img,video,iframe{max-width:100%}
+.hero-feature,.hero-feature-media,.hero-feature-meta{min-width:0;max-width:100%}
+.hero-feature-media img{max-width:100%}
+pre,code{max-width:100%;overflow-wrap:anywhere}
+.prompt-block pre,.prompt-card pre,.gallery-card pre,.post-body pre{
+  white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden}
+.prompt-block code,.prompt-card code,.gallery-card code,.post-body code{
+  white-space:pre-wrap;overflow-wrap:anywhere}
+.table-scroll,.table-wrap,.dev-table-wrap{max-width:100%}
+.post-body table{max-width:100%}
+.post-body,.prompt-card,.gallery-card{min-width:0;max-width:100%}

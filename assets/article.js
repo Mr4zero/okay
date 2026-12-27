@@ -74,7 +74,7 @@
       "Sources are linked and limits stated plainly.</p>" +
       '<p class="author-box-links"><a href="/author/omiro.html">All articles by Omiro</a> · ' +
       '<a href="/editorial-policy.html">Editorial policy</a> · ' +
-      '<a href="https://instagram.com/omiro.pk" target="_blank" rel="noreferrer">@omiro.pk</a></p></div>';
+      '<a href="https://instagram.com/omiro.pk" target="_blank" rel="noopener noreferrer">@omiro.pk</a></p></div>';
     anchor.parentNode.insertBefore(box, anchor);
   }
 })();
