@@ -25,10 +25,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui66" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui67" />
 </head>
 <body>
   <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="topbar blog-topbar">
       <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="auto" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
@@ -47,7 +48,7 @@
       <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
     </header>
-    <main class="blog-wrap">
+    <main id="main-content" tabindex="-1" class="blog-wrap">
       <section class="blog-hero admin-hero">
         <p class="eyebrow">OMIRO ADMIN · LOCAL TOOL</p>
         <h1>Content <span>planner</span></h1>
@@ -56,8 +57,8 @@
       </section>
       <section class="news-section planner" aria-label="Content planner board">
         <form class="planner-form" id="plannerForm">
-          <input type="text" id="pfTitle" placeholder="Post title / topic *" required>
-          <input type="text" id="pfKeyword" placeholder="Target keyword">
+          <input type="text" id="pfTitle" placeholder="Post title / topic *" aria-label="Post title or topic" required>
+          <input type="text" id="pfKeyword" placeholder="Target keyword" aria-label="Target keyword">
           <select id="pfCategory" aria-label="Category">
             <option>AI</option><option>Startups</option><option>AI Tools</option><option>UX Design</option><option>AI Coding</option><option>Free Tools</option><option>AI Agents</option><option>SEO</option><option>SEO &amp; AI Search</option><option>SEO &amp; Analytics</option><option>Conversion UX</option>
           </select>
@@ -65,7 +66,7 @@
             <option>Idea</option><option>Research</option><option>Writing</option>
             <option>Review</option><option>Scheduled</option><option>Published</option><option>Update</option>
           </select>
-          <input type="text" id="pfNote" placeholder="Note (source, angle, date…)">
+          <input type="text" id="pfNote" placeholder="Note (source, angle, date…)" aria-label="Note">
           <button type="submit" class="request-btn">Add card</button>
         </form>
         <div class="planner-board" id="plannerBoard"></div>
