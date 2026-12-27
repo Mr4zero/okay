@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "TypeScript Generics for API Helpers", "image": "https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop", "description": "Write one generic fetch helper that returns typed data for products, users and orders.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-typescript-generics-api.html"}, "articleSection": "Languages"}</script>
@@ -63,7 +63,7 @@
 <div class="post-body">
 <h2 id="why">Why it matters</h2><p>Write one generic fetch helper that returns typed data for products, users and orders. By the end you should have something running, not just notes. Do not just read it. Run it, then break one value on purpose. That loop is where the learning happens.</p>
 <h2 id="code">The example</h2><p>Copy the code, save it in a scratch project and run it. The example avoids dependencies on purpose. Fewer moving parts, clearer lesson.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">TypeScript</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>async function getJson&lt;T&gt;(url: string): Promise&lt;T&gt; {
+<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">TypeScript</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>async function getJson&lt;T&gt;(url: string): Promise&lt;T&gt; {
   const res = await fetch(url);
   if (!res.ok) throw new Error(&#x27;Request failed: &#x27; + res.status);
   return res.json() as Promise&lt;T&gt;;
@@ -71,7 +71,7 @@
 type Product = { id: number; name: string; price: number };
 const product = await getJson&lt;Product&gt;(&#x27;/api/products/1&#x27;);
 console.log(product.name);</code></pre></div>
-<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>Notebook</code></pre></div>
+<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>Notebook</code></pre></div>
 <p>If your output differs, compare inputs first. Nine times out of ten it is the environment, not the logic.</p>
 <h2 id="practice">Practice checklist</h2><ul><li><strong>One helper many types:</strong> apply it once in your own small project and note what changed.</li><li><strong>Check response ok:</strong> apply it once in your own small project and note what changed.</li><li><strong>Runtime validation still needed:</strong> apply it once in your own small project and note what changed.</li><li><strong>Name type parameters clearly:</strong> apply it once in your own small project and note what changed.</li></ul>
 <h2 id="troubleshooting">Troubleshooting</h2><ul><li><strong>Nothing runs:</strong> check the file name, working folder and tool version before changing code.</li><li><strong>Wrong output?</strong> Print the inputs first. The bug is usually sitting there.</li><li><strong>Works once, then fails?</strong> Something changed between runs: data, cache or state.</li></ul>

@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Debounce and Throttle in JavaScript", "image": "https://images.pexels.com/photos/4578665/pexels-photo-4578665.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop", "description": "Write debounce and throttle helpers for search boxes and scroll handlers, with a runnable timing test.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-javascript-debounce-throttle.html"}, "articleSection": "Languages"}</script>
@@ -65,7 +65,7 @@
 <figure class="post-inline-img"><img src="https://images.pexels.com/photos/4578665/pexels-photo-4578665.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop" alt="JavaScript code on a laptop screen (illustrative photo)" width="900" height="720" loading="lazy" decoding="async" srcset="https://images.pexels.com/photos/4578665/pexels-photo-4578665.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=384&amp;fit=crop 480w, https://images.pexels.com/photos/4578665/pexels-photo-4578665.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=768&amp;h=614&amp;fit=crop 768w, https://images.pexels.com/photos/4578665/pexels-photo-4578665.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop 900w" sizes="(max-width: 900px) 100vw, 880px"><figcaption>Ten minutes of planning saves an afternoon of fixing. Photo: Markus Winkler via <a href="https://www.pexels.com/photo/4578665/" target="_blank" rel="noopener">Pexels</a> (Pexels License). Illustrative image.</figcaption></figure>
 
 <h2 id="code">The example</h2><p>Copy the code, save it in a scratch project and run it. No extra libraries hiding the point. What you see is the mechanism.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">JavaScript</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>function debounce(fn, wait) {
+<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">JavaScript</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>function debounce(fn, wait) {
   let timer;
   return (...args) =&gt; { clearTimeout(timer); timer = setTimeout(() =&gt; fn(...args), wait); };
 }
@@ -75,7 +75,7 @@ function throttle(fn, wait) {
 }
 const search = debounce(q =&gt; console.log(&#x27;search&#x27;, q), 50);
 search(&#x27;a&#x27;); search(&#x27;ab&#x27;); search(&#x27;abc&#x27;);</code></pre></div>
-<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>search abc</code></pre></div>
+<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>search abc</code></pre></div>
 <p>If your output differs, compare inputs first. Check versions and folders before doubting the code. That is usually it.</p>
 <h2 id="practice">Practice checklist</h2><ul><li><strong>Debounce for search:</strong> apply it once in your own small project and note what changed.</li><li><strong>Throttle for scroll:</strong> apply it once in your own small project and note what changed.</li><li><strong>Clear old timers:</strong> apply it once in your own small project and note what changed.</li><li><strong>Keep arguments:</strong> apply it once in your own small project and note what changed.</li></ul>
 <h2 id="troubleshooting">Troubleshooting</h2><ul><li><strong>Nothing runs:</strong> check the file name, working folder and tool version before changing code.</li><li><strong>Result looks off:</strong> compare your input values with the example, one by one.</li><li><strong>Second run different?</strong> Ask what the first run left behind.</li></ul>

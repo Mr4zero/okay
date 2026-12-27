@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "A Calm Terminal Workflow for Developers", "image": "https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop", "description": "Navigate, search and inspect projects from the terminal without fear. A practical workflow with the commands you will actually use every day.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-tools-terminal-workflow.html"}, "articleSection": "Tools and Career"}</script>
@@ -63,12 +63,12 @@
 <div class="post-body">
 <h2 id="why">Why it matters</h2><p>Navigate, search and inspect projects from the terminal without fear. A practical workflow with the commands you will actually use every day. The aim is modest: one working result you understand. Do not just read it. Run it, then break one value on purpose. That loop is where the learning happens.</p>
 <h2 id="code">The example</h2><p>Copy the code, save it in a scratch project and run it. The example avoids dependencies on purpose. Fewer moving parts, clearer lesson.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Bash</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>pwd
+<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Bash</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>pwd
 ls -la
 rg &quot;TODO&quot; .
 git status
 git diff</code></pre></div>
-<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>Location, files, matches and changes at a glance.</code></pre></div>
+<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>Location, files, matches and changes at a glance.</code></pre></div>
 <p>If your output differs, compare inputs first. Nine times out of ten it is the environment, not the logic.</p>
 <h2 id="practice">Practice checklist</h2><ul><li><strong>Know your folder:</strong> apply it once in your own small project and note what changed.</li><li><strong>Search first:</strong> apply it once in your own small project and note what changed.</li><li><strong>Diff before commit:</strong> apply it once in your own small project and note what changed.</li><li><strong>History helps:</strong> apply it once in your own small project and note what changed.</li></ul>
 <h2 id="troubleshooting">Troubleshooting</h2><ul><li><strong>Nothing runs:</strong> check the file name, working folder and tool version before changing code.</li><li><strong>Strange output</strong> usually means strange input. Print it before changing logic.</li><li><strong>Intermittent failure</strong> usually has a memory. Look for cached or leftover state.</li></ul>

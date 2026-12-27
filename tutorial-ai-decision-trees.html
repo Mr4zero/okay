@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Decision Trees: Rules a Model Learns Itself", "image": "https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop", "description": "Understand decision tree splits, depth and overfitting with a small worked example.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-ai-decision-trees.html"}, "articleSection": "AI and ML"}</script>
@@ -62,12 +62,12 @@
 <div class="post-body">
 <h2 id="why">Why it matters</h2><p>Understand decision tree splits, depth and overfitting with a small worked example. Small and working beats long and theoretical. You should end with something you can run. Run it as written first. Then change one value and watch what moves. That loop is where the learning happens.</p>
 <h2 id="code">The example</h2><p>Copy the code, save it in a scratch project and run it. We kept dependencies out where we could, so the idea is visible.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Python</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>def predict(age, income):
+<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Python</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>def predict(age, income):
     if age &lt; 30:
         return &#x27;student&#x27; if income &lt; 50000 else &#x27;young professional&#x27;
     return &#x27;established&#x27;
 print(predict(24, 30000))</code></pre></div>
-<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>student</code></pre></div>
+<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>student</code></pre></div>
 <p>If your output differs, compare inputs first. Most surprises here are boring: a different version, folder or input file.</p>
 <h2 id="practice">Practice checklist</h2><ul><li><strong>Each split should reduce impurity:</strong> Each split should reduce impurity</li><li><strong>Deep trees overfit:</strong> Deep trees overfit, prune or limit depth</li><li><strong>Trees handle mixed feature types well:</strong> Trees handle mixed feature types well</li></ul>
 

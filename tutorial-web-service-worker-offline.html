@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui48" />
+<link rel="stylesheet" href="/assets/liquid-glass.css?v=ui54" />
 <script src="/assets/site-config.js?v=ui2"></script>
 <script defer src="/assets/analytics.js?v=ui4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Service Worker Offline Basics for Static Sites", "image": "https://images.pexels.com/photos/136320/pexels-photo-136320.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop", "description": "Cache your static pages with a service worker so repeat visits load instantly and work offline.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@type": "Organization", "name": "Omiro", "logo": {"@type": "ImageObject", "url": "https://omiro.site.je/omiro-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-web-service-worker-offline.html"}, "articleSection": "Web"}</script>
@@ -63,7 +63,7 @@
 <h2 id="why">Why it matters</h2><p>The safe pattern is cache first for static assets with versioned cache names, and network first for HTML so content stays fresh. Versioning matters: bump the cache name on deploy and delete old caches on activate, or users will see stale pages.</p>
 <h2 id="concepts">Key concepts</h2><ul><li>Register only on HTTPS or localhost</li><li>Version every cache name</li><li>Network first for HTML</li><li>Delete old caches on activate</li></ul>
 <h2 id="code">The example</h2><p>Copy the code, save it in a scratch project and run it. Change one value and run it again. That loop is where the learning happens.</p>
-<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">JavaScript</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>const CACHE = &#x27;omiro-v1&#x27;;
+<div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">JavaScript</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>const CACHE = &#x27;omiro-v1&#x27;;
 const ASSETS = [&#x27;/&#x27;, &#x27;/blog.html&#x27;, &#x27;/assets/liquid-glass.css&#x27;];
 self.addEventListener(&#x27;install&#x27;, e =&gt; {
   e.waitUntil(caches.open(CACHE).then(c =&gt; c.addAll(ASSETS)));
@@ -72,7 +72,7 @@ self.addEventListener(&#x27;activate&#x27;, e =&gt; {
   e.waitUntil(caches.keys().then(keys =&gt;
     Promise.all(keys.filter(k =&gt; k !== CACHE).map(k =&gt; caches.delete(k)))));
 });</code></pre></div>
-<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre><code>First visit caches the shell. Repeat visits serve assets from cache, and old versions are cleaned on activate.</code></pre></div>
+<h2 id="output">Expected output</h2><div class="dev-code"><div class="dev-code-head"><span class="dev-code-lang">Output</span><button type="button" class="dev-copy" data-copy-code>Copy code</button></div><pre tabindex="0"><code>First visit caches the shell. Repeat visits serve assets from cache, and old versions are cleaned on activate.</code></pre></div>
 <p>If your output differs, compare inputs and versions first. Small differences explain most surprises.</p>
 
 <h2 id="practice">Practice checklist</h2><ul><li>Bump the cache version and redeploy</li><li>Test offline in DevTools</li><li>Add an offline fallback page</li><li>Never cache private API responses</li></ul>
