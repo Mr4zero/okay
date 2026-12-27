@@ -19,3 +19,16 @@
 .portal-headline-body{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
 .portal-headline-title,.portal-headline-meta,.portal-headline-cat{overflow-wrap:anywhere;max-width:100%}
 @media (max-width:700px){.portal-headline-thumb{flex-basis:96px;width:96px;max-width:96px}}
+
+/* ui78 final layout: article column alignment, avatar, disclosure, mobile containment */
+.post-panel>.news-note,.post-panel>.post-tags,.post-panel>.tags,.post-panel>.tag-row,.post-panel>.author-box,.post-panel>.post-trust{max-width:920px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+.post-panel>.news-note{margin-top:10px}
+.author-box img{width:64px;height:64px;aspect-ratio:1/1;object-fit:cover;flex:0 0 64px;border-radius:20px}
+.ai-disclosure{max-width:920px;margin:18px auto 0;padding:16px 20px;border:1px solid var(--om-line,#dbe4f0);border-radius:16px;background:var(--om-card,#fff);box-sizing:border-box}
+.ai-disclosure summary{cursor:pointer;font-weight:700}
+.ai-disclosure p{margin:10px 0 0;line-height:1.65}
+.dev-home{max-width:1240px;margin-left:auto;margin-right:auto;box-sizing:border-box;overflow:clip}
+.portal-headlines-list li,.portal-band-list a{max-width:100%;box-sizing:border-box;overflow:hidden}
+.portal-headline-body,.portal-band-list strong{min-width:0;overflow-wrap:anywhere}
+img{max-width:100%}
+@media(max-width:700px){.post-panel{padding-left:16px;padding-right:16px}.ai-disclosure{margin-left:16px;margin-right:16px}.dev-home{padding-left:12px;padding-right:12px}}
