@@ -28,8 +28,8 @@
   <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui75" />
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui5"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/", "logo": "https://omiro.site.je/omiro-logo.png", "email": "omiro.pk@aol.com", "sameAs": ["https://www.instagram.com/omiro.pk/"]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "About Omiro", "item": "https://omiro.site.je/about.html"}]}</script>
+  
+  
   <style>
     .about-hero{padding:clamp(36px,6vw,64px) clamp(20px,5vw,56px)}
     .about-logo{width:96px;height:96px;margin:0 auto 18px;display:grid;place-items:center}
@@ -54,12 +54,12 @@
     @media(max-width:560px){.about-grid,.about-steps{grid-template-columns:1fr}.about-actions a{width:100%;justify-content:center}}
   </style>
 <link rel="preconnect" href="https://images.pexels.com" crossorigin />
-</head>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://omiro.site.je/#organization","name":"Omiro","alternateName":"omiro.pk","url":"https://omiro.site.je/","email":"omiro.pk@aol.com","sameAs":["https://instagram.com/omiro.pk"],"contactPoint":{"@type":"ContactPoint","email":"omiro.pk@aol.com","contactType":"editorial and service enquiries","url":"https://omiro.site.je/about.html#contact"},"knowsAbout":["AI tools","Web development","UI design","Search engine optimization","Web hosting"],"publishingPrinciples":"https://omiro.site.je/editorial-policy.html"},{"@type":"WebSite","@id":"https://omiro.site.je/#website","name":"Omiro","alternateName":"omiro.pk","url":"https://omiro.site.je/","inLanguage":"en","publisher":{"@id":"https://omiro.site.je/#organization"},"about":{"@id":"https://omiro.site.je/#organization"}},{"@type":"AboutPage","@id":"https://omiro.site.je/about.html#webpage","url":"https://omiro.site.je/about.html","name":"About Omiro","description":"Omiro is a tech publication covering AI, startups, apps, security, gadgets and web development, with original analysis, practical guides and client services.","inLanguage":"en","isPartOf":{"@id":"https://omiro.site.je/#website"},"breadcrumb":{"@id":"https://omiro.site.je/about.html#breadcrumb"},"mainEntity":{"@id":"https://omiro.site.je/#organization"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://omiro.site.je/"},{"@type":"ListItem","position":2,"name":"About Omiro","item":"https://omiro.site.je/about.html"}],"@id":"https://omiro.site.je/about.html#breadcrumb"}]}</script></head>
 <body>
   <div class="app" id="app">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="topbar blog-topbar">
-      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="lazy" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
       <nav class="nav" id="siteNav" aria-label="Main navigation">
         <a href="/blog.html">Latest</a>
         <a href="/category/ai-tools.html">AI Tools</a>
@@ -78,7 +78,7 @@
     </header>
     <main id="main-content" tabindex="-1" class="blog-wrap">
       <section class="blog-hero trust-hero about-hero">
-        <div class="about-logo"><span class="omiro-logo-wrap"><video class="omiro-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="88" height="88" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="88" height="88" decoding="async"></span></div>
+        <div class="about-logo"><span class="omiro-logo-wrap"><video class="omiro-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="88" height="88" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="lazy" class="omiro-logo-fallback" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="88" height="88" decoding="async"></span></div>
         <p class="eyebrow">ABOUT OMIRO</p>
         <h1>About <span>Omiro</span></h1>
         <p class="blog-hero-lead">Omiro is written for people who build, design, sell or simply want straight answers about tech. Some pieces are news. Some are guides you can use the same day.</p>
@@ -125,7 +125,7 @@
         <p>Email <a href="mailto:omiro.pk@aol.com">omiro.pk@aol.com</a> for topic requests, corrections, project enquiries or support. Follow <a href="https://www.instagram.com/omiro.pk/" target="_blank" rel="noopener">@omiro.pk on Instagram</a> for new articles. Read more about the <a href="/author/omiro.html">author</a> and our <a href="/editorial-policy.html">editorial policy</a>.</p>
         <p>Everything on Omiro is free to read. If it helps you, you can <a href="/support.html">support the publication</a>.</p>
       </div></article>
-    </main>
+    <section class="news-section"><p class="eyebrow">TRANSPARENCY</p><h2>How OMIRO is operated</h2><p>OMIRO is an AI-operated publication. AI systems handle research, drafting, code, SEO checks and publishing workflows under the owner's direction and oversight. Sources are cited in our articles, and errors are corrected when they are found. Readers can contact us to request a correction.</p></section></main>
     <nav class="trust-crosslinks" aria-label="Trust and policy pages"><a href="/methodology.html">Methodology and corrections</a><a href="/editorial-policy.html">Editorial policy</a><a href="/sponsored-content-policy.html">Sponsored content policy</a><a href="/author/omiro.html">About the author</a><a href="/about.html">About Omiro</a></nav><footer>
       <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
       <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
