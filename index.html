@@ -26,10 +26,54 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
-  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui68" />
+  <link rel="stylesheet" href="/assets/liquid-glass.css?v=ui69" />
+    <style id="portal-critical-ui69">
+      /* ui69 critical portal layout: inline so a stale or partial CSS
+         deploy can never leave the homepage unstyled again. */
+      .portal-home .portal-utility{width:calc(100% - 32px);max-width:none;margin:0 auto;border-bottom:1px solid var(--om-line,#dbe4f0)}
+      .portal-home .portal-utility-in{display:flex;gap:6px;overflow-x:auto;padding:8px 2px;scrollbar-width:none}
+      .portal-home .portal-utility a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--om-muted,#5b6b82);white-space:nowrap}
+      .portal-home .portal-hero{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+      .portal-home .portal-hero-side{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-width:0}
+      .portal-home .portal-hero-card{position:relative!important;display:block!important;border-radius:14px;overflow:hidden;min-height:252px;text-decoration:none!important;background:#0d1420;min-width:0}
+      .portal-home .portal-hero-big{min-height:518px}
+      .portal-home .portal-hero-card img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover;display:block;color:transparent}
+      .portal-home .portal-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,24,.04),rgba(5,12,24,.88))}
+      .portal-home .portal-hero-text{position:absolute;left:0;right:0;bottom:0;padding:18px;color:#fff;display:block}
+      .portal-home .portal-hero-text strong{display:block;color:#fff!important;font-family:Manrope,sans-serif;font-weight:800;font-size:19px;line-height:1.25}
+      .portal-home .portal-hero-big .portal-hero-text strong{font-size:clamp(26px,3vw,38px);line-height:1.15}
+      .portal-home .portal-kicker{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;color:#cfe2ff}
+      .portal-home .portal-latest-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+      .portal-home .portal-latest-grid .blog-card[hidden]{display:none!important}
+      .portal-home .blog-card .card-thumb{display:block!important;aspect-ratio:16/10;overflow:hidden;background:var(--om-accent-soft,#e3edfb)}
+      .portal-home .blog-card .card-thumb img{width:100%!important;height:100%!important;object-fit:cover;display:block;color:transparent}
+      .portal-home .portal-show-more{display:flex!important;margin:22px auto 0;min-height:48px;align-items:center;justify-content:center;padding:0 22px;border-radius:10px;background:linear-gradient(145deg,rgba(11,79,174,.96),rgba(20,95,196,.9))!important;color:#fff!important;font-weight:800;cursor:pointer}
+      .portal-home .portal-show-more[hidden]{display:none!important}
+      .portal-home .portal-band-grid{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+      .portal-home .portal-band-grid>.blog-card .card-thumb{aspect-ratio:16/10;max-height:340px}
+      .portal-home .portal-band-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+      .portal-home .portal-band-list li{background:var(--om-card,#fff);border:1px solid var(--om-line,#dbe4f0);border-radius:12px}
+      .portal-home .portal-band-list a{display:block;min-height:44px;padding:14px 16px;text-decoration:none!important;box-sizing:border-box}
+      .portal-home .portal-band-list strong{display:block;color:var(--om-ink,#101826);font-family:Manrope,sans-serif;font-weight:700;line-height:1.35}
+      .portal-home .portal-band-meta{display:block;color:var(--om-accent,#145fc4);font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:5px}
+      @media (max-width:1100px){
+        .portal-home .portal-hero{grid-template-columns:minmax(0,1fr)}
+        .portal-home .portal-hero-big{min-height:420px}
+        .portal-home .portal-latest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      }
+      @media (max-width:700px){
+        .portal-home .portal-utility{width:calc(100% - 16px)}
+        .portal-home .portal-hero-side{grid-template-columns:minmax(0,1fr)}
+        .portal-home .portal-hero-card{min-height:230px}
+        .portal-home .portal-hero-big{min-height:340px}
+        .portal-home .portal-latest-grid,.portal-home .portal-band-grid{grid-template-columns:minmax(0,1fr)}
+        .portal-home .portal-show-more{width:100%}
+      }
+    </style>
+
   <script src="/assets/site-config.js?v=ui2"></script>
   <script defer src="/assets/analytics.js?v=ui4"></script>
-  <script defer src="/assets/liquid-glass.js?v=ui19"></script>
+  <script defer src="/assets/liquid-glass.js?v=ui20"></script>
   <script defer src="/assets/hero-search.js?v=ui1"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Omiro","url":"https://omiro.site.je/","description":"We cover AI, startups, apps, security and gadgets from Pakistan, and we label what is confirmed and what is still a rumour or a company promise."},{"@type":"Organization","name":"Omiro","url":"https://omiro.site.je/","logo":"https://omiro.site.je/omiro-logo.png","email":"omiro.pk@aol.com","sameAs":["https://www.instagram.com/omiro.pk/"]}]}</script>
   <link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin />
