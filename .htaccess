@@ -1,3 +1,11 @@
+
+# Merged duplicate guides (281 plan)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^blog/ai\-generated\-code\-tests\-before\-merge\.html$ /blog/ai-coding-tests-before-merge-pakistan-developers.html [L,R=301]
+  RewriteRule ^blog/javascript\-form\-validation\-accessible\-errors\-code\.html$ /blog/accessible-form-validation-html-first-javascript-guide.html [L,R=301]
+  RewriteRule ^blog/empty\-state\-design\-first\-run\-ux\.html$ /blog/design-empty-states-help-users-ui-guide.html [L,R=301]
+</IfModule>
 # Blog-only site: old free-resource URLs redirect to the blog
 RedirectMatch 301 ^/resources\.html$ /blog.html
 RedirectMatch 301 ^/resources/.* /blog.html
@@ -7,15 +15,30 @@ RedirectMatch 301 ^/blog/things-mcp-chatgpt-claude\.html$ /blog/todo-app-ai-assi
 RedirectMatch 301 ^/blog/things-app-mcp-chatgpt-claude\.html$ /blog/todo-app-ai-assistants-guide.html
 
 
-# Extensionless URLs: /about serves about.html (only when that file exists)
+# Canonical URL form is .html. Redirect extensionless variants instead of serving duplicates.
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_URI} ^/(.+?)/?$
   RewriteCond %{DOCUMENT_ROOT}/%1.html -f
-  RewriteRule ^(.+?)/?$ $1.html [L]
+  RewriteRule ^(.+?)/?$ /$1.html [L,R=301]
+  # Canonical host: www to apex, preserving path and query.
+  RewriteCond %{HTTP_HOST} ^www\.omiro\.site\.je$ [NC]
+  RewriteRule ^ https://omiro.site.je%{REQUEST_URI} [L,R=301]
 </IfModule>
+
+# Private/static owner surfaces: noindex header as defence in depth.
+# This is not authentication; deploy workflow also excludes these files.
+<IfModule mod_headers.c>
+  <FilesMatch "^(admin|owner-desk-7f3k9)\.html$|^GA4-SETUP\.txt$">
+    Header set X-Robots-Tag "noindex, nofollow, noarchive"
+    Header set Cache-Control "no-store"
+  </FilesMatch>
+</IfModule>
+<FilesMatch "^GA4-SETUP\.txt$">
+  Require all denied
+</FilesMatch>
 
 # Proper 404 (static site: unknown URLs must not soft-404 as homepage 200)
 ErrorDocument 404 /404.html
@@ -40,8 +63,8 @@ ErrorDocument 404 /404.html
   <FilesMatch "\.(png|jpg|jpeg|gif|webp|svg|ico|webm|mp4|woff|woff2)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
-  <FilesMatch "^(feed|sitemap)\.xml$">
-    Header set Cache-Control "public, max-age=3600"
+  <FilesMatch "^(feed|sitemap.*)\.xml$">
+    Header set Cache-Control "public, max-age=300, must-revalidate"
   </FilesMatch>
 </IfModule>
 
@@ -61,3 +84,6 @@ ErrorDocument 404 /404.html
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/xml text/xml
 </IfModule>
+
+AddType application/xml .xml
+AddType text/plain .txt
