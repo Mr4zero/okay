@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email Deliverability Audit: Authentication, Reputation and Bounce Codes | Omiro Blog</title>
+  <meta name="description" content="Audit email deliverability like an operator: SPF DKIM DMARC alignment, bounce code patterns, complaint and list hygiene, sending infrastructure and a fix order that works." />
+  <link rel="canonical" href="https://omiro.site.je/blog/email-deliverability-audit-authentication-reputation-and-bounce-codes.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Email Deliverability Audit: Authentication, Reputation and Bounce Codes | Omiro Blog" />
+  <meta property="og:description" content="Audit email deliverability like an operator: SPF DKIM DMARC alignment, bounce code patterns, complaint and list hygiene, sending infrastructure and a fix order that works." />
+  <meta property="og:url" content="https://omiro.site.je/blog/email-deliverability-audit-authentication-reputation-and-bounce-codes.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/8867435/pexels-photo-8867435.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Email Deliverability Audit: Authentication, Reputation and Bounce Codes | Omiro Blog" />
+  <meta name="twitter:description" content="Audit email deliverability like an operator: SPF DKIM DMARC alignment, bounce code patterns, complaint and list hygiene, sending infrastructure and a fix order that works." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/8867435/pexels-photo-8867435.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/email-deliverability-audit-authentication-reputation-and-bounce-codes.html#webpage", "url": "https://omiro.site.je/blog/email-deliverability-audit-authentication-reputation-and-bounce-codes.html", "name": "Email Deliverability Audit: Authentication, Reputation and Bounce Codes", "description": "Audit email deliverability like an operator: SPF DKIM DMARC alignment, bounce code patterns, complaint and list hygiene, sending infrastructure and a fix order that works.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/email-deliverability-audit-authentication-reputation-and-bounce-codes.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/email-deliverability-audit-authentication-reputation-and-bounce-codes.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/email-deliverability-audit-authentication-reputation-and-bounce-codes.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/email-deliverability-audit-authentication-reputation-and-bounce-codes.html#webpage"}, "headline": "Email Deliverability Audit: Authentication, Reputation and Bounce Codes", "description": "Audit email deliverability like an operator: SPF DKIM DMARC alignment, bounce code patterns, complaint and list hygiene, sending infrastructure and a fix order that works.", "url": "https://omiro.site.je/blog/email-deliverability-audit-authentication-reputation-and-bounce-codes.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Hosting", "image": "https://images.pexels.com/photos/8867435/pexels-photo-8867435.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 825}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/email-deliverability-audit-authentication-reputation-and-bounce-codes.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Hosting", "item": "https://omiro.site.je/category/hosting.html"}, {"@type": "ListItem", "position": 4, "name": "Email Deliverability Audit: Authentication, Reputation and Bounce Codes", "item": "https://omiro.site.je/blog/email-deliverability-audit-authentication-reputation-and-bounce-codes.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Hosting" data-tags="email deliverability audit, bounce codes, email reputation, SPF DKIM DMARC alignment, business email Pakistan">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/hosting.html">Hosting</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Hosting</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Email Deliverability Audit: Authentication, Reputation and Bounce Codes</h1><p>Audit email deliverability like an operator: SPF DKIM DMARC alignment, bounce code patterns, complaint and list hygiene, sending infrastructure and a fix order that works.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/8867435/pexels-photo-8867435.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/8867435/pexels-photo-8867435.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/8867435/pexels-photo-8867435.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/8867435/pexels-photo-8867435.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/8867435/pexels-photo-8867435.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Customer support agent with a headset typing at a computer in an office" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/8867435/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Start with evidence, not vibes</h2><p>Collect the facts for each sending stream: provider, volume, bounce rate, complaint rate, open and click trends where available, and sample messages with full headers. Separate staff mail, transactional mail such as invoices and password resets, and marketing mail, because each has different problems and fixes.</p><p>Ask where mail fails: one mailbox provider, one company domain, spam folder or outright rejection. A problem only at Gmail points differently from a problem everywhere. Write the pattern down before changing DNS or buying a new tool.</p><h2>Check authentication and alignment</h2><p>Verify SPF passes without exceeding lookup limits, DKIM signs with a valid selector and DMARC alignment matches the visible From domain for every stream, including website forms, WooCommerce, CRM and invoicing tools. Read DMARC aggregate reports for senders you forgot.</p><p>Fix alignment before touching content. Mail that fails authentication in a world of strict mailbox provider requirements starts with a trust deficit that subject line tweaks cannot overcome. Retest headers at Gmail, Outlook and Yahoo after every DNS change.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/7658351/pexels-photo-7658351.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Customer support team with headsets at computers in a helpdesk office" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/7658351/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Read bounce codes by category</h2><p>Hard bounces mean the address or domain does not exist or will not accept mail; remove those addresses and check for typos at signup. Soft bounces cover full mailboxes, temporary server issues and rate limits; retry sensibly, then suppress addresses that keep failing.</p><p>Block bounces with policy or reputation language point to authentication, content, complaint or sending IP and domain reputation issues. Keep the exact bounce text and codes from your provider; support teams and postmasters act on evidence, not screenshots of a spam folder.</p><h2>Reputation and list hygiene</h2><p>Mailbox providers watch complaints, engagement, sending consistency and whether recipients asked for the mail. Purchased lists, scraped addresses and mailing old customers who never consented are the fastest route to spam placement, however good the design looks.</p><p>Clean lists by removing hard bounces, repeated soft bounces and long term non engaged contacts for marketing. Use confirmed opt in where practical, a clear unsubscribe that works in one click and a physical business identity in every campaign. Pakistani businesses sending abroad must respect recipient country rules too.</p><h2>Infrastructure choices that matter</h2><p>Use a reputable provider for each stream, dedicated subdomains for marketing and transactional mail, correct reverse DNS and TLS where you control servers, and consistent From names and addresses customers recognise. Sudden volume spikes from a new domain or IP need gradual warm up.</p><p>Do not send bulk marketing from staff mailboxes or a shared web hosting server with unknown neighbours. Separate streams so a campaign complaint problem cannot block invoices and password resets that keep the business running.</p><h2>Fix in order and monitor</h2><p>Work the order: authentication, bounce suppression, list consent and hygiene, content and links, then volume and infrastructure. Change one major thing at a time and watch provider dashboards and DMARC reports so you know what helped.</p><p>Set monthly checks for bounce and complaint rates, DMARC failures and new sending tools. Deliverability is maintenance, like backups. The businesses that reach the inbox treat sender reputation as an asset with an owner, not a setting configured once.</p><h2>Seed testing without superstition</h2><p>Send test messages to seed accounts at major providers after major changes and inspect placement and headers. Seeds show authentication and basic filtering, but real engagement data from customers matters more.</p><p>Avoid tools that promise inbox guarantees or manipulate engagement. Mailbox providers detect artificial behaviour, and short term tricks damage domain reputation.</p><h2>Ownership of sender reputation</h2><p>Assign one owner for sending domains, providers, list sources and DMARC reports. Marketing, support and developers adding tools without coordination is how authentication and reputation quietly fragment.</p><p>Review new sending tools before launch, including subdomain, authentication, unsubscribe handling and data source. Prevention is cheaper than reputation recovery.</p><h2>Email Deliverability Audit: Authentication, Reputation and Bounce Codes checklist</h2><ul><li>Separate staff, transactional and marketing streams before auditing</li><li>Verify SPF, DKIM and DMARC alignment in real message headers</li><li>Remove hard bounces and suppress repeated soft bounces</li><li>Stop purchased or scraped lists and make unsubscribe one click</li><li>Monitor bounce, complaint and DMARC reports monthly with a named owner</li></ul><p>Keep reading: <a href="/blog/business-email-pakistan-google-microsoft-zoho-cost.html">Business Email in Pakistan: Google Workspace vs Microsoft 365 vs Zoho Mail Cost per User</a> and <a href="/blog/cloudflare-dns-setup-for-a-pakistani-business-website-records-and-proxy-rules.html">Cloudflare DNS Setup for a Pakistani Business Website: Records and Proxy Rules</a> and <a href="/blog/zoho-mail-free-plan-limits-domain-email-for-a-startup-team.html">Zoho Mail Free Plan Limits: Domain Email for a Startup Team</a>. More in <a href="/category/hosting.html">Hosting</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Why does authenticated mail still go to spam?</summary><p>Authentication is necessary but not sufficient. Complaints, poor list consent, engagement, content and reputation still decide placement.</p></details><details><summary>What bounce rate should worry me?</summary><p>Any rising pattern deserves action, especially hard bounces from bad addresses. Check provider guidance and clean lists before the next send.</p></details><details><summary>Should marketing and invoices share a domain?</summary><p>Use separate subdomains and providers where possible so campaign problems do not block critical transactional mail.</p></details></div><h2>Sources</h2><ul><li><a href="https://support.google.com/a/answer/81126" target="_blank" rel="noopener">Google sender guidelines</a></li><li><a href="https://dmarc.org/overview/" target="_blank" rel="noopener">DMARC.org overview</a></li><li><a href="https://support.google.com/a/answer/2466563" target="_blank" rel="noopener">Google Workspace Admin Help: set up DMARC</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Email%20Deliverability%20Audit:%20Authentication,%20Reputation%20and%20Bounce%20Codes&amp;url=https%3A//omiro.site.je/blog/email-deliverability-audit-authentication-reputation-and-bounce-codes.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Email Deliverability Audit: Authentication, Reputation and Bounce Codes%20https://omiro.site.je/blog/email-deliverability-audit-authentication-reputation-and-bounce-codes.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/email-deliverability-audit-authentication-reputation-and-bounce-codes.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

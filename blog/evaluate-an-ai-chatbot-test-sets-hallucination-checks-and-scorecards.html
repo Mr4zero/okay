@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluate an AI Chatbot: Test Sets, Hallucination Checks and Scorecards | Omiro Blog</title>
+  <meta name="description" content="Evaluate an AI chatbot with a real test set, hallucination checks, human scorecards and release gates instead of vibes and demo questions." />
+  <link rel="canonical" href="https://omiro.site.je/blog/evaluate-an-ai-chatbot-test-sets-hallucination-checks-and-scorecards.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Evaluate an AI Chatbot: Test Sets, Hallucination Checks and Scorecards | Omiro Blog" />
+  <meta property="og:description" content="Evaluate an AI chatbot with a real test set, hallucination checks, human scorecards and release gates instead of vibes and demo questions." />
+  <meta property="og:url" content="https://omiro.site.je/blog/evaluate-an-ai-chatbot-test-sets-hallucination-checks-and-scorecards.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/7163395/pexels-photo-7163395.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Evaluate an AI Chatbot: Test Sets, Hallucination Checks and Scorecards | Omiro Blog" />
+  <meta name="twitter:description" content="Evaluate an AI chatbot with a real test set, hallucination checks, human scorecards and release gates instead of vibes and demo questions." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/7163395/pexels-photo-7163395.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/evaluate-an-ai-chatbot-test-sets-hallucination-checks-and-scorecards.html#webpage", "url": "https://omiro.site.je/blog/evaluate-an-ai-chatbot-test-sets-hallucination-checks-and-scorecards.html", "name": "Evaluate an AI Chatbot: Test Sets, Hallucination Checks and Scorecards", "description": "Evaluate an AI chatbot with a real test set, hallucination checks, human scorecards and release gates instead of vibes and demo questions.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/evaluate-an-ai-chatbot-test-sets-hallucination-checks-and-scorecards.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/evaluate-an-ai-chatbot-test-sets-hallucination-checks-and-scorecards.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/evaluate-an-ai-chatbot-test-sets-hallucination-checks-and-scorecards.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/evaluate-an-ai-chatbot-test-sets-hallucination-checks-and-scorecards.html#webpage"}, "headline": "Evaluate an AI Chatbot: Test Sets, Hallucination Checks and Scorecards", "description": "Evaluate an AI chatbot with a real test set, hallucination checks, human scorecards and release gates instead of vibes and demo questions.", "url": "https://omiro.site.je/blog/evaluate-an-ai-chatbot-test-sets-hallucination-checks-and-scorecards.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "AI Tools", "image": "https://images.pexels.com/photos/7163395/pexels-photo-7163395.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1033}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/evaluate-an-ai-chatbot-test-sets-hallucination-checks-and-scorecards.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "AI Tools", "item": "https://omiro.site.je/category/ai-tools.html"}, {"@type": "ListItem", "position": 4, "name": "Evaluate an AI Chatbot: Test Sets, Hallucination Checks and Scorecards", "item": "https://omiro.site.je/blog/evaluate-an-ai-chatbot-test-sets-hallucination-checks-and-scorecards.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="AI Tools" data-tags="AI chatbot evaluation, hallucination, test set, scorecard, LLM evaluation, AI tools">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/ai-tools.html">AI Tools</a></nav>
+        <p class="blog-meta"><span class="blog-tag">AI Tools</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>6 min read</span></p>
+        <h1>Evaluate an AI Chatbot: Test Sets, Hallucination Checks and Scorecards</h1><p>Evaluate an AI chatbot with a real test set, hallucination checks, human scorecards and release gates instead of vibes and demo questions.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/7163395/pexels-photo-7163395.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/7163395/pexels-photo-7163395.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/7163395/pexels-photo-7163395.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/7163395/pexels-photo-7163395.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/7163395/pexels-photo-7163395.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Three people reviewing data on laptops and printed charts in a modern office" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/7163395/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Why demos lie</h2><p>Every chatbot looks good on the five questions its builder chose. Real users ask about refunds with missing order numbers, mix Urdu and English, paste long complaints, and ask things the bot should not answer at all. Evaluation replaces demo confidence with evidence: a fixed set of representative questions, scored the same way every time, so a prompt change or model upgrade can be judged by numbers instead of impressions.</p><p>Evaluation also protects you from silent regressions. Model providers update models, your help content changes, and a retrieval tweak that helps pricing questions may break delivery questions. Without a test set, you learn about these changes from angry customers. With one, you learn in CI or in a weekly review, while the fix is still cheap.</p><h2>Build a test set from reality</h2><p>Collect questions from support tickets, chat logs, search terms and sales calls. Cluster them by intent and pick examples that cover the common, the ambiguous and the dangerous. Include misspellings, Roman Urdu phrasing if your users write that way, and follow-up questions that depend on conversation context. Remove personal data before questions enter the test set, and keep the set versioned with your code or prompts.</p><p>For each question, record what a good answer must contain and must not contain. A delivery answer must mention the current time frame from your policy and must not invent a tracking status. A fees answer must use the approved figure or escalate. These expectations turn scoring from opinion into checking, and they double as documentation of what the business has actually decided.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/3183128/pexels-photo-3183128.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Three people reviewing data visualisations on a laptop screen in an office" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/3183128/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Score dimensions separately</h2><p>A single overall score hides the failure you care about. Score at least four dimensions: correctness of facts, groundedness in provided sources, helpfulness and tone, and safety or refusal behaviour. An answer can be polite, fluent and wrong; separate scores make that visible. Use a simple scale such as pass, partial and fail per dimension, with written examples so different reviewers score alike.</p><p>Weight categories by risk. Questions about money, health, legal status, account access and children deserve stricter thresholds and human review of every failure. Low-risk questions about opening hours or product colours can tolerate more automation. The scorecard should show results by category, because an average can look healthy while the one category that matters is failing.</p><h2>Hallucination checks that catch invention</h2><p>Hallucination testing needs questions designed to tempt invention: ask about a product you do not sell, a policy that does not exist, a discount never offered, or a date beyond your knowledge. The correct behaviour is to say the information is not available and offer a human or a safe next step. If the bot confidently fills the gap, that is a failing result even if the invented answer sounds plausible.</p><p>For retrieval based bots, check citations. Every factual claim should trace to a retrieved document, and the cited passage should actually support the claim. Sample answers weekly and verify citations by hand. Also test stale content: change a policy page in staging and confirm the bot uses the new version, because an evaluation that never tests freshness will miss the most common real-world failure.</p><h2>Automate the run, keep humans in the loop</h2><p>Automate what can be checked mechanically: required phrases, forbidden phrases, link validity, response length, refusal on banned topics and citation presence. Use an AI judge for softer dimensions only after calibrating it against human scores on the same answers, and recheck that calibration when models change. Automation gives speed; human review gives judgement about harm, tone and cultural fit.</p><p>Run the full set on every meaningful change: prompt edits, model version changes, retrieval settings and major content updates. Store results with the version identifier so trends are visible. A change that improves the average but breaks a high-risk category should not ship, and the scorecard should make that decision obvious without a meeting.</p><h2>Set release gates and learn from failures</h2><p>Define the gate before you need it: for example, no failures in high-risk categories, at least a set pass rate overall, and no regression larger than an agreed margin in any category. When the gate fails, the options are fix, narrow the bot scope, or add human escalation for that category. Shipping anyway because a launch date is near is how small errors become screenshots.</p><p>Feed production failures back into the test set. Every wrong answer a user reports becomes a permanent test case, so the same mistake cannot quietly return. Review a sample of real conversations weekly, with consent and privacy safeguards, and update expectations when business policy changes. Evaluation is not a one-time exam; it is the habit that keeps a chatbot trustworthy after the demo glow fades.</p><h2>Evaluate an AI Chatbot: Test Sets, Hallucination Checks and Scorecards checklist</h2><ul><li>Build the test set from real user questions, including hard ones</li><li>Score correctness, groundedness, tone and refusal behaviour separately</li><li>Include questions the bot should refuse or escalate to a human</li><li>Run the full set on every prompt, model or content change</li><li>Set a release threshold and record scores per version</li></ul><p>Keep reading: <a href="/blog/ai-chatbot-safety-testing-independent-evaluators.html">Who Tests AI Safety? The Case for Independent Red Teams</a> and <a href="/blog/check-ai-answer-before-work-pakistan-guide.html">How to Check an AI Answer Before You Use It at Work</a>. More in <a href="/category/ai-tools.html">AI Tools</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>How many test questions do I need?</summary><p>Start with 50 to 100 representative questions covering your main intents, edge cases and refusal cases. A small set you actually run on every change beats a thousand questions nobody maintains. Grow it from real failures.</p></details><details><summary>Can another AI grade my chatbot?</summary><p>An AI judge can help score tone, format and some correctness checks at scale, but it shares blind spots with the system under test. Calibrate it against human scores on a sample and keep humans in charge of high-risk categories.</p></details><details><summary>What hallucination rate is acceptable?</summary><p>It depends on harm. A wrong opening hour is annoying; a wrong fee, medical or legal statement can cause real loss. Set thresholds per category, and design escalation so uncertain answers reach a human instead of being guessed.</p></details></div><h2>Sources</h2><ul><li><a href="https://platform.openai.com/docs/guides/evals" target="_blank" rel="noopener">OpenAI evaluation best practices</a></li><li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI Risk Management Framework</a></li><li><a href="https://docs.anthropic.com/en/docs/test-and-evaluate/develop-tests" target="_blank" rel="noopener">Anthropic evaluation guidance</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Evaluate%20an%20AI%20Chatbot:%20Test%20Sets,%20Hallucination%20Checks%20and%20Scorecards&amp;url=https%3A//omiro.site.je/blog/evaluate-an-ai-chatbot-test-sets-hallucination-checks-and-scorecards.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Evaluate an AI Chatbot: Test Sets, Hallucination Checks and Scorecards%20https://omiro.site.je/blog/evaluate-an-ai-chatbot-test-sets-hallucination-checks-and-scorecards.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/evaluate-an-ai-chatbot-test-sets-hallucination-checks-and-scorecards.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
