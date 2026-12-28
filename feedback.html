@@ -30,7 +30,7 @@
 <input id="social_links" name="social_links" type="text" placeholder="Facebook or Instagram page link">
 <label class="field" for="services">Products or services <span style="color:#dc2626;font-weight:900;">*</span></label>
 <textarea id="services" name="services" rows="3" placeholder="What do you sell or provide?" required></textarea>
-<label class="field" for="requirement">What do you need?</label>
+<label class="field" for="requirement">What do you need? <span style="color:#dc2626;font-weight:900;">*</span></label>
 <div class="checks">
 <label><input type="checkbox" name="requirement[]" value="New website"> New website</label>
 <label><input type="checkbox" name="requirement[]" value="Website fix bugs"> Website mistakes or bugs fix</label>
@@ -73,7 +73,7 @@
 <select id="preferred_time" name="preferred_time"><option value="">Select time</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select>
 <label class="field" for="category">Which topic did you read? <span style="color:#dc2626;font-weight:900;">*</span></label>
 <select id="category" name="category" required><option value="">Select category</option><option>Prices and buying guides</option><option>Payments</option><option>Mobile and telecom</option><option>AI tools</option><option>Developer guides</option><option>Software tutorials</option><option>Other</option></select>
-<label class="field">What was useful?</label>
+<label class="field">What was useful? <span style="color:#dc2626;font-weight:900;">*</span></label>
 <div class="checks">
 <label><input type="checkbox" name="useful[]" value="Clear price"> Clear price</label>
 <label><input type="checkbox" name="useful[]" value="Payment options"> Payment options</label>
@@ -81,10 +81,10 @@
 <label><input type="checkbox" name="useful[]" value="Step by step tutorial"> Step by step tutorial</label>
 <label><input type="checkbox" name="useful[]" value="Checklist"> Checklist</label>
 </div>
-<label class="field" for="improve">What should OMIRO improve?</label>
-<textarea id="improve" name="improve" rows="4" placeholder="Tell us what was unclear or missing"></textarea>
-<label class="field" for="topic_request">Which topic should we cover next?</label>
-<input id="topic_request" name="topic_request" type="text" placeholder="Example: best budget phone under PKR 50,000">
+<label class="field" for="improve">What should OMIRO improve? <span style="color:#dc2626;font-weight:900;">*</span></label>
+<textarea id="improve" name="improve" rows="4" required placeholder="Tell us what was unclear or missing"></textarea>
+<label class="field" for="topic_request">Which topic should we cover next? <span style="color:#dc2626;font-weight:900;">*</span></label>
+<input id="topic_request" name="topic_request" type="text" required placeholder="Example: best budget phone under PKR 50,000">
 <label class="field" for="email">Email, optional</label>
 <input id="email" name="email" type="email" placeholder="you@example.com">
 <label class="field"><input type="checkbox" name="consent" value="yes" required> I agree OMIRO may use this feedback to improve its guides. <span style="color:#dc2626;font-weight:900;">*</span></label>
@@ -116,12 +116,14 @@ if(new URLSearchParams(location.search).get('success')==='1'){
 document.getElementById('feedbackForm').addEventListener('submit',async function(e){
   e.preventDefault();
   const form=e.target;
-  const required=['business_name','whatsapp','city','business_category','website_status','services','category'];
+  const required=['business_name','whatsapp','city','business_category','website_status','services','category','improve','topic_request'];
   const missing=required.filter(id=>!document.getElementById(id).value.trim());
   const rating=form.querySelector('input[name="nps_rating"]:checked');
   const consent=form.querySelector('input[name="consent"]:checked');
+  const requirement=form.querySelector('input[name="requirement[]"]:checked');
+  const useful=form.querySelector('input[name="useful[]"]:checked');
   const box=document.getElementById('formError');
-  if(missing.length||!rating||!consent){
+  if(missing.length||!rating||!consent||!requirement||!useful){
     box.style.display='block';
     box.textContent='Please complete all required fields marked with a red star.';
     box.scrollIntoView({behavior:'smooth',block:'center'});
