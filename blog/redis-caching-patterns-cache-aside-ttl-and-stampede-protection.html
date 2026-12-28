@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redis Caching Patterns: Cache Aside, TTL and Stampede Protection | Omiro Blog</title>
+  <meta name="description" content="Apply Redis cache aside correctly with bounded TTLs, delete on write invalidation, jitter, single flight locks and eviction settings that protect your database." />
+  <link rel="canonical" href="https://omiro.site.je/blog/redis-caching-patterns-cache-aside-ttl-and-stampede-protection.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Redis Caching Patterns: Cache Aside, TTL and Stampede Protection | Omiro Blog" />
+  <meta property="og:description" content="Apply Redis cache aside correctly with bounded TTLs, delete on write invalidation, jitter, single flight locks and eviction settings that protect your database." />
+  <meta property="og:url" content="https://omiro.site.je/blog/redis-caching-patterns-cache-aside-ttl-and-stampede-protection.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/5050305/pexels-photo-5050305.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Redis Caching Patterns: Cache Aside, TTL and Stampede Protection | Omiro Blog" />
+  <meta name="twitter:description" content="Apply Redis cache aside correctly with bounded TTLs, delete on write invalidation, jitter, single flight locks and eviction settings that protect your database." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/5050305/pexels-photo-5050305.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/redis-caching-patterns-cache-aside-ttl-and-stampede-protection.html#webpage", "url": "https://omiro.site.je/blog/redis-caching-patterns-cache-aside-ttl-and-stampede-protection.html", "name": "Redis Caching Patterns: Cache Aside, TTL and Stampede Protection", "description": "Apply Redis cache aside correctly with bounded TTLs, delete on write invalidation, jitter, single flight locks and eviction settings that protect your database.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/redis-caching-patterns-cache-aside-ttl-and-stampede-protection.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/redis-caching-patterns-cache-aside-ttl-and-stampede-protection.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/redis-caching-patterns-cache-aside-ttl-and-stampede-protection.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/redis-caching-patterns-cache-aside-ttl-and-stampede-protection.html#webpage"}, "headline": "Redis Caching Patterns: Cache Aside, TTL and Stampede Protection", "description": "Apply Redis cache aside correctly with bounded TTLs, delete on write invalidation, jitter, single flight locks and eviction settings that protect your database.", "url": "https://omiro.site.je/blog/redis-caching-patterns-cache-aside-ttl-and-stampede-protection.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Web Development", "image": "https://images.pexels.com/photos/5050305/pexels-photo-5050305.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1248}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/redis-caching-patterns-cache-aside-ttl-and-stampede-protection.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Web Development", "item": "https://omiro.site.je/category/web-development.html"}, {"@type": "ListItem", "position": 4, "name": "Redis Caching Patterns: Cache Aside, TTL and Stampede Protection", "item": "https://omiro.site.je/blog/redis-caching-patterns-cache-aside-ttl-and-stampede-protection.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Web Development" data-tags="Redis cache, cache aside, TTL, cache stampede, performance, backend">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/web-development.html">Web Development</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Web Development</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>7 min read</span></p>
+        <h1>Redis Caching Patterns: Cache Aside, TTL and Stampede Protection</h1><p>Apply Redis cache aside correctly with bounded TTLs, delete on write invalidation, jitter, single flight locks and eviction settings that protect your database.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/5050305/pexels-photo-5050305.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/5050305/pexels-photo-5050305.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/5050305/pexels-photo-5050305.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/5050305/pexels-photo-5050305.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/5050305/pexels-photo-5050305.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Close up of server hardware with illuminated status lights in a rack" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/5050305/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Cache aside: the application owns the flow</h2><p>Cache aside, also called lazy loading, is the default Redis caching pattern for read heavy data. The application reads Redis first using a key such as cache:product:1042. On a hit it returns the value immediately. On a miss it loads the record from the primary database, writes it to Redis with an expiry, and returns it. Only data that is actually requested gets cached, so memory holds the working set rather than a copy of the whole database.</p><p>Redis documentation frames the goal as serving repeated reads at very low latency without overloading the primary database, while keeping staleness bounded by TTL. That framing matters: a cache is a controlled staleness machine. Decide per data type how old a value may be when a user sees it. If the honest answer is never stale, do not cache it, or cache it only with explicit invalidation on every write path including admin tools and background jobs.</p><h2>Keys, values and TTL discipline</h2><p>Use predictable, versioned keys such as product:v2:1042 so a schema change can move readers to a new prefix while old keys expire naturally. Store strings with JSON for simple objects, or hashes when you need partial field access. Write with expiry in the same command, for example SET product:v2:1042 with EX 300, because a separate expire call can be skipped by a crash and leave an immortal key. Redis SET supports EX for seconds, PX for milliseconds and NX for set only if absent.</p><p>Every cached key gets a TTL, even when you also invalidate on write. The TTL is the safety net for missed invalidations, direct database edits and bugs in rarely used update paths. Add jitter so keys created together do not expire together: instead of exactly 300 seconds for everything, use 300 plus a random 0 to 60 seconds. That small spread prevents a self inflicted thundering herd every five minutes after a deploy warms the cache.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/2881233/pexels-photo-2881233.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Stacked server racks with blue and white network cables connected" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/2881233/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Invalidation: delete on write</h2><p>On update, write the database first, commit, then delete the cache key with DEL product:v2:1042. Deleting is safer than updating the cached value in place because two concurrent writers can otherwise write Redis in the opposite order to their database commits, leaving the older value cached with a fresh TTL. A delete forces the next reader to load the committed truth. The cost is one cache miss after each write, which is exactly the trade cache aside is designed to make.</p><p>Find every write path before trusting invalidation. Web controllers are obvious; importers, admin panels, queue jobs, console commands and database triggers are where stale cache bugs hide. Centralise invalidation in the model or repository layer that all writers share, or accept a shorter TTL for data with many writers. Also cache negative results briefly, such as a short lived marker for a missing product ID, so repeated requests for nonexistent records do not hit the database every time.</p><h2>Stampede protection for hot keys</h2><p>A cache stampede happens when a popular key expires while many requests are arriving. Every request misses, every request queries the database for the same record, and the database receives the exact spike caching was meant to absorb. Redis cache aside guidance highlights this risk and points to atomic locking or probabilistic early refresh as mitigations. The hotter the key and the more expensive the rebuild query, the more this protection matters for stability.</p><p>The standard defence is a short single flight lock: SET lock:product:1042 token NX PX 3000 lets exactly one request rebuild the value while others wait briefly, poll the cache or serve a slightly stale copy. Release the lock only if you still own the token, and always give the lock an expiry so a crashed holder cannot block rebuilds forever. Combine the lock with TTL jitter and, for the hottest keys, background refresh before expiry. Each layer covers a different failure shape.</p><h2>Memory, eviction and what not to cache</h2><p>A cache without a memory limit eventually becomes an outage. Set maxmemory and choose an eviction policy such as allkeys-lru for a pure cache, so Redis evicts least recently used keys instead of rejecting writes or consuming the host. Never share that instance carelessly with data you cannot lose, such as queued jobs, because eviction does not know which keys your business considers precious. Separate cache Redis from queue Redis, or at minimum separate databases with clear ownership.</p><p>Do not cache everything that is slow. Personalised data with many variants can bloat memory for a low hit rate, large blobs can evict thousands of small hot keys, and data that changes on every read gains nothing. Measure hit rate, evictions, memory and database load before and after adding a cache. If the hit rate is low, the pattern is costing complexity without buying performance, and the correct fix may be an index or a better query instead.</p><h2>Operating the cache like part of the product</h2><p>Monitor the numbers that tell the truth: hit and miss rate per key family, TTL distribution, evicted keys, memory usage, rebuild time on misses and database queries avoided. Alert on a sudden hit rate drop, which often means a deploy changed key names, a flush happened or invalidation is deleting far more than intended. A cache that silently stops working looks like a database performance incident, so treat those signals as product health, not trivia.</p><p>Finally, rehearse failure. What happens if Redis is down: does the application fall back to the database gracefully, shed load, or error on every page? Cache aside should degrade to slower correct behaviour, with timeouts on Redis calls so a sick cache cannot hang every request. Test with Redis stopped in staging. A cache you can lose safely is an optimisation; a cache you cannot lose is an unplanned database with weaker durability.</p><h2>Redis Caching Patterns: Cache Aside, TTL and Stampede Protection checklist</h2><ul><li>Cache only data that is read repeatedly and can tolerate bounded staleness</li><li>Set a TTL on every key, with jitter so expirations do not align</li><li>Delete the cache key after a database write instead of updating it in place</li><li>Protect hot keys with a short lock or early refresh against stampedes</li><li>Set maxmemory and an eviction policy, and monitor hit rate and memory</li></ul><p>Keep reading: <a href="/blog/website-speed-test-tools-pagespeed-guide.html">Website Speed Test Tools: A PageSpeed Insights Guide</a>. More in <a href="/category/web-development.html">Web Development</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>What is the cache aside pattern in Redis?</summary><p>The application checks Redis first, returns the value on a hit, and on a miss loads from the database, writes the result to Redis with a TTL and returns it. On updates the application writes the database and deletes the cache key so the next read repopulates fresh data.</p></details><details><summary>How long should a Redis TTL be?</summary><p>As short as the staleness your product can tolerate for that data. Prices and stock usually need seconds, profile data can often tolerate minutes and rarely changing content can live longer. The TTL is a correctness bound, not only a performance knob.</p></details><details><summary>What causes a cache stampede and how do I stop it?</summary><p>When a popular key expires under load, many requests miss at once and all query the database together. Stop it with TTL jitter, a short single flight lock so one request rebuilds the value, serving slightly stale data while refreshing, or refreshing hot keys before they expire.</p></details></div><h2>Sources</h2><ul><li><a href="https://redis.io/docs/staging/dev/develop/use-cases/cache-aside/" target="_blank" rel="noopener">Redis cache aside guide</a></li><li><a href="https://redis.io/docs/staging/dev/commands/set/" target="_blank" rel="noopener">Redis SET command</a></li><li><a href="https://redis.io/docs/latest/develop/use/keyspace/" target="_blank" rel="noopener">Redis keys and expiration</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Redis%20Caching%20Patterns:%20Cache%20Aside,%20TTL%20and%20Stampede%20Protection&amp;url=https%3A//omiro.site.je/blog/redis-caching-patterns-cache-aside-ttl-and-stampede-protection.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Redis Caching Patterns: Cache Aside, TTL and Stampede Protection%20https://omiro.site.je/blog/redis-caching-patterns-cache-aside-ttl-and-stampede-protection.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/redis-caching-patterns-cache-aside-ttl-and-stampede-protection.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

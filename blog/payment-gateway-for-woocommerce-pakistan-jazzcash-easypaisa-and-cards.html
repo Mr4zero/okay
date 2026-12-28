@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Gateway for WooCommerce Pakistan: JazzCash, Easypaisa and Cards | Omiro Blog</title>
+  <meta name="description" content="WooCommerce technical setup for JazzCash, Easypaisa and cards in Pakistan: gateway plugins, webhooks, order status, refunds and reconciliation, after merchant approval." />
+  <link rel="canonical" href="https://omiro.site.je/blog/payment-gateway-for-woocommerce-pakistan-jazzcash-easypaisa-and-cards.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Payment Gateway for WooCommerce Pakistan: JazzCash, Easypaisa and Cards | Omiro Blog" />
+  <meta property="og:description" content="WooCommerce technical setup for JazzCash, Easypaisa and cards in Pakistan: gateway plugins, webhooks, order status, refunds and reconciliation, after merchant approval." />
+  <meta property="og:url" content="https://omiro.site.je/blog/payment-gateway-for-woocommerce-pakistan-jazzcash-easypaisa-and-cards.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/6969810/pexels-photo-6969810.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Payment Gateway for WooCommerce Pakistan: JazzCash, Easypaisa and Cards | Omiro Blog" />
+  <meta name="twitter:description" content="WooCommerce technical setup for JazzCash, Easypaisa and cards in Pakistan: gateway plugins, webhooks, order status, refunds and reconciliation, after merchant approval." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/6969810/pexels-photo-6969810.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/payment-gateway-for-woocommerce-pakistan-jazzcash-easypaisa-and-cards.html#webpage", "url": "https://omiro.site.je/blog/payment-gateway-for-woocommerce-pakistan-jazzcash-easypaisa-and-cards.html", "name": "Payment Gateway for WooCommerce Pakistan: JazzCash, Easypaisa and Cards", "description": "WooCommerce technical setup for JazzCash, Easypaisa and cards in Pakistan: gateway plugins, webhooks, order status, refunds and reconciliation, after merchant approval.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/payment-gateway-for-woocommerce-pakistan-jazzcash-easypaisa-and-cards.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/payment-gateway-for-woocommerce-pakistan-jazzcash-easypaisa-and-cards.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/payment-gateway-for-woocommerce-pakistan-jazzcash-easypaisa-and-cards.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/payment-gateway-for-woocommerce-pakistan-jazzcash-easypaisa-and-cards.html#webpage"}, "headline": "Payment Gateway for WooCommerce Pakistan: JazzCash, Easypaisa and Cards", "description": "WooCommerce technical setup for JazzCash, Easypaisa and cards in Pakistan: gateway plugins, webhooks, order status, refunds and reconciliation, after merchant approval.", "url": "https://omiro.site.je/blog/payment-gateway-for-woocommerce-pakistan-jazzcash-easypaisa-and-cards.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Crypto/Fintech", "image": "https://images.pexels.com/photos/6969810/pexels-photo-6969810.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1314}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/payment-gateway-for-woocommerce-pakistan-jazzcash-easypaisa-and-cards.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Crypto/Fintech", "item": "https://omiro.site.je/category/crypto-fintech.html"}, {"@type": "ListItem", "position": 4, "name": "Payment Gateway for WooCommerce Pakistan: JazzCash, Easypaisa and Cards", "item": "https://omiro.site.je/blog/payment-gateway-for-woocommerce-pakistan-jazzcash-easypaisa-and-cards.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Crypto/Fintech" data-tags="WooCommerce Pakistan, JazzCash payment gateway, Easypaisa payment gateway, online payments Pakistan, ecommerce checkout">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/crypto-fintech.html">Crypto/Fintech</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Crypto/Fintech</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>7 min read</span></p>
+        <h1>Payment Gateway for WooCommerce Pakistan: JazzCash, Easypaisa and Cards</h1><p>WooCommerce technical setup for JazzCash, Easypaisa and cards in Pakistan: gateway plugins, webhooks, order status, refunds and reconciliation, after merchant approval.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/6969810/pexels-photo-6969810.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/6969810/pexels-photo-6969810.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/6969810/pexels-photo-6969810.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/6969810/pexels-photo-6969810.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/6969810/pexels-photo-6969810.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Hands holding a smartphone and credit card while completing an online payment" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/6969810/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Start with how your customers actually pay</h2><p>This guide is about the WooCommerce integration itself, not merchant account approval. If you still need a JazzCash or Easypaisa merchant account, complete that approval first, then use this checklist for plugins, credentials, webhooks and order status. Many Pakistani shoppers who buy online already keep money in a mobile wallet, while others prefer a debit card, a bank transfer or cash on delivery. A WooCommerce store that only offers one of these routes quietly loses orders at checkout, especially outside the big cities where card use is lower. Before choosing a provider, look at your own orders and messages: if customers keep asking to pay by JazzCash or Easypaisa on WhatsApp, that is your clearest signal that wallet checkout belongs on the site itself.</p><p>Cards still matter for higher value orders, repeat buyers and customers who do not use wallets. The practical setup for most small stores in Pakistan is therefore a combination: one or both major wallets, a card option through a gateway that supports it, and cash on delivery kept as a fallback while you build trust. Do not remove cash on delivery on day one just because online payment looks cleaner; measure refusal and return rates first, then decide.</p><h2>What JazzCash offers a WooCommerce store</h2><p>JazzCash describes its online payment gateway as a checkout where the customer selects JazzCash, enters a mobile number and approves the payment with an MPIN prompt or in the app. It also describes a voucher option, where the customer receives a code by SMS and pays through the app, USSD or a retailer, and its business pages mention card acceptance depending on the merchant arrangement. Confirm exactly which methods your own merchant agreement enables, because a business app account with a QR code is not the same thing as a website gateway.</p><p>For WooCommerce, the integration route depends on what JazzCash gives your business during onboarding: a plugin, hosted checkout details or API credentials for a developer to connect. WooCommerce itself supports gateway plugins that add a payment method at checkout and update the order status after payment. Whatever route you use, keep merchant credentials on the server only, never in a public code repository, a screenshot or a chat with a freelancer you do not fully trust.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/6969624/pexels-photo-6969624.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Hands over a laptop keyboard with a bank card on the table during online checkout" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/6969624/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>What Easypaisa offers, and where cards fit</h2><p>Easypaisa&#x27;s business pages present merchant services for shops and online businesses, including ways for customers to pay from an Easypaisa account or over the counter at a retailer. As with JazzCash, a simple merchant QR for a physical counter is different from an online gateway that confirms payment automatically inside WooCommerce. Ask Easypaisa in writing which product you are being onboarded for, which payment methods it includes, how settlement works and what the current charges are before you sign.</p><p>Do not assume one wallet gateway automatically covers cards. If card acceptance is important, check whether your chosen provider includes Visa and Mastercard debit and credit cards enabled for ecommerce, or whether you need a separate bank or aggregator arrangement for cards. Also ask about refunds: a gateway that takes money easily but makes refunds slow or manual will create support tickets, chargeback risk and angry customers in Lahore, Karachi and everywhere else you ship.</p><h2>Merchant approval: documents and questions to ask</h2><p>Expect a know your customer process. Providers commonly ask for the owner&#x27;s CNIC, tax registration details, business information, a settlement bank account and a live website with real products, prices, contact details, privacy terms and a refund policy. Requirements vary by business type, so get the exact document list from the provider rather than copying a blog checklist. A sole proprietor selling from home and a registered company with multiple directors will not always be asked for the same papers.</p><p>Ask four commercial questions before approval, and keep the answers in writing: the merchant discount rate or per transaction fee for each payment method, any setup or monthly charges, the settlement timing to your bank account, and who handles refunds and failed payment reversals. Fees and settlement terms change and can differ by merchant category and volume, so check the official provider page and your signed agreement for current figures instead of relying on rates quoted in old articles or videos.</p><h2>Connecting the gateway to WooCommerce safely</h2><p>Install only a gateway plugin you can verify: one supplied or recommended by the provider, or a maintained plugin whose developer, update history and support you have checked. WooCommerce payment gateways are plugins that hook into checkout and process payment through the provider, so an abandoned plugin is a security and reliability risk, not just an inconvenience. Take a full backup before installing, use HTTPS across the store, and keep WordPress, WooCommerce and the plugin updated on a staging copy first when possible.</p><p>Configure test or sandbox mode before live mode. Place test orders for a successful payment, a cancelled payment, a wrong PIN or declined attempt, and a refund if the gateway supports it. Check that the WooCommerce order status, customer email, stock reduction and admin notes all match what actually happened to the money. The most expensive checkout bug is a paid order that still looks unpaid, because your team may cancel it or ask the customer to pay twice.</p><h2>Go live, then watch the numbers that matter</h2><p>When you switch to live credentials, place one small real order yourself on a phone, on mobile data rather than office Wi-Fi, because that is how many Pakistani customers will check out. Confirm the payment prompt arrives quickly, the return to your thank you page works, and settlement appears as expected. Write a short internal note for whoever packs orders: what a paid wallet order looks like, what to do if a customer sends a screenshot but the order is unpaid, and who contacts the provider.</p><p>After launch, review payment method share, checkout abandonment, failed payment reasons and refund time every month. If wallet payments grow, negotiate from real volume rather than guesses. If card failures are common, check whether customers&#x27; cards are enabled for online transactions and whether your checkout explains that step in plain Urdu or simple English. A payment gateway is not finished at installation; it is a sales channel that needs the same attention as your product pages and delivery promises.</p><h2>Payment Gateway for WooCommerce Pakistan: JazzCash, Easypaisa and Cards checklist</h2><ul><li>Confirm which methods your merchant agreement enables: wallet, voucher or over the counter, and cards</li><li>Get fees, settlement timing and refund process from the provider in writing</li><li>Use HTTPS, back up the store, and verify the gateway plugin developer and update history</li><li>Test success, failure, cancellation and refund in sandbox before live mode</li><li>Place a small live order on a phone and check order status, email and settlement</li></ul><p>Keep reading: <a href="/blog/jazzcash-easypaisa-checkout-merchant-setup-pakistan.html">JazzCash and Easypaisa at Checkout: Merchant Account, Fees and Setup for Pakistani Stores</a> and <a href="/blog/easypaisa-vs-jazzcash-online-sellers-pakistan.html">Easypaisa vs JazzCash for Online Sellers in Pakistan</a> and <a href="/blog/cod-vs-online-payment-pakistan-stores.html">COD vs Online Payment Pakistan: What Local Stores Should Use</a>. More in <a href="/category/crypto-fintech.html">Crypto/Fintech</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Can I accept JazzCash and Easypaisa on the same WooCommerce store?</summary><p>Yes, many stores offer both, either through separate merchant arrangements or through a provider that bundles methods. Confirm plugin compatibility and test both checkouts, because two gateways can still conflict with checkout customisations.</p></details><details><summary>Do I still need cash on delivery?</summary><p>For most Pakistani stores, keep it at first. Online payment reduces refusal risk, but removing cash on delivery too early can cut orders from customers who are not ready to pay in advance.</p></details><details><summary>What will the gateway charge me?</summary><p>Charges vary by provider, payment method and merchant agreement, and they change over time. Check the official provider pages and get your own rate and settlement terms in writing before signing.</p></details></div><h2>Sources</h2><ul><li><a href="https://www.jazzcash.com.pk/accept-payments/payment-gateway" target="_blank" rel="noopener">JazzCash payment gateway</a></li><li><a href="https://easypaisa.com.pk/business-homepage" target="_blank" rel="noopener">Easypaisa business</a></li><li><a href="https://developer.woocommerce.com/docs/features/payments/payment-gateway-api" target="_blank" rel="noopener">WooCommerce payment gateway API</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Payment%20Gateway%20for%20WooCommerce%20Pakistan:%20JazzCash,%20Easypaisa%20and%20Cards&amp;url=https%3A//omiro.site.je/blog/payment-gateway-for-woocommerce-pakistan-jazzcash-easypaisa-and-cards.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Payment Gateway for WooCommerce Pakistan: JazzCash, Easypaisa and Cards%20https://omiro.site.je/blog/payment-gateway-for-woocommerce-pakistan-jazzcash-easypaisa-and-cards.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/payment-gateway-for-woocommerce-pakistan-jazzcash-easypaisa-and-cards.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
