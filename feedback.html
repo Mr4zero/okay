@@ -4,7 +4,7 @@
 <img class="logo" src="https://omiro.site.je/omiro-logo-animation-email.gif" alt="OMIRO animated logo">
 <h1>Help OMIRO serve you better</h1>
 <p>Your feedback helps us improve prices, payments, availability and tutorial guides for Pakistan readers.</p>
-<form action="https://formsubmit.co/omiro.pk@gmail.com" method="POST">
+<form id="feedbackForm" action="https://formsubmit.co/omiro.pk@gmail.com" method="POST">
 <input type="hidden" name="_subject" value="New OMIRO feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="source" id="source" value="website">
@@ -63,7 +63,15 @@
 <label class="field"><input type="checkbox" name="consent" value="yes" required> I agree OMIRO may use this feedback to improve its guides.</label>
 <button class="btn" type="submit">Send feedback</button>
 <p class="note">Feedback goes to OMIRO email for review. Do not send passwords, payment details or private documents.</p>
-</form></section></main>
+</form></section><section id="success" class="card" style="display:none;text-align:center;overflow:hidden;position:relative;">
+<div class="party">🎉 ✨ 🎊 ⭐ 🎉</div>
+<h1>Thanks for your feedback 🎉</h1>
+<p>Your feedback has been received. OMIRO will use it to improve guides, services and future features.</p>
+<button class="btn" type="button" onclick="closePage()">Close page</button>
+<p class="note">If the page does not close automatically, you can close this browser tab.</p>
+</section>
+<style>.party{font-size:42px;letter-spacing:8px;animation:pop 1s ease-in-out infinite alternate}@keyframes pop{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.12) rotate(2deg)}}</style>
+</main>
 <script>
 const rating=document.getElementById('rating');
 for(let i=0;i<=10;i++){const l=document.createElement('label');l.innerHTML=`<input type="radio" name="nps_rating" value="${i}" required>${i}`;rating.appendChild(l)}
@@ -71,4 +79,22 @@ const q=new URLSearchParams(location.search);
 const r=q.get('rating'); if(r!==null){const el=document.querySelector(`input[name="nps_rating"][value="${r}"]`); if(el) el.checked=true;}
 document.getElementById('source').value=q.get('source')||'website';
 document.getElementById('guide_url').value=q.get('guide')||document.referrer||'';
+</script><script>
+function closePage(){window.close(); setTimeout(()=>{location.href='https://omiro.site.je/'},600)}
+document.getElementById('feedbackForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const form=e.target; const btn=form.querySelector('button[type="submit"]');
+  btn.disabled=true; btn.textContent='Sending...';
+  try{
+    const data=new FormData(form);
+    const res=await fetch('https://formsubmit.co/ajax/omiro.pk@gmail.com',{method:'POST',body:data,headers:{'Accept':'application/json'}});
+    if(!res.ok) throw new Error('submit failed');
+    form.closest('section').style.display='none';
+    document.getElementById('success').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }catch(err){
+    btn.disabled=false; btn.textContent='Send feedback';
+    alert('Feedback could not be sent. Please try again.');
+  }
+});
 </script></body></html>
