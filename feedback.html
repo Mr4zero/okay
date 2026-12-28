@@ -113,15 +113,15 @@ if(new URLSearchParams(location.search).get('success')==='1'){
   document.getElementById('success').style.display='block';
 }
 </script><script>
-document.getElementById('feedbackForm').addEventListener('submit',function(e){
+document.getElementById('feedbackForm').addEventListener('submit',async function(e){
+  e.preventDefault();
   const form=e.target;
   const required=['business_name','whatsapp','city','business_category','website_status','services','category'];
   const missing=required.filter(id=>!document.getElementById(id).value.trim());
   const rating=form.querySelector('input[name="nps_rating"]:checked');
   const consent=form.querySelector('input[name="consent"]:checked');
+  const box=document.getElementById('formError');
   if(missing.length||!rating||!consent){
-    e.preventDefault();
-    const box=document.getElementById('formError');
     box.style.display='block';
     box.textContent='Please complete all required fields marked with a red star.';
     box.scrollIntoView({behavior:'smooth',block:'center'});
@@ -129,5 +129,27 @@ document.getElementById('feedbackForm').addEventListener('submit',function(e){
   }
   const btn=form.querySelector('button[type="submit"]');
   btn.disabled=true; btn.textContent='Sending feedback...';
+  box.style.display='none';
+  const data={};
+  new FormData(form).forEach((value,key)=>{ if(data[key]){ data[key]=[].concat(data[key],value); } else { data[key]=value; } });
+  try{
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),20000);
+    const response=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:controller.signal});
+    clearTimeout(timer);
+    const result=await response.json();
+    if(result.success){
+      document.querySelector('main .card').style.display='none';
+      document.getElementById('success').style.display='block';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }else{
+      throw new Error(result.message||'Submission failed');
+    }
+  }catch(error){
+    btn.disabled=false; btn.textContent='Send feedback';
+    box.style.display='block';
+    box.textContent='Feedback could not be sent. Please check your internet connection and try again.';
+    box.scrollIntoView({behavior:'smooth',block:'center'});
+  }
 });
 </script></body></html>
