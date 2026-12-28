@@ -131,7 +131,7 @@ document.getElementById('feedbackForm').addEventListener('submit',async function
   btn.disabled=true; btn.textContent='Sending feedback...';
   box.style.display='none';
   const data={};
-  new FormData(form).forEach((value,key)=>{ if(data[key]){ data[key]=[].concat(data[key],value); } else { data[key]=value; } });
+  new FormData(form).forEach((value,key)=>{ if(key==='redirect') return; if(data[key]){ data[key]=data[key]+', '+value; } else { data[key]=value; } });
   try{
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),20000);
