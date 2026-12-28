@@ -44,7 +44,7 @@
   function metaHTML(p) {
     return '<p class="blog-meta"><a class="blog-tag" href="/category/' + catSlug(p.category) + '.html">' +
       escHtml(p.category) + '</a><time datetime="' + escHtml(p.date) + '">' + escHtml(formatDate(p)) +
-      '</time><span aria-hidden="true">·</span><span>' + escHtml(p.reading) + "</span></p>";
+      '</time> · <span>' + escHtml(p.reading) + "</span></p>";
   }
   /* ui68 portal: keep the licensed thumbnail srcset from blog.html, but
      Wikimedia thumbnails only exist at standard widths (500/960/1280);
@@ -62,7 +62,7 @@
     var ss = cleanSrcset(p.imgSrcset);
     return (p.imgFit === "logo" ? ' class="img-logo" data-img-fit="logo"' : "") +
       ' src="' + escHtml(p.img) + '" alt="' + escHtml(p.imgAlt || ("Illustrative photo for: " + p.title)) +
-      '" width="1200" height="675" loading="' + (eager ? "eager" : "lazy") + '" decoding="async"' +
+      '" width="1200" height="675" loading="' + (eager ? "eager" : "lazy") + '"' + (eager ? ' fetchpriority="high"' : '') + ' decoding="async"' +
       (ss ? ' srcset="' + escHtml(ss) + '" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"' : "");
   }
   function thumbHTML(p, cls) {
