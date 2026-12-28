@@ -53,3 +53,14 @@ details.ai-disclosure p{margin:10px 0 0;line-height:1.65}
 
 /* ui81 live defect fixes: cards render immediately, no empty placeholders until scroll */
 .blog-card,.side-story,.request-card,.card{content-visibility:visible !important;contain-intrinsic-size:none !important}
+
+/* ui82 mobile headline compact: category directly above title, top aligned */
+.portal-utility{display:none !important}
+@media (max-width:700px){
+.portal-home .portal-headlines-list li,.headlines-list li{align-items:start !important;height:auto !important;min-height:0 !important}
+.portal-home .portal-headline-body,.headline-body{display:flex;flex-direction:column;justify-content:flex-start !important;min-width:0}
+.portal-home .portal-headline-cat,.headline-cat{display:block !important;min-height:0 !important;padding:0 !important;margin:0 0 2px !important;line-height:1.25}
+.portal-home .portal-headline-title,.headline-title{margin:0 !important;line-height:1.3}
+.portal-home .portal-headline-meta,.headline-meta{margin-top:3px !important;line-height:1.35}
+.portal-home .portal-headline-thumb,.headline-thumb{align-self:start !important}
+}
