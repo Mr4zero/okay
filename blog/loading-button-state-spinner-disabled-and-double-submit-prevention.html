@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loading Button State: Spinner, Disabled and Double Submit Prevention | Omiro Blog</title>
+  <meta name="description" content="A loading button must prevent double submits without trapping the user. Show progress in place, disable repeat taps, keep the label meaningful, and always restore the button on failure." />
+  <link rel="canonical" href="https://omiro.site.je/blog/loading-button-state-spinner-disabled-and-double-submit-prevention.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Loading Button State: Spinner, Disabled and Double Submit Prevention | Omiro Blog" />
+  <meta property="og:description" content="A loading button must prevent double submits without trapping the user. Show progress in place, disable repeat taps, keep the label meaningful, and always restore the button on failure." />
+  <meta property="og:url" content="https://omiro.site.je/blog/loading-button-state-spinner-disabled-and-double-submit-prevention.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/3782023/pexels-photo-3782023.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Loading Button State: Spinner, Disabled and Double Submit Prevention | Omiro Blog" />
+  <meta name="twitter:description" content="A loading button must prevent double submits without trapping the user. Show progress in place, disable repeat taps, keep the label meaningful, and always restore the button on failure." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/3782023/pexels-photo-3782023.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/loading-button-state-spinner-disabled-and-double-submit-prevention.html#webpage", "url": "https://omiro.site.je/blog/loading-button-state-spinner-disabled-and-double-submit-prevention.html", "name": "Loading Button State: Spinner, Disabled and Double Submit Prevention", "description": "A loading button must prevent double submits without trapping the user. Show progress in place, disable repeat taps, keep the label meaningful, and always restore the button on failure.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/loading-button-state-spinner-disabled-and-double-submit-prevention.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/loading-button-state-spinner-disabled-and-double-submit-prevention.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/loading-button-state-spinner-disabled-and-double-submit-prevention.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/loading-button-state-spinner-disabled-and-double-submit-prevention.html#webpage"}, "headline": "Loading Button State: Spinner, Disabled and Double Submit Prevention", "description": "A loading button must prevent double submits without trapping the user. Show progress in place, disable repeat taps, keep the label meaningful, and always restore the button on failure.", "url": "https://omiro.site.je/blog/loading-button-state-spinner-disabled-and-double-submit-prevention.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "UI Design", "image": "https://images.pexels.com/photos/3782023/pexels-photo-3782023.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 846}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/loading-button-state-spinner-disabled-and-double-submit-prevention.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "UI Design", "item": "https://omiro.site.je/category/ui-design.html"}, {"@type": "ListItem", "position": 4, "name": "Loading Button State: Spinner, Disabled and Double Submit Prevention", "item": "https://omiro.site.je/blog/loading-button-state-spinner-disabled-and-double-submit-prevention.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="UI Design" data-tags="loading button state, double submit, spinner UX, form design, UI design">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/ui-design.html">UI Design</a></nav>
+        <p class="blog-meta"><span class="blog-tag">UI Design</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Loading Button State: Spinner, Disabled and Double Submit Prevention</h1><p>A loading button must prevent double submits without trapping the user. Show progress in place, disable repeat taps, keep the label meaningful, and always restore the button on failure.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/3782023/pexels-photo-3782023.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/3782023/pexels-photo-3782023.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/3782023/pexels-photo-3782023.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/3782023/pexels-photo-3782023.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/3782023/pexels-photo-3782023.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Closed laptop on a wooden table surrounded by hand drawn wireframes" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/3782023/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>The double submit problem</h2><p>Double taps are normal behaviour on slow networks. A user taps Pay, nothing visibly happens, so they tap again, and now two orders, two charges or two messages exist. In Pakistan, where mobile data quality varies street by street, the gap between tap and feedback is where duplicates are born.</p><p>The fix starts in the first hundred milliseconds: the button must acknowledge the tap instantly with a pressed state, then show progress. Feedback delayed until the server responds teaches users that tapping again is how you make things happen.</p><h2>Design the loading state in place</h2><p>Keep the button the same width and position so the layout does not jump, replace or accompany the label with a spinner, and change the text to the action in progress. Placing order tells the user what to wait for; a lone spinner could mean anything. Maintain contrast in the disabled appearance so the label stays readable.</p><p>Disable the button against repeat taps, but do not grey it into invisibility. Use aria-disabled or the disabled attribute thoughtfully, and announce progress through a status region so screen reader users hear that submission started and, later, whether it succeeded.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/4219157/pexels-photo-4219157.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Hands sketching wireframe layouts on paper with a pencil" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/4219157/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Timeouts and honest waiting</h2><p>Long waits need escalation. After several seconds, add reassurance that the request is still working and warn against closing or refreshing where that matters, such as payment. After a defined timeout, stop pretending: show that the result is unknown, explain how to check, and give a reference number if one exists.</p><p>Never spin forever. An infinite spinner converts a recoverable failure into a support ticket and a lost customer. Decide timeout behaviour per action with the backend team, because the interface can only be honest about states the system actually tracks.</p><h2>Failure must restore control</h2><p>When submission fails, restore the button to its active state, preserve everything the user entered, and place the error where it can be acted on. A button stuck disabled after an error forces a page refresh and data loss, which users correctly read as the product punishing them for its own failure.</p><p>Distinguish validation errors, which belong beside fields, from network and server errors, which need a summary and retry. If retrying is safe, say so; if the previous attempt may have succeeded, say that instead and show how to verify before paying or sending again.</p><h2>Server side protection is not optional</h2><p>Interface disabling stops honest double taps, not duplicate requests. Refresh during submission, browser back and resubmit, automatic network retries and two open tabs all bypass the button. Payments, orders and bookings need idempotency keys so the same request processed twice creates one result.</p><p>Design and engineering should agree on this before launch, because retrofitting idempotency after duplicate charges is painful. The button state is the visible half of a contract; the server guarantee is the half that protects money.</p><h2>Test on bad networks</h2><p>Test loading states with throttled connections, airplane mode mid submission, and double tap scripts, on a mid range Android phone rather than a flagship on office Wi-Fi. Check that layout does not shift, focus is not lost, and the success state arrives as a clear confirmation, not merely a spinner stopping.</p><p>Include the success transition in the design: button confirmation, toast, or navigation to a receipt with a reference. Users who are unsure whether an order placed will place it again or call support. Certainty at the end is the point of the whole state.</p><p>Agree the contract between design and engineering in writing: button behaviour, timeout, retry safety, idempotency, and what the user sees in each outcome. Test the contract with forced server delays and failures in staging. Duplicate orders and charges are rarely one team&#x27;s bug; they are usually an unowned gap between interface feedback and server guarantees that nobody tested end to end.</p><h2>Loading Button State: Spinner, Disabled and Double Submit Prevention checklist</h2><ul><li>Disable repeat submission on first valid tap</li><li>Keep button width stable while loading</li><li>Label the action in progress, for example Placing order</li><li>Restore the button with an error on failure</li><li>Protect the server with idempotency as well</li></ul><p>Keep reading: <a href="/blog/skeleton-loading-screen-design-code.html">Skeleton Loading Screens: Design and CSS Code</a> and <a href="/blog/checkout-form-friction-pakistan-ecommerce.html">Checkout Form Friction: Why Pakistani Shoppers Drop Off</a> and <a href="/blog/write-error-messages-users-can-act-on-ux-guide.html">How to Write Error Messages Users Can Actually Act On</a>. More in <a href="/category/ui-design.html">UI Design</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Should the button text change while loading?</summary><p>Yes, to a present tense version of the action: Placing order, Sending code, Saving. A spinner alone does not tell screen reader or low vision users what is happening.</p></details><details><summary>How long before showing a spinner?</summary><p>Immediately for actions that usually take over a second, or after a short delay around 300 milliseconds to avoid flicker on fast responses. Never leave a tapped button looking untouched.</p></details><details><summary>Is disabling the button enough to stop duplicates?</summary><p>No. Refresh, back button, network retries and two tabs can still resubmit. The server needs idempotency keys or duplicate detection for payments and orders.</p></details></div><h2>Sources</h2><ul><li><a href="https://m3.material.io/components/progress-indicators/guidelines" target="_blank" rel="noopener">Material Design: progress indicators</a></li><li><a href="https://m3.material.io/components/buttons/guidelines" target="_blank" rel="noopener">Material Design: buttons</a></li><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html" target="_blank" rel="noopener">W3C WAI: status messages</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Loading%20Button%20State:%20Spinner,%20Disabled%20and%20Double%20Submit%20Prevention&amp;url=https%3A//omiro.site.je/blog/loading-button-state-spinner-disabled-and-double-submit-prevention.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Loading Button State: Spinner, Disabled and Double Submit Prevention%20https://omiro.site.je/blog/loading-button-state-spinner-disabled-and-double-submit-prevention.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/loading-button-state-spinner-disabled-and-double-submit-prevention.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
