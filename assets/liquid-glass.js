@@ -142,7 +142,7 @@
       seen[slug] = post;
       posts.push(post);
     }
-    posts.sort(function(a,b){var d=String(b.date||"").localeCompare(String(a.date||""));return d||String(b.slug||"").localeCompare(String(a.slug||""));});
+    posts.sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""));});
     return posts;
   }
   /* ---------- Top Story rotation: a new latest article every 10 minutes ----------
