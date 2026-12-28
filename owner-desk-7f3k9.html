@@ -417,7 +417,7 @@ body.folded #lockBtn::after{content:"Lock";font-size:14px}
       <div class="timeline-head"><div><p class="label">Control room timeline</p><h2>Articles growth, day by day</h2><p class="note">Drag the timeline. Every number below is a real reported total.</p></div><div><span class="live-dot"><i></i>Live total</span><div class="timeline-value" id="timelineValue">260 articles</div><p class="note" id="timelineDate">27 December 2026</p></div></div>
       <input id="timelineRange" type="range" min="0" max="3" step="1" value="3" aria-label="Choose growth date">
       <div class="timeline-days"><span>24 Dec</span><span>25 Dec</span><span>26 Dec</span><span>27 Dec</span></div>
-      <div class="activity-grid"><div class="activity-item"><span class="label">Published today</span><b>66 articles</b><span class="note">Six batches, quality gates on</span></div><div class="activity-item"><span class="label">Developer guides</span><b>106 total</b><span class="note">6 new deep guides today</span></div><div class="activity-item"><span class="label">Support promise</span><b>24/7</b><span class="note">Urdu, Punjabi and English, first response within 5 minutes</span></div></div>
+      <div class="activity-grid"><div class="activity-item"><span class="label">Published today</span><b>66 articles</b><span class="note">Six batches, quality gates on</span></div><div class="activity-item"><span class="label">Developer guides</span><b>138 total</b><span class="note">6 new deep guides today</span></div><div class="activity-item"><span class="label">Support promise</span><b>24/7</b><span class="note">Urdu, Punjabi and English, first response within 5 minutes</span></div></div>
     </section>
 <section class="grid cols-2">
       <article class="card glass">
@@ -469,7 +469,7 @@ body.folded #lockBtn::after{content:"Lock";font-size:14px}
           <div><span class="label">Website</span><b>omiro.site.je</b><span class="note">Tech news, startups and AI publication, English only</span></div>
           <div><span class="label">Total pages</span><b>433</b><span class="note">260 articles, 24 categories, hubs and service pages</span></div>
           <div><span class="label">Discovery files</span><b>427</b><span class="note">Sitemap URLs, feed 260 items, search index 455 entries</span></div>
-          <div><span class="label">Developer Hub</span><b>106 guides</b><span class="note">82 tutorials, 24 resources, 6 new guides daily in the system</span></div>
+          <div><span class="label">Developer Hub</span><b>138 guides</b><span class="note">82 tutorials, 24 resources, 6 new guides daily in the system</span></div>
           <div><span class="label">Prompts hub</span><b>30 prompts</b><span class="note">Master depth, image on every card, copy ready</span></div>
           <div><span class="label">Services</span><b>5 services</b><span class="note">Software, websites, hosting and domain setup, automations, graphic design</span></div>
           <div><span class="label">Hosting</span><b>Free host</b><span class="note">InfinityFree today. Google cannot fetch the sitemap, so a hosting shift is the main unlock</span></div>
@@ -693,7 +693,7 @@ body.folded #lockBtn::after{content:"Lock";font-size:14px}
 <p class="note foot-note">This panel is a static snapshot updated during daily work. Live numbers always come from Google Analytics, Search Console and Bing. The password gate is casual protection only, not real security.</p>
 <section class="card glass" id="depth"><h2>Control room depth</h2><p>Every operating area in one place, with current status and next action.</p><div id="depthGrid">
 <article><h3>Content</h3><p>260 articles, 24 categories, feed 260, More stories 5 cards, tables mobile cards.</p><p><strong>Next:</strong> daily 8 to 10 original articles.</p></article>
-<article><h3>Developer Hub</h3><p>106 guides, 30 prompts, code blocks vertical scroll, master depth.</p><p><strong>Next:</strong> 6 deep guides daily.</p></article>
+<article><h3>Developer Hub</h3><p>138 guides, 30 prompts, code blocks vertical scroll, master depth.</p><p><strong>Next:</strong> 6 deep guides daily.</p></article>
 <article><h3>Analytics</h3><p>31 users, 1,235 views, 73 sessions, engagement 3m 13s, key events 0.</p><p><strong>Next:</strong> Google Signals owner decision.</p></article>
 <article><h3>SEO and indexing</h3><p>Bing healthy, Google host blocker, sitemap 428, search index 428.</p><p><strong>Next:</strong> hosting shift unlock.</p></article>
 <article><h3>Backlinks</h3><p>Earned 0 verified, prospects and drafts in approval queue, nothing sent.</p><p><strong>Next:</strong> first wave approval.</p></article>
@@ -713,7 +713,7 @@ const DATA = {
   stats: [
     ["Articles published", "233", "66 added today"],
     ["Prompts in hub", "30", "Master depth, copy ready"],
-    ["Developer guides", "106", "Across 8 topic areas"],
+    ["Developer guides", "138", "Across 7 topic areas"],
     ["Earned backlinks", "0", "Verified live links only"]
   ],
 
@@ -993,7 +993,7 @@ themeBtn.addEventListener("click", () => {
 });
 const copyBtn=$("copyReport");
 if(copyBtn) copyBtn.addEventListener("click", async()=>{
-  const text="Omiro today: 260 articles (66 added), 106 developer guides, 30 prompts, earned backlinks 0 verified, analytics 31 active users, 1,235 views, 73 sessions. Blocked: Google indexing on current host. Waiting: outreach approval, Google Signals decision, hosting timing.";
+  const text="Omiro today: 260 articles (66 added), 138 developer guides, 30 prompts, earned backlinks 0 verified, analytics 31 active users, 1,235 views, 73 sessions. Blocked: Google indexing on current host. Waiting: outreach approval, Google Signals decision, hosting timing.";
   try{ await navigator.clipboard.writeText(text); setStatus($("copyMsg"), "Success: today summary copied.", "success"); }
   catch(e){ setStatus($("copyMsg"), "Copy failed in this browser. Summary: " + text, "error"); }
 });
