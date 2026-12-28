@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build a RAG Chatbot Over Your Own PDFs: Chunking, Embeddings and Citations | Omiro Blog</title>
+  <meta name="description" content="A chatbot that answers from your own PDFs is mostly a search problem, not a model problem. This guide explains chunking, embeddings, retrieval and citations in plain order, with the failure cases." />
+  <link rel="canonical" href="https://omiro.site.je/blog/build-a-rag-chatbot-over-your-own-pdfs-chunking-embeddings-and-citations.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Build a RAG Chatbot Over Your Own PDFs: Chunking, Embeddings and Citations | Omiro Blog" />
+  <meta property="og:description" content="A chatbot that answers from your own PDFs is mostly a search problem, not a model problem. This guide explains chunking, embeddings, retrieval and citations in plain order, with the failure cases." />
+  <meta property="og:url" content="https://omiro.site.je/blog/build-a-rag-chatbot-over-your-own-pdfs-chunking-embeddings-and-citations.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/5915194/pexels-photo-5915194.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Build a RAG Chatbot Over Your Own PDFs: Chunking, Embeddings and Citations | Omiro Blog" />
+  <meta name="twitter:description" content="A chatbot that answers from your own PDFs is mostly a search problem, not a model problem. This guide explains chunking, embeddings, retrieval and citations in plain order, with the failure cases." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/5915194/pexels-photo-5915194.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/build-a-rag-chatbot-over-your-own-pdfs-chunking-embeddings-and-citations.html#webpage", "url": "https://omiro.site.je/blog/build-a-rag-chatbot-over-your-own-pdfs-chunking-embeddings-and-citations.html", "name": "Build a RAG Chatbot Over Your Own PDFs: Chunking, Embeddings and Citations", "description": "A chatbot that answers from your own PDFs is mostly a search problem, not a model problem. This guide explains chunking, embeddings, retrieval and citations in plain order, with the failure cases.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/build-a-rag-chatbot-over-your-own-pdfs-chunking-embeddings-and-citations.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/build-a-rag-chatbot-over-your-own-pdfs-chunking-embeddings-and-citations.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/build-a-rag-chatbot-over-your-own-pdfs-chunking-embeddings-and-citations.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/build-a-rag-chatbot-over-your-own-pdfs-chunking-embeddings-and-citations.html#webpage"}, "headline": "Build a RAG Chatbot Over Your Own PDFs: Chunking, Embeddings and Citations", "description": "A chatbot that answers from your own PDFs is mostly a search problem, not a model problem. This guide explains chunking, embeddings, retrieval and citations in plain order, with the failure cases.", "url": "https://omiro.site.je/blog/build-a-rag-chatbot-over-your-own-pdfs-chunking-embeddings-and-citations.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "AI Tools", "image": "https://images.pexels.com/photos/5915194/pexels-photo-5915194.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1290}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/build-a-rag-chatbot-over-your-own-pdfs-chunking-embeddings-and-citations.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "AI Tools", "item": "https://omiro.site.je/category/ai-tools.html"}, {"@type": "ListItem", "position": 4, "name": "Build a RAG Chatbot Over Your Own PDFs: Chunking, Embeddings and Citations", "item": "https://omiro.site.je/blog/build-a-rag-chatbot-over-your-own-pdfs-chunking-embeddings-and-citations.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="AI Tools" data-tags="AI Tools, Pakistan, build a rag chatbot over your own pdfs chunking embeddings and citations">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/ai-tools.html">AI Tools</a></nav>
+        <p class="blog-meta"><span class="blog-tag">AI Tools</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>7 min read</span></p>
+        <h1>Build a RAG Chatbot Over Your Own PDFs: Chunking, Embeddings and Citations</h1><p>A chatbot that answers from your own PDFs is mostly a search problem, not a model problem. This guide explains chunking, embeddings, retrieval and citations in plain order, with the failure cases.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/5915194/pexels-photo-5915194.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/5915194/pexels-photo-5915194.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/5915194/pexels-photo-5915194.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/5915194/pexels-photo-5915194.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/5915194/pexels-photo-5915194.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Woman reviewing printed documents at a desk with a laptop by a window" width="1200" height="675" decoding="async"><figcaption>Photo: Rodnae Productions via Pexels (Pexels License). <a href="https://www.pexels.com/photo/5915194/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>What RAG actually does</h2><p>Retrieval-augmented generation, or RAG, answers questions from your documents in two phases. First, when documents are added, each file is split into short passages called chunks, each chunk is turned into an embedding, and the embeddings are stored in a searchable index often called a vector store. Second, when a user asks a question, the question is embedded the same way, the index returns the chunks closest in meaning, and those chunks are placed in the prompt so the model answers from your text instead of only from what it learned in training.</p><p>That design is why RAG suits a Pakistani business with policy PDFs, product manuals, price lists or support documents. Updating knowledge means updating documents and re-indexing them, not retraining a model. It also means answer quality is capped by retrieval quality. If the right passage is never retrieved, even a strong model will either guess or correctly say it does not know, and from the user&#x27;s seat both look like failure.</p><h2>Prepare PDFs before you embed anything</h2><p>Most PDF problems are extraction problems. Scanned pages with no text layer, two-column layouts read in the wrong order, tables flattened into nonsense, and headers repeated on every page all poison the index before embeddings get a chance. Extract text from a sample of your real files first and read it. If a human cannot follow the extracted text, the chatbot will not rescue it. Keep page numbers and document titles attached to every chunk from the start, because you cannot add trustworthy citations later if provenance was thrown away during extraction.</p><p>Decide what should not be indexed at all. Drafts, expired price lists, internal notes and documents with personal data do not become safe because a chatbot is internal. RAG systems repeat what they retrieve, so access control has to happen at retrieval time: a user should only ever receive chunks from documents they are allowed to see. Filtering after the answer is generated is too late.</p><ul><li>Read extracted text from real files before building anything.</li><li>Keep title, page and section metadata on every chunk.</li><li>Exclude expired, draft and sensitive documents from the index.</li><li>Enforce document permissions during retrieval, not after generation.</li></ul><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/6077497/pexels-photo-6077497.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Person in business attire reviewing paper documents at a desk" width="1200" height="675" decoding="async"><figcaption>Photo: Ekaterina Bolovtsova via Pexels (Pexels License). <a href="https://www.pexels.com/photo/6077497/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Chunking: the decision that matters most</h2><p>Chunks that are too large dilute meaning, waste prompt space and bury the one sentence that answers the question. Chunks that are too small lose the context that makes a sentence true, such as which product, which year or which exception applies. A sensible starting point is to split on document structure first, headings and paragraphs, and only fall back to fixed-size splitting for long sections. Overlap between neighbouring chunks helps when an answer sits across a boundary, at the cost of storing and retrieving some duplicated text.</p><p>Hosted tools make their own defaults. OpenAI&#x27;s vector store file creation documentation states its automatic chunking strategy currently uses a maximum chunk size of 800 tokens with 400 tokens of overlap, and that a static strategy can set those values yourself. Treat any default as a starting point to test against your documents, not as a guarantee. A legal contract, a product manual and a frequently asked questions sheet rarely want identical chunking.</p><h2>Embeddings and retrieval, without the magic</h2><p>An embedding is a numerical representation of text that can be used to measure relatedness between two pieces of text. OpenAI&#x27;s embedding model documentation describes embeddings as useful for search, clustering, recommendations, anomaly detection and classification. In a RAG system the practical effect is that a question about delivery charges can retrieve a passage about shipping fees even when the exact words differ, because the meanings are close.</p><p>Semantic search alone still misses exact strings people care about, such as model numbers, error codes, clause numbers and names. That is why serious setups combine vector search with keyword search and then rerank the combined results before sending a small set of chunks to the model. Whatever stack you choose, log the retrieved chunks for every test question. When an answer is wrong, the first debugging step is always the same: read what the model was actually given. If the right passage is missing, fix extraction, chunking or retrieval. Prompt wording cannot compensate for absent evidence.</p><h2>Citations and the honest fallback</h2><p>Citations turn a chatbot from an oracle into a tool a team can trust. Instruct the model to answer only from the retrieved passages, cite the source document and page for each claim, and say plainly when the passages do not contain the answer. OpenAI&#x27;s vector store search returns content chunks with filename and a similarity score, which gives you the raw material to show users where an answer came from. Show the citation next to the claim, not buried at the end, and let users open the source passage.</p><p>Test with questions your documents cannot answer, questions with outdated and current versions of the same policy, and questions in the mix of English and Roman Urdu your customers actually use. A system that refuses cleanly when evidence is missing is worth more than one that always produces a fluent answer. Fluency is cheap. Grounded, checkable answers are the product.</p><ul><li>Answer only from retrieved passages and cite document and page per claim.</li><li>Refuse or escalate when retrieved evidence does not contain the answer.</li><li>Log retrieved chunks so wrong answers can be traced to extraction, chunking or retrieval.</li><li>Test unanswerable, conflicting and Roman Urdu questions before launch.</li></ul><h2>Build a RAG Chatbot Over Your Own PDFs: Chunking, Embeddings and Citations checklist</h2><ul><li>Extract and manually read text from sample PDFs, including tables and scanned pages.</li><li>Remove expired, draft and sensitive documents from the indexing set.</li><li>Chunk on headings and paragraphs first, with overlap, and keep page metadata.</li><li>Embed chunks and store them in a vector store with permission filters.</li><li>Combine semantic and keyword retrieval where exact codes or names matter.</li><li>Require citations per claim and a clean refusal when evidence is missing.</li><li>Log retrieved chunks and test unanswerable and conflicting questions before launch.</li></ul><p>Keep reading: <a href="/blog/add-ai-chatbot-website-no-code-guide.html">Add an AI Chatbot to Your Website No Code: 2026 Guide</a> and <a href="/blog/ai-agent-vs-chatbot-business-pakistan-guide.html">AI Agent vs Chatbot: What a Pakistani Business Actually Needs</a>. More in <a href="/category/ai-tools.html">AI Tools</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Do I need to fine-tune a model for my PDFs?</summary><p>Usually no. RAG keeps knowledge in your documents and retrieves relevant passages at question time, so updating a policy means updating the document and index. Fine-tuning is better suited to behaviour and format than to storing changing facts.</p></details><details><summary>What chunk size should I start with?</summary><p>Start from document structure, headings and paragraphs, and test. As a reference point, OpenAI&#x27;s automatic vector store chunking currently uses 800 tokens maximum with 400 tokens of overlap, and allows static settings if you want control.</p></details><details><summary>Why does my chatbot give wrong answers confidently?</summary><p>Usually retrieval failed: the right passage was not extracted cleanly, was split badly, or was not returned for that question, and the model filled the gap. Log retrieved chunks and instruct the model to refuse when evidence is missing.</p></details><details><summary>Can a RAG chatbot handle Urdu or Roman Urdu questions?</summary><p>It can be tested, not assumed. Embeddings measure meaning across wording differences, but your documents, embedding model and answer model all affect results. Build a test set of real customer questions in the language mix you expect.</p></details><details><summary>How do citations work in practice?</summary><p>Keep document title, page and section metadata on every chunk, retrieve chunks with that metadata, and require the model to cite the source for each claim so users can open and verify the passage.</p></details></div><h2>Sources</h2><ul><li><a href="https://platform.openai.com/docs/api-reference/vector-stores-files/createFile" target="_blank" rel="noopener">OpenAI API reference, create vector store file and chunking strategy</a></li><li><a href="https://platform.openai.com/docs/api-reference/vector-stores/search" target="_blank" rel="noopener">OpenAI API reference, search vector store</a></li><li><a href="https://platform.openai.com/docs/models/text-embedding-3-large" target="_blank" rel="noopener">OpenAI, text-embedding-3-large model documentation</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Build%20a%20RAG%20Chatbot%20Over%20Your%20Own%20PDFs:%20Chunking,%20Embeddings%20and%20Citations&amp;url=https%3A//omiro.site.je/blog/build-a-rag-chatbot-over-your-own-pdfs-chunking-embeddings-and-citations.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Build a RAG Chatbot Over Your Own PDFs: Chunking, Embeddings and Citations%20https://omiro.site.je/blog/build-a-rag-chatbot-over-your-own-pdfs-chunking-embeddings-and-citations.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/build-a-rag-chatbot-over-your-own-pdfs-chunking-embeddings-and-citations.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

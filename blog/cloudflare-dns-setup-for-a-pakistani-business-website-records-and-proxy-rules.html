@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloudflare DNS Setup for a Pakistani Business Website: Records and Proxy Rules | Omiro Blog</title>
+  <meta name="description" content="Moving a business website to Cloudflare DNS is safe when records are copied exactly and proxy rules are respected, and painful when email records get proxied or nameservers are changed before." />
+  <link rel="canonical" href="https://omiro.site.je/blog/cloudflare-dns-setup-for-a-pakistani-business-website-records-and-proxy-rules.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Cloudflare DNS Setup for a Pakistani Business Website: Records and Proxy Rules | Omiro Blog" />
+  <meta property="og:description" content="Moving a business website to Cloudflare DNS is safe when records are copied exactly and proxy rules are respected, and painful when email records get proxied or nameservers are changed before." />
+  <meta property="og:url" content="https://omiro.site.je/blog/cloudflare-dns-setup-for-a-pakistani-business-website-records-and-proxy-rules.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/5073493/pexels-photo-5073493.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cloudflare DNS Setup for a Pakistani Business Website: Records and Proxy Rules | Omiro Blog" />
+  <meta name="twitter:description" content="Moving a business website to Cloudflare DNS is safe when records are copied exactly and proxy rules are respected, and painful when email records get proxied or nameservers are changed before." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/5073493/pexels-photo-5073493.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/cloudflare-dns-setup-for-a-pakistani-business-website-records-and-proxy-rules.html#webpage", "url": "https://omiro.site.je/blog/cloudflare-dns-setup-for-a-pakistani-business-website-records-and-proxy-rules.html", "name": "Cloudflare DNS Setup for a Pakistani Business Website: Records and Proxy Rules", "description": "Moving a business website to Cloudflare DNS is safe when records are copied exactly and proxy rules are respected, and painful when email records get proxied or nameservers are changed before.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/cloudflare-dns-setup-for-a-pakistani-business-website-records-and-proxy-rules.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/cloudflare-dns-setup-for-a-pakistani-business-website-records-and-proxy-rules.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/cloudflare-dns-setup-for-a-pakistani-business-website-records-and-proxy-rules.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/cloudflare-dns-setup-for-a-pakistani-business-website-records-and-proxy-rules.html#webpage"}, "headline": "Cloudflare DNS Setup for a Pakistani Business Website: Records and Proxy Rules", "description": "Moving a business website to Cloudflare DNS is safe when records are copied exactly and proxy rules are respected, and painful when email records get proxied or nameservers are changed before.", "url": "https://omiro.site.je/blog/cloudflare-dns-setup-for-a-pakistani-business-website-records-and-proxy-rules.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Hosting", "image": "https://images.pexels.com/photos/5073493/pexels-photo-5073493.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1094}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/cloudflare-dns-setup-for-a-pakistani-business-website-records-and-proxy-rules.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Hosting", "item": "https://omiro.site.je/category/hosting.html"}, {"@type": "ListItem", "position": 4, "name": "Cloudflare DNS Setup for a Pakistani Business Website: Records and Proxy Rules", "item": "https://omiro.site.je/blog/cloudflare-dns-setup-for-a-pakistani-business-website-records-and-proxy-rules.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Hosting" data-tags="Hosting, Pakistan, cloudflare dns setup for a pakistani business website records and proxy rules">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/hosting.html">Hosting</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Hosting</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>6 min read</span></p>
+        <h1>Cloudflare DNS Setup for a Pakistani Business Website: Records and Proxy Rules</h1><p>Moving a business website to Cloudflare DNS is safe when records are copied exactly and proxy rules are respected, and painful when email records get proxied or nameservers are changed before.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/5073493/pexels-photo-5073493.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/5073493/pexels-photo-5073493.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/5073493/pexels-photo-5073493.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/5073493/pexels-photo-5073493.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/5073493/pexels-photo-5073493.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Bundles of turquoise and black cables connecting hardware inside a server rack" width="1200" height="675" decoding="async"><figcaption>Photo: Brett Sayles via Pexels (Pexels License). <a href="https://www.pexels.com/photo/5073493/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Before you touch nameservers, inventory everything</h2><p>Cloudflare&#x27;s full setup is the common route: you add the domain, review the DNS records Cloudflare finds, then change nameservers at your registrar to the two authoritative nameservers Cloudflare assigns. The risk is not the nameserver change itself. The risk is discovering afterwards that a record your email, verification or subdomain depended on was never copied. Before starting, export or screenshot every record at your current DNS provider, including the boring TXT records nobody remembers creating.</p><p>Pay special attention to email. MX records route mail, and TXT records commonly carry SPF, DKIM and DMARC information and domain verification values. A website can look perfect while business email silently breaks because one TXT record was missed. For a Pakistani business that takes orders or invoices by email, that is the outage customers notice first.</p><ul><li>Export all current DNS records before adding the domain to Cloudflare.</li><li>List every subdomain in use: www, shop, mail, blog, staging and verification names.</li><li>Note which records belong to email and third-party verification.</li></ul><h2>The setup order Cloudflare documents</h2><p>Cloudflare&#x27;s documentation walks through adding the apex domain, reviewing DNS records, then changing nameservers at the registrar. It warns that if the assigned nameserver names are not copied exactly, DNS will not resolve correctly, and to wait up to 24 hours while the registrar updates nameservers. If DNSSEC is active on the domain, Cloudflare says to turn it off at the registrar before replacing nameservers, then re-enable it afterwards through Cloudflare.</p><p>Do the change at a quiet time for your business, not during a sale or a campaign. Keep the old DNS records untouched until the domain shows active in Cloudflare and you have tested the website, email sending and receiving, and any subdomains customers use. Rolling back is far easier while the old setup still exists.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/19226352/pexels-photo-19226352.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Hand inserting a fibre optic transceiver module into a network switch" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/19226352/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Proxy rules: orange cloud only for web traffic</h2><p>Proxy status controls whether HTTP and HTTPS traffic for a record routes through Cloudflare or goes directly to your origin server. When a record is proxied, Cloudflare sits between visitors and your server, optimizing, caching and protecting traffic. When it is DNS-only, Cloudflare responds with your server&#x27;s actual IP address and does not route web traffic through its network.</p><p>Only A, AAAA and CNAME records can be proxied. Other record types such as MX and TXT are always DNS-only. Cloudflare recommends proxying A, AAAA and CNAME records that serve web traffic, and says records used for other purposes, such as CNAME records that prove domain ownership, should not be proxied. The same logic applies to mail hostnames and other non-web services: if it is not HTTP or HTTPS web traffic, leave it DNS-only. Proxied records use a TTL of Auto, which Cloudflare sets to 300 seconds.</p><ul><li>Proxy the root and www records that serve the website.</li><li>Leave MX and TXT records DNS-only; they cannot be proxied.</li><li>Leave verification CNAME records and mail hostnames DNS-only.</li><li>Remember DNS-only records expose the origin IP address in DNS answers.</li></ul><h2>Records a typical business site needs</h2><p>A simple setup usually has an A record for the root domain pointing at the hosting server, a CNAME or A record for www, MX records for email, and TXT records for email authentication and verifications. Your host and email provider are the authority for the exact values. Copy them character for character. A single wrong digit in an IP address or a truncated DKIM value creates failures that look mysterious and waste hours.</p><p>After activation, test like a customer. Load the site on mobile data with Wi-Fi off, submit the contact or order form, send email to and from the business address, and check any subdomain linked from social profiles or invoices. Then check again the next day, because cached DNS answers mean some visitors may have seen the old route while you were testing the new one.</p><h2>Common failure cases and how to avoid them</h2><p>The classic failures are predictable: nameservers changed before records were reviewed, DNSSEC left on at the registrar during the switch, email records missed, a verification CNAME proxied so the third party cannot see it, and a mail hostname proxied so mail services break. Each one is prevented by the inventory and proxy rules above rather than by clever troubleshooting afterwards.</p><p>Keep a dated copy of the final record list in your business documents, with a note of who owns the registrar, Cloudflare and hosting accounts. DNS problems often become access problems: the person who set everything up has left, and nobody knows which account controls the domain. For a small business, that record sheet is as important as the setup itself.</p><h2>Cloudflare DNS Setup for a Pakistani Business Website: Records and Proxy Rules checklist</h2><ul><li>Export every existing DNS record, including TXT verification and email records.</li><li>Add the apex domain to Cloudflare and review imported records against the export.</li><li>Turn off DNSSEC at the registrar before changing nameservers if it is active.</li><li>Copy the two assigned Cloudflare nameservers exactly at the registrar.</li><li>Proxy only web-serving A, AAAA and CNAME records; keep MX, TXT, mail and verification records DNS-only.</li><li>Test website, forms, subdomains and email sending and receiving after activation and again next day.</li><li>Save a dated record list and account ownership notes for the business.</li></ul><p>Keep reading: <a href="/blog/website-migration-pakistan-hosting-downtime-email-guide.html">Website Migration in Pakistan: Move Hosting Without Downtime or Email Loss</a>. More in <a href="/category/hosting.html">Hosting</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Which Cloudflare records should be proxied?</summary><p>Proxy A, AAAA and CNAME records that serve web traffic, such as the root domain and www. Cloudflare recommends proxying records that serve web traffic and not proxying records used for other purposes, such as domain ownership verification.</p></details><details><summary>Can MX and TXT records be proxied?</summary><p>No. Only A, AAAA and CNAME records can be proxied. MX, TXT and other record types are always DNS-only.</p></details><details><summary>How long does a nameserver change take?</summary><p>Cloudflare says to wait up to 24 hours while your registrar updates nameservers. Test the website and email after the domain shows active, and again the next day.</p></details><details><summary>What should I do about DNSSEC during setup?</summary><p>If DNSSEC is active, Cloudflare instructs turning it off at your registrar before replacing nameservers, then re-enabling it after the move through Cloudflare.</p></details><details><summary>Will Cloudflare break my business email?</summary><p>Only if email records are missed or mail hostnames are proxied. Copy MX and TXT records exactly, leave mail-related records DNS-only, and test sending and receiving after activation.</p></details></div><h2>Sources</h2><ul><li><a href="https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/" target="_blank" rel="noopener">Cloudflare DNS docs, change your nameservers (full setup)</a></li><li><a href="https://developers.cloudflare.com/dns/proxy-status/" target="_blank" rel="noopener">Cloudflare DNS docs, proxy status</a></li><li><a href="https://developers.cloudflare.com/fundamentals/manage-domains/add-site/" target="_blank" rel="noopener">Cloudflare fundamentals docs, onboard a domain</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Cloudflare%20DNS%20Setup%20for%20a%20Pakistani%20Business%20Website:%20Records%20and%20Proxy%20Rules&amp;url=https%3A//omiro.site.je/blog/cloudflare-dns-setup-for-a-pakistani-business-website-records-and-proxy-rules.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Cloudflare DNS Setup for a Pakistani Business Website: Records and Proxy Rules%20https://omiro.site.je/blog/cloudflare-dns-setup-for-a-pakistani-business-website-records-and-proxy-rules.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/cloudflare-dns-setup-for-a-pakistani-business-website-records-and-proxy-rules.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
