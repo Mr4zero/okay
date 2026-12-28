@@ -231,3 +231,18 @@ img{color:transparent}
 #trendingMarquee .trend-pill{flex:0 0 auto!important}
 @media(max-width:700px){#trendingMarquee .trend-pill{max-width:min(220px,calc(100vw - 150px))!important}#trendingMarquee .trend-title{max-width:142px!important}}
 @media(prefers-reduced-motion:reduce){#trendingMarquee .trend-viewport{overflow-x:auto!important;mask-image:none!important;-webkit-mask-image:none!important}#trendingMarquee .trend-track{animation:none!important;transform:none!important;transition:none!important}#trendingMarquee .trend-pill{visibility:visible!important}}
+
+/* ui97 mobile Top Stories overlay readability */
+.portal-home .portal-hero-shade,.featured-story .portal-hero-shade{background:linear-gradient(to top,rgba(2,8,23,.96) 0%,rgba(2,8,23,.88) 42%,rgba(2,8,23,.42) 72%,rgba(2,8,23,.08) 100%)!important}
+.portal-home .portal-hero-text{text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.portal-home .portal-kicker{color:#fff!important;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.portal-home .portal-hero-excerpt{color:#f8fafc!important}
+@media(max-width:700px){
+ .portal-home .portal-hero-big{min-height:430px!important}
+ .portal-home .portal-hero-card{min-height:300px!important}
+ .portal-home .portal-hero-text{padding:20px!important}
+ .portal-home .portal-hero-big .portal-hero-text strong{font-size:30px!important;line-height:1.12!important}
+ .portal-home .portal-hero-text strong{font-size:22px!important;line-height:1.18!important}
+ .portal-home .portal-hero-excerpt{display:none!important}
+ .portal-home .portal-kicker{font-size:11px!important;line-height:1.35!important}
+}
