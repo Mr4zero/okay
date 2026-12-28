@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firebase Hosting vs Cloudflare Pages: Custom Domain and Rollback | Omiro Blog</title>
+  <meta name="description" content="Firebase Hosting and Cloudflare Pages both deploy static sites fast. Custom domains, preview deploys, rollback, limits and which fits a Pakistani team better." />
+  <link rel="canonical" href="https://omiro.site.je/blog/firebase-hosting-vs-cloudflare-pages-custom-domain-and-rollback.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Firebase Hosting vs Cloudflare Pages: Custom Domain and Rollback | Omiro Blog" />
+  <meta property="og:description" content="Firebase Hosting and Cloudflare Pages both deploy static sites fast. Custom domains, preview deploys, rollback, limits and which fits a Pakistani team better." />
+  <meta property="og:url" content="https://omiro.site.je/blog/firebase-hosting-vs-cloudflare-pages-custom-domain-and-rollback.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/7988089/pexels-photo-7988089.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Firebase Hosting vs Cloudflare Pages: Custom Domain and Rollback | Omiro Blog" />
+  <meta name="twitter:description" content="Firebase Hosting and Cloudflare Pages both deploy static sites fast. Custom domains, preview deploys, rollback, limits and which fits a Pakistani team better." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/7988089/pexels-photo-7988089.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/firebase-hosting-vs-cloudflare-pages-custom-domain-and-rollback.html#webpage", "url": "https://omiro.site.je/blog/firebase-hosting-vs-cloudflare-pages-custom-domain-and-rollback.html", "name": "Firebase Hosting vs Cloudflare Pages: Custom Domain and Rollback", "description": "Firebase Hosting and Cloudflare Pages both deploy static sites fast. Custom domains, preview deploys, rollback, limits and which fits a Pakistani team better.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/firebase-hosting-vs-cloudflare-pages-custom-domain-and-rollback.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/firebase-hosting-vs-cloudflare-pages-custom-domain-and-rollback.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/firebase-hosting-vs-cloudflare-pages-custom-domain-and-rollback.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/firebase-hosting-vs-cloudflare-pages-custom-domain-and-rollback.html#webpage"}, "headline": "Firebase Hosting vs Cloudflare Pages: Custom Domain and Rollback", "description": "Firebase Hosting and Cloudflare Pages both deploy static sites fast. Custom domains, preview deploys, rollback, limits and which fits a Pakistani team better.", "url": "https://omiro.site.je/blog/firebase-hosting-vs-cloudflare-pages-custom-domain-and-rollback.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Hosting", "image": "https://images.pexels.com/photos/7988089/pexels-photo-7988089.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 949}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/firebase-hosting-vs-cloudflare-pages-custom-domain-and-rollback.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Hosting", "item": "https://omiro.site.je/category/hosting.html"}, {"@type": "ListItem", "position": 4, "name": "Firebase Hosting vs Cloudflare Pages: Custom Domain and Rollback", "item": "https://omiro.site.je/blog/firebase-hosting-vs-cloudflare-pages-custom-domain-and-rollback.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Hosting" data-tags="Firebase Hosting, Cloudflare Pages, static site hosting, custom domain, deployment rollback">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/hosting.html">Hosting</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Hosting</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Firebase Hosting vs Cloudflare Pages: Custom Domain and Rollback</h1><p>Firebase Hosting and Cloudflare Pages both deploy static sites fast. Custom domains, preview deploys, rollback, limits and which fits a Pakistani team better.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/7988089/pexels-photo-7988089.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/7988089/pexels-photo-7988089.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/7988089/pexels-photo-7988089.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/7988089/pexels-photo-7988089.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/7988089/pexels-photo-7988089.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Developer seen from behind working at a laptop with code on screen" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/7988089/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>The common ground: static sites done well</h2><p>Firebase Hosting and Cloudflare Pages both serve static files from a global edge network, give you HTTPS, preview deployments and a workflow that fits Git based development. For marketing sites, documentation, landing pages and single page apps, either can remove the server maintenance that a small team does not need.</p><p>The differences appear around the edges: ecosystem fit, build limits, serverless functions, analytics, domain management and how rollback works when a bad deploy reaches production at midnight. Choose on those operational details, not on which logo your developer saw first.</p><h2>Custom domain setup and DNS reality</h2><p>On Cloudflare Pages, the smoothest path is a domain already using Cloudflare DNS, because records and certificates can be managed in one place. On Firebase Hosting, you add the custom domain in the console and create the DNS records Firebase specifies at your registrar or DNS provider, then wait for verification and certificate provisioning.</p><p>In both cases, plan DNS carefully if email depends on the same domain. Changing nameservers to Cloudflare without recreating MX, SPF, DKIM and DMARC records can break business email while the website looks perfect. Export or screenshot existing DNS records first, and lower TTL before a planned cutover so mistakes can be corrected quickly.</p><p>For a single page app, test deep links and refresh behaviour on both platforms. Rewrite rules must send unknown routes to the app entry point without swallowing real files, API routes or asset paths. Many staging sites look fine from the homepage and break when a customer refreshes a product or dashboard URL.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/7988088/pexels-photo-7988088.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Solo developer working at a multi screen desk setup with code" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/7988088/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Deploys, previews and rollback</h2><p>Cloudflare Pages is built around Git integration with preview deployments for branches and pull requests, which makes review links easy to share. Firebase Hosting supports preview channels through its CLI and GitHub integration, with temporary URLs for testing before release to the live channel.</p><p>Rollback is where discipline matters. Both platforms keep previous deployments that can be restored, but you should test the exact rollback path before you need it, including who has permission to do it. A rollback that only one absent developer can perform is not a rollback plan. Document the steps in the repo readme.</p><p>Decide who owns DNS changes. Developers, agencies and domain registrars often each assume another party controls records. Write down registrar, DNS provider, hosting provider and the person authorised to change records. During an outage, that one page of ownership information saves more time than any dashboard feature.</p><h2>Functions, rewrites and app behaviour</h2><p>If your site needs server side logic, compare Cloudflare Pages Functions and Workers with Firebase Cloud Functions and the wider Firebase suite such as Authentication, Firestore and Storage. A team already using Firebase for auth and database will feel at home with Firebase Hosting rewrites to functions and other services.</p><p>A team centred on Cloudflare DNS, WAF, cache rules and Workers will usually prefer Pages for one control plane. Watch current limits for build minutes, file counts, function requests and bandwidth on the official pricing pages, because free tiers change and a popular site can outgrow them quietly.</p><h2>Performance for a Pakistani audience</h2><p>Both networks have global edge presence, but real performance depends on cache headers, image sizes and how much JavaScript your pages ship. A heavy page on a fast edge is still a heavy page on a mid range phone in Karachi traffic. Compress images, set long cache lifetimes for hashed assets and keep HTML revalidation sensible.</p><p>Test from Pakistan on mobile data, not only from your office Wi Fi or a foreign speed tool. Check first contentful paint, layout shift and whether fonts and third party scripts block rendering. Hosting choice rarely rescues an unoptimised front end.</p><p>Set security headers deliberately on either platform: content security policy where feasible, referrer policy, frame protection and cache rules for HTML versus hashed assets. Default static hosting is fast, but your headers decide how browsers treat the site and how stale a bad deploy can remain in caches.</p><h2>Decision rule</h2><p>Pick Cloudflare Pages when your domain and security already live on Cloudflare, you want Git previews by default and your dynamic needs fit Workers. Pick Firebase Hosting when your app already uses Firebase services and you want hosting, auth and database under one project and billing account.</p><p>Either way, keep the site portable: standard build output, environment variables documented, redirects in version control and DNS records backed up. Portability is what lets you change hosts later without a weekend of archaeology.</p><h2>Firebase Hosting vs Cloudflare Pages: Custom Domain and Rollback checklist</h2><ul><li>Back up DNS records, especially MX and email authentication, before moving</li><li>Test custom domain HTTPS and www to apex redirects after cutover</li><li>Enable preview deployments and share review links before merging</li><li>Practise rollback and document who can perform it</li><li>Check current build, bandwidth and function limits on official pricing pages</li></ul><p>Keep reading: <a href="/blog/cloudflare-free-vs-pro-pakistan-website.html">Cloudflare Free vs Pro for a Pakistani Website: When the Paid Plan Earns Its Money</a> and <a href="/blog/static-website-uptime-monitoring-checklist.html">Static Website Uptime Monitoring Checklist for Pakistani Businesses</a> and <a href="/blog/supabase-vs-firebase-pakistan-developers.html">Supabase vs Firebase for Pakistani Developers: Free Tiers, Pause Rules and Bill Surprises</a>. More in <a href="/category/hosting.html">Hosting</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Which is better for a simple business website?</summary><p>Either works. Cloudflare Pages suits teams already on Cloudflare DNS, while Firebase Hosting suits teams already using Firebase services.</p></details><details><summary>Will moving to Cloudflare break my email?</summary><p>It can if nameserver changes are made without recreating MX, SPF, DKIM and DMARC records. Back up DNS first.</p></details><details><summary>How fast is rollback?</summary><p>Both keep previous deployments, but speed depends on permissions and practice. Test rollback before launch day.</p></details></div><h2>Sources</h2><ul><li><a href="https://firebase.google.com/docs/hosting" target="_blank" rel="noopener">Firebase Hosting documentation</a></li><li><a href="https://developers.cloudflare.com/pages/" target="_blank" rel="noopener">Cloudflare Pages documentation</a></li><li><a href="https://www.cloudflare.com/" target="_blank" rel="noopener">Cloudflare official site</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Firebase%20Hosting%20vs%20Cloudflare%20Pages:%20Custom%20Domain%20and%20Rollback&amp;url=https%3A//omiro.site.je/blog/firebase-hosting-vs-cloudflare-pages-custom-domain-and-rollback.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Firebase Hosting vs Cloudflare Pages: Custom Domain and Rollback%20https://omiro.site.je/blog/firebase-hosting-vs-cloudflare-pages-custom-domain-and-rollback.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/firebase-hosting-vs-cloudflare-pages-custom-domain-and-rollback.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
