@@ -2,6 +2,7 @@
 # Merged duplicate guides (281 plan)
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteRule ^index\.html$ / [L,R=301]
   RewriteRule ^blog/?$ /blog.html [L,R=301]
   RewriteRule ^blog/ai\-generated\-code\-tests\-before\-merge\.html$ /blog/ai-coding-tests-before-merge-pakistan-developers.html [L,R=301]
   RewriteRule ^blog/javascript\-form\-validation\-accessible\-errors\-code\.html$ /blog/accessible-form-validation-html-first-javascript-guide.html [L,R=301]
@@ -91,3 +92,10 @@ ErrorDocument 404 /404.html
 
 AddType application/xml .xml
 AddType text/plain .txt
+
+# ui79 cache: HTML/XML/TXT revalidate so stale variants are not served
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

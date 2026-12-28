@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
-Disallow: /owner-desk-7f3k9.html
 Disallow: /GA4-SETUP.txt
 
 Sitemap: https://omiro.site.je/sitemap.xml

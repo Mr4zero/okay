@@ -32,3 +32,12 @@
 .portal-headline-body,.portal-band-list strong{min-width:0;overflow-wrap:anywhere}
 img{max-width:100%}
 @media(max-width:700px){.post-panel{padding-left:16px;padding-right:16px}.ai-disclosure{margin-left:16px;margin-right:16px}.dev-home{padding-left:12px;padding-right:12px}}
+
+/* ui79 live defect fixes */
+.post-panel>.post-crumb,.post-panel>.blog-meta,.post-panel>h1,.post-panel>.news-note,.post-panel>.post-tags,.post-panel>.tags,.post-panel>.tag-row,.post-panel>.dev-meta,.post-panel>.author-box,.post-panel>.post-trust,.post-panel .post-body>p,.post-panel .post-body>ul,.post-panel .post-body>ol,.post-panel .post-body>h2,.post-panel .post-body>h3,.post-panel .post-body>h4,.post-panel .post-body>blockquote,.post-panel .post-toc,.post-panel .post-faq,.post-panel .post-share,.post-panel .post-coffee{max-width:920px !important;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box}
+details.ai-disclosure{display:block;width:min(920px,calc(100% - 32px));max-width:920px;margin:18px auto;padding:16px 20px;border:1px solid var(--om-line,#dbe4f0);border-radius:16px;background:var(--om-card,#fff);box-sizing:border-box}
+details.ai-disclosure summary{cursor:pointer;font-weight:700}
+details.ai-disclosure p{margin:10px 0 0;line-height:1.65}
+.omiro-logo-wrap{width:32px;height:32px;aspect-ratio:1/1;overflow:hidden;flex:0 0 32px}
+.brand .omiro-logo-anim,.brand .omiro-logo-fallback{width:32px;height:32px;aspect-ratio:1/1;object-fit:contain}
+.author-avatar{width:64px;height:64px;aspect-ratio:1/1;object-fit:cover;flex:0 0 64px}
