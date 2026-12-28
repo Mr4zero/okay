@@ -181,3 +181,15 @@ img{color:transparent}
 @media(max-width:900px){.topics-chips{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(max-width:760px){#trendingMarquee{gap:8px!important;margin-top:10px!important}.trend-fixed-label{min-height:40px!important;padding:7px 12px!important;font-size:11px!important}#trendingMarquee .trend-viewport{mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)!important}.trend-marquee-topics{grid-template-columns:minmax(0,1fr)!important;gap:8px!important;margin:14px 0!important}.topics-fixed-label{justify-self:start!important}.topics-chips{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}.topics-chips .topic-chip{min-height:40px!important;padding:7px 6px!important;font-size:11.5px!important}}
 @media(prefers-reduced-motion:reduce){#trendingMarquee .trend-track{animation:none!important}#trendingMarquee .trend-viewport{overflow-x:auto!important}}
+
+/* ui91 Trending clean edge after fixed label, Topics content sized chips */
+#trendingMarquee{gap:12px!important}
+#trendingMarquee .trend-fixed-label{position:relative!important;z-index:3!important}
+#trendingMarquee .trend-viewport{position:relative!important;overflow:hidden!important;padding-left:4px!important;box-sizing:border-box!important;mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 44px),transparent 100%)!important;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 44px),transparent 100%)!important}
+.trend-marquee-topics{align-items:center!important}
+.topics-chips{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:8px!important;width:auto!important}
+.topics-chips .topic-chip{flex:0 0 auto!important;width:auto!important;max-width:none!important;min-height:40px!important;padding:8px 14px!important;white-space:nowrap!important}
+@media(max-width:760px){#trendingMarquee{gap:8px!important}#trendingMarquee .trend-viewport{padding-left:2px!important;mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%)!important;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%)!important}.topics-chips{justify-content:center!important;gap:7px!important}.topics-chips .topic-chip{padding:7px 12px!important}}
+@media(prefers-reduced-motion:reduce){#trendingMarquee .trend-track{animation:none!important}#trendingMarquee .trend-viewport{overflow-x:auto!important;mask-image:none!important;-webkit-mask-image:none!important}}
+@media(max-width:760px){.topics-chips{max-width:560px!important;margin-inline:auto!important}}
+@media(max-width:480px){.topics-chips{max-width:300px!important}}
