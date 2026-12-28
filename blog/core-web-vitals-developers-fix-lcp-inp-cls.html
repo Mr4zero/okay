@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Core Web Vitals for Developers: Fix LCP, INP and CLS in That Order | Omiro Blog</title>
+  <meta name="description" content="A developer guide to Core Web Vitals: measure field data first, then fix Largest Contentful Paint, Interaction to Next Paint and Cumulative Layout Shift with concrete changes." />
+  <link rel="canonical" href="https://omiro.site.je/blog/core-web-vitals-developers-fix-lcp-inp-cls.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Core Web Vitals for Developers: Fix LCP, INP and CLS in That Order | Omiro Blog" />
+  <meta property="og:description" content="A developer guide to Core Web Vitals: measure field data first, then fix Largest Contentful Paint, Interaction to Next Paint and Cumulative Layout Shift with concrete changes." />
+  <meta property="og:url" content="https://omiro.site.je/blog/core-web-vitals-developers-fix-lcp-inp-cls.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/577210/pexels-photo-577210.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Core Web Vitals for Developers: Fix LCP, INP and CLS in That Order | Omiro Blog" />
+  <meta name="twitter:description" content="A developer guide to Core Web Vitals: measure field data first, then fix Largest Contentful Paint, Interaction to Next Paint and Cumulative Layout Shift with concrete changes." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/577210/pexels-photo-577210.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/core-web-vitals-developers-fix-lcp-inp-cls.html#webpage", "url": "https://omiro.site.je/blog/core-web-vitals-developers-fix-lcp-inp-cls.html", "name": "Core Web Vitals for Developers: Fix LCP, INP and CLS in That Order", "description": "A developer guide to Core Web Vitals: measure field data first, then fix Largest Contentful Paint, Interaction to Next Paint and Cumulative Layout Shift with concrete changes.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/core-web-vitals-developers-fix-lcp-inp-cls.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/core-web-vitals-developers-fix-lcp-inp-cls.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/core-web-vitals-developers-fix-lcp-inp-cls.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/core-web-vitals-developers-fix-lcp-inp-cls.html#webpage"}, "headline": "Core Web Vitals for Developers: Fix LCP, INP and CLS in That Order", "description": "A developer guide to Core Web Vitals: measure field data first, then fix Largest Contentful Paint, Interaction to Next Paint and Cumulative Layout Shift with concrete changes.", "url": "https://omiro.site.je/blog/core-web-vitals-developers-fix-lcp-inp-cls.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Web Development", "image": "https://images.pexels.com/photos/577210/pexels-photo-577210.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1018}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/core-web-vitals-developers-fix-lcp-inp-cls.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Web Development", "item": "https://omiro.site.je/category/web-development.html"}, {"@type": "ListItem", "position": 4, "name": "Core Web Vitals for Developers: Fix LCP, INP and CLS in That Order", "item": "https://omiro.site.je/blog/core-web-vitals-developers-fix-lcp-inp-cls.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Web Development" data-tags="Core Web Vitals, web performance, LCP, INP, CLS, PageSpeed">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/web-development.html">Web Development</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Web Development</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>6 min read</span></p>
+        <h1>Core Web Vitals for Developers: Fix LCP, INP and CLS in That Order</h1><p>A developer guide to Core Web Vitals: measure field data first, then fix Largest Contentful Paint, Interaction to Next Paint and Cumulative Layout Shift with concrete changes.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/577210/pexels-photo-577210.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/577210/pexels-photo-577210.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/577210/pexels-photo-577210.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/577210/pexels-photo-577210.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/577210/pexels-photo-577210.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Laptop on a table showing an analytics dashboard with charts and a donut graph" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/577210/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Measure real users before touching code</h2><p>Core Web Vitals are field metrics, so start with data from real visits: the Core Web Vitals report in Search Console, the Chrome UX Report, or your own web-vitals JavaScript reporting to analytics. Look at the 75th percentile by page type and device, not a site-wide average that hides a broken product template behind a fast homepage.</p><p>Use Lighthouse and WebPageTest style lab runs to reproduce and debug, not to declare victory. A green lab score on a fast office connection says little about a mid-range Android phone on mobile data in Pakistan. Record the baseline, the template, and the metric you intend to move before changing anything, so the release can be judged honestly.</p><h2>LCP: make the main content arrive early</h2><p>Largest Contentful Paint marks when the biggest text block or image in the viewport renders. On most pages that is a hero image, a headline, or a product photo. Find the exact element with Chrome DevTools or the LCP attribution in your field data, because teams often optimise a logo while the real LCP element is a background image loaded late by CSS.</p><p>Serve the hero image in a modern format at the displayed size, use responsive srcset, and preload it with fetchpriority high while removing lazy loading from that one image. Cut server response time with caching and a CDN, inline critical CSS for above the fold layout, and defer non-essential scripts. If the LCP element is text, font loading and render blocking CSS are usually the bottleneck.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/3861957/pexels-photo-3861957.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Laptop screen showing a pink line graph against a blue wall" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/3861957/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>INP: keep interactions responsive</h2><p>Interaction to Next Paint measures how quickly the page responds to taps, clicks and key presses across the whole visit. Poor INP usually means long JavaScript tasks on the main thread: heavy frameworks hydrating, third party widgets, expensive event handlers, or rendering a huge list on every keystroke in a search box.</p><p>Profile with the Performance panel, then break long tasks with scheduler yielding or by splitting work into smaller chunks. Debounce input handlers, virtualise long lists, move heavy computation to a web worker, and audit third party scripts such as chat widgets and tag managers. Show immediate visual feedback on tap, even if the full result arrives a moment later, so the interface never feels frozen.</p><h2>CLS: stop the page jumping around</h2><p>Cumulative Layout Shift scores unexpected movement of visible content. The usual causes are images and videos without dimensions, ads and embeds that inject late, web fonts swapping, and banners that push content down after load. Each shift is small; together they make people tap the wrong button and lose their reading place.</p><p>Set width and height attributes or CSS aspect-ratio on every image, video, iframe and ad slot, and reserve min-height for dynamic regions such as related posts or consent bars. Load fonts with font-display swap and size-adjust fallbacks to reduce swap shift. Never insert content above existing content after load unless it responds to a user action; put notices in reserved space or overlay them.</p><h2>Budgets and regression checks in CI</h2><p>Performance work decays unless it is guarded. Set simple budgets per template, such as maximum JavaScript kilobytes, hero image weight, and lab LCP on a throttled profile, and run them in CI on pull requests that touch templates or assets. Budgets should warn first and fail only on clear regressions, otherwise teams learn to ignore or bypass them.</p><p>Pair lab budgets with field monitoring. Send LCP, INP and CLS from real sessions using the web-vitals library, tagged by template and release version, and alert when the 75th percentile crosses a threshold for several days. That catches the slow third party script or oversized campaign image that lab tests on staging never saw.</p><h2>Prioritise like a small team</h2><p>You do not need a performance department. Pick the templates that earn money or signups, fix their LCP element, reserve space to kill CLS, then reduce JavaScript on the interactions people use most, such as search, filters, add to cart and checkout. Ship one template at a time and watch field data for two to four weeks before claiming improvement.</p><p>Document each fix and its measured effect in the repository so the next redesign does not undo it. Keep a short list of banned patterns: lazy loaded hero images, dimension-less embeds, autoplay carousels above the fold, and unreviewed third party tags. Core Web Vitals reward steady engineering hygiene far more than one heroic optimisation sprint.</p><h2>Core Web Vitals for Developers: Fix LCP, INP and CLS in That Order checklist</h2><ul><li>Check field data in Search Console or CrUX before optimising</li><li>Identify the LCP element on mobile and desktop separately</li><li>Preload the hero image and never lazy load it</li><li>Reserve width and height or aspect-ratio for media and embeds</li><li>Break up long JavaScript tasks that block interactions</li><li>Re-measure after release and watch the 75th percentile</li></ul><p>Keep reading: <a href="/blog/website-speed-test-tools-pagespeed-guide.html">Website Speed Test Tools: A PageSpeed Insights Guide</a> and <a href="/blog/compress-website-images-free-squoosh-pakistan-guide.html">Compress Website Images Free With Squoosh: A Pakistan Builder Guide</a>. More in <a href="/category/web-development.html">Web Development</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>What are good Core Web Vitals scores?</summary><p>Google thresholds are LCP at or under 2.5 seconds, INP at or under 200 milliseconds, and CLS at or under 0.1, assessed at the 75th percentile of real visits. Aim below the threshold with headroom, because traffic mix and devices change through the year.</p></details><details><summary>Why does Lighthouse disagree with Search Console?</summary><p>Lighthouse is a lab test on one simulated device and network, useful for debugging. Search Console reports field data from real Chrome users over 28 days. When they disagree, trust field data for whether users have a problem and lab tools for finding the cause.</p></details><details><summary>Which metric should a small team fix first?</summary><p>Fix the metric that is failing for the most valuable pages, usually LCP on landing and product pages. If all three fail, start with CLS reserves and hero image fixes because they are cheap, then tackle JavaScript cost behind INP.</p></details></div><h2>Sources</h2><ul><li><a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web.dev Core Web Vitals overview</a></li><li><a href="https://web.dev/articles/lcp" target="_blank" rel="noopener">web.dev Largest Contentful Paint guide</a></li><li><a href="https://web.dev/articles/inp" target="_blank" rel="noopener">web.dev Interaction to Next Paint guide</a></li><li><a href="https://web.dev/articles/cls" target="_blank" rel="noopener">web.dev Cumulative Layout Shift guide</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Core%20Web%20Vitals%20for%20Developers:%20Fix%20LCP,%20INP%20and%20CLS%20in%20That%20Order&amp;url=https%3A//omiro.site.je/blog/core-web-vitals-developers-fix-lcp-inp-cls.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Core Web Vitals for Developers: Fix LCP, INP and CLS in That Order%20https://omiro.site.je/blog/core-web-vitals-developers-fix-lcp-inp-cls.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/core-web-vitals-developers-fix-lcp-inp-cls.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

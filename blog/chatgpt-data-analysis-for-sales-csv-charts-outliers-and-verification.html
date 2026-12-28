@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatGPT Data Analysis for Sales CSV: Charts, Outliers and Verification | Omiro Blog</title>
+  <meta name="description" content="Analyse a sales CSV with ChatGPT data analysis: clean columns first, chart trends, hunt outliers and verify every total before you act on it." />
+  <link rel="canonical" href="https://omiro.site.je/blog/chatgpt-data-analysis-for-sales-csv-charts-outliers-and-verification.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="ChatGPT Data Analysis for Sales CSV: Charts, Outliers and Verification | Omiro Blog" />
+  <meta property="og:description" content="Analyse a sales CSV with ChatGPT data analysis: clean columns first, chart trends, hunt outliers and verify every total before you act on it." />
+  <meta property="og:url" content="https://omiro.site.je/blog/chatgpt-data-analysis-for-sales-csv-charts-outliers-and-verification.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/34069/pexels-photo-34069.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ChatGPT Data Analysis for Sales CSV: Charts, Outliers and Verification | Omiro Blog" />
+  <meta name="twitter:description" content="Analyse a sales CSV with ChatGPT data analysis: clean columns first, chart trends, hunt outliers and verify every total before you act on it." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/34069/pexels-photo-34069.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/chatgpt-data-analysis-for-sales-csv-charts-outliers-and-verification.html#webpage", "url": "https://omiro.site.je/blog/chatgpt-data-analysis-for-sales-csv-charts-outliers-and-verification.html", "name": "ChatGPT Data Analysis for Sales CSV: Charts, Outliers and Verification", "description": "Analyse a sales CSV with ChatGPT data analysis: clean columns first, chart trends, hunt outliers and verify every total before you act on it.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/chatgpt-data-analysis-for-sales-csv-charts-outliers-and-verification.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/chatgpt-data-analysis-for-sales-csv-charts-outliers-and-verification.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/chatgpt-data-analysis-for-sales-csv-charts-outliers-and-verification.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/chatgpt-data-analysis-for-sales-csv-charts-outliers-and-verification.html#webpage"}, "headline": "ChatGPT Data Analysis for Sales CSV: Charts, Outliers and Verification", "description": "Analyse a sales CSV with ChatGPT data analysis: clean columns first, chart trends, hunt outliers and verify every total before you act on it.", "url": "https://omiro.site.je/blog/chatgpt-data-analysis-for-sales-csv-charts-outliers-and-verification.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "AI Tools", "image": "https://images.pexels.com/photos/34069/pexels-photo-34069.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1225}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/chatgpt-data-analysis-for-sales-csv-charts-outliers-and-verification.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "AI Tools", "item": "https://omiro.site.je/category/ai-tools.html"}, {"@type": "ListItem", "position": 4, "name": "ChatGPT Data Analysis for Sales CSV: Charts, Outliers and Verification", "item": "https://omiro.site.je/blog/chatgpt-data-analysis-for-sales-csv-charts-outliers-and-verification.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="AI Tools" data-tags="ChatGPT data analysis, sales CSV, charts, outliers, verification, AI Tools">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/ai-tools.html">AI Tools</a></nav>
+        <p class="blog-meta"><span class="blog-tag">AI Tools</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>7 min read</span></p>
+        <h1>ChatGPT Data Analysis for Sales CSV: Charts, Outliers and Verification</h1><p>Analyse a sales CSV with ChatGPT data analysis: clean columns first, chart trends, hunt outliers and verify every total before you act on it.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/34069/pexels-photo-34069.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/34069/pexels-photo-34069.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/34069/pexels-photo-34069.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/34069/pexels-photo-34069.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/34069/pexels-photo-34069.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Laptop showing an analytics dashboard with charts and graphs for data analysis" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/34069/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>A CSV, a chat box and a false sense of certainty</h2><p>Uploading a sales CSV to ChatGPT and asking what is happening feels magical. Within a minute you get charts, top products and a confident story about growth. The danger is that the story can be built on misread dates, duplicated rows, refunds counted as sales or a column of amounts stored as text. The model runs real code, but it chooses the steps, and its assumptions are easy to miss.</p><p>Used with discipline, data analysis in chat is genuinely powerful for small businesses. A shop owner in Lahore can explore a year of orders without learning Python. The discipline is simple: clean the file, ask for checks before charts, verify totals, and interrogate outliers. This guide walks through that workflow so the insight survives contact with your actual accounts.</p><h2>Clean the CSV before the model touches it</h2><p>Most sales exports are messy. Dates appear in mixed formats, amounts carry commas, currency symbols or trailing spaces, product names vary in spelling, and cancelled orders sit beside completed ones. Spend ten minutes in a spreadsheet first: one row per order or line item, consistent date format, numeric amounts, and a status column you understand. Remove customer names, phone numbers and addresses unless the analysis truly needs them.</p><p>Decide what a sale means before asking questions. Is revenue gross or net of refunds? Are cash on delivery refusals included? Are delivery charges part of the total? Write those definitions in your first prompt. A model that guesses will produce a number that looks precise and means something different from your accounts, and every chart after that inherits the error.</p><p>Keep a data dictionary beside the CSV: what each column means, how status values are defined, and which fields are unreliable. Share relevant parts in your prompt. Half of analysis errors are definition errors, and a dictionary prevents the model and your team from using the same word, such as revenue, for three different numbers.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/6589064/pexels-photo-6589064.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Hands typing on a laptop displaying data analysis with pie charts and graphs" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/6589064/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>First prompt: profile, do not chart</h2><p>Start by asking for a profile of the file: number of rows, columns and their types, date range, missing values per column, duplicate order IDs, and the distinct values in status and channel columns. Compare row count and date range with what you exported. If the file should contain 4,200 orders from January to June and the profile says 3,900 rows ending in May, stop and fix the export before analysing anything.</p><p>Then ask for control totals: total revenue, total orders, average order value, split by status. Verify those against your store dashboard, accounting software or a quick spreadsheet pivot. Only when control totals match should you move to trends and breakdowns. This order feels slow for five minutes and saves hours of acting on a beautiful chart of the wrong data.</p><h2>Charts that answer business questions</h2><p>Ask for charts with a question attached. Monthly revenue and order count together show whether growth is volume or basket size. Revenue by channel shows dependence on one marketplace or WhatsApp. Top products by revenue and by units tell different stories, especially with discounts. Returns or refusals by city can reveal delivery problems worth fixing before spending more on ads.</p><p>Specify the details models get wrong: sort months chronologically not alphabetically, label axes with units in PKR, show values on bars, and state whether refunds are included in the chart title. Ask for the underlying table beside each chart so you can check the numbers, not just admire the shape. Save charts with the data table; a screenshot alone cannot be audited later.</p><p>Segment charts by city, channel and payment method before drawing conclusions. National averages hide the pattern that matters, such as strong Karachi sales masking weak delivery performance elsewhere, or cash on delivery refusals concentrated in one region. Small businesses win by fixing specific segments, not by admiring overall trends.</p><h2>Outliers: refunds, bulk orders and typos</h2><p>Ask for the largest and smallest orders, negative amounts, zero value orders and unusual quantities, then inspect those rows. In sales data, outliers are usually meaningful: a wholesale order ten times normal size, a refund recorded as negative revenue, a test order by staff, or an amount typed with an extra zero. Each needs a decision, documented, not silent deletion to make the average prettier.</p><p>Check averages against medians. If average order value jumps while the median is flat, a few large orders are driving the story. That may be good news, a new bulk buyer, or a data error. Ask the model to show both and to list the orders behind any spike by date. Seasonality around Eid, salary weeks and sale events also creates spikes that are real patterns, not errors, and the explanation matters for planning stock.</p><h2>Verification and repeatability</h2><p>Verify a sample by hand. Pick three numbers from the analysis, such as March revenue, top product units and refusal rate, and reproduce them in a spreadsheet or your store reports. Ask the model to show its calculation steps or code for key figures. If a number cannot be reproduced, it does not go into a decision, a loan application or a partner report.</p><p>Finally, make the workflow repeatable. Save the cleaned CSV structure, the prompts you used and the definitions you chose, so next month analysis follows the same rules and trends are comparable. Note the date and tool version. Data analysis with AI is at its best as an accelerator for a careful human: fast exploration, honest checks, and totals you can defend when someone asks where the number came from.</p><p>Save the exact prompts, cleaned file version and outputs for any analysis that informs spending. When a partner or lender asks how a figure was produced, you can reproduce it. Reproducibility also protects you from your own memory, which will happily misremember which definition produced last quarter headline number.</p><h2>ChatGPT Data Analysis for Sales CSV: Charts, Outliers and Verification checklist</h2><ul><li>Clean the CSV first: consistent dates, numbers without commas or currency symbols</li><li>Ask for row counts, date range and column types before any chart</li><li>Verify totals against your source system or a spreadsheet pivot</li><li>Investigate outliers row by row instead of deleting them silently</li><li>Save the cleaned file, prompts and charts so the analysis can be repeated</li></ul><p>Keep reading: <a href="/blog/excel-sales-dashboard-pivottable-slicers-guide.html">Build a Sales Dashboard in Excel: PivotTables, Slicers and a Monthly Refresh Routine</a> and <a href="/blog/excel-to-custom-dashboard-business-guide.html">Excel to Custom Dashboard for Business: When to Move On</a>. More in <a href="/category/ai-tools.html">AI Tools</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Can ChatGPT analyse a sales CSV accurately?</summary><p>It can run code on the file and produce useful charts and summaries, but errors creep in through messy columns, misread dates and wrong assumptions. Treat output as a draft analysis and verify key totals independently before decisions.</p></details><details><summary>What should I remove from a sales CSV before uploading?</summary><p>Remove customer names, phone numbers, addresses and payment details unless they are essential. Aggregate or anonymise where possible, and check your company policy and the tool data settings before uploading business data.</p></details><details><summary>How do I spot outliers in sales data?</summary><p>Look at distributions and largest and smallest values per column, then inspect those rows. Outliers are often refunds, test orders, bulk sales or data entry errors, each needing different handling rather than automatic removal.</p></details></div><h2>Sources</h2><ul><li><a href="https://help.openai.com/" target="_blank" rel="noopener">OpenAI Help Center</a></li><li><a href="https://pandas.pydata.org/docs/" target="_blank" rel="noopener">pandas documentation</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=ChatGPT%20Data%20Analysis%20for%20Sales%20CSV:%20Charts,%20Outliers%20and%20Verification&amp;url=https%3A//omiro.site.je/blog/chatgpt-data-analysis-for-sales-csv-charts-outliers-and-verification.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=ChatGPT Data Analysis for Sales CSV: Charts, Outliers and Verification%20https://omiro.site.je/blog/chatgpt-data-analysis-for-sales-csv-charts-outliers-and-verification.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/chatgpt-data-analysis-for-sales-csv-charts-outliers-and-verification.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
