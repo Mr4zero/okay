@@ -362,7 +362,7 @@
     var featured = document.getElementById("homeFeatured");
     if (!featured || homeFetch) return;
     if (!window.fetch || !window.DOMParser) return;
-    homeFetch = Promise.all([fetchBlog(0, "/blog.html"), fetchBlog(0, "/blog-page-2.html")])
+    homeFetch = Promise.all([fetchBlog(0, "/blog.html"), fetchBlog(0, "/blog-page-2.html"), fetchBlog(0, "/blog-page-3.html")])
       .then(function (pages) {
         if (!pages[0]) return;
         renderHome(parsePosts(pages.map(function (html) {
