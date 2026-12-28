@@ -723,7 +723,9 @@
         .replace(/\bWi Fi\b/g, "Wi-Fi")
         .replace(/\bUSB C\b/g, "USB-C")
         .replace(/\bE Reader\b/g, "E-reader")
-        .replace(/\be Reader\b/g, "e-reader");
+        .replace(/\be Reader\b/g, "e-reader")
+        .replace(/\bE reader\b/g, "E-reader")
+        .replace(/\be reader\b/g, "e-reader");
       if (next !== node.textContent) node.textContent = next;
     });
   }
