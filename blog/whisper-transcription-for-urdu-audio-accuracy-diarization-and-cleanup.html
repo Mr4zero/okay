@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whisper Transcription for Urdu Audio: Accuracy, Diarization and Cleanup | Omiro Blog</title>
+  <meta name="description" content="Transcribe Urdu audio with Whisper: model size choices, Roman Urdu versus Urdu script, speaker diarization, timestamps and a cleanup pass that keeps meaning." />
+  <link rel="canonical" href="https://omiro.site.je/blog/whisper-transcription-for-urdu-audio-accuracy-diarization-and-cleanup.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Whisper Transcription for Urdu Audio: Accuracy, Diarization and Cleanup | Omiro Blog" />
+  <meta property="og:description" content="Transcribe Urdu audio with Whisper: model size choices, Roman Urdu versus Urdu script, speaker diarization, timestamps and a cleanup pass that keeps meaning." />
+  <meta property="og:url" content="https://omiro.site.je/blog/whisper-transcription-for-urdu-audio-accuracy-diarization-and-cleanup.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/37355141/pexels-photo-37355141.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Whisper Transcription for Urdu Audio: Accuracy, Diarization and Cleanup | Omiro Blog" />
+  <meta name="twitter:description" content="Transcribe Urdu audio with Whisper: model size choices, Roman Urdu versus Urdu script, speaker diarization, timestamps and a cleanup pass that keeps meaning." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/37355141/pexels-photo-37355141.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/whisper-transcription-for-urdu-audio-accuracy-diarization-and-cleanup.html#webpage", "url": "https://omiro.site.je/blog/whisper-transcription-for-urdu-audio-accuracy-diarization-and-cleanup.html", "name": "Whisper Transcription for Urdu Audio: Accuracy, Diarization and Cleanup", "description": "Transcribe Urdu audio with Whisper: model size choices, Roman Urdu versus Urdu script, speaker diarization, timestamps and a cleanup pass that keeps meaning.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/whisper-transcription-for-urdu-audio-accuracy-diarization-and-cleanup.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/whisper-transcription-for-urdu-audio-accuracy-diarization-and-cleanup.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/whisper-transcription-for-urdu-audio-accuracy-diarization-and-cleanup.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/whisper-transcription-for-urdu-audio-accuracy-diarization-and-cleanup.html#webpage"}, "headline": "Whisper Transcription for Urdu Audio: Accuracy, Diarization and Cleanup", "description": "Transcribe Urdu audio with Whisper: model size choices, Roman Urdu versus Urdu script, speaker diarization, timestamps and a cleanup pass that keeps meaning.", "url": "https://omiro.site.je/blog/whisper-transcription-for-urdu-audio-accuracy-diarization-and-cleanup.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "AI Tools", "image": "https://images.pexels.com/photos/37355141/pexels-photo-37355141.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1226}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/whisper-transcription-for-urdu-audio-accuracy-diarization-and-cleanup.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "AI Tools", "item": "https://omiro.site.je/category/ai-tools.html"}, {"@type": "ListItem", "position": 4, "name": "Whisper Transcription for Urdu Audio: Accuracy, Diarization and Cleanup", "item": "https://omiro.site.je/blog/whisper-transcription-for-urdu-audio-accuracy-diarization-and-cleanup.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="AI Tools" data-tags="Whisper, Urdu transcription, speech to text, diarization, subtitles, AI Tools">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/ai-tools.html">AI Tools</a></nav>
+        <p class="blog-meta"><span class="blog-tag">AI Tools</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>7 min read</span></p>
+        <h1>Whisper Transcription for Urdu Audio: Accuracy, Diarization and Cleanup</h1><p>Transcribe Urdu audio with Whisper: model size choices, Roman Urdu versus Urdu script, speaker diarization, timestamps and a cleanup pass that keeps meaning.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/37355141/pexels-photo-37355141.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/37355141/pexels-photo-37355141.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/37355141/pexels-photo-37355141.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/37355141/pexels-photo-37355141.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/37355141/pexels-photo-37355141.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Modern podcast studio setup with a microphone, headphones and laptop" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/37355141/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Urdu transcription is harder than the demos</h2><p>Whisper demos usually feature clear English in a quiet studio. Real Urdu audio from Pakistan is messier: a phone recording in a shop, a podcast with two hosts interrupting, a lecture mixing Urdu and English technical terms, names of people and places that appear in no dictionary. Whisper can handle much of this, but only if you choose the right model, feed it decent audio and plan a cleanup pass instead of expecting publishable text.</p><p>The payoff is large. Transcripts make Urdu audio searchable, quotable and accessible. They become subtitles, show notes, meeting records and training material. For creators, journalists and small teams, a reliable Urdu transcription workflow turns hours of audio into text you can edit, translate and reuse. The workflow matters more than any single tool setting.</p><h2>Audio quality decides accuracy before the model does</h2><p>No model rescues bad audio. A microphone close to the speaker, a quiet room and minimal echo will beat a bigger model on a distant phone recording every time. Record in WAV or high bitrate formats where possible, keep levels strong without clipping, and ask speakers to avoid talking over each other. For interviews, separate tracks per speaker are gold: transcription and diarization both get easier.</p><p>Preprocess lightly. Trim long silences, normalise volume, and remove obvious noise, but avoid aggressive noise reduction that distorts speech. Split very long recordings into chunks at natural pauses if your tool struggles, keeping timestamps so pieces can be rejoined. Note names, places and technical terms before you start; that list becomes your correction checklist later, because proper nouns are where transcripts fail most visibly.</p><p>For phone interviews, ask the guest to record locally on their own phone while you record the call, then align the two files. The local recording is usually far clearer than call audio, and transcription accuracy improves more from that one habit than from any model upgrade. Confirm consent for recording at the start, on the record.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/6892700/pexels-photo-6892700.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Close-up of a black microphone and headphones on a dark surface for podcasting" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/6892700/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Model size and language settings for Urdu</h2><p>Whisper comes in sizes from tiny to large. Small models are fast but noticeably weaker on Urdu, accents and code switching. For publishable Urdu, use large-v3 or the largest model your hardware or budget allows, and set the language to Urdu explicitly instead of letting detection guess from the first seconds. If speakers mix English heavily, test both Urdu and auto settings on a two minute sample and compare.</p><p>Decide the output script before processing. Whisper with Urdu language setting outputs Urdu script. Many Pakistani audiences read Roman Urdu more comfortably on social platforms, while formal publishing prefers Urdu script. Transliterating afterwards is possible but adds errors, especially with names. Some creators publish Urdu script subtitles and Roman Urdu captions for different platforms. Whatever you choose, choose deliberately and keep the original transcript as your source of truth.</p><h2>Timestamps and diarization for real conversations</h2><p>Timestamps turn a transcript into a tool. Word level or segment level timing lets you build subtitles, jump to quotes and verify corrections against audio. Whisper provides segment timestamps natively, and tools such as WhisperX add forced alignment for tighter word timing. For subtitles, timing accuracy matters as much as text accuracy, because late captions feel broken even when words are right.</p><p>Diarization answers who spoke when. Whisper alone does not label speakers, so multi speaker work needs an added diarization step that clusters voice characteristics and assigns turns. It works best with distinct voices and clean turn taking, and struggles with similar voices, interruptions and phone audio. Always verify labels on a sample before attributing quotes, especially in journalism or legal contexts where a wrong speaker label is a serious error.</p><p>Subtitle and transcript needs differ. A transcript for reading can clean false starts and add paragraph breaks, while subtitles must match speech timing closely. Produce the timed transcript first as the source, then derive a readable version, rather than maintaining two unrelated texts that drift apart with every correction.</p><h2>The cleanup pass: names, numbers and meaning</h2><p>Budget human time for cleanup. Listen at increased speed while reading, fixing names, places, numbers, dates and technical terms. Numbers deserve special care: amounts in rupees, phone numbers and statistics are easy to mishear and costly to publish wrong. Mark uncertain passages with timestamps instead of guessing, and go back to the audio or the speaker for those spots.</p><p>Use a glossary for recurring terms. If your podcast mentions the same products, institutions and people every episode, a correction list speeds every future transcript. Some tools accept an initial prompt with vocabulary hints, which can bias recognition toward your terms. Test whether it helps on your audio. Keep raw and cleaned versions separate, so you can always audit what the model produced versus what a human changed.</p><h2>Privacy, cost and a workflow that lasts</h2><p>Audio often contains sensitive material: client calls, interviews, family recordings. Running Whisper locally keeps audio on your machine, at the cost of speed on modest hardware. Cloud transcription is faster and may offer better diarization, but you are uploading voices, which are biometric identifiers. Read retention policies, and get consent from speakers where appropriate, especially for publication.</p><p>Build the workflow once and reuse it: record clean, transcribe with the large model and Urdu setting, diarize if needed, clean with a glossary, export in the formats you publish. Measure accuracy on your own material with a simple error count per minute before and after cleanup. Whisper will not make Urdu transcription effortless, but with honest expectations it makes it practical, searchable and far cheaper than manual typing.</p><p>Archive raw audio, raw transcript and cleaned transcript together with dates and model settings. If a quote is challenged later, you can show exactly what was said and what was edited. That archive also lets you reprocess old audio with better future models without hunting for source files.</p><h2>Whisper Transcription for Urdu Audio: Accuracy, Diarization and Cleanup checklist</h2><ul><li>Record clean audio first: close mic, quiet room, one speaker at a time where possible</li><li>Use a larger Whisper model for Urdu and set the language explicitly</li><li>Decide output script in advance: Urdu script, Roman Urdu or English translation</li><li>Add diarization when speakers matter and verify labels on a sample</li><li>Do a human cleanup pass for names, numbers and technical terms before publishing</li></ul><p>Keep reading: <a href="/blog/choose-ai-transcription-tool-urdu-english-meetings.html">Choosing an AI Transcription Tool for Urdu and English Meetings</a> and <a href="/blog/podcast-recording-phone-pakistan-beginner-guide.html">Podcast Recording With a Phone in Pakistan: Beginner Setup</a>. More in <a href="/category/ai-tools.html">AI Tools</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Does Whisper support Urdu well?</summary><p>Whisper includes Urdu training data and the larger models handle clear Urdu speech reasonably, but accuracy drops with noise, overlapping speakers and heavy code switching with English. Test on your own recordings and budget a correction pass.</p></details><details><summary>Will Whisper output Roman Urdu?</summary><p>Whisper generally outputs Urdu script for Urdu speech when language is set to Urdu. Roman Urdu usually requires transliteration afterwards, which introduces its own errors. Decide which script your audience needs before building the workflow.</p></details><details><summary>How do I get speaker labels?</summary><p>Whisper alone does not identify who spoke. Tools such as WhisperX add diarization using speaker embeddings, then align words to speakers. Accuracy depends on distinct voices and clean turns, so verify labels before quoting anyone.</p></details></div><h2>Sources</h2><ul><li><a href="https://github.com/openai/whisper" target="_blank" rel="noopener">OpenAI Whisper on GitHub</a></li><li><a href="https://github.com/m-bain/whisperX" target="_blank" rel="noopener">WhisperX on GitHub</a></li><li><a href="https://huggingface.co/openai/whisper-large-v3" target="_blank" rel="noopener">Whisper large-v3 model card</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Whisper%20Transcription%20for%20Urdu%20Audio:%20Accuracy,%20Diarization%20and%20Cleanup&amp;url=https%3A//omiro.site.je/blog/whisper-transcription-for-urdu-audio-accuracy-diarization-and-cleanup.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Whisper Transcription for Urdu Audio: Accuracy, Diarization and Cleanup%20https://omiro.site.je/blog/whisper-transcription-for-urdu-audio-accuracy-diarization-and-cleanup.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/whisper-transcription-for-urdu-audio-accuracy-diarization-and-cleanup.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
