@@ -248,3 +248,9 @@ img{color:transparent}
 }
 
 /* ui98 real Pexels photos */
+
+/* ui100 clean article figures: no pale box sides */
+.post-panel .post-hero-img,.post-panel .post-inline-img,.post-panel .post-body>figure{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important;border-radius:0!important}
+.post-panel .post-hero-img img,.post-panel .post-inline-img img,.post-panel .post-body>figure img{border-radius:18px!important;display:block;width:100%}
+.post-panel .post-hero-img figcaption,.post-panel .post-inline-img figcaption,.post-panel .post-body>figure figcaption{background:transparent!important;padding:8px 2px 0!important;margin:0!important;color:var(--lg-muted);font-size:13px;line-height:1.5}
+@media(max-width:700px){.post-panel .post-hero-img img,.post-panel .post-inline-img img,.post-panel .post-body>figure img{border-radius:16px!important}}
