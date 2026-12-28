@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>403 Forbidden After Migration: File Permissions and ModSecurity Rules | Omiro Blog</title>
+  <meta name="description" content="Fix 403 Forbidden errors after a website migration by checking file permissions, ownership, index files, .htaccess rules and ModSecurity false positives in the right order." />
+  <link rel="canonical" href="https://omiro.site.je/blog/403-forbidden-after-migration-file-permissions-and-modsecurity-rules.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="403 Forbidden After Migration: File Permissions and ModSecurity Rules | Omiro Blog" />
+  <meta property="og:description" content="Fix 403 Forbidden errors after a website migration by checking file permissions, ownership, index files, .htaccess rules and ModSecurity false positives in the right order." />
+  <meta property="og:url" content="https://omiro.site.je/blog/403-forbidden-after-migration-file-permissions-and-modsecurity-rules.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/1054397/pexels-photo-1054397.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="403 Forbidden After Migration: File Permissions and ModSecurity Rules | Omiro Blog" />
+  <meta name="twitter:description" content="Fix 403 Forbidden errors after a website migration by checking file permissions, ownership, index files, .htaccess rules and ModSecurity false positives in the right order." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/1054397/pexels-photo-1054397.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/403-forbidden-after-migration-file-permissions-and-modsecurity-rules.html#webpage", "url": "https://omiro.site.je/blog/403-forbidden-after-migration-file-permissions-and-modsecurity-rules.html", "name": "403 Forbidden After Migration: File Permissions and ModSecurity Rules", "description": "Fix 403 Forbidden errors after a website migration by checking file permissions, ownership, index files, .htaccess rules and ModSecurity false positives in the right order.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/403-forbidden-after-migration-file-permissions-and-modsecurity-rules.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/403-forbidden-after-migration-file-permissions-and-modsecurity-rules.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/403-forbidden-after-migration-file-permissions-and-modsecurity-rules.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/403-forbidden-after-migration-file-permissions-and-modsecurity-rules.html#webpage"}, "headline": "403 Forbidden After Migration: File Permissions and ModSecurity Rules", "description": "Fix 403 Forbidden errors after a website migration by checking file permissions, ownership, index files, .htaccess rules and ModSecurity false positives in the right order.", "url": "https://omiro.site.je/blog/403-forbidden-after-migration-file-permissions-and-modsecurity-rules.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Hosting", "image": "https://images.pexels.com/photos/1054397/pexels-photo-1054397.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 900}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/403-forbidden-after-migration-file-permissions-and-modsecurity-rules.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Hosting", "item": "https://omiro.site.je/category/hosting.html"}, {"@type": "ListItem", "position": 4, "name": "403 Forbidden After Migration: File Permissions and ModSecurity Rules", "item": "https://omiro.site.je/blog/403-forbidden-after-migration-file-permissions-and-modsecurity-rules.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Hosting" data-tags="403 Forbidden after migration, file permissions WordPress, ModSecurity false positive, website migration Pakistan, hosting error fix">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/hosting.html">Hosting</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Hosting</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>403 Forbidden After Migration: File Permissions and ModSecurity Rules</h1><p>Fix 403 Forbidden errors after a website migration by checking file permissions, ownership, index files, .htaccess rules and ModSecurity false positives in the right order.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/1054397/pexels-photo-1054397.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/1054397/pexels-photo-1054397.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/1054397/pexels-photo-1054397.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/1054397/pexels-photo-1054397.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/1054397/pexels-photo-1054397.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Cloud server infrastructure" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/1054397/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Do not start by loosening everything</h2><p>A 403 after migration means the server understood the request and refused it. Causes include wrong file permissions, wrong ownership, a missing index file, broken .htaccess rules, IP or geo restrictions and ModSecurity blocking a request it thinks is an attack. Changing permissions to fully open may hide the cause and create a security hole.</p><p>Note exactly which URLs fail: homepage, wp-admin, uploads, a form submission or one plugin action. That pattern points to the layer at fault. Check server error logs and ModSecurity audit logs at the same timestamp before editing files.</p><h2>Check ownership and permissions</h2><p>Files copied by root, a backup tool or another account often arrive with ownership the web server cannot read or write correctly. WordPress generally expects directories and files with standard permissions and ownership matching the account user on shared hosting. Compare with a working site on the same host.</p><p>Fix ownership through the host or panel where possible rather than chmod everything wide open. Uploads and cache directories need write access for the web process; configuration files should stay restrictive. After fixing, test media uploads and plugin updates.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/1182244/pexels-photo-1182244.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Website dashboard and server options on a laptop in a small Pakistani office" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/1182244/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Inspect index and .htaccess rules</h2><p>Confirm the document root points at the migrated site and an index file exists where the server expects it. Old .htaccess rules from the previous host can reference paths, PHP handlers or security modules that do not exist on the new server and trigger refusals.</p><p>Back up .htaccess, then test with a clean default WordPress version regenerated from permalink settings. Reintroduce custom redirects and security rules one group at a time, testing key URLs after each step so you find the exact rule that breaks.</p><h2>ModSecurity false positives</h2><p>ModSecurity protects against attacks but can block legitimate actions: saving a page builder layout, uploading a file, posting a form with certain words or using an admin AJAX action. The audit log usually shows a rule ID, which your host can whitelist narrowly for that path or parameter.</p><p>Ask for a targeted exception, not disabling ModSecurity for the whole site. Record the rule ID, URL and date. If a host refuses to inspect logs and only suggests turning security off, that is a support quality warning.</p><h2>DNS, SSL and mixed migration leftovers</h2><p>Some 403s appear only on one hostname, such as www versus non www, or only over HTTPS, pointing to virtual host, SSL or redirect configuration rather than files. Test all variants, clear cache and CDN rules, and confirm the domain points to the new account everywhere.</p><p>Check hotlink protection, IP allow lists for wp-admin copied from the old office address and country restrictions that now block your own team in Pakistan. Migration checklists often carry old restrictions nobody remembers setting.</p><h2>Verify like a customer and an admin</h2><p>After fixing, test homepage, inner pages, search, contact form, login, media upload, checkout if present and password reset. Watch error logs during testing. A site that loads for you while logged in can still refuse customers, bots you want, or payment callbacks.</p><p>Document the root cause and rule exceptions in your migration notes. The next move, staging push or host change will go faster, and you will not repeat the dangerous habit of opening permissions first and asking questions later.</p><h2>CDN and cache can mask the fix</h2><p>After fixing permissions or rules, purge CDN and page cache and test in a private window and on mobile data. Cached 403 responses and old DNS can make a fixed site look broken to you or customers.</p><p>Check both origin and CDN logs when errors persist. The layer returning the refusal determines the fix, and guessing wastes the maintenance window.</p><h2>Migration checklist additions</h2><p>Add permissions, ownership, ModSecurity exceptions, IP restrictions, hotlink rules and admin allow lists to every migration checklist. These settings rarely appear in backup files, so they are forgotten until customers hit them.</p><p>Test payment callbacks, webhooks and form submissions after migration, not only pages. Security rules often block machine requests that no human notices until orders stop updating.</p><h2>403 Forbidden After Migration: File Permissions and ModSecurity Rules checklist</h2><ul><li>Record which URLs return 403 and check error and ModSecurity logs first</li><li>Fix ownership and standard permissions instead of opening files to everyone</li><li>Back up .htaccess and test a clean default before re-adding custom rules</li><li>Request a narrow ModSecurity exception by rule ID, not a full disable</li><li>Test customer and admin flows on www, non www and HTTPS after fixing</li></ul><p>Keep reading: <a href="/blog/website-migration-pakistan-hosting-downtime-email-guide.html">Website Migration in Pakistan: Move Hosting Without Downtime or Email Loss</a> and <a href="/blog/wordpress-hacked-what-to-do-recovery-guide.html">WordPress Hacked What to Do: Full Recovery Steps Guide 2026</a> and <a href="/blog/best-web-hosting-pakistan-cheap-trusted-plans.html">Best Web Hosting in Pakistan: Cheap and Trusted Plans Compared</a>. More in <a href="/category/hosting.html">Hosting</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Should I set permissions to 777 to fix 403?</summary><p>No. That can create a serious security risk and may still not fix ownership or ModSecurity causes. Use standard permissions and correct ownership.</p></details><details><summary>Why does wp-admin give 403 but the homepage works?</summary><p>Common causes are ModSecurity rules, IP allow lists copied from the old host, or admin specific .htaccess rules. Check logs for the exact request.</p></details><details><summary>How do I know ModSecurity is blocking me?</summary><p>The host can check the ModSecurity audit log for a rule ID at the time of failure. Ask for a targeted exception for that rule and path.</p></details></div><h2>Sources</h2><ul><li><a href="https://developer.wordpress.org/advanced-administration/server/file-permissions/" target="_blank" rel="noopener">WordPress file permissions documentation</a></li><li><a href="https://modsecurity.org/" target="_blank" rel="noopener">ModSecurity project</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=403%20Forbidden%20After%20Migration:%20File%20Permissions%20and%20ModSecurity%20Rules&amp;url=https%3A//omiro.site.je/blog/403-forbidden-after-migration-file-permissions-and-modsecurity-rules.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=403 Forbidden After Migration: File Permissions and ModSecurity Rules%20https://omiro.site.je/blog/403-forbidden-after-migration-file-permissions-and-modsecurity-rules.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/403-forbidden-after-migration-file-permissions-and-modsecurity-rules.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

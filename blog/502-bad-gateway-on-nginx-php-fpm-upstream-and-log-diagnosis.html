@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>502 Bad Gateway on Nginx: PHP FPM, Upstream and Log Diagnosis | Omiro Blog</title>
+  <meta name="description" content="A 502 from Nginx means the upstream failed, not that Nginx is down. PHP FPM checks, socket and port mismatches, timeouts and reading logs in the right order." />
+  <link rel="canonical" href="https://omiro.site.je/blog/502-bad-gateway-on-nginx-php-fpm-upstream-and-log-diagnosis.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="502 Bad Gateway on Nginx: PHP FPM, Upstream and Log Diagnosis | Omiro Blog" />
+  <meta property="og:description" content="A 502 from Nginx means the upstream failed, not that Nginx is down. PHP FPM checks, socket and port mismatches, timeouts and reading logs in the right order." />
+  <meta property="og:url" content="https://omiro.site.je/blog/502-bad-gateway-on-nginx-php-fpm-upstream-and-log-diagnosis.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/442154/pexels-photo-442154.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="502 Bad Gateway on Nginx: PHP FPM, Upstream and Log Diagnosis | Omiro Blog" />
+  <meta name="twitter:description" content="A 502 from Nginx means the upstream failed, not that Nginx is down. PHP FPM checks, socket and port mismatches, timeouts and reading logs in the right order." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/442154/pexels-photo-442154.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/502-bad-gateway-on-nginx-php-fpm-upstream-and-log-diagnosis.html#webpage", "url": "https://omiro.site.je/blog/502-bad-gateway-on-nginx-php-fpm-upstream-and-log-diagnosis.html", "name": "502 Bad Gateway on Nginx: PHP FPM, Upstream and Log Diagnosis", "description": "A 502 from Nginx means the upstream failed, not that Nginx is down. PHP FPM checks, socket and port mismatches, timeouts and reading logs in the right order.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/502-bad-gateway-on-nginx-php-fpm-upstream-and-log-diagnosis.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/502-bad-gateway-on-nginx-php-fpm-upstream-and-log-diagnosis.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/502-bad-gateway-on-nginx-php-fpm-upstream-and-log-diagnosis.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/502-bad-gateway-on-nginx-php-fpm-upstream-and-log-diagnosis.html#webpage"}, "headline": "502 Bad Gateway on Nginx: PHP FPM, Upstream and Log Diagnosis", "description": "A 502 from Nginx means the upstream failed, not that Nginx is down. PHP FPM checks, socket and port mismatches, timeouts and reading logs in the right order.", "url": "https://omiro.site.je/blog/502-bad-gateway-on-nginx-php-fpm-upstream-and-log-diagnosis.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Hosting", "image": "https://images.pexels.com/photos/442154/pexels-photo-442154.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 978}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/502-bad-gateway-on-nginx-php-fpm-upstream-and-log-diagnosis.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Hosting", "item": "https://omiro.site.je/category/hosting.html"}, {"@type": "ListItem", "position": 4, "name": "502 Bad Gateway on Nginx: PHP FPM, Upstream and Log Diagnosis", "item": "https://omiro.site.je/blog/502-bad-gateway-on-nginx-php-fpm-upstream-and-log-diagnosis.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Hosting" data-tags="502 Bad Gateway, Nginx PHP FPM, upstream error, server diagnosis, WordPress hosting">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/hosting.html">Hosting</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Hosting</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>502 Bad Gateway on Nginx: PHP FPM, Upstream and Log Diagnosis</h1><p>A 502 from Nginx means the upstream failed, not that Nginx is down. PHP FPM checks, socket and port mismatches, timeouts and reading logs in the right order.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/442154/pexels-photo-442154.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/442154/pexels-photo-442154.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/442154/pexels-photo-442154.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/442154/pexels-photo-442154.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/442154/pexels-photo-442154.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Field engineer working on network equipment inside a server rack" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/442154/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>What a 502 is telling you</h2><p>A 502 Bad Gateway from Nginx means Nginx received an invalid response, or no response, from the upstream it tried to talk to. For PHP sites that upstream is usually PHP FPM, reached through a Unix socket or a TCP port. Static files may still load while every PHP page fails, which is a useful clue.</p><p>Do not start by restarting everything. Restarting can clear the symptom and destroy the evidence, and if the cause is a crashed pool, full disk or bad deploy, the 502 will return under load. Read the Nginx error log first and note the exact upstream message and time.</p><h2>Read the logs in the right order</h2><p>Check the Nginx error log for lines mentioning upstream, connect failed, recv failed or upstream timed out. Connect failed often means PHP FPM is not running or Nginx points to the wrong socket or port. Recv failed can mean PHP FPM crashed or closed the connection. Timed out points to slow code, database locks or an overloaded pool.</p><p>Then read the PHP FPM log and the application log for the same minute. Look for fatal errors, memory exhaustion, permission denied on socket or files, and database connection failures. Correlating timestamps across three logs is faster than guessing from the browser error alone.</p><p>Note whether the 502 affects every PHP page, one site on a multi site server, or only heavy endpoints such as checkout and reports. That pattern narrows the cause quickly: all sites suggests FPM or server resources, one site suggests its pool or config, heavy endpoints suggest timeouts, locks or slow queries.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/2881229/pexels-photo-2881229.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Teal fibre optic cables plugged into a server switch in close up" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/2881229/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Socket, port and permission mismatches</h2><p>After PHP upgrades, the FPM socket path often changes version, for example from one PHP version&#x27;s socket to another, while the Nginx vhost still points at the old path. Compare the fastcgi_pass value in your Nginx site config with the listen directive in the PHP FPM pool config. They must match exactly.</p><p>Permissions matter too. The Nginx worker user needs access to the socket, and PHP FPM needs read and write access to site files, uploads, cache and session directories. A deploy that changes file ownership can break a site that worked for months. Fix ownership deliberately rather than chmodding everything open.</p><h2>Pool exhaustion and slow upstreams</h2><p>If 502s appear under traffic, the PHP FPM pool may have too few workers, or workers are stuck on slow database queries, external API calls or long running jobs that should be queued. Check pool status where enabled, server memory, CPU and database load during the incident, not after it passes.</p><p>Raising worker counts without enough RAM makes things worse through swapping. Profile the slow endpoints, add caching, move heavy work to queues and set sensible timeouts. Nginx timeouts should be deliberate: too short cuts off legitimate reports, too long lets stuck requests pile up until the pool is empty.</p><p>Check PHP FPM pool user and group against file ownership after migrations between servers. Sites copied as root often run until uploads, cache writes or session handling fail under real traffic. Consistent ownership by the web user, with least privilege, prevents a class of intermittent gateway errors.</p><h2>Disk, memory and the boring causes</h2><p>A full disk breaks logging, sessions, cache and database writes, and can present as gateway errors. Check disk space and inodes, log rotation, backup folders and old releases. Memory exhaustion can trigger the kernel to kill PHP FPM workers, which the logs will show if you look.</p><p>Also check recent changes: deploys, PHP or Nginx updates, SSL changes, firewall rules and DNS moves. Ask what changed in the last hour before theorising about attacks. Most 502 incidents are self inflicted by a change that was almost correct.</p><h2>A calm incident sequence</h2><p>Note the time, read Nginx error log, check whether PHP FPM is running, verify socket or port match, check disk and memory, then read PHP and application logs. Fix the specific cause, reload Nginx gracefully where config changed, restart PHP FPM only if needed and watch logs while testing key pages.</p><p>After recovery, write down cause, fix and prevention: monitoring on PHP FPM, alerts on disk space, a deploy checklist that verifies socket paths after PHP upgrades, and an uptime check that hits a PHP page rather than only the homepage cache. The next 502 should be boring.</p><p>Add external uptime monitoring that requests a dynamic page and alerts a human, not only a dashboard nobody opens. For a store, monitor checkout availability separately from the homepage. Revenue pages deserve their own alarm, because a cached homepage can look healthy while ordering is down.</p><h2>502 Bad Gateway on Nginx: PHP FPM, Upstream and Log Diagnosis checklist</h2><ul><li>Read Nginx error log before restarting any service</li><li>Compare fastcgi_pass with the PHP FPM pool listen socket or port</li><li>Check disk space, memory and PHP FPM worker status during the incident</li><li>Correlate Nginx, PHP FPM and application logs by timestamp</li><li>Add monitoring for PHP pages, disk space and FPM availability</li></ul><p>Keep reading: <a href="/blog/vps-hardening-checklist-ssh-keys-firewall-fail2ban-and-updates.html">VPS Hardening Checklist: SSH Keys, Firewall, Fail2ban and Updates</a> and <a href="/blog/website-speed-test-tools-pagespeed-guide.html">Website Speed Test Tools: A PageSpeed Insights Guide</a> and <a href="/blog/php-upgrade-checklist-supported-version-guide.html">PHP Upgrade Checklist: Move to a Supported Version Without Breaking Your Site</a>. More in <a href="/category/hosting.html">Hosting</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Does 502 mean my server is down?</summary><p>Not necessarily. Nginx is responding, but its upstream, usually PHP FPM, failed or timed out. Static files may still work.</p></details><details><summary>Should I restart Nginx first?</summary><p>Read logs first. Restarting can hide evidence and the error will return if the cause is a wrong socket, full disk or crashed pool.</p></details><details><summary>Why did 502 start after a PHP upgrade?</summary><p>The FPM socket path often changes with PHP version while Nginx still points to the old socket. Compare both configs.</p></details></div><h2>Sources</h2><ul><li><a href="https://nginx.org/en/docs/http/ngx_http_upstream_module.html" target="_blank" rel="noopener">Nginx upstream module documentation</a></li><li><a href="https://www.php.net/manual/en/install.fpm.php" target="_blank" rel="noopener">PHP FPM manual</a></li><li><a href="https://nginx.org/en/docs/" target="_blank" rel="noopener">Nginx official documentation</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=502%20Bad%20Gateway%20on%20Nginx:%20PHP%20FPM,%20Upstream%20and%20Log%20Diagnosis&amp;url=https%3A//omiro.site.je/blog/502-bad-gateway-on-nginx-php-fpm-upstream-and-log-diagnosis.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=502 Bad Gateway on Nginx: PHP FPM, Upstream and Log Diagnosis%20https://omiro.site.je/blog/502-bad-gateway-on-nginx-php-fpm-upstream-and-log-diagnosis.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/502-bad-gateway-on-nginx-php-fpm-upstream-and-log-diagnosis.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
