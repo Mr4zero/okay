@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notification Centre UX: Unread, Grouping and Preference Controls | Omiro Blog</title>
+  <meta name="description" content="A notification centre earns trust when unread items are obvious, related updates are grouped, and people can tune each category without hunting through settings. This guide sets out the decisions that matter before you build one." />
+  <link rel="canonical" href="https://omiro.site.je/blog/notification-centre-ux-unread-grouping-and-preference-controls.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Notification Centre UX: Unread, Grouping and Preference Controls | Omiro Blog" />
+  <meta property="og:description" content="A notification centre earns trust when unread items are obvious, related updates are grouped, and people can tune each category without hunting through settings. This guide sets out the decisions that matter before you build one." />
+  <meta property="og:url" content="https://omiro.site.je/blog/notification-centre-ux-unread-grouping-and-preference-controls.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/4980430/pexels-photo-4980430.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Notification Centre UX: Unread, Grouping and Preference Controls | Omiro Blog" />
+  <meta name="twitter:description" content="A notification centre earns trust when unread items are obvious, related updates are grouped, and people can tune each category without hunting through settings. This guide sets out the decisions that matter before you build one." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/4980430/pexels-photo-4980430.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/notification-centre-ux-unread-grouping-and-preference-controls.html#webpage", "url": "https://omiro.site.je/blog/notification-centre-ux-unread-grouping-and-preference-controls.html", "name": "Notification Centre UX: Unread, Grouping and Preference Controls", "description": "A notification centre earns trust when unread items are obvious, related updates are grouped, and people can tune each category without hunting through settings. This guide sets out the decisions that matter before you build one.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/notification-centre-ux-unread-grouping-and-preference-controls.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/notification-centre-ux-unread-grouping-and-preference-controls.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/notification-centre-ux-unread-grouping-and-preference-controls.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/notification-centre-ux-unread-grouping-and-preference-controls.html#webpage"}, "headline": "Notification Centre UX: Unread, Grouping and Preference Controls", "description": "A notification centre earns trust when unread items are obvious, related updates are grouped, and people can tune each category without hunting through settings. This guide sets out the decisions that matter before you build one.", "url": "https://omiro.site.je/blog/notification-centre-ux-unread-grouping-and-preference-controls.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "UI Design", "image": "https://images.pexels.com/photos/4980430/pexels-photo-4980430.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1236}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/notification-centre-ux-unread-grouping-and-preference-controls.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "UI Design", "item": "https://omiro.site.je/category/ui-design.html"}, {"@type": "ListItem", "position": 4, "name": "Notification Centre UX: Unread, Grouping and Preference Controls", "item": "https://omiro.site.je/blog/notification-centre-ux-unread-grouping-and-preference-controls.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="UI Design" data-tags="notification centre UX, unread state, notification preferences, product design, mobile UX">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/ui-design.html">UI Design</a></nav>
+        <p class="blog-meta"><span class="blog-tag">UI Design</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>7 min read</span></p>
+        <h1>Notification Centre UX: Unread, Grouping and Preference Controls</h1><p>A notification centre earns trust when unread items are obvious, related updates are grouped, and people can tune each category without hunting through settings. This guide sets out the decisions that matter before you build one.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/4980430/pexels-photo-4980430.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/4980430/pexels-photo-4980430.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/4980430/pexels-photo-4980430.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/4980430/pexels-photo-4980430.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/4980430/pexels-photo-4980430.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Hand holding a smartphone showing its lock screen in a bright indoor setting" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/4980430/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Decide what belongs in the centre, and what does not</h2><p>Start by listing every event your product might announce, then sort it into three buckets: things a person must act on, things they may want to review later, and things that should never interrupt them at all. A payment failure, a security alert or a delivery exception belongs in the first bucket. A weekly summary belongs in the second. A marketing nudge dressed up as an update belongs in neither, and putting it in the centre teaches people to ignore the whole list.</p><p>Apple&#x27;s Human Interface Guidelines make the same point for system notifications: be concise, avoid sending several notifications for the same thing, and keep sensitive information out of text that may be visible to others. Apply that discipline inside your own product. If an event is not worth a person&#x27;s attention later, it is not worth a badge count now. Write the inclusion rule down so future features have to argue their way in.</p><h2>Make unread state readable at a glance</h2><p>Unread should be visible without relying on colour alone. Combine a dot or left border with a slightly stronger title weight and, where space allows, the word New or an unread count in the header. Colour-only signals fail people with colour vision deficiency and disappear on cheap phone screens in bright sunlight, which is a real condition for many Pakistani users checking orders or payments outdoors.</p><p>Marking read needs the same care. Opening the centre should not silently mark everything read, because people often open it to check one item and leave. Mark an item read when it is opened, offer an explicit Mark all as read action, and keep that action reversible or at least clearly labelled. If your badge count and the list disagree, users stop trusting both, so test the count after every state change: open, dismiss, delete and group expansion.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/5901389/pexels-photo-5901389.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Woman sitting on a couch looking at her smartphone with a concerned expression" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/5901389/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Group by meaning, not just by time</h2><p>Grouping works when it answers a question the user actually has: what happened to my order, who mentioned me, which payments need attention. Group repeated events about the same object, such as five status changes on one parcel, into a single expandable row that shows the latest state first. Keep security and payment failures ungrouped and pinned above routine updates, because burying them inside a collapsed group is how people miss fraud warnings.</p><p>Time sections such as Today, Yesterday and Earlier help scanning, but they should sit inside the meaning groups rather than replace them. Cap how far back the centre goes and say so plainly, for example showing the last 90 days with a link to full activity history. An endless list with no archive rule becomes slow, hard to search and impossible to reason about when a user asks why an old alert vanished.</p><h2>Preference controls people can actually find</h2><p>Put preferences one tap from the centre itself, not buried four levels deep in account settings. Group controls by the same categories used in the list, and for each category let people choose between immediate alerts, a daily digest, in-app only, or off. Security and legally required notices can stay always on, but label them as such instead of pretending the toggle works.</p><p>Every control should explain its consequence in one short line: what will arrive, how often, and through which channel. Respect the choice everywhere, including email and push, because a preference that only silences one channel feels like a trick. When someone turns a category off, confirm what will stop and offer an undo. That small honesty is what separates a notification centre from a retention trap.</p><h2>Empty, loading and error states</h2><p>The empty state is part of the design, not an afterthought. When there is nothing new, say so warmly, show when the last update arrived, and link to preferences so people can check they have not muted something important. A blank white panel reads as a bug, and users will pull to refresh repeatedly or contact support.</p><p>Loading should preserve layout with skeleton rows rather than a spinner that shifts content. Errors need a retry action and a plain explanation, and a failed load must never clear the unread badge as if the items were seen. Test on a slow connection with throttling, because notification centres are often opened exactly when connectivity is poor, such as during travel or load shedding with weak mobile data.</p><h2>Measure attention, not just opens</h2><p>Track how many notifications are opened, dismissed unread, muted by category and acted on within a day. A category with high volume and low action is a candidate for digest or removal, no matter which team owns it. Review these numbers monthly with the same seriousness as revenue metrics, because attention debt compounds quietly until users disable notifications at the operating system level and you lose the channel entirely.</p><p>Before shipping, run a simple test: give five people a realistic list mixing a payment failure, a delivery update and three marketing items, then ask what needs action. If they cannot answer in a few seconds, the grouping and unread design are not done. That OMIRO style example test, labelled as an example in your research notes, catches more problems than another round of visual polish.</p><h2>A worked example: one busy morning in the centre</h2><p>Imagine an OMIRO labelled example list at 9 am: a failed wallet payment, two delivery updates for one parcel, a security sign in alert, and three sale announcements. The payment failure and security alert sit ungrouped at the top with unread markers. The delivery updates collapse into one row showing the latest status. Sale items sit in their own category that the user can mute in one tap from the centre header.</p><p>That ordering answers the only question that matters in five seconds: what needs me now. If your current design sorts purely by time, the sale announcement sent last buries the payment failure. Run this exact example through your prototype with real timestamps and watch where eyes land first.</p><h2>Notification Centre UX: Unread, Grouping and Preference Controls checklist</h2><ul><li>List every event type and assign it to act now, review later or never interrupt</li><li>Show unread with shape and weight, not colour alone</li><li>Group repeated events about one object, keep security alerts ungrouped</li><li>Put category preferences one tap from the centre and honour them on every channel</li><li>Design empty, loading and error states and test on a throttled connection</li></ul><p>Keep reading: <a href="/blog/design-empty-states-help-users-ui-guide.html">How to Design Empty States That Help Users Instead of Confusing Them</a> and <a href="/blog/mobile-first-design-checklist.html">Mobile-First Design: A Practical Checklist for Beginners</a>. More in <a href="/category/ui-design.html">UI Design</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Should opening the notification centre mark everything as read?</summary><p>No. Mark items read when they are opened, and offer a clear Mark all as read action. Auto clearing on open loses information for people who only checked one item.</p></details><details><summary>How many notification categories should a product have?</summary><p>As few as users can tell apart. Four to seven meaningful categories, such as orders, payments, security and mentions, beat a long list that mirrors your internal team structure.</p></details><details><summary>Can marketing messages go in the notification centre?</summary><p>They can, but they should be labelled, easy to mute and never mixed with security or payment alerts. Mixing them trains users to ignore important items.</p></details></div><h2>Sources</h2><ul><li><a href="https://developer.apple.com/design/human-interface-guidelines/notifications" target="_blank" rel="noopener">Apple Human Interface Guidelines: Notifications</a></li><li><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">W3C WCAG 2.2</a></li><li><a href="https://m3.material.io/components/snackbar/overview" target="_blank" rel="noopener">Material Design 3: Snackbar</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Notification%20Centre%20UX:%20Unread,%20Grouping%20and%20Preference%20Controls&amp;url=https%3A//omiro.site.je/blog/notification-centre-ux-unread-grouping-and-preference-controls.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Notification Centre UX: Unread, Grouping and Preference Controls%20https://omiro.site.je/blog/notification-centre-ux-unread-grouping-and-preference-controls.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/notification-centre-ux-unread-grouping-and-preference-controls.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oracle Cloud Free Tier: ARM Server Limits and Account Termination Risk | Omiro Blog</title>
+  <meta name="description" content="Oracle Always Free ARM is now 2 OCPUs and 12 GB total, not the old 4 and 24. Idle reclamation, trial traps and how to run a free server without losing it." />
+  <link rel="canonical" href="https://omiro.site.je/blog/oracle-cloud-free-tier-arm-server-limits-and-account-termination-risk.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Oracle Cloud Free Tier: ARM Server Limits and Account Termination Risk | Omiro Blog" />
+  <meta property="og:description" content="Oracle Always Free ARM is now 2 OCPUs and 12 GB total, not the old 4 and 24. Idle reclamation, trial traps and how to run a free server without losing it." />
+  <meta property="og:url" content="https://omiro.site.je/blog/oracle-cloud-free-tier-arm-server-limits-and-account-termination-risk.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/4682187/pexels-photo-4682187.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Oracle Cloud Free Tier: ARM Server Limits and Account Termination Risk | Omiro Blog" />
+  <meta name="twitter:description" content="Oracle Always Free ARM is now 2 OCPUs and 12 GB total, not the old 4 and 24. Idle reclamation, trial traps and how to run a free server without losing it." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/4682187/pexels-photo-4682187.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/oracle-cloud-free-tier-arm-server-limits-and-account-termination-risk.html#webpage", "url": "https://omiro.site.je/blog/oracle-cloud-free-tier-arm-server-limits-and-account-termination-risk.html", "name": "Oracle Cloud Free Tier: ARM Server Limits and Account Termination Risk", "description": "Oracle Always Free ARM is now 2 OCPUs and 12 GB total, not the old 4 and 24. Idle reclamation, trial traps and how to run a free server without losing it.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/oracle-cloud-free-tier-arm-server-limits-and-account-termination-risk.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/oracle-cloud-free-tier-arm-server-limits-and-account-termination-risk.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/oracle-cloud-free-tier-arm-server-limits-and-account-termination-risk.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/oracle-cloud-free-tier-arm-server-limits-and-account-termination-risk.html#webpage"}, "headline": "Oracle Cloud Free Tier: ARM Server Limits and Account Termination Risk", "description": "Oracle Always Free ARM is now 2 OCPUs and 12 GB total, not the old 4 and 24. Idle reclamation, trial traps and how to run a free server without losing it.", "url": "https://omiro.site.je/blog/oracle-cloud-free-tier-arm-server-limits-and-account-termination-risk.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Hosting", "image": "https://images.pexels.com/photos/4682187/pexels-photo-4682187.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1249}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/oracle-cloud-free-tier-arm-server-limits-and-account-termination-risk.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Hosting", "item": "https://omiro.site.je/category/hosting.html"}, {"@type": "ListItem", "position": 4, "name": "Oracle Cloud Free Tier: ARM Server Limits and Account Termination Risk", "item": "https://omiro.site.je/blog/oracle-cloud-free-tier-arm-server-limits-and-account-termination-risk.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Hosting" data-tags="Oracle Cloud free tier, Ampere A1, Always Free limits, free VPS, ARM server">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/hosting.html">Hosting</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Hosting</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>7 min read</span></p>
+        <h1>Oracle Cloud Free Tier: ARM Server Limits and Account Termination Risk</h1><p>Oracle Always Free ARM is now 2 OCPUs and 12 GB total, not the old 4 and 24. Idle reclamation, trial traps and how to run a free server without losing it.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/4682187/pexels-photo-4682187.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/4682187/pexels-photo-4682187.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/4682187/pexels-photo-4682187.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/4682187/pexels-photo-4682187.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/4682187/pexels-photo-4682187.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Close-up of data network cables connected to a patch panel in a server room" width="1200" height="675" decoding="async"><figcaption>Photo: Brett Sayles via Pexels (Pexels License). <a href="https://www.pexels.com/photo/4682187/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>The limit changed, and old tutorials are wrong</h2><p>Oracle Cloud Always Free still offers a genuinely useful ARM server, but the allowance was cut in June 2026. Current Oracle documentation, checked in December 2026, gives the first 1,500 OCPU hours and 9,000 GB hours a month on the VM.Standard.A1.Flex shape. For an Always Free tenancy that equals 2 OCPUs and 12 GB of memory in total, as one instance or split across up to two. Older guides promising 4 OCPUs and 24 GB describe the previous allowance and will lead you to provision a shape you cannot keep.</p><p>The rest of the free package remains generous for learning and small projects: small AMD instances, 200 GB of block and boot storage in total, autonomous databases and a large monthly outbound transfer allowance, all tied to your home region. The separate trial credit, commonly USD 300 for up to 30 days, is not the same thing as Always Free. Design your server to fit the Always Free limits from day one, and treat trial credit as a sandbox budget that disappears.</p><h2>The trial end trap that deletes instances</h2><p>The most dangerous moment is the end of the trial. Oracle states that if your Ampere A1 usage is above what an Always Free tenancy allows when the trial ends, all existing A1 instances are disabled and then deleted after 30 days unless you upgrade to a paid account. Read that again: not only the oversized instance, all of them. A developer who experiments with a 4 OCPU shape during the trial and forgets to shrink it can lose the production shaped instance sitting beside it.</p><p>Before the trial expires, open the console limits page, total every A1 instance, and resize so the sum is no more than 2 OCPUs and 12 GB. Take a backup outside Oracle first, because resizing and account transitions are exactly when mistakes happen. If you deliberately upgrade to pay as you go, set budgets and alerts immediately, since the protection of an uncharged free account no longer applies in the same way.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/7988114/pexels-photo-7988114.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Developer writing code on a laptop in an office environment" width="1200" height="675" decoding="async"><figcaption>Photo: Mikhail Nilov via Pexels (Pexels License). <a href="https://www.pexels.com/photo/7988114/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Idle reclamation is a real operating rule</h2><p>Oracle may reclaim Always Free compute instances it considers idle. The published test looks at a 7 day period: 95th percentile CPU utilisation below 20 percent, network utilisation below 20 percent and, for ARM shapes, memory utilisation below 20 percent. A personal VPN, a forgotten test box or a static site with almost no traffic can meet that definition even though it is working exactly as intended. Separately, Oracle says accounts left idle for 30 days or more may be treated as abandoned and become eligible for suspension or termination.</p><p>Do not respond by running wasteful fake load to game the metric. That burns shared capacity and may breach the spirit of the terms. Instead, run real work on the box, keep the account active, monitor the instance so you notice a reclaim notice, and keep an off Oracle backup plus a rebuild script so a reclaimed server is an inconvenience rather than a disaster. If the service must stay up for customers, pay for a small server somewhere and use Oracle free capacity for staging, backups or learning.</p><h2>Capacity, home region and signup friction</h2><p>Free ARM capacity is not guaranteed in every region at every moment. Popular regions run out, and free accounts are not first in line when capacity is scarce. Your home region choice at signup is effectively permanent for Always Free resources, so pick a region near your users that actually offers the services you need, rather than copying a tutorial&#x27;s region. For a Pakistani user, latency to the chosen region and card verification success matter more than squeezing into a fashionable region with no capacity.</p><p>Signup requires identity and payment card verification even though Always Free resources are not charged on a free account. Use accurate details, keep the account email monitored, and enable multi factor authentication. Accounts created with disposable details, multiple accounts to multiply free limits, or details that fail verification are exactly the pattern providers terminate. One honest account, documented and backed up, is the durable strategy.</p><h2>What to run on 2 OCPUs and 12 GB</h2><p>That shape is plenty for a small website, a Django or Node app with a database, a personal analytics stack, a staging environment, or several Docker containers, provided the software supports ARM64. Check every Docker image and binary for an arm64 build before you plan around it, because x86 only images are the common failure. Keep memory headroom for the operating system, database cache and updates; a server that swaps during a traffic spike will feel broken long before it runs out of CPU.</p><p>Split the allowance only when isolation helps, for example one instance for the app and one small instance for monitoring or a reverse proxy. Two instances mean two systems to patch. For most people one 2 OCPU, 12 GB instance with automated updates, a firewall, SSH keys and external backups is simpler and safer. Put Cloudflare or another CDN in front for public pages so the free origin is not your only line of defence.</p><h2>A safe operating routine</h2><p>Once a month, log in, apply updates, check disk usage, confirm backups exist outside Oracle, and review the limits and usage page against the 2 OCPU and 12 GB ceiling. Keep a plain text rebuild note: image, shape, region, firewall rules, installed packages, restore steps and where secrets are stored. Test the restore on a local machine or a cheap temporary server at least once, because an untested backup is a hope, not a backup.</p><p>Watch for Oracle emails about idle resources, trial expiry and limit changes, and recheck the Always Free documentation before any major change, since the June 2026 cut arrived without a loud announcement. The free tier is best treated as a generous allowance with conditions, not as property. Run it that way and it can serve a Pakistani developer well for years; run it as free production with no exit plan and the first reclaim notice becomes an emergency.</p><h2>Oracle Cloud Free Tier: ARM Server Limits and Account Termination Risk checklist</h2><ul><li>Total all A1 instances and keep them at or below 2 OCPUs and 12 GB combined</li><li>Resize before the trial ends, with a backup stored outside Oracle</li><li>Use accurate signup details, MFA and a monitored account email</li><li>Confirm every Docker image and binary has an ARM64 build</li><li>Keep a rebuild script and test restoring from the external backup</li></ul><p>Keep reading: <a href="/blog/vps-hardening-checklist-ssh-keys-firewall-fail2ban-and-updates.html">VPS Hardening Checklist: SSH Keys, Firewall, Fail2ban and Updates</a> and <a href="/blog/shared-vs-vps-hosting-pakistan-small-business.html">Shared vs VPS Hosting in Pakistan for a Small Business Website</a>. More in <a href="/category/hosting.html">Hosting</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Is Oracle Always Free really free forever?</summary><p>The resources have no fixed expiry while the account stays active and within limits, but Oracle can change allowances, reclaim idle instances and suspend abandoned accounts. Keep backups and an exit plan.</p></details><details><summary>Can I still get 4 OCPUs and 24 GB free?</summary><p>Not on the current Always Free allowance checked in December 2026. It is 2 OCPUs and 12 GB in total. Older tutorials describe the previous limit.</p></details><details><summary>Will upgrading to pay as you go protect my instance?</summary><p>Paid accounts are treated differently for capacity and idle rules, but you can then be charged. Upgrade deliberately, with budgets and alerts, not as a panic move.</p></details></div><h2>Sources</h2><ul><li><a href="https://www.oracle.com/cloud/free/" target="_blank" rel="noopener">Oracle Cloud Free Tier</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm" target="_blank" rel="noopener">Oracle Always Free resources documentation</a></li><li><a href="https://www.oracle.com/cloud/pricing/" target="_blank" rel="noopener">Oracle Cloud pricing</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Oracle%20Cloud%20Free%20Tier:%20ARM%20Server%20Limits%20and%20Account%20Termination%20Risk&amp;url=https%3A//omiro.site.je/blog/oracle-cloud-free-tier-arm-server-limits-and-account-termination-risk.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Oracle Cloud Free Tier: ARM Server Limits and Account Termination Risk%20https://omiro.site.je/blog/oracle-cloud-free-tier-arm-server-limits-and-account-termination-risk.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/oracle-cloud-free-tier-arm-server-limits-and-account-termination-risk.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
