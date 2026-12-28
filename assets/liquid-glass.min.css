@@ -125,3 +125,16 @@ img{background:linear-gradient(135deg,#dbeafe,#eff6ff 55%,#bfdbfe)}
 .portal-hero-shade{background:linear-gradient(to top,rgba(7,26,56,.78),rgba(7,26,56,.18) 55%,transparent)!important}
 @media(max-width:900px){.trend-set{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:760px){.trend-set{grid-template-columns:minmax(0,1fr)!important}}
+
+/* ui87 remaining defects */
+.portal-intro{align-items:start!important}
+.portal-intro-side{align-self:start!important;gap:12px!important}
+.portal-side-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.portal-side-links a{display:flex;align-items:center;min-height:44px;padding:9px 12px;border:1px solid rgba(147,197,253,.75);border-radius:14px;background:rgba(255,255,255,.55);font-weight:700;text-decoration:none}
+.portal-side-links a:first-child{grid-column:1/-1}
+.dev-card-media img{background:linear-gradient(135deg,#0b3b8f,#38bdf8)!important}
+.card-thumb,.featured-story .card-thumb,.headline-thumb,.portal-hero-card,.dev-card-media,.dev-hero-media,.post-hero-img,.post-inline-img{background:linear-gradient(135deg,#bfdbfe,#eff6ff 58%,#dbeafe)!important}
+img{color:transparent}
+@media(max-width:760px){.portal-side-links{grid-template-columns:minmax(0,1fr)}.portal-side-links a:first-child{grid-column:auto}}
+.portal-home .portal-side-links{display:grid!important}
+.portal-home .portal-side-note{margin:0!important}
