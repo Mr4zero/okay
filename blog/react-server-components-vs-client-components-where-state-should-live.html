@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>React Server Components vs Client Components: Where State Should Live | Omiro Blog</title>
+  <meta name="description" content="React Server Components vs Client Components: where data fetching, state, effects and secrets should live, and how to draw the boundary without bloating the bundle." />
+  <link rel="canonical" href="https://omiro.site.je/blog/react-server-components-vs-client-components-where-state-should-live.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="React Server Components vs Client Components: Where State Should Live | Omiro Blog" />
+  <meta property="og:description" content="React Server Components vs Client Components: where data fetching, state, effects and secrets should live, and how to draw the boundary without bloating the bundle." />
+  <meta property="og:url" content="https://omiro.site.je/blog/react-server-components-vs-client-components-where-state-should-live.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/13162095/pexels-photo-13162095.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="React Server Components vs Client Components: Where State Should Live | Omiro Blog" />
+  <meta name="twitter:description" content="React Server Components vs Client Components: where data fetching, state, effects and secrets should live, and how to draw the boundary without bloating the bundle." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/13162095/pexels-photo-13162095.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/react-server-components-vs-client-components-where-state-should-live.html#webpage", "url": "https://omiro.site.je/blog/react-server-components-vs-client-components-where-state-should-live.html", "name": "React Server Components vs Client Components: Where State Should Live", "description": "React Server Components vs Client Components: where data fetching, state, effects and secrets should live, and how to draw the boundary without bloating the bundle.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/react-server-components-vs-client-components-where-state-should-live.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/react-server-components-vs-client-components-where-state-should-live.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/react-server-components-vs-client-components-where-state-should-live.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/react-server-components-vs-client-components-where-state-should-live.html#webpage"}, "headline": "React Server Components vs Client Components: Where State Should Live", "description": "React Server Components vs Client Components: where data fetching, state, effects and secrets should live, and how to draw the boundary without bloating the bundle.", "url": "https://omiro.site.je/blog/react-server-components-vs-client-components-where-state-should-live.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Web Development", "image": "https://images.pexels.com/photos/13162095/pexels-photo-13162095.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 921}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/react-server-components-vs-client-components-where-state-should-live.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Web Development", "item": "https://omiro.site.je/category/web-development.html"}, {"@type": "ListItem", "position": 4, "name": "React Server Components vs Client Components: Where State Should Live", "item": "https://omiro.site.je/blog/react-server-components-vs-client-components-where-state-should-live.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Web Development" data-tags="React Server Components, Client Components, Next.js, React state, web development">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/web-development.html">Web Development</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Web Development</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>React Server Components vs Client Components: Where State Should Live</h1><p>React Server Components vs Client Components: where data fetching, state, effects and secrets should live, and how to draw the boundary without bloating the bundle.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/13162095/pexels-photo-13162095.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/13162095/pexels-photo-13162095.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/13162095/pexels-photo-13162095.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/13162095/pexels-photo-13162095.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/13162095/pexels-photo-13162095.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="A workspace with a monitor displaying code, a mechanical keyboard and headphones" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/13162095/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Start on the server, add client where interaction demands it</h2><p>In modern React frameworks, components are server components by default. They render on the server, can fetch data directly, and ship no component JavaScript to the browser. Client components, marked with the use client directive, run in the browser and can use state, effects, event handlers and browser APIs. The skill is placing the boundary as low in the tree as possible.</p><p>A page that fetches a product, renders static details on the server, and uses a small client component for the quantity selector and add to cart button is the model. Making the whole page a client component because one button needs state throws away the main benefit.</p><p>Pass server-rendered children into client components instead of converting whole subtrees to client code. A client shell for interactivity can wrap static server content, keeping that content out of the browser bundle. This composition pattern is the difference between a small interactive island and an entirely client-rendered page.</p><h2>Data fetching belongs near the server</h2><p>Server components can query a database or call an internal API without exposing credentials or shipping data-fetching code to the browser. They also avoid client waterfalls where components fetch, render, then fetch again. Keep secrets, database access and heavy formatting libraries on the server where possible.</p><p>Pass only the data the client component needs as props, and remember props crossing the boundary must be serialisable. Functions, class instances and database objects do not cross. Send plain data, IDs and simple values.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/5475779/pexels-photo-5475779.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Two people pointing at lines of code on a laptop screen in a dim room" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/5475779/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>State lives where it changes</h2><p>Interactive state, such as form inputs, open menus, tabs, optimistic updates and local UI toggles, belongs in client components. Server state, meaning data owned by the database or an API, should be fetched on the server and refreshed through revalidation or router refresh patterns rather than copied into client state that goes stale.</p><p>URL state deserves more respect than it gets. Filters, search terms and pagination in the URL are shareable, bookmarkable and survive refresh. Not every piece of state needs a global store. Lift state only as high as the components that truly share it.</p><p>Watch for accidental client boundaries created by importing a utility that itself imports browser code or a large library. Bundle analysis shows which modules entered the client graph and why. Reviewing that output during development is easier than explaining a slow page to users on entry-level phones after launch.</p><h2>Effects are for synchronising with the outside world</h2><p>Effects in client components are for subscriptions, timers, browser APIs and third-party widgets, not for fetching data that the server could have provided or transforming props that can be computed during render. If you find yourself fetching in an effect on a page that could render on the server, question the boundary placement.</p><p>Event handlers are usually better than effects for actions caused by the user. Submit handlers, click handlers and change handlers keep cause and effect together and avoid double runs that confuse debugging.</p><h2>Bundle size and performance</h2><p>Every client component and its imports ship to the browser. Importing a large charting, date or editor library into a client component that renders above the fold hurts loading, especially on mid-range Android phones common in Pakistan. Lazy load heavy interactive pieces, keep static content on the server, and check the bundle before blaming the network.</p><p>Images, fonts and third-party scripts often cost more than React itself. Measure with real device conditions, then fix the biggest item first instead of micro-optimising components.</p><p>Agree team conventions for data fetching, mutations and cache revalidation, and write them down with examples from your own codebase. Server and client components reward consistent patterns. Without conventions, every developer draws the boundary differently and the codebase becomes hard to reason about.</p><h2>A boundary checklist for code review</h2><p>For each component ask: does it need interactivity, browser APIs, state or effects? If not, keep it on the server. Does it touch secrets or the database? Server only. Is the client boundary as small as possible, with plain serialisable props? If a client component imports a server module by accident, fix the import, not the error message.</p><p>Teams that draw this boundary deliberately get faster pages, smaller bundles and fewer leaked-secret scares. Teams that mark everything use client get a traditional single page app with extra steps.</p><h2>React Server Components vs Client Components: Where State Should Live checklist</h2><ul><li>Keep components on the server unless they need state, effects or browser APIs</li><li>Fetch data and use secrets only in server components</li><li>Pass plain serialisable props across the client boundary</li><li>Put filters and pagination in URL state where shareability matters</li><li>Lazy load heavy client libraries and measure on mid-range phones</li></ul><p>Keep reading: <a href="/blog/fix-react-hydration-errors-dates-browser-apis-and-invalid-html.html">Fix React Hydration Errors: Dates, Browser APIs and Invalid HTML</a> and <a href="/blog/website-speed-test-tools-pagespeed-guide.html">Website Speed Test Tools: A PageSpeed Insights Guide</a> and <a href="/blog/mobile-first-design-checklist.html">Mobile-First Design: A Practical Checklist for Beginners</a>. More in <a href="/category/web-development.html">Web Development</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>When does a component need use client?</summary><p>When it uses state, effects, event handlers or browser APIs. Static rendering and data fetching should stay on the server where possible.</p></details><details><summary>Can client components fetch data?</summary><p>Yes, but prefer server fetching for initial data to avoid waterfalls and exposed credentials. Use client fetching for user-driven updates.</p></details><details><summary>Why did my bundle grow after adding one interactive widget?</summary><p>The client boundary may be too high, pulling the whole page and its imports into the browser bundle. Push the boundary down to the interactive part.</p></details></div><h2>Sources</h2><ul><li><a href="https://react.dev/" target="_blank" rel="noopener">React documentation</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=React%20Server%20Components%20vs%20Client%20Components:%20Where%20State%20Should%20Live&amp;url=https%3A//omiro.site.je/blog/react-server-components-vs-client-components-where-state-should-live.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=React Server Components vs Client Components: Where State Should Live%20https://omiro.site.je/blog/react-server-components-vs-client-components-where-state-should-live.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/react-server-components-vs-client-components-where-state-should-live.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

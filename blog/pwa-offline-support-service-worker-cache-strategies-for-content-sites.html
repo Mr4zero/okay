@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PWA Offline Support: Service Worker Cache Strategies for Content Sites | Omiro Blog</title>
+  <meta name="description" content="PWA offline support for content sites: service worker cache strategies, app shell, stale while revalidate for articles, update handling, and avoiding caching mistakes that serve old pages forever." />
+  <link rel="canonical" href="https://omiro.site.je/blog/pwa-offline-support-service-worker-cache-strategies-for-content-sites.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="PWA Offline Support: Service Worker Cache Strategies for Content Sites | Omiro Blog" />
+  <meta property="og:description" content="PWA offline support for content sites: service worker cache strategies, app shell, stale while revalidate for articles, update handling, and avoiding caching mistakes that serve old pages forever." />
+  <meta property="og:url" content="https://omiro.site.je/blog/pwa-offline-support-service-worker-cache-strategies-for-content-sites.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/3850267/pexels-photo-3850267.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PWA Offline Support: Service Worker Cache Strategies for Content Sites | Omiro Blog" />
+  <meta name="twitter:description" content="PWA offline support for content sites: service worker cache strategies, app shell, stale while revalidate for articles, update handling, and avoiding caching mistakes that serve old pages forever." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/3850267/pexels-photo-3850267.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/pwa-offline-support-service-worker-cache-strategies-for-content-sites.html#webpage", "url": "https://omiro.site.je/blog/pwa-offline-support-service-worker-cache-strategies-for-content-sites.html", "name": "PWA Offline Support: Service Worker Cache Strategies for Content Sites", "description": "PWA offline support for content sites: service worker cache strategies, app shell, stale while revalidate for articles, update handling, and avoiding caching mistakes that serve old pages forever.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/pwa-offline-support-service-worker-cache-strategies-for-content-sites.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/pwa-offline-support-service-worker-cache-strategies-for-content-sites.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/pwa-offline-support-service-worker-cache-strategies-for-content-sites.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/pwa-offline-support-service-worker-cache-strategies-for-content-sites.html#webpage"}, "headline": "PWA Offline Support: Service Worker Cache Strategies for Content Sites", "description": "PWA offline support for content sites: service worker cache strategies, app shell, stale while revalidate for articles, update handling, and avoiding caching mistakes that serve old pages forever.", "url": "https://omiro.site.je/blog/pwa-offline-support-service-worker-cache-strategies-for-content-sites.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Web Development", "image": "https://images.pexels.com/photos/3850267/pexels-photo-3850267.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 963}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/pwa-offline-support-service-worker-cache-strategies-for-content-sites.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Web Development", "item": "https://omiro.site.je/category/web-development.html"}, {"@type": "ListItem", "position": 4, "name": "PWA Offline Support: Service Worker Cache Strategies for Content Sites", "item": "https://omiro.site.je/blog/pwa-offline-support-service-worker-cache-strategies-for-content-sites.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Web Development" data-tags="PWA offline support, service worker cache strategies, stale while revalidate, content site">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/web-development.html">Web Development</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Web Development</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>PWA Offline Support: Service Worker Cache Strategies for Content Sites</h1><p>PWA offline support for content sites: service worker cache strategies, app shell, stale while revalidate for articles, update handling, and avoiding caching mistakes that serve old pages forever.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/3850267/pexels-photo-3850267.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/3850267/pexels-photo-3850267.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/3850267/pexels-photo-3850267.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/3850267/pexels-photo-3850267.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/3850267/pexels-photo-3850267.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Hand holding a smartphone displaying an app icon on a wooden surface" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/3850267/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Offline for content sites is about resilience</h2><p>A news, blog or documentation site does not need full offline app behaviour. It needs pages already visited to reopen on a train, in load shedding wifi drops, or on weak mobile data in Pakistan. A service worker with sensible caching turns network failure from a browser error page into the article the reader was just reading.</p><p>Start by defining what must work offline: the app shell, CSS and JavaScript, recently read articles, and an offline fallback page. What must not be cached blindly: personalised pages, account data, prices that change, and anything behind login. Cache strategy follows content type, not enthusiasm.</p><p>Background sync and push notifications are separate PWA capabilities with their own permission and reliability concerns. Add them only for clear user value, such as publishing alerts readers asked for. Permission prompts without value train users to deny everything.</p><h2>Cache strategies matched to content</h2><p>Cache first suits versioned static assets such as hashed CSS, JavaScript and fonts, because the URL changes when content changes. Stale while revalidate suits article pages and images: serve the cached copy instantly, fetch a fresh copy in the background for next time. Network first suits HTML that must be current, falling back to cache when offline. Network only suits API calls with personal or transactional data.</p><p>Mixing strategies per route is normal. The mistake is one strategy for everything. Cache first HTML serves stale articles forever. Network first static assets waste the performance you built the service worker for. Write the strategy table down before coding.</p><p>Storage quotas vary by browser and device. Design caches to degrade gracefully when storage is tight, prioritising shell and recent articles over large images. A PWA that fills a budget phone storage will be uninstalled or cleared, losing the benefit entirely.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/2142424/pexels-photo-2142424.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Hand interacting with a smartphone touch screen and apps" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/2142424/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Service worker lifecycle and updates</h2><p>Service workers install, wait, then activate. A new worker may wait until old tabs close, which surprises teams expecting instant updates. Use versioned cache names, delete old caches on activation, and decide whether to prompt users to refresh when an update is ready. Forcing skipWaiting without care can mix new HTML with old assets mid session.</p><p>Test updates deliberately: deploy a change, revisit, and confirm users get new content within an acceptable time and never a broken mix. Update handling is where PWAs earn trust or lose it, because a site stuck on an old cached version looks broken in ways support cannot reproduce.</p><h2>Runtime caching limits</h2><p>Unbounded runtime caches grow until the browser evicts them or the user clears data. Set maximum entries and maximum age for article and image caches, for example the last 50 articles or images. Use a library such as Workbox to handle expiration, routing and strategies correctly instead of hand rolling cache logic full of edge cases.</p><p>Be careful caching opaque responses and error responses. Caching a 404 or a login redirect as if it were an article poisons the cache. Only cache successful responses for routes you intend, and validate status before putting responses into cache.</p><p>Analytics should distinguish offline reads where possible, so editorial teams understand real consumption. Cached page views that never reach the server undercount loyal readers. Privacy respectful measurement can close that gap without tracking individuals.</p><h2>Installability and manifest basics</h2><p>A web app manifest with name, icons, theme colour and display mode enables install prompts on supporting browsers. Icons need the required sizes and maskable variants so they look right on home screens. Installability is a bonus. Offline reading and fast repeat visits are the core value for content sites.</p><p>Do not nag every visitor with install prompts. Offer installation where it makes sense, such as after repeat visits or in settings, and respect dismissal. A content site that begs to be installed before delivering content has its priorities backwards.</p><h2>Testing offline like a user</h2><p>Test with browser dev tools offline mode, throttled connections and a real phone on mobile data. Visit articles, go offline, navigate between cached pages, try an unvisited page and confirm the offline fallback is helpful. Clear site data and repeat, because first visit behaviour differs from repeat visit.</p><p>Monitor service worker errors and cache hit rates where possible. When users report old content, your first suspects are cache strategy, update waiting and CDN caching layers stacking. Design those layers together, and offline support becomes a feature instead of a haunting.</p><p>Security headers and HTTPS are prerequisites. Service workers only run in secure contexts, and a compromised service worker is persistent. Protect the worker script with the same deployment care as application code and review changes to caching rules in pull requests.</p><h2>PWA Offline Support: Service Worker Cache Strategies for Content Sites checklist</h2><ul><li>Match cache strategy to content: cache first assets, stale while revalidate articles</li><li>Version caches and delete old ones on service worker activation</li><li>Limit runtime cache entries and age for articles and images</li><li>Only cache successful responses, never login redirects or errors</li><li>Test offline navigation and update behaviour on a real phone</li></ul><p>Keep reading: <a href="/blog/choose-offline-apps-pakistan-travel-work.html">How to Choose Offline Apps for Travel and Work in Pakistan</a> and <a href="/blog/website-maintenance-monthly-checklist-pakistan.html">Website Maintenance Monthly Checklist for Pakistani Businesses</a>. More in <a href="/category/web-development.html">Web Development</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Which cache strategy suits article pages?</summary><p>Stale while revalidate: serve the cached article instantly and refresh in the background. It balances speed, offline reading and freshness.</p></details><details><summary>Why do users see old content after a deploy?</summary><p>Service worker update waiting, cache first HTML, or stacked CDN caching. Version caches, handle updates deliberately and test the update path.</p></details><details><summary>Should I cache API responses in a service worker?</summary><p>Only non personal, cacheable data with clear expiry. Personal, account and transactional responses should be network only.</p></details></div><h2>Sources</h2><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API" target="_blank" rel="noopener">MDN service workers</a></li><li><a href="https://web.dev/learn/pwa/caching" target="_blank" rel="noopener">web.dev PWA caching</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=PWA%20Offline%20Support:%20Service%20Worker%20Cache%20Strategies%20for%20Content%20Sites&amp;url=https%3A//omiro.site.je/blog/pwa-offline-support-service-worker-cache-strategies-for-content-sites.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=PWA Offline Support: Service Worker Cache Strategies for Content Sites%20https://omiro.site.je/blog/pwa-offline-support-service-worker-cache-strategies-for-content-sites.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/pwa-offline-support-service-worker-cache-strategies-for-content-sites.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

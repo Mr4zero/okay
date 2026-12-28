@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Publish an npm Package Properly: package.json, Types, Provenance and Versioning | Omiro Blog</title>
+  <meta name="description" content="Publish a JavaScript library to npm the right way: files field, exports map, TypeScript types, semantic versioning, two-factor auth, provenance and a dry run before release." />
+  <link rel="canonical" href="https://omiro.site.je/blog/publish-npm-package-package-json-types-versioning-guide.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Publish an npm Package Properly: package.json, Types, Provenance and Versioning | Omiro Blog" />
+  <meta property="og:description" content="Publish a JavaScript library to npm the right way: files field, exports map, TypeScript types, semantic versioning, two-factor auth, provenance and a dry run before release." />
+  <meta property="og:url" content="https://omiro.site.je/blog/publish-npm-package-package-json-types-versioning-guide.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/3861972/pexels-photo-3861972.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Publish an npm Package Properly: package.json, Types, Provenance and Versioning | Omiro Blog" />
+  <meta name="twitter:description" content="Publish a JavaScript library to npm the right way: files field, exports map, TypeScript types, semantic versioning, two-factor auth, provenance and a dry run before release." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/3861972/pexels-photo-3861972.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/publish-npm-package-package-json-types-versioning-guide.html#webpage", "url": "https://omiro.site.je/blog/publish-npm-package-package-json-types-versioning-guide.html", "name": "Publish an npm Package Properly: package.json, Types, Provenance and Versioning", "description": "Publish a JavaScript library to npm the right way: files field, exports map, TypeScript types, semantic versioning, two-factor auth, provenance and a dry run before release.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/publish-npm-package-package-json-types-versioning-guide.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/publish-npm-package-package-json-types-versioning-guide.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/publish-npm-package-package-json-types-versioning-guide.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/publish-npm-package-package-json-types-versioning-guide.html#webpage"}, "headline": "Publish an npm Package Properly: package.json, Types, Provenance and Versioning", "description": "Publish a JavaScript library to npm the right way: files field, exports map, TypeScript types, semantic versioning, two-factor auth, provenance and a dry run before release.", "url": "https://omiro.site.je/blog/publish-npm-package-package-json-types-versioning-guide.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Web Development", "image": "https://images.pexels.com/photos/3861972/pexels-photo-3861972.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 942}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/publish-npm-package-package-json-types-versioning-guide.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Web Development", "item": "https://omiro.site.je/category/web-development.html"}, {"@type": "ListItem", "position": 4, "name": "Publish an npm Package Properly: package.json, Types, Provenance and Versioning", "item": "https://omiro.site.je/blog/publish-npm-package-package-json-types-versioning-guide.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Web Development" data-tags="npm, JavaScript package, TypeScript, semantic versioning, open source">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/web-development.html">Web Development</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Web Development</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Publish an npm Package Properly: package.json, Types, Provenance and Versioning</h1><p>Publish a JavaScript library to npm the right way: files field, exports map, TypeScript types, semantic versioning, two-factor auth, provenance and a dry run before release.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/3861972/pexels-photo-3861972.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/3861972/pexels-photo-3861972.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/3861972/pexels-photo-3861972.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/3861972/pexels-photo-3861972.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/3861972/pexels-photo-3861972.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Overhead view of a desk with a laptop, two monitors showing code and a keyboard" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/3861972/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Decide the package shape before writing code</h2><p>A good npm package does one job, has a name that says so, and works in the environments its README promises. Decide early whether you support Node only or browsers too, whether you ship ESM, CommonJS or both, and whether TypeScript types are bundled. These choices shape your build tooling and are painful to change after users depend on them.</p><p>Check name availability on npm, and consider a scope such as @yourname/tool if the plain name is taken or generic. Add a licence file, usually MIT for small utilities, and a README with installation, a minimal example, API reference and support policy. The README is your landing page on npm; write it before the first publish, not after.</p><h2>package.json fields that matter</h2><p>Beyond name and version, the fields that prevent accidents are files, exports, types, engines and sideEffects. The files allowlist controls what enters the tarball; without it, npm may ship tests, fixtures and stray local files. The exports map defines public entry points and blocks deep imports you never intended to support.</p><p>A typical exports entry points import to dist/index.js, require to dist/index.cjs and types to dist/index.d.ts, with the top level types field kept for older tooling. Set engines to the Node versions you actually test, and mark sideEffects false only if your modules truly have none, so bundlers can tree-shake safely. Run npm pack and read the file list like a reviewer.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/4974920/pexels-photo-4974920.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Two developers at a desk looking at a laptop and monitor showing code" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/4974920/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Build, types and tests users can trust</h2><p>Compile TypeScript with declaration output, or hand-write .d.ts files for a JavaScript library and test them with a small consumer project. Broken types are the most common complaint against small packages, and they are invisible if you only test inside your own repo where paths resolve differently.</p><p>Test the built artifact, not just the source: pack the tarball, install it into a scratch project, and import it the way a user would in both ESM and CommonJS if you claim both. Run your test suite in CI across the Node versions in engines. A prepublishOnly script that builds and tests protects you from publishing a stale dist folder from your laptop.</p><h2>Versioning and changelog discipline</h2><p>Follow semantic versioning honestly: patch for bug fixes, minor for backward compatible features, major for breaking changes such as removed exports, changed defaults or dropped Node versions. Users pin ranges like ^1.2.0 trusting that promise; one careless minor release with a breaking change teaches them to pin exact versions and ignore your updates.</p><p>Keep a changelog with an entry per release describing changes, migrations and deprecations. Deprecate APIs in a minor release with console warnings and documentation before removing them in the next major. For pre-releases use dist-tags such as next so npm install your-package still gets the stable version while testers opt into betas explicitly.</p><h2>Publish safely with 2FA and provenance</h2><p>Enable two-factor authentication on your npm account and use it for publishing; a hijacked maintainer account can push malware to every downstream project. For team packages, grant access through an npm organisation with least privilege, and review the maintainer list when people leave.</p><p>Publishing from CI with provenance links the package to the exact repository commit and build, which helps users verify where the tarball came from. Whether you publish locally or from GitHub Actions, do a dry run first, confirm the version bump and tarball contents, and tag the release in git so the published code can always be found later.</p><h2>After publish: support without burnout</h2><p>Install your own package from npm in a clean project and follow your README literally; this catches missing files and wrong entry points within minutes. Watch issues for installation problems first, because they block every new user, and label good first issues if you want contributors.</p><p>Set expectations in the README: supported Node versions, response time, and whether the package is maintained, stable or archived. Small, finished packages are valuable; pretending a finished utility will grow features forever only creates pressure. A clear scope, honest versions and safe publishing will earn more trust than a long feature list.</p><h2>Publish an npm Package Properly: package.json, Types, Provenance and Versioning checklist</h2><ul><li>Package name or scope is available and clearly yours</li><li>files field ships only build output, README and licence</li><li>exports map defines ESM, CommonJS and types entry points</li><li>npm pack dry run inspected before every publish</li><li>Version follows semantic versioning with a changelog</li><li>Two-factor authentication enabled on the npm account</li></ul><p>Keep reading: <a href="/blog/github-actions-ci-for-a-node-app-test-build-and-cache-dependencies.html">GitHub Actions CI for a Node App: Test, Build and Cache Dependencies</a> and <a href="/blog/ai-coding-tests-before-merge-pakistan-developers.html">AI Wrote the Code. Tests Decide Whether It Can Merge</a>. More in <a href="/category/web-development.html">Web Development</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Should my package be scoped, like @yourname/package?</summary><p>Scoping avoids name collisions and groups your packages under your user or organisation. Scoped packages are private by default, so publish with public access if you want a free public package. Unscoped names are fine when a clear, available name exists.</p></details><details><summary>What files should be included in the published tarball?</summary><p>Ship the built JavaScript, type declarations, README and licence. Exclude tests, source maps you do not want public, CI config and local files. Use the files field in package.json as an allowlist, then verify with npm pack before publishing.</p></details><details><summary>How do I unpublish a bad release?</summary><p>Prefer publishing a fixed patch version and deprecating the bad one with npm deprecate, because other projects may already depend on it. Unpublishing is restricted by npm policy and can break installs, so treat every publish as permanent.</p></details></div><h2>Sources</h2><ul><li><a href="https://docs.npmjs.com/creating-and-publishing-scoped-public-packages" target="_blank" rel="noopener">npm Docs creating and publishing scoped public packages</a></li><li><a href="https://docs.npmjs.com/cli/v11/commands/npm-publish" target="_blank" rel="noopener">npm Docs npm publish command</a></li><li><a href="https://docs.npmjs.com/cli/v11/configuring-npm/package-json" target="_blank" rel="noopener">npm Docs package.json configuration</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Publish%20an%20npm%20Package%20Properly:%20package.json,%20Types,%20Provenance%20and%20Versioning&amp;url=https%3A//omiro.site.je/blog/publish-npm-package-package-json-types-versioning-guide.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Publish an npm Package Properly: package.json, Types, Provenance and Versioning%20https://omiro.site.je/blog/publish-npm-package-package-json-types-versioning-guide.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/publish-npm-package-package-json-types-versioning-guide.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
