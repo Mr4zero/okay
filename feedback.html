@@ -4,7 +4,7 @@
 <img class="logo" src="https://omiro.site.je/omiro-logo-animation-email.gif" alt="OMIRO animated logo">
 <h1>Help OMIRO serve you better</h1>
 <p>Tell us what helped, what needs improvement, and what OMIRO should build next for Pakistan readers and businesses.</p>
-<form id="feedbackForm" action="https://formsubmit.co/omiro.pk@gmail.com" method="POST">
+<form id="feedbackForm" action="https://formsubmit.co/omiro.pk@gmail.com" method="POST" novalidate>
 <input type="hidden" name="_subject" value="New OMIRO feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
@@ -88,7 +88,7 @@
 <label class="field" for="email">Email, optional</label>
 <input id="email" name="email" type="email" placeholder="you@example.com">
 <label class="field"><input type="checkbox" name="consent" value="yes" required> I agree OMIRO may use this feedback to improve its guides. <span style="color:#dc2626;font-weight:900;">*</span></label>
-<button class="btn" type="submit">Send feedback</button>
+<div id="formError" style="display:none;margin-top:18px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:14px;padding:14px;font-weight:700;"></div><button class="btn" type="submit">Send feedback</button>
 <p class="note">Feedback goes to OMIRO email for review. Do not send passwords, payment details or private documents.</p>
 </form></section><section id="success" class="card" style="display:none;text-align:center;overflow:hidden;position:relative;">
 <div class="party">🎉 ✨ 🎊 ⭐ 🎉</div>
@@ -112,4 +112,22 @@ if(new URLSearchParams(location.search).get('success')==='1'){
   document.querySelector('main .card').style.display='none';
   document.getElementById('success').style.display='block';
 }
+</script><script>
+document.getElementById('feedbackForm').addEventListener('submit',function(e){
+  const form=e.target;
+  const required=['business_name','whatsapp','city','business_category','website_status','services','category'];
+  const missing=required.filter(id=>!document.getElementById(id).value.trim());
+  const rating=form.querySelector('input[name="nps_rating"]:checked');
+  const consent=form.querySelector('input[name="consent"]:checked');
+  if(missing.length||!rating||!consent){
+    e.preventDefault();
+    const box=document.getElementById('formError');
+    box.style.display='block';
+    box.textContent='Please complete all required fields marked with a red star.';
+    box.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  const btn=form.querySelector('button[type="submit"]');
+  btn.disabled=true; btn.textContent='Sending feedback...';
+});
 </script></body></html>
