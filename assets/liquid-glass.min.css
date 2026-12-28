@@ -41,3 +41,12 @@ details.ai-disclosure p{margin:10px 0 0;line-height:1.65}
 .omiro-logo-wrap{width:32px;height:32px;aspect-ratio:1/1;overflow:hidden;flex:0 0 32px}
 .brand .omiro-logo-anim,.brand .omiro-logo-fallback{width:32px;height:32px;aspect-ratio:1/1;object-fit:contain}
 .author-avatar{width:64px;height:64px;aspect-ratio:1/1;object-fit:cover;flex:0 0 64px}
+
+/* ui80 live defect fixes: exact post-body containers, avatar wrap, header wrap */
+.post-panel .post-body>.post-tags,.post-panel .post-body>.author-box,.post-panel .post-body>.post-share,.post-panel .post-body>.post-coffee,.post-panel>.post-tags,.post-panel>.author-box,.post-panel>.post-share{width:min(920px,100%) !important;max-width:920px !important;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box}
+.post-panel .post-body>.post-tags{margin-top:30px}
+.author-box .omiro-logo-wrap{width:56px !important;height:56px !important;flex:0 0 56px !important;aspect-ratio:1/1;overflow:hidden;display:block}
+.author-box .author-logo-anim{width:56px !important;height:56px !important;aspect-ratio:1/1;object-fit:contain !important;object-position:center;display:block}
+.author-hero .omiro-logo-wrap{width:96px !important;height:96px !important;aspect-ratio:1/1;overflow:hidden;display:block;margin:0 auto}
+.author-hero .author-avatar{width:96px !important;height:96px !important;aspect-ratio:1/1;object-fit:contain !important;object-position:center;display:block}
+@media (min-width:1101px){.topbar{flex-wrap:wrap;border-radius:24px !important}.topbar .brand{margin-right:auto}.topbar .theme-toggle{margin-left:auto}.topbar .nav{order:3;flex:1 1 100%;justify-content:center;flex-wrap:wrap}}

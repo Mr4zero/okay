@@ -58,8 +58,7 @@
     var tagBox = document.createElement("div");
     tagBox.className = "post-tags";
     tagBox.setAttribute("aria-label", "Article tags");
-    tagBox.innerHTML = "<span>Tags</span>" + tags.map(function (t, i) {
-      if (i === 0 && catSlug) return '<a class="post-tag" href="/category/' + catSlug + '.html">' + t + "</a>";
+    tagBox.innerHTML = "<span>Tags</span>" + tags.map(function (t) {
       return '<span class="post-tag">' + t + "</span>";
     }).join("");
     anchor.parentNode.insertBefore(tagBox, anchor);

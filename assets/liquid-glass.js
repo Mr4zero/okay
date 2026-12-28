@@ -101,7 +101,9 @@
 
   /* ---------- homepage sections, synced from /blog.html ---------- */
   function parsePosts(doc) {
-    var nodes = doc.querySelectorAll("[data-post-card]");
+    var docs = Array.isArray(doc) ? doc : [doc];
+    var nodes = [];
+    docs.forEach(function (d) { Array.prototype.forEach.call(d.querySelectorAll("[data-post-card]"), function (n) { nodes.push(n); }); });
     var seen = {}, posts = [];
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i], slug = el.getAttribute("data-slug");
@@ -140,7 +142,7 @@
       seen[slug] = post;
       posts.push(post);
     }
-    posts.sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""));});
+    posts.sort(function(a,b){var d=String(b.date||"").localeCompare(String(a.date||""));return d||String(b.slug||"").localeCompare(String(a.slug||""));});
     return posts;
   }
   /* ---------- Top Story rotation: a new latest article every 10 minutes ----------
@@ -338,10 +340,10 @@
     }
   }
   var homeFetch = null; /* Item 4: one in-flight request, ever. */
-  function fetchBlog(attempt) {
+  function fetchBlog(attempt, url) {
     var controller = window.AbortController ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, 8000) : 0;
-    return fetch("/blog.html", { cache: "no-store", signal: controller ? controller.signal : undefined })
+    return fetch(url || "/blog.html", { cache: "no-store", signal: controller ? controller.signal : undefined })
       .then(function (r) {
         if (timer) clearTimeout(timer);
         if (!r.ok) throw new Error("HTTP " + r.status);
@@ -353,17 +355,19 @@
         if (attempt >= 2) throw err;
         return new Promise(function (resolve) {
           setTimeout(resolve, 600 * Math.pow(4, attempt));
-        }).then(function () { return fetchBlog(attempt + 1); });
+        }).then(function () { return fetchBlog(attempt + 1, url); });
       });
   }
   function initHome() {
     var featured = document.getElementById("homeFeatured");
     if (!featured || homeFetch) return;
     if (!window.fetch || !window.DOMParser) return;
-    homeFetch = fetchBlog(0)
-      .then(function (html) {
-        if (!html) return;
-        renderHome(parsePosts(new DOMParser().parseFromString(html, "text/html")));
+    homeFetch = Promise.all([fetchBlog(0, "/blog.html"), fetchBlog(0, "/blog-page-2.html")])
+      .then(function (pages) {
+        if (!pages[0]) return;
+        renderHome(parsePosts(pages.map(function (html) {
+          return new DOMParser().parseFromString(html, "text/html");
+        })));
       })
       .catch(function () {
         /* Item 5: honest error state with retry. The static fallback
