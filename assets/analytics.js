@@ -1,12 +1,35 @@
 /* Omiro.pk | Google Analytics 4. Events: page_view, button_click,
    coffee_click, support_click, download_click, resource_click,
-   popup_shown, popup_closed, copy_details, scroll_depth. */
+   popup_shown, popup_closed, copy_details, scroll_depth,
+   article_engaged_read. Every event also carries content dimensions
+   (content_type, content_category, content_author, article_slug,
+   publish_date, modified_date, content_language, word_count) read
+   from the page meta tags, JSON-LD schema and .post-panel data
+   attributes. Register them in GA4 Admin > Custom definitions,
+   see GA4-SETUP.txt. */
 (function () {
   "use strict";
   var id = (window.OMIRO_CONFIG && window.OMIRO_CONFIG.GA4_MEASUREMENT_ID || "").trim();
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
+
+  /* Internal traffic safeguard, no IP addresses involved.
+     Owner visits any page once with ?omiro_internal=1 on each
+     device/browser; the flag is kept in localStorage and every
+     event from that browser is then sent with
+     traffic_type: "internal" so the GA4 internal-traffic data
+     filter can exclude it. ?omiro_internal=0 clears the flag.
+     The filter itself must still be defined and activated in
+     GA4 Admin, see GA4-SETUP.txt. */
+  var INTERNAL_KEY = "omiro_internal";
+  try {
+    var flag = new URLSearchParams(location.search).get(INTERNAL_KEY);
+    if (flag === "1") localStorage.setItem(INTERNAL_KEY, "1");
+    else if (flag === "0") localStorage.removeItem(INTERNAL_KEY);
+  } catch (e) { /* storage unavailable: treat as normal traffic */ }
+  var isInternal = false;
+  try { isInternal = localStorage.getItem(INTERNAL_KEY) === "1"; } catch (e) {}
 
   var enabled = /^G-[A-Z0-9]+$/i.test(id);
   if (enabled) {
@@ -15,24 +38,110 @@
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
     document.head.appendChild(s);
     gtag("js", new Date());
-    gtag("config", id, { send_page_view: false });
+    var config = { send_page_view: false };
+    if (isInternal) config.traffic_type = "internal";
+    gtag("config", id, config);
+  }
+
+  /* Keep owner/debug flags out of reported paths, keep UTMs. */
+  function cleanSearch() {
+    try {
+      var q = new URLSearchParams(location.search);
+      q.delete(INTERNAL_KEY);
+      q.delete("ga_debug");
+      var rest = q.toString();
+      return rest ? "?" + rest : "";
+    } catch (e) { return location.search; }
+  }
+  function cleanPath() { return location.pathname + cleanSearch(); }
+
+  function metaContent(selector) {
+    var el = document.querySelector(selector);
+    return el ? (el.getAttribute("content") || "").trim() : "";
+  }
+  function schemaArticle() {
+    var scripts = document.querySelectorAll('script[type="application/ld+json"]');
+    for (var i = 0; i < scripts.length; i++) {
+      var data;
+      try { data = JSON.parse(scripts[i].textContent); } catch (e) { continue; }
+      var nodes = Array.isArray(data) ? data : (data["@graph"] || [data]);
+      for (var j = 0; j < nodes.length; j++) {
+        var type = nodes[j] && nodes[j]["@type"];
+        if (type === "Article" || type === "BlogPosting" || type === "NewsArticle") return nodes[j];
+      }
+    }
+    return {};
+  }
+  function dateOnly(value) {
+    var match = String(value || "").match(/^\d{4}-\d{2}-\d{2}/);
+    return match ? match[0] : "";
+  }
+
+  /* Content dimensions, recomputed on every page_view so SPA route
+     changes report the new page. Empty values are omitted, never
+     invented: a page without schema simply sends fewer dimensions. */
+  var dimensions = null;
+  function contentDimensions() {
+    var schema = schemaArticle();
+    var panel = document.querySelector(".post-panel");
+    var ogType = metaContent('meta[property="og:type"]');
+    var path = location.pathname;
+    var type = "page";
+    if (ogType === "article" || panel) type = "article";
+    else if (path === "/" || path === "/index.html") type = "home";
+    else if (/^\/(blog\.html|blog-page-\d+\.html)$/.test(path)) type = "blog_index";
+    else if (path.indexOf("/category/") === 0) type = "category";
+    else if (path.indexOf("/author/") === 0) type = "author";
+    else if (/services\.html$/.test(path)) type = "service";
+
+    var author = metaContent('meta[name="author"]');
+    if (!author && schema.author && schema.author.name) author = schema.author.name;
+    var dims = {
+      content_type: type,
+      content_category: (panel && panel.getAttribute("data-category")) ||
+        schema.articleSection ||
+        metaContent('meta[property="article:section"]') || "",
+      content_author: author || "",
+      publish_date: dateOnly(schema.datePublished ||
+        metaContent('meta[property="article:published_time"]')),
+      modified_date: dateOnly(schema.dateModified ||
+        metaContent('meta[property="article:modified_time"]')),
+      content_language: document.documentElement.lang || schema.inLanguage || ""
+    };
+    if (type === "article") {
+      dims.article_slug = path.split("/").pop().replace(/\.html$/, "");
+    }
+    var words = parseInt(schema.wordCount, 10);
+    if (words > 0) dims.word_count = words;
+    Object.keys(dims).forEach(function (key) {
+      if (typeof dims[key] === "string") dims[key] = dims[key].slice(0, 100);
+      if (!dims[key]) delete dims[key];
+    });
+    return dims;
   }
 
   function track(name, params) {
-    var payload = params || {};
-    payload.page_path = location.pathname + location.search;
+    var payload = {};
+    var dims = dimensions || (dimensions = contentDimensions());
+    Object.keys(dims).forEach(function (key) { payload[key] = dims[key]; });
+    Object.keys(params || {}).forEach(function (key) { payload[key] = params[key]; });
+    payload.page_path = cleanPath();
     payload.page_title = document.title;
+    if (isInternal) payload.traffic_type = "internal";
+    if (/[?&]ga_debug=1/.test(location.search)) payload.debug_mode = true;
     if (enabled) gtag("event", name, payload);
-    if (/[?&]ga_debug=1/.test(location.search)) console.log("[analytics]", name, payload);
+    if (payload.debug_mode) console.log("[analytics]", name, payload);
   }
   window.omiroTrack = track;
 
   var lastPath = "";
   function pageView() {
-    var path = location.pathname + location.search;
+    var path = cleanPath();
     if (path === lastPath) return;
     lastPath = path;
-    track("page_view", { page_location: location.href });
+    dimensions = contentDimensions();
+    resetEngagedRead();
+    track("page_view", { page_location: location.origin + path });
     resetScrollDepth();
   }
 
@@ -74,12 +183,60 @@
 
   var depths = [25, 50, 75, 100], sentDepths = {};
   function resetScrollDepth() { sentDepths = {}; }
+
+  /* article_engaged_read: fires once per article view, only when
+     BOTH conditions are met, in any order:
+       1. the reader has scrolled through at least 75% of the
+          article body (.post-body, not the whole page with its
+          header, related stories and footer), and
+       2. the page has been visible for at least 30 seconds.
+     Scrolling straight to the bottom does not fire it, and
+     leaving the tab open unread does not fire it either.
+     Tune ENGAGED_SECONDS here if the owner wants a stricter read. */
+  var ENGAGED_SECONDS = 30;
+  var engagedFired = false, visibleSeconds = 0, maxArticlePct = 0, lastTick = Date.now();
+  function resetEngagedRead() {
+    engagedFired = false;
+    visibleSeconds = 0;
+    maxArticlePct = 0;
+    lastTick = Date.now();
+  }
+  function articleProgress() {
+    var body = document.querySelector(".post-body") ||
+      document.querySelector(".post-panel");
+    if (!body || !body.offsetHeight) return 0;
+    var top = body.getBoundingClientRect().top + window.scrollY;
+    var seen = window.scrollY + window.innerHeight - top;
+    return Math.max(0, Math.min(100, Math.round((seen / body.offsetHeight) * 100)));
+  }
+  function checkEngagedRead() {
+    if (engagedFired || !dimensions || dimensions.content_type !== "article") return;
+    maxArticlePct = Math.max(maxArticlePct, articleProgress());
+    if (maxArticlePct >= 75 && visibleSeconds >= ENGAGED_SECONDS) {
+      engagedFired = true;
+      track("article_engaged_read", {
+        scroll_percent: maxArticlePct,
+        engaged_seconds: Math.round(visibleSeconds)
+      });
+    }
+  }
+  /* Visible-time clock: background tabs do not count as reading. */
+  setInterval(function () {
+    var now = Date.now();
+    if (document.visibilityState === "visible") {
+      visibleSeconds += Math.min((now - lastTick) / 1000, 2);
+    }
+    lastTick = now;
+    checkEngagedRead();
+  }, 1000);
+
   var scrollTicking = false;
   window.addEventListener("scroll", function () {
     if (scrollTicking) return;
     scrollTicking = true;
     requestAnimationFrame(function () {
       scrollTicking = false;
+      checkEngagedRead();
       var max = document.documentElement.scrollHeight - window.innerHeight;
       if (max <= 0) return;
       var pct = Math.round((window.scrollY / max) * 100);

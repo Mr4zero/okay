@@ -1,29 +1,92 @@
 Omiro.pk ,  Google Analytics 4 setup
 ====================================
 
-1) analytics.google.com par GA4 property banao, Web data stream mein
-   apni website ka address do. Wahan se Measurement ID milegi (G-XXXXXXXXXX).
+Measurement ID pehle se assets/site-config.js mein set hai:
+  GA4_MEASUREMENT_ID: "G-XXXXXXXXXX"   (asal ID wahi file mein hai)
+ID change karni ho to sirf wahi ek line badlo. Baaki saari tracking
+assets/analytics.js se chalti hai, har page par alag tag nahi lagana.
 
-2) Website ki file assets/site-config.js kholo aur ID yahan likh do:
-   GA4_MEASUREMENT_ID: "G-XXXXXXXXXX"
+Kya kya track hota hai:
+- page_view            : har page, SPA page change par bhi
+- article_engaged_read : article ka 75% hissa scroll + kam az kam
+                         30 second page visible, dono shartein poori
+                         hon tab, ek article view par sirf ek dafa
+- button_click         : har button/link click, label aur jagah ke saath
+- coffee_click         : Coffee button (header, footer)
+- support_click        : Support button (header, footer)
+- whatsapp_click       : WhatsApp link click
+- download_click       : Download ZIP button
+- resource_click       : resource cards par click
+- newsletter_signup    : newsletter form se email app khula
+                         (subscribe confirm nahi, sirf mailto click)
+- copy_details         : copy button (account number / IBAN / code)
+- scroll_depth         : poora page kitna scroll hua (25/50/75/100%)
+- theme_toggle         : Dark / Light button
 
-3) File upload kar do. Bas, analytics chal jayega ,  aur kuch lagane ki
-   zaroorat nahi, poori website pehle se setup hai.
+Har event ke saath content dimensions bhi jati hain, page ke meta
+tags, JSON-LD schema aur data-category se, khud bakhud:
+  content_type (article/home/blog_index/category/author/service/page),
+  content_category, content_author, article_slug, publish_date,
+  modified_date, content_language, word_count.
+Jo cheez page par maujood nahi, wo bheji hi nahi jati.
 
-Kya kya track hoga:
-- page_view        : har page (home, har resource page, support page),
-                     page change par bhi
-- button_click     : har button/link click, label aur jagah
-                     (header / footer / page / popup) ke saath
-- coffee_click     : Coffee button (header, footer)
-- support_click    : Support button (header, footer)
-- download_click   : Download ZIP button
-- resource_click   : resource cards par click
-- popup_shown      : coffee popup kab show hua (load par / har 2 minute)
-- popup_closed     : popup kese band hua (cross / bahir click / Escape)
-- copy_details     : account number / IBAN copy karna
-- scroll_depth     : page kitna scroll hua (25% / 50% / 75% / 100%)
-- theme_toggle     : Dark / Light button
+----------------------------------------------------------------
+OWNER CHECKLIST ,  GA4 Admin mein ek dafa karna hai
+----------------------------------------------------------------
 
-Results GA4 mein Reports > Engagement > Events mein nazar ayenge.
-Live check ke liye GA4 ka Realtime report khol kar website use karo.
+[ ] 1. Custom dimensions register karo
+    Admin > Custom definitions > Create custom dimension.
+    Scope: Event. Ek ek karke ye event parameters register karo:
+      content_type, content_category, content_author, article_slug,
+      publish_date, modified_date, content_language, traffic_type
+    Phir Create custom metric (Scope: Event, unit: Standard):
+      word_count, engaged_seconds, scroll_percent
+    Note: register karne se pehle ka data in dimensions mein nahi
+    ayega, ye peeche ki taraf apply nahi hota.
+
+[ ] 2. Key events mark karo
+    Admin > Events (ya Key events) mein in par "Mark as key event":
+      article_engaged_read   (sab se ahem, asal parhne ka signal)
+      support_click
+      coffee_click
+      whatsapp_click
+    Optional: download_click, newsletter_signup (yaad rahe, ye
+    mailto khulna hai, confirmed subscription nahi).
+    In ko key event NA banao, ye sirf diagnostic hain:
+      page_view, button_click, scroll_depth, resource_click,
+      theme_toggle, copy_details.
+    Note: support/coffee click ka matlab hai banda support page ki
+    taraf gaya, ye donation complete hona nahi hai.
+
+[ ] 3. Apni (internal) traffic alag karo, IP address ke baghair
+    a) Har apne device/browser par ek dafa ye link kholo:
+         https://omiro.site.je/?omiro_internal=1
+       Us browser ki saari visits traffic_type = internal ke saath
+       jayengi. Band karna ho to ?omiro_internal=0 khol do.
+       Naya browser, incognito ya phone matlab dobara ek dafa kholna.
+    b) GA4 Admin > Data streams > apna stream > Configure tag
+       settings > Define internal traffic: rule banao
+       traffic_type equals internal.
+    c) GA4 Admin > Data filters > Internal Traffic: pehle Testing
+       par rakho, Realtime/DebugView mein check karo ke apni visit
+       internal nazar aati hai, phir filter ko Active kar do.
+       Active karne ke baad internal traffic reports se bahir ho
+       jayegi, aur ye wapas nahi ayegi, is liye pehle Testing.
+
+[ ] 4. Enhanced measurement double counting check karo
+    Admin > Data streams > Enhanced measurement: agar "Page changes
+    based on browser history events" ON hai to SPA page_view do dafa
+    gin sakta hai, kyunke analytics.js khud page_view bhejta hai.
+    Usay OFF rakho. Scrolls aur Outbound clicks bhi ON hon to
+    scroll_depth/button_click ke saath duplicate events ayenge,
+    faisla karke ek hi rakho.
+
+[ ] 5. Live check
+    Kisi article ko ?ga_debug=1 ke saath kholo, 75% se neeche scroll
+    karo aur 30 second ruko. GA4 Admin > DebugView mein
+    article_engaged_read ek dafa ana chahiye, content_category aur
+    article_slug ke saath. Aam reports mein data 24-48 ghante mein
+    pakka hota hai, Realtime/DebugView foran dikhata hai.
+
+Results: Reports > Engagement > Events, aur Explore mein
+content_category / article_slug ke hisaab se article_engaged_read.
