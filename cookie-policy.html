@@ -12,19 +12,38 @@
   <script defer src="/assets/analytics.js?v=ui6"></script>
   <style>
     body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f8ff;color:#172033;line-height:1.65}
-    main{width:min(920px,calc(100% - 32px));margin:0 auto;padding:36px 0 56px}
-    .card{background:#fff;border:1px solid #c7ddfb;border-radius:24px;padding:28px;box-shadow:0 18px 45px rgba(11,59,143,.12)}
+    .skip-link{position:fixed;left:16px;top:-80px;z-index:20;background:#fff;color:#071a38;padding:12px 16px;border-radius:999px;border:1px solid #93c5fd;font-weight:700}
+    .skip-link:focus{top:14px;outline:3px solid #0b5ed7;outline-offset:3px}
+    .site-nav{width:min(920px,calc(100% - 32px));margin:16px auto 0;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(255,255,255,.94);border:1px solid #c7ddfb;border-radius:16px;padding:10px 14px;box-sizing:border-box}
+    .site-nav a{display:inline-flex;align-items:center;min-height:44px;color:#071a38;text-decoration:none;font-weight:700}
+    .site-nav .links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .site-nav .links a{padding:0 10px;color:#145fc4}
+    main{width:min(920px,calc(100% - 32px));margin:0 auto;padding:24px 0 56px}
+    .card{background:#fff;border:1px solid #c7ddfb;border-radius:18px;padding:28px;box-shadow:0 18px 45px rgba(11,59,143,.12)}
+    .page-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding-top:20px;border-top:1px solid #dbeafe}
+    .page-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #c7ddfb;border-radius:999px;background:#eff6ff;text-decoration:none}
+    a:focus-visible{outline:3px solid #0b5ed7;outline-offset:3px}
     h1,h2{color:#071a38;line-height:1.2} h1{font-size:clamp(32px,6vw,52px);margin:8px 0 14px}
     h2{margin-top:32px}.eyebrow{font-weight:700;letter-spacing:.12em;color:#1767d8;text-transform:uppercase;font-size:13px}
     a{color:#1767d8;font-weight:700}.table-wrap{overflow-x:auto;border:1px solid #dbeafe;border-radius:16px}
     table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;vertical-align:top;padding:13px;border-bottom:1px solid #e5eefc}
     th{background:#eff6ff;color:#071a38}code{background:#eff6ff;border-radius:6px;padding:2px 5px}
     .note{background:#eff6ff;border:1px solid #c7ddfb;border-radius:16px;padding:16px}
-    @media(max-width:600px){main{width:calc(100% - 20px);padding-top:18px}.card{padding:20px;border-radius:18px}}
+    @media(max-width:600px){.site-nav,main{width:calc(100% - 20px)}.site-nav{align-items:flex-start;flex-direction:column}.site-nav .links{justify-content:flex-start}main{padding-top:16px}.card{padding:20px;border-radius:16px}h1{font-size:36px}}
   </style>
 </head>
 <body>
-<main>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-nav">
+  <a href="/" aria-label="OMIRO home">OMIRO</a>
+  <nav class="links" aria-label="Primary">
+    <a href="/">Home</a>
+    <a href="/blog.html">Blog</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/feedback.html">Feedback</a>
+  </nav>
+</header>
+<main id="main-content">
   <article class="card">
     <p class="eyebrow">Privacy choices</p>
     <h1>Cookie Policy</h1>
@@ -58,6 +77,12 @@
       <p><strong>Data requests:</strong> For access, correction, opt-out or deletion requests, email <a href="mailto:omiro.pk@aol.com">omiro.pk@aol.com</a>. Do not send passwords, OTPs, payment card details or private documents.</p>
     </div>
     <p>See the full <a href="/privacy.html">Privacy Policy</a>.</p>
+    <nav class="page-links" aria-label="Related pages">
+      <a href="/">Home</a>
+      <a href="/blog.html">Blog</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/feedback.html">Feedback</a>
+    </nav>
   </article>
 </main>
 </body>

@@ -7,9 +7,13 @@
   var clearBtn = document.getElementById('heroSearchClear');
   var form = document.getElementById('heroSearchForm');
   if (!input || !box || !form) return;
-  input.setAttribute('aria-expanded','false'); input.setAttribute('aria-controls','heroSearchResults'); box.setAttribute('role','listbox');
+  input.setAttribute('aria-expanded','false'); input.setAttribute('aria-controls','heroSearchResults'); box.setAttribute('role','listbox'); box.setAttribute('aria-live','polite');
   var INDEX = null;
   var loading = null;
+  function displayTitle(s) {
+    return String(s || '').replace(/\bWi Fi\b/g, 'Wi-Fi')
+      .replace(/\bUSB C\b/g, 'USB-C').replace(/\bE Reader\b/g, 'E-reader');
+  }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -59,7 +63,7 @@
     }
     var top = scored.slice(0, 8);
     input.setAttribute('aria-expanded','true'); box.innerHTML = '<p class="search-count">' + scored.length + ' result' + (scored.length === 1 ? '' : 's') + ' found</p>' + top.map(function (r) {
-      return '<a role="option" class="search-result" href="' + esc(r.it.u) + '"><span class="search-result-cat">' + esc(r.it.c) + '</span><h3>' + esc(r.it.t) + '</h3><p>' + esc(r.it.d) + '</p></a>';
+      return '<a role="option" class="search-result" href="' + esc(r.it.u) + '"><span class="search-result-cat">' + esc(r.it.c) + '</span><h3>' + esc(displayTitle(r.it.t)) + '</h3><p>' + esc(displayTitle(r.it.d)) + '</p></a>';
     }).join('');
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); run(input.value); });
