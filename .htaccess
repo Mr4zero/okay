@@ -1,4 +1,4 @@
-# Omiro ui88 force redeploy
+# Omiro ui96 medical article rename force redeploy
 
 # Merged duplicate guides (281 plan)
 <IfModule mod_rewrite.c>
@@ -18,6 +18,8 @@
 # Blog-only site: old free-resource URLs redirect to the blog
 RedirectMatch 301 ^/resources\.html$ /blog.html
 RedirectMatch 301 ^/resources/.* /blog.html
+
+RedirectMatch 301 ^/blog/medical-chatbot-safety-checklist-pakistan-patients\.html$ /blog/health-ai-safety-checklist-pakistan-patients.html
 
 # Things article renamed twice (both old slugs returned 403 on server)
 RedirectMatch 301 ^/blog/things-mcp-chatgpt-claude\.html$ /blog/todo-app-ai-assistants-guide.html
