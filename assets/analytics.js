@@ -717,7 +717,7 @@
 /* Visible title style normalization for listing pages. */
 (function () {
   function fixTitles() {
-    document.querySelectorAll("h1,h2,h3,.headline-title,.portal-headline-title,.trend-pill,strong").forEach(function (node) {
+    document.querySelectorAll("h1,h2,h3,h2 a,h3 a,.headline-title,.portal-headline-title,.trend-pill,strong,a").forEach(function (node) {
       if (node.children.length) return;
       var next = node.textContent
         .replace(/\bWi Fi\b/g, "Wi-Fi")
@@ -729,4 +729,12 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fixTitles);
   else fixTitles();
+  [300, 1000, 2500].forEach(function (ms) { setTimeout(fixTitles, ms); });
+  if (window.MutationObserver) {
+    var timer = null;
+    new MutationObserver(function () {
+      clearTimeout(timer);
+      timer = setTimeout(fixTitles, 150);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
 })();
