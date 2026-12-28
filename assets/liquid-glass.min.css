@@ -138,3 +138,9 @@ img{color:transparent}
 @media(max-width:760px){.portal-side-links{grid-template-columns:minmax(0,1fr)}.portal-side-links a:first-child{grid-column:auto}}
 .portal-home .portal-side-links{display:grid!important}
 .portal-home .portal-side-note{margin:0!important}
+
+/* ui88 force redeploy and stale defect safeguards */
+.portal-home .portal-side-links{display:grid!important}
+.portal-intro-side{display:flex!important;flex-direction:column!important}
+.archive-pagination{margin:28px auto 44px!important;justify-content:center!important}
+.trending-bar,.portal-trending{max-width:100%!important;overflow:hidden!important}
