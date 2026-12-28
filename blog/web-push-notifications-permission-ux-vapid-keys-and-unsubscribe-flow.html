@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Push Notifications: Permission UX, VAPID Keys and Unsubscribe Flow | Omiro Blog</title>
+  <meta name="description" content="Web push done properly: ask permission at the right moment, manage VAPID keys and subscriptions, handle expiry, and make unsubscribing easy." />
+  <link rel="canonical" href="https://omiro.site.je/blog/web-push-notifications-permission-ux-vapid-keys-and-unsubscribe-flow.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Web Push Notifications: Permission UX, VAPID Keys and Unsubscribe Flow | Omiro Blog" />
+  <meta property="og:description" content="Web push done properly: ask permission at the right moment, manage VAPID keys and subscriptions, handle expiry, and make unsubscribing easy." />
+  <meta property="og:url" content="https://omiro.site.je/blog/web-push-notifications-permission-ux-vapid-keys-and-unsubscribe-flow.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/5077054/pexels-photo-5077054.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Web Push Notifications: Permission UX, VAPID Keys and Unsubscribe Flow | Omiro Blog" />
+  <meta name="twitter:description" content="Web push done properly: ask permission at the right moment, manage VAPID keys and subscriptions, handle expiry, and make unsubscribing easy." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/5077054/pexels-photo-5077054.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/web-push-notifications-permission-ux-vapid-keys-and-unsubscribe-flow.html#webpage", "url": "https://omiro.site.je/blog/web-push-notifications-permission-ux-vapid-keys-and-unsubscribe-flow.html", "name": "Web Push Notifications: Permission UX, VAPID Keys and Unsubscribe Flow", "description": "Web push done properly: ask permission at the right moment, manage VAPID keys and subscriptions, handle expiry, and make unsubscribing easy.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/web-push-notifications-permission-ux-vapid-keys-and-unsubscribe-flow.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/web-push-notifications-permission-ux-vapid-keys-and-unsubscribe-flow.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/web-push-notifications-permission-ux-vapid-keys-and-unsubscribe-flow.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/web-push-notifications-permission-ux-vapid-keys-and-unsubscribe-flow.html#webpage"}, "headline": "Web Push Notifications: Permission UX, VAPID Keys and Unsubscribe Flow", "description": "Web push done properly: ask permission at the right moment, manage VAPID keys and subscriptions, handle expiry, and make unsubscribing easy.", "url": "https://omiro.site.je/blog/web-push-notifications-permission-ux-vapid-keys-and-unsubscribe-flow.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Web Development", "image": "https://images.pexels.com/photos/5077054/pexels-photo-5077054.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1194}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/web-push-notifications-permission-ux-vapid-keys-and-unsubscribe-flow.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Web Development", "item": "https://omiro.site.je/category/web-development.html"}, {"@type": "ListItem", "position": 4, "name": "Web Push Notifications: Permission UX, VAPID Keys and Unsubscribe Flow", "item": "https://omiro.site.je/blog/web-push-notifications-permission-ux-vapid-keys-and-unsubscribe-flow.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Web Development" data-tags="web push notifications, VAPID, Push API, service worker, permission UX, web development">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/web-development.html">Web Development</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Web Development</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>6 min read</span></p>
+        <h1>Web Push Notifications: Permission UX, VAPID Keys and Unsubscribe Flow</h1><p>Web push done properly: ask permission at the right moment, manage VAPID keys and subscriptions, handle expiry, and make unsubscribing easy.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/5077054/pexels-photo-5077054.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/5077054/pexels-photo-5077054.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/5077054/pexels-photo-5077054.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/5077054/pexels-photo-5077054.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/5077054/pexels-photo-5077054.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Hands holding a smartphone showing a notification permission prompt" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/5077054/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Permission is a product decision, not a popup</h2><p>Web push fails most often at the permission prompt. Browsers show a system dialog that the user can allow or block, and a block is sticky. Asking on first page load, before the visitor knows what your site does, earns blocks that you cannot undo from code. Instead, explain the value in your own interface first: order updates, price drops for a saved item, or a reminder the user just requested. Only call the browser prompt after that clear, voluntary click.</p><p>Tie the request to a moment of intent. A shopper who taps Notify me on an out-of-stock product understands exactly what will arrive. A reader who enables alerts for a specific topic does too. Generic promises of updates convert poorly and produce subscriptions that get revoked. Track prompt outcomes by placement so you can retire prompts that produce blocks, and never stack a push prompt on top of a cookie banner and a newsletter modal at the same time.</p><h2>How the pieces fit together</h2><p>A web push setup has four parts. The page registers a service worker. The service worker creates a push subscription through the PushManager, using your VAPID public key as the application server key. Your server stores that subscription, which contains an endpoint URL at the browser vendor push service plus encryption keys. When an event happens, your server sends an encrypted payload to the endpoint, signed with your VAPID private key, and the service worker shows the notification.</p><p>Generate the VAPID key pair once and treat the private key like any other production secret: environment variable or secret manager, never in the repository and never in frontend code. The public key is safe to ship to browsers. Put a contact mailto or URL in the VAPID subject claim so push services can reach you about abuse or delivery problems. If you rotate keys, existing subscriptions tied to the old key stop working, so rotation means re-subscribing users.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/21792116/pexels-photo-21792116.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Smartphone lying on a white marble surface showing its home screen" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/21792116/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Store subscriptions like the data they are</h2><p>Each subscription belongs to a browser on a device, not simply to a user account. One person may have a laptop, a phone and a work browser, and unsubscribing one should not silence the others. Store the endpoint, keys, user identifier if signed in, a friendly device label, creation time and last successful delivery. Deduplicate by endpoint, because re-subscribing the same browser should update the row rather than create duplicates that double-send.</p><p>Subscriptions expire and die. When a push service returns 404 or 410 for an endpoint, that subscription is gone and should be deleted immediately. Other errors deserve limited retries with backoff, not an endless queue. Also handle the pushsubscriptionchange event in the service worker where supported, re-subscribing and sending the new endpoint to your server so users do not silently stop receiving messages they asked for.</p><h2>Write notifications people do not regret enabling</h2><p>A notification has a title, a short body and one clear destination. Say what changed and why it matters now: your order has shipped, with the tracking page as the click target. Avoid repeating the site name in every title, avoid vague urgency, and never send marketing blasts to people who enabled transactional alerts. Frequency discipline is what keeps permission alive; every irrelevant push is an invitation to block the site entirely.</p><p>Use the notification options deliberately. An icon identifies you, a tag collapses related updates so five order events become one current notification instead of five stacked ones, and action buttons can offer a single useful shortcut. Keep payloads small and put detail behind the click, both for privacy on lock screens and because push services limit payload size. Test on a real Android phone and a desktop browser, since rendering and truncation differ.</p><h2>The unsubscribe flow is part of the feature</h2><p>Turning notifications off must be as easy as turning them on. Provide a settings toggle in your app that calls unsubscribe on the subscription and notifies your server to delete the record. If the user instead revokes permission in browser settings, your next send will fail or the subscription will vanish, and your cleanup logic should handle that without errors. Show the current state honestly in settings by checking permission and subscription status on load.</p><p>Also offer granularity before total silence. Let users keep order updates but drop promotions, or pause alerts for a week. Topic level preferences reduce full unsubscribes and respect the original reason permission was granted. When someone does leave, do not guilt-trip them with confirm-shaming copy. A clean exit preserves the relationship and makes a future re-enable, at a better moment, far more likely.</p><h2>Measure delivery, not just sends</h2><p>Count the funnel: prompts shown, permissions granted, subscriptions stored, pushes accepted by the service, notifications clicked and unsubscribes. A high send count with low clicks means the content or targeting is wrong. A rising 410 rate means stale subscriptions are not being cleaned. Compare grant rate by prompt placement; the contextual prompt after a clear action should beat any homepage prompt by a wide margin, and if it does not, the explanation copy needs work.</p><p>Respect quiet hours and time zones for anything non-urgent, especially for users in Pakistan receiving messages from servers set to another region. Batch low priority updates into a digest instead of separate pushes. Web push is a direct line to a lock screen, which is intimate real estate. Teams that treat permission as earned trust, keep keys and subscriptions tidy, and make leaving easy will still have an audience when the important message needs to go out.</p><h2>Web Push Notifications: Permission UX, VAPID Keys and Unsubscribe Flow checklist</h2><ul><li>Ask for permission after a user action that explains the benefit</li><li>Generate VAPID keys once, store the private key as a server secret</li><li>Save each subscription endpoint with the user and device it belongs to</li><li>Delete subscriptions that return 404 or 410 from the push service</li><li>Provide an in-app off switch that unsubscribes and tells the server</li></ul><p>Keep reading: <a href="/blog/whatsapp-ai-assistants-platform-access-india.html">AI Assistants on WhatsApp: Platform Access Rules Every Builder Should Watch</a> and <a href="/blog/ai-agent-approval-checkpoints-small-business-guide.html">AI Agents Need Approval Checkpoints Before They Touch Real Work</a>. More in <a href="/category/web-development.html">Web Development</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Do web push notifications work on iPhone?</summary><p>Yes, on supported iOS versions, but the site generally must be added to the Home Screen as a web app before push is available. Design the permission flow so iPhone users get install guidance instead of a button that silently does nothing.</p></details><details><summary>What happens if a user blocks notifications?</summary><p>The browser will not show the permission prompt again for that site. Respect the decision, hide or disable the enable button, and show instructions for changing the setting in the browser if the user asks. Repeated nagging only trains people to ignore you.</p></details><details><summary>Are VAPID keys per user?</summary><p>No. One VAPID key pair identifies your application server to push services. Each browser subscription is separate and stored on your server, but they all share the same application keys. Rotating keys invalidates existing subscriptions, so plan it carefully.</p></details></div><h2>Sources</h2><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Push_API" target="_blank" rel="noopener">MDN Push API</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API" target="_blank" rel="noopener">MDN Notifications API</a></li><li><a href="https://web.dev/articles/push-notifications-overview" target="_blank" rel="noopener">web.dev Push notifications overview</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Web%20Push%20Notifications:%20Permission%20UX,%20VAPID%20Keys%20and%20Unsubscribe%20Flow&amp;url=https%3A//omiro.site.je/blog/web-push-notifications-permission-ux-vapid-keys-and-unsubscribe-flow.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Web Push Notifications: Permission UX, VAPID Keys and Unsubscribe Flow%20https://omiro.site.je/blog/web-push-notifications-permission-ux-vapid-keys-and-unsubscribe-flow.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/web-push-notifications-permission-ux-vapid-keys-and-unsubscribe-flow.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

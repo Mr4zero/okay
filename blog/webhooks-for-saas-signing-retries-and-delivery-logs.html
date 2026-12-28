@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webhooks for SaaS: Signing, Retries and Delivery Logs | Omiro Blog</title>
+  <meta name="description" content="Webhooks fail in predictable ways: forged requests, duplicate deliveries and silent drops. This guide covers signing, retry schedules, idempotency and the delivery log your customers will ask for." />
+  <link rel="canonical" href="https://omiro.site.je/blog/webhooks-for-saas-signing-retries-and-delivery-logs.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Webhooks for SaaS: Signing, Retries and Delivery Logs | Omiro Blog" />
+  <meta property="og:description" content="Webhooks fail in predictable ways: forged requests, duplicate deliveries and silent drops. This guide covers signing, retry schedules, idempotency and the delivery log your customers will ask for." />
+  <meta property="og:url" content="https://omiro.site.je/blog/webhooks-for-saas-signing-retries-and-delivery-logs.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/7255775/pexels-photo-7255775.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Webhooks for SaaS: Signing, Retries and Delivery Logs | Omiro Blog" />
+  <meta name="twitter:description" content="Webhooks fail in predictable ways: forged requests, duplicate deliveries and silent drops. This guide covers signing, retry schedules, idempotency and the delivery log your customers will ask for." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/7255775/pexels-photo-7255775.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/webhooks-for-saas-signing-retries-and-delivery-logs.html#webpage", "url": "https://omiro.site.je/blog/webhooks-for-saas-signing-retries-and-delivery-logs.html", "name": "Webhooks for SaaS: Signing, Retries and Delivery Logs", "description": "Webhooks fail in predictable ways: forged requests, duplicate deliveries and silent drops. This guide covers signing, retry schedules, idempotency and the delivery log your customers will ask for.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/webhooks-for-saas-signing-retries-and-delivery-logs.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/webhooks-for-saas-signing-retries-and-delivery-logs.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/webhooks-for-saas-signing-retries-and-delivery-logs.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/webhooks-for-saas-signing-retries-and-delivery-logs.html#webpage"}, "headline": "Webhooks for SaaS: Signing, Retries and Delivery Logs", "description": "Webhooks fail in predictable ways: forged requests, duplicate deliveries and silent drops. This guide covers signing, retry schedules, idempotency and the delivery log your customers will ask for.", "url": "https://omiro.site.je/blog/webhooks-for-saas-signing-retries-and-delivery-logs.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Startups", "image": "https://images.pexels.com/photos/7255775/pexels-photo-7255775.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1300}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/webhooks-for-saas-signing-retries-and-delivery-logs.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Startups", "item": "https://omiro.site.je/category/startups.html"}, {"@type": "ListItem", "position": 4, "name": "Webhooks for SaaS: Signing, Retries and Delivery Logs", "item": "https://omiro.site.je/blog/webhooks-for-saas-signing-retries-and-delivery-logs.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Startups" data-tags="webhooks SaaS, webhook signing, retries, idempotency, delivery logs, API design">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/startups.html">Startups</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Startups</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>7 min read</span></p>
+        <h1>Webhooks for SaaS: Signing, Retries and Delivery Logs</h1><p>Webhooks fail in predictable ways: forged requests, duplicate deliveries and silent drops. This guide covers signing, retry schedules, idempotency and the delivery log your customers will ask for.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/7255775/pexels-photo-7255775.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/7255775/pexels-photo-7255775.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/7255775/pexels-photo-7255775.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/7255775/pexels-photo-7255775.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/7255775/pexels-photo-7255775.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Hands typing on a silver laptop keyboard at a wooden table" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/7255775/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Why webhooks are a product feature, not a side project</h2><p>A webhook is your product calling a customer&#x27;s server when something happens: an invoice is paid, a user is created, a job finishes. Customers build billing, provisioning and reporting on top of these calls, so a missed or forged event is not a minor bug. It is their automation quietly doing the wrong thing, and they will blame your product even when their endpoint was down.</p><p>Treat webhooks with the same seriousness as your public API. That means documented event types, versioned payloads, signed requests, a retry policy, and a delivery log customers can inspect themselves. Teams that bolt webhooks on in a weekend usually spend the next year answering support tickets that a delivery log would have resolved in minutes.</p><h2>Sign every request so receivers can trust it</h2><p>Sign each delivery with a secret that belongs to that customer&#x27;s endpoint, using HMAC with SHA-256 over the timestamp and the exact raw request body. Send the timestamp and signature in a header, and document verification with a short code sample. Stripe&#x27;s webhook documentation is a good model: the signature covers the unmodified body, so receivers must verify before parsing or reformatting the JSON.</p><p>Include the timestamp inside the signed content so receivers can reject old, replayed requests outside a small tolerance window, commonly five minutes. Support secret rotation with an overlap period where both the old and new secret verify, because customers cannot update every server at the same second. Never accept a webhook secret in a URL, and never log the secret itself in your delivery records.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/7858835/pexels-photo-7858835.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Hands typing on a silver laptop keyboard on a white surface" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/7858835/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Retries: assume the receiver will be down</h2><p>Endpoints go offline for deploys, expired certificates and exhausted hosting plans. Your sender should retry failed deliveries with exponential backoff and jitter over a period measured in days, not minutes. Stripe retries live deliveries for up to three days, which is a sensible benchmark. A 2xx response means success; timeouts, connection failures and 5xx responses mean retry; most 4xx responses mean the request itself is wrong and retrying will not help.</p><p>Cap the retry schedule and then mark the delivery as failed, but keep the event available for manual replay from the dashboard. Also protect yourself: if one customer endpoint hangs for thirty seconds on every attempt, your workers should not pile up behind it. Use short timeouts, per-endpoint concurrency limits and a queue design where one broken receiver cannot delay events for everyone else.</p><h2>Duplicates and ordering are normal, so design for them</h2><p>Retries guarantee that some events will arrive more than once, and parallel delivery means events can arrive out of order. Give every event a stable unique ID and tell receivers to record processed IDs and ignore repeats. Include the event type, a creation timestamp and the ID of the affected resource in every payload, so a receiver can fetch the current state from your API instead of trusting a stale snapshot.</p><p>Document this behaviour plainly instead of promising exactly-once delivery you cannot keep. Customers who understand duplicates build idempotent handlers, for example by checking whether an invoice is already marked paid before sending a receipt. Customers who were promised perfection build fragile handlers and then file angry tickets when reality arrives.</p><h2>The delivery log is your support team&#x27;s best friend</h2><p>Show each customer a log of recent deliveries: event type, destination URL, attempt count, HTTP status, response time and the next retry time. Let them view the exact payload that was sent, resend a single event, and send a test event to a new endpoint before going live. Most webhook support questions are really one question, did you send it, and the log answers it without an engineer digging through server records.</p><p>Keep the log long enough to cover a customer&#x27;s monthly reconciliation, and redact secrets and sensitive fields from what you display. Alert customers when an endpoint fails repeatedly, and automatically disable endpoints that fail for an extended period only after warning them. Silently disabling an endpoint converts a recoverable outage into lost data and a churn risk.</p><h2>Security details senders forget</h2><p>Because customers give you arbitrary URLs to call, your sender is exposed to server-side request forgery. Block destinations that resolve to private, loopback or link-local addresses, re-check DNS at delivery time to defeat rebinding, and refuse redirects to internal hosts. Require HTTPS for production endpoints so payloads and signatures are not exposed in transit, and set a descriptive user agent so customers can allowlist your traffic.</p><p>Finally, version your payloads. Add fields freely, but never rename or remove a field inside an existing version, because customer code depends on it. Offer a way to pin an endpoint to a payload version and announce changes with a migration window. Webhook stability is a trust feature: the customers who automate against your events are usually your highest-value accounts.</p><h2>A receiver checklist to give your customers</h2><p>Publish a short receiver guide alongside your webhook documentation. It should tell customers to verify the signature against the raw body before parsing, return a fast 2xx response, store the event ID to ignore duplicates, process work asynchronously and fetch current state from your API when order matters. Most integration failures come from receivers doing heavy work synchronously and timing out, then blaming the sender for retries.</p><p>Give customers a test event button and a way to replay failed deliveries from the dashboard. When their endpoint was down during a deploy, replay turns a support ticket into a self-service fix. Document your retry schedule, timeout and the IP ranges or user agent your deliveries use, so their security team can allowlist you without a back-and-forth.</p><p>Version events from the first release, even if you never expect to change them. Include a version field or versioned event names, and commit to adding fields without removing or renaming existing ones inside a version. When a breaking change becomes unavoidable, run old and new payloads in parallel for a stated migration period and notify endpoint owners directly, not only through a changelog. Customers build billing and provisioning automation on your events; payload stability is part of the product they are paying for, and breaking it silently is remembered at renewal time.</p><h2>Webhooks for SaaS: Signing, Retries and Delivery Logs checklist</h2><ul><li>Sign deliveries with HMAC SHA-256 over timestamp and raw body</li><li>Retry failures with exponential backoff and jitter for up to three days</li><li>Give every event a stable ID and document duplicate handling</li><li>Show customers a delivery log with payload, status and resend</li><li>Block private and loopback destination URLs to prevent SSRF</li><li>Version payloads and never remove fields inside a version</li></ul><p>Keep reading: <a href="/blog/saas-pricing-tiers-feature-gates-usage-limits-and-upgrade-triggers.html">SaaS Pricing Tiers: Feature Gates, Usage Limits and Upgrade Triggers</a> and <a href="/blog/laravel-queues-with-redis-jobs-retries-and-failed-job-recovery.html">Laravel Queues With Redis: Jobs, Retries and Failed Job Recovery</a> and <a href="/blog/file-upload-api-security-mime-checks-size-limits-and-virus-scanning.html">File Upload API Security: MIME Checks, Size Limits and Virus Scanning</a>. More in <a href="/category/startups.html">Startups</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>How long should webhook retries continue?</summary><p>Long enough to survive a customer&#x27;s weekend outage. A schedule spread over two to three days with growing gaps is a common, defensible choice. After the final attempt, keep the event in the delivery log so the customer can replay it manually.</p></details><details><summary>Should webhook payloads contain the full object?</summary><p>A useful middle ground is the event type, event ID, timestamp and the affected resource ID, plus the key fields most receivers need. Receivers that need authoritative state should fetch the resource from your API, which also solves out-of-order delivery.</p></details><details><summary>What response should a receiver return?</summary><p>A fast 2xx response as soon as the event is verified and stored, before doing heavy processing. Slow handlers cause timeouts, timeouts cause retries, and retries cause duplicates that the receiver then has to absorb.</p></details></div><h2>Sources</h2><ul><li><a href="https://docs.stripe.com/webhooks" target="_blank" rel="noopener">Stripe webhooks documentation</a></li><li><a href="https://docs.github.com/en/webhooks" target="_blank" rel="noopener">GitHub webhooks documentation</a></li><li><a href="https://www.standardwebhooks.com/" target="_blank" rel="noopener">Standard Webhooks specification</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Webhooks%20for%20SaaS:%20Signing,%20Retries%20and%20Delivery%20Logs&amp;url=https%3A//omiro.site.je/blog/webhooks-for-saas-signing-retries-and-delivery-logs.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Webhooks for SaaS: Signing, Retries and Delivery Logs%20https://omiro.site.je/blog/webhooks-for-saas-signing-retries-and-delivery-logs.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/webhooks-for-saas-signing-retries-and-delivery-logs.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
