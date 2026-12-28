@@ -11,24 +11,24 @@
 <input type="hidden" name="_next" value="https://omiro.site.je/feedback.html?success=1">
 <input type="hidden" name="source" id="source" value="website">
 <input type="hidden" name="guide_url" id="guide_url" value="">
-<label class="field">How likely are you to recommend OMIRO to a friend or colleague?</label>
+<label class="field">How likely are you to recommend OMIRO to a friend or colleague? <span style="color:#dc2626;font-weight:900;">*</span></label>
 <div class="rating" id="rating"></div>
 <div class="note">0 means not likely at all. 10 means extremely likely.</div>
-<label class="field" for="business_name">Business name</label>
+<label class="field" for="business_name">Business name <span style="color:#dc2626;font-weight:900;">*</span></label>
 <input id="business_name" name="business_name" type="text" placeholder="Your business or shop name" required>
-<label class="field" for="whatsapp">WhatsApp number</label>
+<label class="field" for="whatsapp">WhatsApp number <span style="color:#dc2626;font-weight:900;">*</span></label>
 <input id="whatsapp" name="whatsapp" type="tel" placeholder="03xx xxxxxxx" required>
-<label class="field" for="city">City</label>
+<label class="field" for="city">City <span style="color:#dc2626;font-weight:900;">*</span></label>
 <input id="city" name="city" type="text" placeholder="Example: Gujranwala, Lahore, Karachi" required>
-<label class="field" for="business_category">Business category</label>
+<label class="field" for="business_category">Business category <span style="color:#dc2626;font-weight:900;">*</span></label>
 <select id="business_category" name="business_category" required><option value="">Select business category</option><option>Shop or retail</option><option>Restaurant or cafe</option><option>Clinic or health</option><option>Salon or beauty</option><option>Repair or services</option><option>Wholesale or manufacturing</option><option>Education or coaching</option><option>Real estate</option><option>Travel</option><option>Online store</option><option>Other</option></select>
-<label class="field" for="website_status">Do you have a website?</label>
+<label class="field" for="website_status">Do you have a website? <span style="color:#dc2626;font-weight:900;">*</span></label>
 <select id="website_status" name="website_status" required><option value="">Select one</option><option>Yes, website hai</option><option>No, website nahi hai</option><option>Only Facebook Instagram WhatsApp</option><option>Website hai lekin improve karni hai</option></select>
 <label class="field" for="website_url">Website link, optional if no website</label>
 <input id="website_url" name="website_url" type="url" placeholder="https://yourwebsite.com">
 <label class="field" for="social_links">Facebook or Instagram link, optional</label>
 <input id="social_links" name="social_links" type="text" placeholder="Facebook or Instagram page link">
-<label class="field" for="services">Products or services</label>
+<label class="field" for="services">Products or services <span style="color:#dc2626;font-weight:900;">*</span></label>
 <textarea id="services" name="services" rows="3" placeholder="What do you sell or provide?" required></textarea>
 <label class="field" for="requirement">What do you need?</label>
 <div class="checks">
@@ -46,7 +46,32 @@
 <select id="budget" name="budget"><option value="">Select budget</option><option>Under PKR 30,000</option><option>PKR 30,000 to 75,000</option><option>PKR 75,000 to 150,000</option><option>PKR 150,000 plus</option><option>Not decided</option></select>
 <label class="field" for="timeline">Timeline</label>
 <select id="timeline" name="timeline"><option value="">Select timeline</option><option>Urgent</option><option>Within 2 weeks</option><option>Within 1 month</option><option>Just exploring</option></select>
-<label class="field" for="category">Which topic did you read?</label>
+<label class="field" for="contact_name">Your name</label>
+<input id="contact_name" name="contact_name" type="text" placeholder="Your full name">
+<label class="field" for="role">Your role</label>
+<select id="role" name="role"><option value="">Select role</option><option>Owner</option><option>Manager</option><option>Marketing</option><option>Employee</option><option>Customer</option><option>Other</option></select>
+<label class="field" for="area">Area or market</label>
+<input id="area" name="area" type="text" placeholder="Example: Satellite Town, DHA, main market">
+<label class="field" for="sales_channel">Current sales channel</label>
+<div class="checks">
+<label><input type="checkbox" name="sales_channel[]" value="Shop"> Shop</label>
+<label><input type="checkbox" name="sales_channel[]" value="WhatsApp"> WhatsApp</label>
+<label><input type="checkbox" name="sales_channel[]" value="Facebook Instagram"> Facebook or Instagram</label>
+<label><input type="checkbox" name="sales_channel[]" value="Website"> Website</label>
+<label><input type="checkbox" name="sales_channel[]" value="Marketplace"> Marketplace</label>
+<label><input type="checkbox" name="sales_channel[]" value="Phone"> Phone</label>
+</div>
+<label class="field" for="monthly_orders">Monthly orders or inquiries</label>
+<select id="monthly_orders" name="monthly_orders"><option value="">Select range</option><option>Under 50</option><option>50 to 200</option><option>200 to 1000</option><option>1000 plus</option><option>Not sure</option></select>
+<label class="field" for="main_goal">Main goal</label>
+<select id="main_goal" name="main_goal"><option value="">Select goal</option><option>More orders</option><option>More WhatsApp inquiries</option><option>Better Google visibility</option><option>Better trust</option><option>Online store</option><option>Fix website problems</option><option>Feedback only</option></select>
+<label class="field" for="current_problem">Biggest current problem</label>
+<textarea id="current_problem" name="current_problem" rows="3" placeholder="Example: customers ask price again and again, website slow hai, Google par nahi ate"></textarea>
+<label class="field" for="preferred_contact">Preferred contact method</label>
+<select id="preferred_contact" name="preferred_contact"><option value="">Select contact method</option><option>WhatsApp</option><option>Phone call</option><option>Email</option></select>
+<label class="field" for="preferred_time">Preferred contact time</label>
+<select id="preferred_time" name="preferred_time"><option value="">Select time</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select>
+<label class="field" for="category">Which topic did you read? <span style="color:#dc2626;font-weight:900;">*</span></label>
 <select id="category" name="category" required><option value="">Select category</option><option>Prices and buying guides</option><option>Payments</option><option>Mobile and telecom</option><option>AI tools</option><option>Developer guides</option><option>Software tutorials</option><option>Other</option></select>
 <label class="field">What was useful?</label>
 <div class="checks">
@@ -62,7 +87,7 @@
 <input id="topic_request" name="topic_request" type="text" placeholder="Example: best budget phone under PKR 50,000">
 <label class="field" for="email">Email, optional</label>
 <input id="email" name="email" type="email" placeholder="you@example.com">
-<label class="field"><input type="checkbox" name="consent" value="yes" required> I agree OMIRO may use this feedback to improve its guides.</label>
+<label class="field"><input type="checkbox" name="consent" value="yes" required> I agree OMIRO may use this feedback to improve its guides. <span style="color:#dc2626;font-weight:900;">*</span></label>
 <button class="btn" type="submit">Send feedback</button>
 <p class="note">Feedback goes to OMIRO email for review. Do not send passwords, payment details or private documents.</p>
 </form></section><section id="success" class="card" style="display:none;text-align:center;overflow:hidden;position:relative;">
