@@ -193,3 +193,13 @@ img{color:transparent}
 @media(prefers-reduced-motion:reduce){#trendingMarquee .trend-track{animation:none!important}#trendingMarquee .trend-viewport{overflow-x:auto!important;mask-image:none!important;-webkit-mask-image:none!important}}
 @media(max-width:760px){.topics-chips{max-width:560px!important;margin-inline:auto!important}}
 @media(max-width:480px){.topics-chips{max-width:300px!important}}
+
+/* ui92 clean Trending titles, edge fade, full width Topics */
+#trendingMarquee .trend-viewport{mask-image:linear-gradient(90deg,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%)!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%)!important}
+#trendingMarquee .trend-pill{max-width:min(430px,82vw)!important}
+#trendingMarquee .trend-title{display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.trend-marquee-topics{width:100%!important}
+.topics-chips{display:flex!important;flex-wrap:wrap!important;justify-content:space-between!important;align-content:center!important;gap:8px 10px!important;width:100%!important;max-width:none!important;margin:0!important}
+.topics-chips .topic-chip{flex:1 1 auto!important;width:auto!important}
+@media(max-width:760px){#trendingMarquee .trend-viewport{mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)!important}#trendingMarquee .trend-pill{max-width:78vw!important}.topics-chips{justify-content:space-between!important;gap:7px 8px!important;max-width:none!important}}
+@media(max-width:760px){.topics-chips .topic-chip{flex:1 1 30%!important}}
