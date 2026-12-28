@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Upload API Security: MIME Checks, Size Limits and Virus Scanning | Omiro Blog</title>
+  <meta name="description" content="A secure upload API never trusts the filename or Content-Type header. Allowlist types, inspect the bytes, cap size at every layer, quarantine files for virus scanning and serve downloads safely." />
+  <link rel="canonical" href="https://omiro.site.je/blog/file-upload-api-security-mime-checks-size-limits-and-virus-scanning.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="File Upload API Security: MIME Checks, Size Limits and Virus Scanning | Omiro Blog" />
+  <meta property="og:description" content="A secure upload API never trusts the filename or Content-Type header. Allowlist types, inspect the bytes, cap size at every layer, quarantine files for virus scanning and serve downloads safely." />
+  <meta property="og:url" content="https://omiro.site.je/blog/file-upload-api-security-mime-checks-size-limits-and-virus-scanning.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/5935791/pexels-photo-5935791.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="File Upload API Security: MIME Checks, Size Limits and Virus Scanning | Omiro Blog" />
+  <meta name="twitter:description" content="A secure upload API never trusts the filename or Content-Type header. Allowlist types, inspect the bytes, cap size at every layer, quarantine files for virus scanning and serve downloads safely." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/5935791/pexels-photo-5935791.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/file-upload-api-security-mime-checks-size-limits-and-virus-scanning.html#webpage", "url": "https://omiro.site.je/blog/file-upload-api-security-mime-checks-size-limits-and-virus-scanning.html", "name": "File Upload API Security: MIME Checks, Size Limits and Virus Scanning", "description": "A secure upload API never trusts the filename or Content-Type header. Allowlist types, inspect the bytes, cap size at every layer, quarantine files for virus scanning and serve downloads safely.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/file-upload-api-security-mime-checks-size-limits-and-virus-scanning.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/file-upload-api-security-mime-checks-size-limits-and-virus-scanning.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/file-upload-api-security-mime-checks-size-limits-and-virus-scanning.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/file-upload-api-security-mime-checks-size-limits-and-virus-scanning.html#webpage"}, "headline": "File Upload API Security: MIME Checks, Size Limits and Virus Scanning", "description": "A secure upload API never trusts the filename or Content-Type header. Allowlist types, inspect the bytes, cap size at every layer, quarantine files for virus scanning and serve downloads safely.", "url": "https://omiro.site.je/blog/file-upload-api-security-mime-checks-size-limits-and-virus-scanning.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Web Development", "image": "https://images.pexels.com/photos/5935791/pexels-photo-5935791.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1316}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/file-upload-api-security-mime-checks-size-limits-and-virus-scanning.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Web Development", "item": "https://omiro.site.je/category/web-development.html"}, {"@type": "ListItem", "position": 4, "name": "File Upload API Security: MIME Checks, Size Limits and Virus Scanning", "item": "https://omiro.site.je/blog/file-upload-api-security-mime-checks-size-limits-and-virus-scanning.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Web Development" data-tags="file upload security, API security, MIME validation, virus scanning, web development">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/web-development.html">Web Development</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Web Development</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>7 min read</span></p>
+        <h1>File Upload API Security: MIME Checks, Size Limits and Virus Scanning</h1><p>A secure upload API never trusts the filename or Content-Type header. Allowlist types, inspect the bytes, cap size at every layer, quarantine files for virus scanning and serve downloads safely.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/5935791/pexels-photo-5935791.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/5935791/pexels-photo-5935791.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/5935791/pexels-photo-5935791.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/5935791/pexels-photo-5935791.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/5935791/pexels-photo-5935791.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Person using a laptop and smartphone showing lines of code on dark screens" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/5935791/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Start with an allowlist, not a blocklist</h2><p>Decide exactly which file types the feature needs and reject everything else. A profile photo endpoint needs images, a CV endpoint needs documents, and neither needs archives, scripts or executables. OWASP&#x27;s File Upload Cheat Sheet puts this first for a reason: a blocklist always misses a dangerous extension, while an allowlist fails closed when a new format appears. Write the allowed list into server-side configuration, review it like code, and make adding a type a deliberate decision with a named owner.</p><p>Apply the same thinking to who can upload and how often. Require authentication where the product allows it, check that the user is authorised for the record the file will attach to, and rate limit uploads per account and per IP address. Protect the endpoint against cross-site request forgery where cookie authentication is used. These controls do not make a malicious file safe, but they shrink who can reach the parser and how much damage a flood of uploads can do to storage and scanning queues.</p><h2>MIME checks: never trust the header or the extension</h2><p>The Content-Type header and the filename extension are both supplied by the uploader, so both can lie. A renamed executable can arrive as photo.jpg with an image/jpeg header. OWASP is explicit: validate the file type on the server and do not trust the Content-Type header because it can be spoofed. Read the file signature, often called magic bytes, with a maintained detection library, then check that the detected type, the extension and the declared type all agree with your allowlist before accepting the file.</p><p>Signature checks are necessary but not sufficient. Some formats are containers: Office documents and many ebook formats are ZIP archives underneath, and a valid signature can hide extra embedded content. SVG deserves special care because it is XML that can carry script, so either reject it, sanitise it with a dedicated library, or serve it in a way that cannot run in your origin. For images, decoding and re-encoding the picture into a fresh file strips much hidden payload and confirms the image is genuinely parseable.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/4682189/pexels-photo-4682189.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Rows of fibre optic patch panels and network cables in a data centre" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/4682189/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Size limits at every layer, including after decompression</h2><p>Set a maximum size per file, a maximum number of files per request and a maximum total request size, then enforce those limits at the reverse proxy or CDN, the application server and the application code. Limits at only one layer tend to be bypassed when traffic takes a different route or a framework buffers the whole body before your code runs. Choose limits from the real use case, tell users the limit before they upload, and return a clear error rather than a generic failure when a file is too large.</p><p>Compressed formats need a second set of limits. A small ZIP or a highly compressed image can expand into something enormous, the classic zip bomb and decompression bomb pattern OWASP warns about. Cap the decompressed size, the number of entries in an archive, nesting depth and image pixel dimensions, and stream processing where possible instead of loading entire files into memory. Reject archives entirely unless the feature truly needs them, because every archive format you accept is another parser you must keep patched.</p><h2>Quarantine first, then virus scan before anyone can download</h2><p>Treat every upload as untrusted until it has been scanned. Store it in a quarantine location that no user can download from, run antivirus scanning, and only then mark the file as available. OWASP recommends running uploads through an antivirus or sandbox where available, and content disarm and reconstruction for document types that support it. If the scanner is down or times out, fail closed: keep the file quarantined and tell the user processing is delayed instead of silently publishing an unscanned file.</p><p>ClamAV is a common open source option. Its documentation describes clamd as a multi-threaded daemon that scans files using a signature database, with freshclam keeping signatures updated, which matters because a scanner with stale signatures gives false confidence. Whatever engine you choose, update signatures automatically, monitor scan failures and queue depth, and log the verdict with the file record. Remember that scanning catches known malware patterns; it does not replace type validation, safe storage or patching the libraries that parse files.</p><h2>Store and serve files so they cannot execute or impersonate your site</h2><p>Generate your own filename, such as a random identifier, and keep the original name only as display metadata after stripping path separators and control characters. Store uploads outside the web root, or in object storage with no execute permission and no public listing, ideally on a separate host or domain from your main application. That separation means that even if a stored file contains active content, it cannot easily read your application&#x27;s cookies or run as part of your site.</p><p>When serving a download, check authorisation for that specific file, set a safe Content-Type from your detected type rather than the uploader&#x27;s claim, and send X-Content-Type-Options: nosniff so browsers do not reinterpret the content. Use Content-Disposition: attachment for document types that do not need inline display. Signed, expiring URLs help for private files, but they are not a substitute for access checks, because anyone holding a leaked link can use it until it expires.</p><h2>Test the endpoint like an attacker, then keep it patched</h2><p>Build a test set of hostile uploads and run it in continuous integration: renamed executables, double extensions, null byte and path traversal names, oversized files, archives that expand hugely, images with absurd dimensions, SVG with script, and files whose header, extension and signature disagree. Each should be rejected or safely neutralised, and the rejection should be logged without exposing internal paths in the error. Add the standard antivirus test file your scanner vendor documents so you can prove scanning actually runs end to end.</p><p>Finally, treat upload handling as maintained surface area. Image, PDF and archive parsers have a long history of vulnerabilities, so keep those libraries updated and subscribe to their security advisories. Review upload logs for repeated rejections from one account, scan verdict trends and storage growth. A secure upload API is not one clever MIME check; it is the allowlist, byte inspection, layered size limits, quarantine scanning, safe storage and ongoing patching working together, with each layer assuming the others can fail.</p><h2>File Upload API Security: MIME Checks, Size Limits and Virus Scanning checklist</h2><ul><li>Allowlist only the file types the feature needs and reject everything else by default</li><li>Detect type from file bytes on the server and require signature, extension and header to agree</li><li>Enforce per-file, per-request and decompressed size limits at the proxy and in code</li><li>Quarantine uploads, virus scan with updated signatures, and fail closed if scanning is unavailable</li><li>Store under generated names outside the web root and serve with nosniff and authorisation checks</li></ul><p>Keep reading: <a href="/blog/file-upload-ux-patterns.html">File Upload UX: Patterns That Actually Work</a> and <a href="/blog/ai-hacking-surge-website-security-checklist.html">AI Hacking Is Surging: A Website Security Checklist for Small Teams</a>. More in <a href="/category/web-development.html">Web Development</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Is checking the file extension enough for upload security?</summary><p>No. Extensions and Content-Type headers are supplied by the uploader and can be spoofed. Inspect the file signature on the server, confirm it matches an allowlisted type, and combine that with size limits, scanning and safe storage.</p></details><details><summary>Should uploads be scanned before or after saving them?</summary><p>Save them first into a quarantine area nobody can download from, scan them there, and only publish files that pass. If scanning fails or is unavailable, keep the file quarantined rather than making it available unscanned.</p></details><details><summary>What size limit should an upload API use?</summary><p>There is no universal number. Set per-file, per-request and decompressed limits based on what the feature genuinely needs, enforce them at the proxy and in the application, and tell users the limit before they upload.</p></details></div><h2>Sources</h2><ul><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP File Upload Cheat Sheet</a></li><li><a href="https://docs.clamav.net/manual/Usage/Scanning.html" target="_blank" rel="noopener">ClamAV documentation: Scanning</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=File%20Upload%20API%20Security:%20MIME%20Checks,%20Size%20Limits%20and%20Virus%20Scanning&amp;url=https%3A//omiro.site.je/blog/file-upload-api-security-mime-checks-size-limits-and-virus-scanning.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=File Upload API Security: MIME Checks, Size Limits and Virus Scanning%20https://omiro.site.je/blog/file-upload-api-security-mime-checks-size-limits-and-virus-scanning.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/file-upload-api-security-mime-checks-size-limits-and-virus-scanning.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

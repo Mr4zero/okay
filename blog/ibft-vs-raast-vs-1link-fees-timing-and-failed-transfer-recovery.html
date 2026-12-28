@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IBFT vs Raast vs 1Link: Fees, Timing and Failed Transfer Recovery | Omiro Blog</title>
+  <meta name="description" content="Raast and IBFT are the two transfer services in your banking app, while 1Link is the switch behind IBFT. Fees, speed, limits and what to do when a transfer fails, from State Bank rules." />
+  <link rel="canonical" href="https://omiro.site.je/blog/ibft-vs-raast-vs-1link-fees-timing-and-failed-transfer-recovery.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="IBFT vs Raast vs 1Link: Fees, Timing and Failed Transfer Recovery | Omiro Blog" />
+  <meta property="og:description" content="Raast and IBFT are the two transfer services in your banking app, while 1Link is the switch behind IBFT. Fees, speed, limits and what to do when a transfer fails, from State Bank rules." />
+  <meta property="og:url" content="https://omiro.site.je/blog/ibft-vs-raast-vs-1link-fees-timing-and-failed-transfer-recovery.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/6969809/pexels-photo-6969809.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="IBFT vs Raast vs 1Link: Fees, Timing and Failed Transfer Recovery | Omiro Blog" />
+  <meta name="twitter:description" content="Raast and IBFT are the two transfer services in your banking app, while 1Link is the switch behind IBFT. Fees, speed, limits and what to do when a transfer fails, from State Bank rules." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/6969809/pexels-photo-6969809.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/ibft-vs-raast-vs-1link-fees-timing-and-failed-transfer-recovery.html#webpage", "url": "https://omiro.site.je/blog/ibft-vs-raast-vs-1link-fees-timing-and-failed-transfer-recovery.html", "name": "IBFT vs Raast vs 1Link: Fees, Timing and Failed Transfer Recovery", "description": "Raast and IBFT are the two transfer services in your banking app, while 1Link is the switch behind IBFT. Fees, speed, limits and what to do when a transfer fails, from State Bank rules.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/ibft-vs-raast-vs-1link-fees-timing-and-failed-transfer-recovery.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/ibft-vs-raast-vs-1link-fees-timing-and-failed-transfer-recovery.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/ibft-vs-raast-vs-1link-fees-timing-and-failed-transfer-recovery.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/ibft-vs-raast-vs-1link-fees-timing-and-failed-transfer-recovery.html#webpage"}, "headline": "IBFT vs Raast vs 1Link: Fees, Timing and Failed Transfer Recovery", "description": "Raast and IBFT are the two transfer services in your banking app, while 1Link is the switch behind IBFT. Fees, speed, limits and what to do when a transfer fails, from State Bank rules.", "url": "https://omiro.site.je/blog/ibft-vs-raast-vs-1link-fees-timing-and-failed-transfer-recovery.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Crypto/Fintech", "image": "https://images.pexels.com/photos/6969809/pexels-photo-6969809.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1339}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/ibft-vs-raast-vs-1link-fees-timing-and-failed-transfer-recovery.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Crypto/Fintech", "item": "https://omiro.site.je/category/crypto-fintech.html"}, {"@type": "ListItem", "position": 4, "name": "IBFT vs Raast vs 1Link: Fees, Timing and Failed Transfer Recovery", "item": "https://omiro.site.je/blog/ibft-vs-raast-vs-1link-fees-timing-and-failed-transfer-recovery.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Crypto/Fintech" data-tags="IBFT, Raast, 1Link, bank transfer Pakistan, State Bank of Pakistan">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/crypto-fintech.html">Crypto/Fintech</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Crypto/Fintech</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>7 min read</span></p>
+        <h1>IBFT vs Raast vs 1Link: Fees, Timing and Failed Transfer Recovery</h1><p>Raast and IBFT are the two transfer services in your banking app, while 1Link is the switch behind IBFT. Fees, speed, limits and what to do when a transfer fails, from State Bank rules.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/6969809/pexels-photo-6969809.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/6969809/pexels-photo-6969809.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/6969809/pexels-photo-6969809.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/6969809/pexels-photo-6969809.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/6969809/pexels-photo-6969809.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Hands holding a smartphone and a payment card over a wooden table" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/6969809/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>First, a naming fix: 1Link is the switch, IBFT is the service</h2><p>These three names are not three equal options in your app. Raast is the State Bank of Pakistan&#x27;s instant payment system. IBFT, Inter Bank Funds Transfer, is the older interbank transfer service. 1Link is the payment switch company that runs IBFT for member banks, describing 1IBFT as a 24/7 real-time service for transfers across different banks through ATMs, internet and mobile banking, call centres, branchless agents and branch counters.</p><p>So when an app offers a transfer via 1Link, it is offering IBFT over the 1Link switch, and when it offers Raast, it is using the State Bank&#x27;s system. That distinction explains the fee and addressing differences below. It also tells you where problems are solved: your own bank or wallet is your first point of contact for either service, because 1Link and Raast work between institutions, while your account relationship and complaint record sit with the bank that debited you.</p><h2>Fees: Raast is free, IBFT is free up to a monthly allowance</h2><p>Under the State Bank&#x27;s Raast person-to-person circular, banks shall not levy charges on Raast services and transactions are free for end customers. If a fee line appears on a transfer you sent as Raast, raise it with your bank, because under that direction it should not be there. This applies to the Raast service itself; unrelated charges on your account, such as card or account fees, are separate matters governed by your bank&#x27;s schedule of charges.</p><p>IBFT pricing follows a State Bank direction from June 2021: banks must provide free digital fund transfers to individual customers up to at least an aggregate sending limit of Rs 25,000 per month per account or wallet, and above that may charge no more than 0.1 percent of the transaction amount or Rs 200, whichever is lower. So on a Rs 100,000 IBFT after the free allowance is exhausted, the maximum fee is Rs 100, and your bank may charge less or nothing. Check your bank&#x27;s schedule, because the cap is a ceiling, not a fixed price.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/5717993/pexels-photo-5717993.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Person using a laptop for an online transaction while holding a debit card" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/5717993/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Timing and addressing: both are fast, Raast has a 20 second rule</h2><p>Raast transfers are designed to be credited within 20 seconds of the credit advice from the Raast system, reflected in both sender and receiver statements in that period, at any hour including weekends and holidays. You can send to a Raast ID, initially the receiver&#x27;s registered mobile number linked to an account, or to an IBAN. The State Bank also directed that upper limits set by banks shall not be less than Rs 200,000 per transaction or the limit for the account type, though your bank and account type can still set your personal ceiling.</p><p>IBFT through 1Link is also real-time and available around the clock, typically addressed by selecting the receiver&#x27;s bank and entering the account number or IBAN. In practice both services usually land in seconds, so speed alone rarely decides the choice. The practical differences are price, since Raast is free, and addressing convenience, since a Raast ID avoids typing a long IBAN. Whichever you use, check the account title shown on the confirmation screen before you approve; that name check is your main protection against a typing error.</p><h2>When a transfer is rejected or fails</h2><p>For Raast, the State Bank&#x27;s rules are unusually clear: a transaction shall either be credited into the recipient&#x27;s account or rejected, banks are not allowed to hold customer funds in their own accounts during the process, and a rejected transaction should trigger rejection advice to the sender stating the reason. If your app shows a rejection, read the reason, fix the cause such as a wrong Raast ID, a limit breach or insufficient balance, and only then retry.</p><p>The harder case is money debited from your account with no credit at the other end and no clear rejection. Do not immediately send the payment again, because you may end up paying twice when the first transfer settles or is reversed. Screenshot the transaction reference, amount, time and status, check your statement rather than only the app&#x27;s history screen, and contact your sending bank through its official helpline or app complaint channel. Ask for a trace on the reference number and a complaint reference for your records.</p><h2>Wrong account transfers and recovery</h2><p>Raast transactions are final and irrevocable under the State Bank circular, which is why the confirmation screen name check matters so much. If money goes to the wrong person, there is no undo button. Contact your bank immediately with the reference details and ask it to request a return through the receiving bank. Recovery then generally depends on the receiving bank&#x27;s process and the recipient&#x27;s cooperation, so act fast, stay polite and keep every reference number, but do not let anyone promise you a guaranteed reversal.</p><p>For IBFT, dispute handling also runs through your bank, with 1Link operating a switch dispute resolution system that member institutions use to track complaints for services including interbank fund transfer. You do not file with 1Link directly as a retail customer; your bank raises and follows the case. If your bank does not resolve a complaint satisfactorily, escalate through the bank&#x27;s complaint process first and keep the written record, since regulators expect the institution to have had the chance to fix its own error.</p><h2>Which one should you use day to day</h2><p>Default to Raast for person-to-person transfers when the receiver can accept it: it is free by State Bank direction, credited within seconds around the clock, and the Raast ID reduces IBAN typing errors. Keep IBFT as the fallback when Raast is unavailable for that receiver, your app only offers IBFT for a particular payment type, or a business or biller specifically asks for an IBFT reference format. Above the free monthly allowance, remember the IBFT fee cap when comparing costs.</p><p>Whichever rail you choose, build three habits. Verify the account title on the confirmation screen against the person you intend to pay. Keep the transaction reference until the receiver confirms receipt, especially for rent, supplier and salary payments. And treat any request to pay urgently to a new Raast ID or account with suspicion, because instant and irrevocable is exactly what fraudsters want. The rails are fast and cheap; the remaining risk is almost always the details typed into them.</p><h2>IBFT vs Raast vs 1Link: Fees, Timing and Failed Transfer Recovery checklist</h2><ul><li>Check the account title on the confirmation screen before approving any transfer</li><li>Use Raast by default for free person-to-person transfers where available</li><li>Remember the IBFT free monthly allowance and the 0.1 percent or Rs 200 fee cap</li><li>Save the transaction reference until the receiver confirms receipt</li><li>For a failed or wrong transfer, contact your sending bank first with the reference</li></ul><p>Keep reading: <a href="/blog/raast-instant-payment-in-pakistan-limits-alias-and-bank-availability.html">Raast Instant Payment in Pakistan: Limits, Alias and Bank Availability</a> and <a href="/blog/sell-digital-products-pakistan-payment-guide.html">Sell Digital Products in Pakistan: Payment and Payout Guide</a>. More in <a href="/category/crypto-fintech.html">Crypto/Fintech</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Is 1Link different from IBFT?</summary><p>1Link is the switch company and IBFT is the interbank transfer service it runs for member banks. A transfer labelled 1Link in your app is an IBFT transfer, distinct from Raast, which is the State Bank&#x27;s instant payment system.</p></details><details><summary>How much does an IBFT transfer cost in Pakistan?</summary><p>Individual customers get free digital transfers up to at least Rs 25,000 per month per account or wallet. Above that, the State Bank caps the fee at 0.1 percent of the amount or Rs 200, whichever is lower, and your bank may charge less.</p></details><details><summary>What should I do if money is debited but not received?</summary><p>Do not resend immediately. Save the reference number, amount and time, check your statement, and ask your sending bank to trace the transaction and open a complaint with a reference you can follow up.</p></details></div><h2>Sources</h2><ul><li><a href="https://www.sbp.org.pk/circulars/disd-circular-no-1-of-2022" target="_blank" rel="noopener">State Bank of Pakistan: Raast Person-to-Person Payment Service circular</a></li><li><a href="https://www.sbp.org.pk/press/2021/Pr1-16-Jun-2021.pdf" target="_blank" rel="noopener">State Bank of Pakistan: Free IBFT pricing up to Rs 25,000 per month</a></li><li><a href="https://1link.net.pk/products-services/inter-bank-fund-transfer-1ibft" target="_blank" rel="noopener">1Link: Inter Bank Funds Transfer (1IBFT)</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=IBFT%20vs%20Raast%20vs%201Link:%20Fees,%20Timing%20and%20Failed%20Transfer%20Recovery&amp;url=https%3A//omiro.site.je/blog/ibft-vs-raast-vs-1link-fees-timing-and-failed-transfer-recovery.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=IBFT vs Raast vs 1Link: Fees, Timing and Failed Transfer Recovery%20https://omiro.site.je/blog/ibft-vs-raast-vs-1link-fees-timing-and-failed-transfer-recovery.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/ibft-vs-raast-vs-1link-fees-timing-and-failed-transfer-recovery.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
