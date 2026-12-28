@@ -1,7 +1,9 @@
-/* Omiro.pk | Google Analytics 4. Events: page_view, button_click,
-   coffee_click, support_click, download_click, resource_click,
-   popup_shown, popup_closed, copy_details, scroll_depth,
-   article_engaged_read. Every event also carries content dimensions
+/* Omiro.pk | Consent-first first-party analytics + Google Analytics 4.
+   Non-essential cookies and GA4 stay off until the visitor chooses.
+   Events: page_view, button_click, outbound_click, internal_link_click,
+   category_click, email_click, whatsapp_click, search_use,
+   feedback_open, feedback_submit, article_read_progress, scroll_depth,
+   time_on_page_bucket, article_engaged_read. Every event also carries content dimensions
    (content_type, content_category, content_author, article_slug,
    publish_date, modified_date, content_language, word_count) read
    from the page meta tags, JSON-LD schema and .post-panel data
@@ -31,17 +33,228 @@
   var isInternal = false;
   try { isInternal = localStorage.getItem(INTERNAL_KEY) === "1"; } catch (e) {}
 
-  var enabled = /^G-[A-Z0-9]+$/i.test(id);
-  if (enabled) {
+  var gaConfigured = /^G-[A-Z0-9]+$/i.test(id);
+  var gaLoaded = false;
+  var endpoint = (window.OMIRO_CONFIG && window.OMIRO_CONFIG.ANALYTICS_ENDPOINT || "").trim();
+
+  /* ---------- Cookie consent (necessary always, rest opt-in) ---------- */
+  var CONSENT_COOKIE = "omiro_consent";
+  var CONSENT_VERSION = 1;
+  function cookieGet(name) {
+    var parts = document.cookie ? document.cookie.split("; ") : [];
+    for (var i = 0; i < parts.length; i++) {
+      var eq = parts[i].indexOf("=");
+      if (eq > -1 && parts[i].slice(0, eq) === name) {
+        try { return decodeURIComponent(parts[i].slice(eq + 1)); } catch (e) { return parts[i].slice(eq + 1); }
+      }
+    }
+    return "";
+  }
+  function cookieSet(name, value, days) {
+    var maxAge = Math.round(days * 86400);
+    var secure = location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = name + "=" + encodeURIComponent(value) + "; Max-Age=" + maxAge +
+      "; Path=/; SameSite=Lax" + secure;
+  }
+  function cookieDelete(name) {
+    var secure = location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = name + "=; Max-Age=0; Path=/; SameSite=Lax" + secure;
+    document.cookie = name + "=; Max-Age=0; Path=/; Domain=" + location.hostname + "; SameSite=Lax" + secure;
+    document.cookie = name + "=; Max-Age=0; Path=/; Domain=." + location.hostname + "; SameSite=Lax" + secure;
+  }
+  function parseJson(value, fallback) {
+    try { return value ? JSON.parse(value) : fallback; } catch (e) { return fallback; }
+  }
+  var consent = parseJson(cookieGet(CONSENT_COOKIE), null);
+  if (!consent || consent.version !== CONSENT_VERSION) consent = null;
+  function hasConsent(category) { return !!(consent && consent[category]); }
+  function anonymousId(prefix) {
+    var value = "";
+    try { value = window.crypto && crypto.randomUUID ? crypto.randomUUID() : ""; } catch (e) {}
+    if (!value) value = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+    return prefix + "_" + value;
+  }
+  function ensureAnalyticsIds() {
+    if (!hasConsent("analytics")) return {};
+    var visitor = cookieGet("omiro_visitor");
+    if (!visitor) { visitor = anonymousId("v"); cookieSet("omiro_visitor", visitor, 365); }
+    var session = cookieGet("omiro_session");
+    if (!session) session = anonymousId("s");
+    cookieSet("omiro_session", session, 30 / 1440); /* 30 minute sliding session */
+    return { visitor_id: visitor, session_id: session };
+  }
+  function captureCampaign() {
+    if (!hasConsent("marketing")) return;
+    var q = new URLSearchParams(location.search);
+    var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+    var campaign = {};
+    keys.forEach(function (key) { if (q.get(key)) campaign[key] = q.get(key).slice(0, 100); });
+    if (!Object.keys(campaign).length) return;
+    campaign.landing_page = location.pathname;
+    campaign.captured_at = new Date().toISOString();
+    if (!cookieGet("omiro_campaign_first")) cookieSet("omiro_campaign_first", JSON.stringify(campaign), 90);
+    cookieSet("omiro_campaign_last", JSON.stringify(campaign), 30);
+  }
+  function preferenceData() { return parseJson(cookieGet("omiro_prefs"), {}); }
+  function savePreferences(patch) {
+    if (!hasConsent("preferences")) return;
+    var prefs = preferenceData();
+    Object.keys(patch || {}).forEach(function (key) { prefs[key] = patch[key]; });
+    prefs.updated_at = new Date().toISOString();
+    cookieSet("omiro_prefs", JSON.stringify(prefs), 180);
+  }
+  function capturePreferences() {
+    if (!hasConsent("preferences")) return;
+    var patch = {};
+    try { if (localStorage.getItem("omiro-theme")) patch.theme = localStorage.getItem("omiro-theme"); } catch (e) {}
+    var panel = document.querySelector(".post-panel");
+    if (panel && panel.getAttribute("data-category")) patch.last_category = panel.getAttribute("data-category").slice(0, 80);
+    var q = new URLSearchParams(location.search);
+    if (location.pathname.indexOf("feedback") > -1 || q.get("rating") || q.get("source")) {
+      var rating = parseInt(q.get("rating"), 10);
+      cookieSet("omiro_feedback_context", JSON.stringify({
+        rating: rating >= 0 && rating <= 10 ? rating : null,
+        source: (q.get("source") || "direct").slice(0, 50),
+        guide_url: location.pathname,
+        captured_at: new Date().toISOString()
+      }), 30);
+    }
+    if (Object.keys(patch).length) savePreferences(patch);
+  }
+  function deleteCategoryCookies() {
+    if (!hasConsent("analytics")) {
+      ["omiro_visitor", "omiro_session", "_ga", "_gid", "_gat"].forEach(cookieDelete);
+      document.cookie.split("; ").forEach(function (part) {
+        var name = part.split("=")[0];
+        if (/^_ga_/.test(name)) cookieDelete(name);
+      });
+    }
+    if (!hasConsent("preferences")) ["omiro_prefs", "omiro_feedback_context"].forEach(cookieDelete);
+    if (!hasConsent("marketing")) ["omiro_campaign_first", "omiro_campaign_last"].forEach(cookieDelete);
+  }
+  function loadGA() {
+    if (!gaConfigured || gaLoaded || !hasConsent("analytics")) return;
+    gaLoaded = true;
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
     document.head.appendChild(s);
+    gtag("consent", "default", {
+      analytics_storage: "granted", ad_storage: "denied",
+      ad_user_data: "denied", ad_personalization: "denied"
+    });
     gtag("js", new Date());
-    var config = { send_page_view: false };
+    var config = { send_page_view: false, anonymize_ip: true };
     if (isInternal) config.traffic_type = "internal";
     gtag("config", id, config);
   }
+  function applyConsent() {
+    deleteCategoryCookies();
+    captureCampaign();
+    capturePreferences();
+    if (hasConsent("analytics")) {
+      ensureAnalyticsIds();
+      loadGA();
+      pageView();
+    }
+  }
+  function saveConsent(choices) {
+    consent = {
+      version: CONSENT_VERSION, necessary: true,
+      analytics: !!choices.analytics, preferences: !!choices.preferences,
+      marketing: !!choices.marketing, updated_at: new Date().toISOString()
+    };
+    cookieSet(CONSENT_COOKIE, JSON.stringify(consent), 180);
+    window.dataLayer.push({ event: "consent_update", consent_analytics: consent.analytics,
+      consent_preferences: consent.preferences, consent_marketing: consent.marketing });
+    hideConsentUi();
+    applyConsent();
+  }
+
+  var consentUi = null;
+  function hideConsentUi() {
+    if (consentUi) consentUi.remove();
+    consentUi = null;
+    showCookieSettingsButton();
+  }
+  function showCookieSettingsButton() {
+    if (!document.body || document.querySelector(".omiro-cookie-settings")) return;
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "omiro-cookie-settings";
+    button.textContent = "Cookie settings";
+    button.addEventListener("click", function () { showConsentUi(true); });
+    document.body.appendChild(button);
+  }
+  function showConsentUi(customize) {
+    if (!document.body) return;
+    if (consentUi) consentUi.remove();
+    var current = consent || { analytics: false, preferences: false, marketing: false };
+    consentUi = document.createElement("section");
+    consentUi.className = "omiro-consent";
+    consentUi.setAttribute("role", "dialog");
+    consentUi.setAttribute("aria-label", "Cookie choices");
+    consentUi.innerHTML =
+      '<div class="omiro-consent-card">' +
+      '<h2>Your cookie choices</h2>' +
+      '<p>We use necessary cookies to remember this choice. With your permission, analytics cookies help us see which guides are useful, preference cookies remember reading choices, and marketing cookies remember campaign sources. We do not use fingerprinting or sell personal data. Read our <a href="/cookie-policy.html">Cookie Policy</a>.</p>' +
+      '<div class="omiro-consent-options" ' + (customize ? '' : 'hidden') + '>' +
+      '<label><span><strong>Necessary</strong><small>Required for consent and security. Always on.</small></span><input type="checkbox" checked disabled></label>' +
+      '<label><span><strong>Analytics</strong><small>Anonymous visitor, session and reading events.</small></span><input type="checkbox" data-consent="analytics" ' + (current.analytics ? 'checked' : '') + '></label>' +
+      '<label><span><strong>Preferences</strong><small>Theme, category, reading progress and feedback context.</small></span><input type="checkbox" data-consent="preferences" ' + (current.preferences ? 'checked' : '') + '></label>' +
+      '<label><span><strong>Marketing</strong><small>First and last campaign source. No advertising cookies are loaded.</small></span><input type="checkbox" data-consent="marketing" ' + (current.marketing ? 'checked' : '') + '></label>' +
+      '</div>' +
+      '<div class="omiro-consent-actions">' +
+      '<button type="button" class="omiro-consent-reject">Reject non-essential</button>' +
+      '<button type="button" class="omiro-consent-customize">' + (customize ? 'Save choices' : 'Customize') + '</button>' +
+      '<button type="button" class="omiro-consent-accept">Accept all</button>' +
+      '</div></div>';
+    document.body.appendChild(consentUi);
+    consentUi.querySelector(".omiro-consent-accept").addEventListener("click", function () {
+      saveConsent({ analytics: true, preferences: true, marketing: true });
+    });
+    consentUi.querySelector(".omiro-consent-reject").addEventListener("click", function () {
+      saveConsent({ analytics: false, preferences: false, marketing: false });
+    });
+    consentUi.querySelector(".omiro-consent-customize").addEventListener("click", function () {
+      var options = consentUi.querySelector(".omiro-consent-options");
+      if (options.hidden) { showConsentUi(true); return; }
+      saveConsent({
+        analytics: consentUi.querySelector('[data-consent="analytics"]').checked,
+        preferences: consentUi.querySelector('[data-consent="preferences"]').checked,
+        marketing: consentUi.querySelector('[data-consent="marketing"]').checked
+      });
+    });
+  }
+  function injectConsentStyles() {
+    if (document.querySelector("#omiro-consent-styles")) return;
+    var style = document.createElement("style");
+    style.id = "omiro-consent-styles";
+    style.textContent =
+      ".omiro-consent{position:fixed;inset:auto 16px 16px 16px;z-index:9999;display:flex;justify-content:center;font-family:Arial,Helvetica,sans-serif}" +
+      ".omiro-consent-card{width:min(760px,100%);box-sizing:border-box;background:#fff;color:#172033;border:1px solid #c7ddfb;border-radius:20px;box-shadow:0 18px 50px rgba(2,6,23,.25);padding:20px}" +
+      ".omiro-consent h2{margin:0 0 8px;color:#071a38;font-size:22px}.omiro-consent p{margin:0;line-height:1.55;font-size:15px}" +
+      ".omiro-consent a{color:#1767d8;font-weight:700}.omiro-consent-options{display:grid;gap:8px;margin-top:16px}" +
+      ".omiro-consent-options[hidden]{display:none}.omiro-consent-options label{display:flex;justify-content:space-between;gap:16px;align-items:center;background:#eff6ff;border:1px solid #dbeafe;border-radius:14px;padding:12px}" +
+      ".omiro-consent-options small{display:block;color:#52627a;margin-top:3px;line-height:1.4}.omiro-consent-options input{width:22px;height:22px;flex:0 0 auto}" +
+      ".omiro-consent-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.omiro-consent-actions button{border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer;border:1px solid #1767d8}" +
+      ".omiro-consent .omiro-consent-actions button.omiro-consent-reject,.omiro-consent .omiro-consent-actions button.omiro-consent-customize{background:#fff!important;color:#0b3b8f!important}.omiro-consent .omiro-consent-actions button.omiro-consent-accept{background:#1767d8!important;color:#fff!important}" +
+      ".omiro-cookie-settings{position:fixed;left:14px;bottom:14px;z-index:9998;border:1px solid #c7ddfb;background:#fff;color:#0b3b8f;border-radius:999px;padding:9px 13px;font:700 13px Arial,sans-serif;box-shadow:0 8px 24px rgba(2,6,23,.16);cursor:pointer}" +
+      "@media(max-width:600px){.omiro-consent{inset:auto 10px 10px 10px}.omiro-consent-card{padding:16px;border-radius:16px}.omiro-consent-actions{display:grid}.omiro-consent-actions button{width:100%}}";
+    document.head.appendChild(style);
+  }
+  function initConsentUi() {
+    injectConsentStyles();
+    var forceOpen = /[?&]cookie-settings=1/.test(location.search);
+    if (!consent || forceOpen) showConsentUi(false);
+    else showCookieSettingsButton();
+    applyConsent();
+  }
+  window.omiroConsent = {
+    get: function () { return consent; },
+    open: function () { injectConsentStyles(); showConsentUi(true); },
+    set: saveConsent
+  };
 
   /* Keep owner/debug flags out of reported paths, keep UTMs. */
   function cleanSearch() {
@@ -129,7 +342,25 @@
     payload.page_title = document.title;
     if (isInternal) payload.traffic_type = "internal";
     if (/[?&]ga_debug=1/.test(location.search)) payload.debug_mode = true;
-    if (enabled) gtag("event", name, payload);
+    if (!hasConsent("analytics")) return;
+    var ids = ensureAnalyticsIds();
+    payload.visitor_id = ids.visitor_id;
+    payload.session_id = ids.session_id;
+    if (hasConsent("marketing")) {
+      var lastCampaign = parseJson(cookieGet("omiro_campaign_last"), {});
+      ["utm_source", "utm_medium", "utm_campaign"].forEach(function (key) {
+        if (lastCampaign[key]) payload[key] = lastCampaign[key];
+      });
+    }
+    window.dataLayer.push(Object.assign({ event: name }, payload));
+    if (gaConfigured) { loadGA(); gtag("event", name, payload); }
+    if (endpoint && navigator.sendBeacon) {
+      try {
+        navigator.sendBeacon(endpoint, new Blob([JSON.stringify({
+          event_name: name, occurred_at: new Date().toISOString(), properties: payload
+        })], { type: "application/json" }));
+      } catch (e) {}
+    }
     if (payload.debug_mode) console.log("[analytics]", name, payload);
   }
   window.omiroTrack = track;
@@ -174,15 +405,39 @@
     var loc = locationOf(el);
     track("button_click", { button_label: label, button_location: loc, link_url: el.href || "" });
     if (el.href && el.href.indexOf("wa.me/") > -1) track("whatsapp_click", { button_label: label, button_location: loc, link_url: el.href });
+    if (el.href && /^mailto:/i.test(el.getAttribute("href") || "")) track("email_click", { button_label: label, button_location: loc });
+    if (el.href && /\/feedback\.html(?:[?#]|$)/.test(el.href)) track("feedback_open", { button_label: label, button_location: loc, link_url: el.href });
+    if (el.href) {
+      try {
+        var destination = new URL(el.href, location.href);
+        if (/^https?:$/.test(destination.protocol)) {
+          if (destination.hostname !== location.hostname && destination.hostname !== "wa.me") {
+            track("outbound_click", { button_label: label, button_location: loc, link_url: destination.href, destination_domain: destination.hostname });
+          } else {
+            track("internal_link_click", { button_label: label, button_location: loc, link_url: destination.pathname });
+            if (destination.pathname.indexOf("/category/") === 0) {
+              var category = destination.pathname.split("/").pop().replace(/\.html$/, "");
+              track("category_click", { category_slug: category, button_label: label, button_location: loc });
+              savePreferences({ last_category: category });
+            }
+          }
+        }
+      } catch (e) {}
+    }
     if (el.classList.contains("coffee-button")) track("coffee_click", { button_location: loc });
     else if (el.classList.contains("support-button")) track("support_click", { button_location: loc });
     else if (el.classList.contains("download-button")) track("download_click", { button_label: label });
     else if (el.closest(".card")) track("resource_click", { button_label: label, link_url: el.href || "" });
-    else if (el.classList.contains("theme-toggle")) track("theme_toggle", { button_label: label });
+    else if (el.classList.contains("theme-toggle")) {
+      track("theme_toggle", { button_label: label });
+      setTimeout(function () {
+        try { savePreferences({ theme: localStorage.getItem("omiro-theme") || "" }); } catch (e) {}
+      }, 0);
+    }
   }, true);
 
-  var depths = [25, 50, 75, 100], sentDepths = {};
-  function resetScrollDepth() { sentDepths = {}; }
+  var depths = [25, 50, 75, 100], sentDepths = {}, sentArticleDepths = {};
+  function resetScrollDepth() { sentDepths = {}; sentArticleDepths = {}; }
 
   /* article_engaged_read: fires once per article view, only when
      BOTH conditions are met, in any order:
@@ -194,7 +449,7 @@
      leaving the tab open unread does not fire it either.
      Tune ENGAGED_SECONDS here if the owner wants a stricter read. */
   var ENGAGED_SECONDS = 30;
-  var engagedFired = false, visibleSeconds = 0, maxArticlePct = 0, lastTick = Date.now();
+  var engagedFired = false, visibleSeconds = 0, maxArticlePct = 0, lastTick = Date.now(), lastSavedProgress = -1;
   function resetEngagedRead() {
     engagedFired = false;
     visibleSeconds = 0;
@@ -210,9 +465,22 @@
     return Math.max(0, Math.min(100, Math.round((seen / body.offsetHeight) * 100)));
   }
   function checkEngagedRead() {
-    if (engagedFired || !dimensions || dimensions.content_type !== "article") return;
+    if (!dimensions || dimensions.content_type !== "article") return;
     maxArticlePct = Math.max(maxArticlePct, articleProgress());
-    if (maxArticlePct >= 75 && visibleSeconds >= ENGAGED_SECONDS) {
+    depths.forEach(function (depth) {
+      if (maxArticlePct >= depth && !sentArticleDepths[depth]) {
+        sentArticleDepths[depth] = true;
+        track("article_read_progress", { percent_read: depth });
+      }
+    });
+    if (hasConsent("preferences") && maxArticlePct > 0 && (maxArticlePct >= lastSavedProgress + 5 || maxArticlePct === 100)) {
+      lastSavedProgress = maxArticlePct;
+      savePreferences({ reading_progress: {
+        article_slug: dimensions.article_slug || location.pathname,
+        percent: maxArticlePct, updated_at: new Date().toISOString()
+      }});
+    }
+    if (!engagedFired && maxArticlePct >= 75 && visibleSeconds >= ENGAGED_SECONDS) {
       engagedFired = true;
       track("article_engaged_read", {
         scroll_percent: maxArticlePct,
@@ -249,10 +517,54 @@
     });
   }, { passive: true });
 
+  function safeSearchTerm(value) {
+    return String(value || "").replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, "[email]")
+      .replace(/(?:\+?\d[\s-]?){7,}\d/g, "[number]").replace(/\s+/g, " ").trim().slice(0, 80);
+  }
+  document.addEventListener("submit", function (event) {
+    var form = event.target;
+    if (!form || !form.querySelector) return;
+    var search = form.querySelector('input[type="search"],input[name="q"],input[name="query"],input[name="search"]');
+    if (search && search.value.trim()) {
+      track("search_use", { search_term: safeSearchTerm(search.value), search_length: search.value.trim().length });
+    }
+    var isFeedback = /feedback/.test(location.pathname) || /feedback/.test(form.id || "") ||
+      /feedback/.test(form.className || "") || /web3forms/.test(form.action || "");
+    if (isFeedback && (!form.checkValidity || form.checkValidity())) {
+      var rating = form.querySelector('input[name="rating"]:checked,input[name="nps_rating"]:checked');
+      track("feedback_submit", { feedback_rating: rating ? parseInt(rating.value, 10) : null });
+    }
+  }, true);
+  var searchTimer = null;
+  document.addEventListener("input", function (event) {
+    var el = event.target;
+    if (!el || !(el.type === "search" || /^(q|query|search)$/.test(el.name || ""))) return;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () {
+      if (el.value.trim().length >= 3) {
+        track("search_use", { search_term: safeSearchTerm(el.value), search_length: el.value.trim().length });
+      }
+    }, 900);
+  }, true);
+
+  var pageStartedAt = Date.now(), timeBucketSent = false;
+  function sendTimeBucket() {
+    if (timeBucketSent) return;
+    var seconds = Math.round(visibleSeconds || ((Date.now() - pageStartedAt) / 1000));
+    var bucket = seconds >= 300 ? "300+" : seconds >= 120 ? "120-299" :
+      seconds >= 60 ? "60-119" : seconds >= 30 ? "30-59" : seconds >= 10 ? "10-29" : "0-9";
+    timeBucketSent = true;
+    track("time_on_page_bucket", { time_bucket: bucket, visible_seconds: seconds });
+  }
+  window.addEventListener("pagehide", sendTimeBucket);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") sendTimeBucket();
+  });
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", pageView);
+    document.addEventListener("DOMContentLoaded", initConsentUi);
   } else {
-    pageView();
+    initConsentUi();
   }
 })();
 
