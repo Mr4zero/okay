@@ -7,6 +7,8 @@
 <form id="feedbackForm" action="https://formsubmit.co/omiro.pk@gmail.com" method="POST">
 <input type="hidden" name="_subject" value="New OMIRO feedback">
 <input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://omiro.site.je/feedback.html?success=1">
 <input type="hidden" name="source" id="source" value="website">
 <input type="hidden" name="guide_url" id="guide_url" value="">
 <label class="field">How likely are you to recommend OMIRO to a friend or colleague?</label>
@@ -81,20 +83,8 @@ document.getElementById('source').value=q.get('source')||'website';
 document.getElementById('guide_url').value=q.get('guide')||document.referrer||'';
 </script><script>
 function closePage(){window.close(); setTimeout(()=>{location.href='https://omiro.site.je/'},600)}
-document.getElementById('feedbackForm').addEventListener('submit',async function(e){
-  e.preventDefault();
-  const form=e.target; const btn=form.querySelector('button[type="submit"]');
-  btn.disabled=true; btn.textContent='Sending...';
-  try{
-    const data=new FormData(form);
-    const res=await fetch('https://formsubmit.co/ajax/omiro.pk@gmail.com',{method:'POST',body:data,headers:{'Accept':'application/json'}});
-    if(!res.ok) throw new Error('submit failed');
-    form.closest('section').style.display='none';
-    document.getElementById('success').style.display='block';
-    window.scrollTo({top:0,behavior:'smooth'});
-  }catch(err){
-    btn.disabled=false; btn.textContent='Send feedback';
-    alert('Feedback could not be sent. Please try again.');
-  }
-});
+if(new URLSearchParams(location.search).get('success')==='1'){
+  document.querySelector('main .card').style.display='none';
+  document.getElementById('success').style.display='block';
+}
 </script></body></html>
