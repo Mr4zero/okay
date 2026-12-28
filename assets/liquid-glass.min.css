@@ -99,3 +99,10 @@ details.ai-disclosure summary{display:flex;justify-content:space-between;align-i
 .card-thumb,.featured-story .card-thumb,.headline-thumb,.portal-hero-card{background:linear-gradient(135deg,#dbeafe,#eff6ff 55%,#bfdbfe)}
 .card-thumb-img,.featured-story img,.headline-thumb-img{aspect-ratio:5/4;object-fit:cover;background:linear-gradient(135deg,#dbeafe,#eff6ff)}
 @media(max-width:760px){.faq-list{grid-template-columns:minmax(0,1fr)}.trend-pill{flex:1 1 100%}.trend-set .trend-pill:nth-child(n+6){display:none!important}}
+
+/* ui85 FAQ disclosure inside card, identical cells */
+.home-faq .faq-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important}
+.home-faq .faq-list>details,.home-faq .faq-list>details.ai-disclosure{width:auto!important;max-width:none!important;margin:0!important;padding:6px 18px!important;height:100%!important;box-sizing:border-box!important;border-radius:26px!important}
+.home-faq .faq-list>details.ai-disclosure summary{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;min-height:44px!important;padding:10px 0!important;list-style:none!important;cursor:pointer!important;font-weight:inherit}
+.home-faq .faq-list>details.ai-disclosure p{margin:2px 44px 12px 0!important}
+@media(max-width:760px){.home-faq .faq-list{grid-template-columns:minmax(0,1fr)!important}.home-faq .faq-list>details.ai-disclosure p{margin-right:0!important}}
