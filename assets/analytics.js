@@ -713,3 +713,20 @@
     });
   });
 })();
+
+/* Visible title style normalization for listing pages. */
+(function () {
+  function fixTitles() {
+    document.querySelectorAll("h1,h2,h3,.headline-title,.portal-headline-title,.trend-pill,strong").forEach(function (node) {
+      if (node.children.length) return;
+      var next = node.textContent
+        .replace(/\bWi Fi\b/g, "Wi-Fi")
+        .replace(/\bUSB C\b/g, "USB-C")
+        .replace(/\bE Reader\b/g, "E-reader")
+        .replace(/\be Reader\b/g, "e-reader");
+      if (next !== node.textContent) node.textContent = next;
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fixTitles);
+  else fixTitles();
+})();
