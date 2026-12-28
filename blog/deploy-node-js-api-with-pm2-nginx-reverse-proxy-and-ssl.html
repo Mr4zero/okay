@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deploy Node.js API With PM2, Nginx Reverse Proxy and SSL | Omiro Blog</title>
+  <meta name="description" content="Deploy a Node.js API on a VPS with PM2 process management, an Nginx reverse proxy, SSL, environment secrets, logs and health checks that survive restarts." />
+  <link rel="canonical" href="https://omiro.site.je/blog/deploy-node-js-api-with-pm2-nginx-reverse-proxy-and-ssl.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Deploy Node.js API With PM2, Nginx Reverse Proxy and SSL | Omiro Blog" />
+  <meta property="og:description" content="Deploy a Node.js API on a VPS with PM2 process management, an Nginx reverse proxy, SSL, environment secrets, logs and health checks that survive restarts." />
+  <meta property="og:url" content="https://omiro.site.je/blog/deploy-node-js-api-with-pm2-nginx-reverse-proxy-and-ssl.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/85105/pexels-photo-85105.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Deploy Node.js API With PM2, Nginx Reverse Proxy and SSL | Omiro Blog" />
+  <meta name="twitter:description" content="Deploy a Node.js API on a VPS with PM2 process management, an Nginx reverse proxy, SSL, environment secrets, logs and health checks that survive restarts." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/85105/pexels-photo-85105.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/deploy-node-js-api-with-pm2-nginx-reverse-proxy-and-ssl.html#webpage", "url": "https://omiro.site.je/blog/deploy-node-js-api-with-pm2-nginx-reverse-proxy-and-ssl.html", "name": "Deploy Node.js API With PM2, Nginx Reverse Proxy and SSL", "description": "Deploy a Node.js API on a VPS with PM2 process management, an Nginx reverse proxy, SSL, environment secrets, logs and health checks that survive restarts.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/deploy-node-js-api-with-pm2-nginx-reverse-proxy-and-ssl.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/deploy-node-js-api-with-pm2-nginx-reverse-proxy-and-ssl.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/deploy-node-js-api-with-pm2-nginx-reverse-proxy-and-ssl.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/deploy-node-js-api-with-pm2-nginx-reverse-proxy-and-ssl.html#webpage"}, "headline": "Deploy Node.js API With PM2, Nginx Reverse Proxy and SSL", "description": "Deploy a Node.js API on a VPS with PM2 process management, an Nginx reverse proxy, SSL, environment secrets, logs and health checks that survive restarts.", "url": "https://omiro.site.je/blog/deploy-node-js-api-with-pm2-nginx-reverse-proxy-and-ssl.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Hosting", "image": "https://images.pexels.com/photos/85105/pexels-photo-85105.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 890}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/deploy-node-js-api-with-pm2-nginx-reverse-proxy-and-ssl.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Hosting", "item": "https://omiro.site.je/category/hosting.html"}, {"@type": "ListItem", "position": 4, "name": "Deploy Node.js API With PM2, Nginx Reverse Proxy and SSL", "item": "https://omiro.site.je/blog/deploy-node-js-api-with-pm2-nginx-reverse-proxy-and-ssl.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Hosting" data-tags="deploy Node.js API, PM2 Nginx reverse proxy, Node VPS SSL, API hosting Pakistan, PM2 cluster">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/hosting.html">Hosting</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Hosting</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Deploy Node.js API With PM2, Nginx Reverse Proxy and SSL</h1><p>Deploy a Node.js API on a VPS with PM2 process management, an Nginx reverse proxy, SSL, environment secrets, logs and health checks that survive restarts.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/85105/pexels-photo-85105.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/85105/pexels-photo-85105.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/85105/pexels-photo-85105.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/85105/pexels-photo-85105.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/85105/pexels-photo-85105.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Monitor displaying lines of programming code in a dark code editor" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/85105/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Shape the deployment before installing</h2><p>Decide how the API runs in production: one Node process or PM2 cluster mode, which port it listens on, where environment secrets live, how logs are kept and how deploys roll back. The API should listen on localhost behind Nginx, not expose its raw port to the internet.</p><p>Use a supported Node version matching your local and CI environment, a non root deploy user, SSH keys and a firewall that only opens SSH, HTTP and HTTPS. Document versions and commands in a runbook so another developer can rebuild the server without guessing.</p><h2>Run the app with PM2</h2><p>PM2 keeps the Node process alive, restarts it after crashes and can start it on boot. Define the app in an ecosystem file with the start script, working directory, environment name and log paths, and keep that file in version control without secrets inside it.</p><p>Cluster mode can use multiple CPU cores for stateless APIs, but test session handling, websockets and background jobs before enabling it. A single well monitored process on a small VPS is often more predictable than a cluster nobody understands. Save the PM2 process list and verify reboot behaviour.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/6804068/pexels-photo-6804068.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Software developers working together on computers in an office" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/6804068/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Nginx as the public door</h2><p>Nginx reverse proxies requests to the Node port, handles TLS, compression, request size limits and basic rate limiting, and serves a clean error if the app is down. Set proxy headers so the API sees the real client IP and protocol, especially for logging, rate limits and generating correct URLs.</p><p>Test large payloads, file uploads and long requests against your limits. API timeouts between Nginx and Node should match your slowest legitimate endpoint, not a copied tutorial value. Reload Nginx only after a configuration test passes.</p><h2>SSL and domain setup</h2><p>Point DNS to the server, issue a certificate for the API domain, force HTTPS and test renewal automation before launch. Mobile apps and partner integrations break hard when a certificate expires, so monitor expiry externally and alert a human with time to act.</p><p>Decide CORS policy deliberately for browser clients and keep it narrow. An API that reflects any origin with credentials is a security incident waiting for a demo. Document which frontends may call the API and how tokens are issued and revoked.</p><h2>Secrets, logs and health checks</h2><p>Keep database URLs, API keys and signing secrets in environment variables or a secrets manager, never in Git or PM2 files committed to a repo. Rotate any secret that has been shared in chat or screenshots. Give the app only the database permissions it needs.</p><p>Add a health endpoint that checks critical dependencies without exposing internals, structured logs with request IDs, and alerts for error rate, disk space and process restarts. Rotate logs so a verbose API cannot fill the disk and take itself offline.</p><h2>Deploy and roll back safely</h2><p>Deploy a tagged release, install production dependencies, run migrations with a backup first, reload PM2 gracefully and verify health, authentication and one real business flow. Keep the previous release ready so rollback does not depend on rebuilding under pressure.</p><p>Schedule deploys away from peak usage for Pakistani customers, tell support what changed and watch error logs after release. A calm API deployment is a checklist executed the same way every time, not a late night of shell history.</p><h2>Database connections and pooling</h2><p>Size the database connection pool for your PM2 process count. Cluster mode multiplies pools, and a small database can refuse connections under load even when the API servers look healthy. Monitor active connections during peak traffic.</p><p>Set query timeouts and handle database outages with clear error responses and retries only where safe. An API that hangs every request during a database blip turns a partial failure into a total one.</p><h2>Versioning and client compatibility</h2><p>Version the API or manage changes so mobile apps in the wild keep working after deploys. Pakistani users may update apps slowly on limited data, so old clients can remain active long after a release.</p><p>Deprecate endpoints with notice, monitor usage by version and keep contract tests in CI. Deployment safety includes client compatibility, not only server uptime.</p><h2>Deploy Node.js API With PM2, Nginx Reverse Proxy and SSL checklist</h2><ul><li>Run Node as a non root user behind Nginx, never expose the raw app port</li><li>Define PM2 processes in an ecosystem file without secrets and test reboot start</li><li>Set proxy headers, payload limits and timeouts to match real endpoints</li><li>Automate SSL renewal and monitor certificate expiry externally</li><li>Keep health checks, structured logs, log rotation and a rollback release</li></ul><p>Keep reading: <a href="/blog/github-actions-ci-for-a-node-app-test-build-and-cache-dependencies.html">GitHub Actions CI for a Node App: Test, Build and Cache Dependencies</a> and <a href="/blog/vps-hardening-checklist-ssh-keys-firewall-fail2ban-and-updates.html">VPS Hardening Checklist: SSH Keys, Firewall, Fail2ban and Updates</a> and <a href="/blog/free-vs-paid-ssl-certificate-website-guide.html">Free vs Paid SSL Certificate: What Pakistani Websites Actually Need</a>. More in <a href="/category/hosting.html">Hosting</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Should I use PM2 cluster mode?</summary><p>Only for stateless APIs after testing sessions, websockets and jobs. A single monitored process is safer for many small APIs.</p></details><details><summary>Why put Nginx in front of Node?</summary><p>Nginx handles TLS, compression, limits and clean errors, while Node focuses on application logic on a private port.</p></details><details><summary>How do I avoid downtime during deploys?</summary><p>Use graceful PM2 reload, health checks and a kept previous release. Verify authentication and a real flow after every deploy.</p></details></div><h2>Sources</h2><ul><li><a href="https://pm2.keymetrics.io/docs/usage/quick-start/" target="_blank" rel="noopener">PM2 quick start</a></li><li><a href="https://nodejs.org/en/learn/getting-started/introduction-to-nodejs" target="_blank" rel="noopener">Node.js introduction</a></li><li><a href="https://certbot.eff.org/" target="_blank" rel="noopener">Certbot instructions</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Deploy%20Node.js%20API%20With%20PM2,%20Nginx%20Reverse%20Proxy%20and%20SSL&amp;url=https%3A//omiro.site.je/blog/deploy-node-js-api-with-pm2-nginx-reverse-proxy-and-ssl.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Deploy Node.js API With PM2, Nginx Reverse Proxy and SSL%20https://omiro.site.je/blog/deploy-node-js-api-with-pm2-nginx-reverse-proxy-and-ssl.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/deploy-node-js-api-with-pm2-nginx-reverse-proxy-and-ssl.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

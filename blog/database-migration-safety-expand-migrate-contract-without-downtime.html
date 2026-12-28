@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database Migration Safety: Expand, Migrate, Contract Without Downtime | Omiro Blog</title>
+  <meta name="description" content="Expand, migrate, contract explained for live apps: add columns safely, backfill in batches, dual write, then remove old fields without downtime or data loss." />
+  <link rel="canonical" href="https://omiro.site.je/blog/database-migration-safety-expand-migrate-contract-without-downtime.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Database Migration Safety: Expand, Migrate, Contract Without Downtime | Omiro Blog" />
+  <meta property="og:description" content="Expand, migrate, contract explained for live apps: add columns safely, backfill in batches, dual write, then remove old fields without downtime or data loss." />
+  <meta property="og:url" content="https://omiro.site.je/blog/database-migration-safety-expand-migrate-contract-without-downtime.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/1181354/pexels-photo-1181354.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Database Migration Safety: Expand, Migrate, Contract Without Downtime | Omiro Blog" />
+  <meta name="twitter:description" content="Expand, migrate, contract explained for live apps: add columns safely, backfill in batches, dual write, then remove old fields without downtime or data loss." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/1181354/pexels-photo-1181354.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/database-migration-safety-expand-migrate-contract-without-downtime.html#webpage", "url": "https://omiro.site.je/blog/database-migration-safety-expand-migrate-contract-without-downtime.html", "name": "Database Migration Safety: Expand, Migrate, Contract Without Downtime", "description": "Expand, migrate, contract explained for live apps: add columns safely, backfill in batches, dual write, then remove old fields without downtime or data loss.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/database-migration-safety-expand-migrate-contract-without-downtime.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/database-migration-safety-expand-migrate-contract-without-downtime.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/database-migration-safety-expand-migrate-contract-without-downtime.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/database-migration-safety-expand-migrate-contract-without-downtime.html#webpage"}, "headline": "Database Migration Safety: Expand, Migrate, Contract Without Downtime", "description": "Expand, migrate, contract explained for live apps: add columns safely, backfill in batches, dual write, then remove old fields without downtime or data loss.", "url": "https://omiro.site.je/blog/database-migration-safety-expand-migrate-contract-without-downtime.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Web Development", "image": "https://images.pexels.com/photos/1181354/pexels-photo-1181354.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1377}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/database-migration-safety-expand-migrate-contract-without-downtime.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Web Development", "item": "https://omiro.site.je/category/web-development.html"}, {"@type": "ListItem", "position": 4, "name": "Database Migration Safety: Expand, Migrate, Contract Without Downtime", "item": "https://omiro.site.je/blog/database-migration-safety-expand-migrate-contract-without-downtime.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Web Development" data-tags="database migrations, expand contract, zero downtime, PostgreSQL, MySQL, web development">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/web-development.html">Web Development</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Web Development</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>7 min read</span></p>
+        <h1>Database Migration Safety: Expand, Migrate, Contract Without Downtime</h1><p>Expand, migrate, contract explained for live apps: add columns safely, backfill in batches, dual write, then remove old fields without downtime or data loss.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/1181354/pexels-photo-1181354.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/1181354/pexels-photo-1181354.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/1181354/pexels-photo-1181354.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/1181354/pexels-photo-1181354.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/1181354/pexels-photo-1181354.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Engineer using a laptop while monitoring data servers in a modern server room" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/1181354/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Why one step migrations break live apps</h2><p>Renaming a column looks harmless in a local database with no traffic. In production, deploys are rarely atomic. For a few minutes, some servers run old code and some run new code, while both talk to the same database. If the migration renames or drops a column that old code still reads, those requests fail. If new code expects a column that does not exist yet, the new servers fail instead. Either way, a routine change becomes downtime.</p><p>Expand, migrate, contract solves this by splitting one risky change into three safe ones. First expand the schema so both shapes exist. Then migrate data and code gradually. Finally contract by removing the old shape once nothing uses it. It takes more releases, but each release is boring, reversible and compatible with the code running beside it. Boring is exactly what you want from production database changes.</p><h2>Step one: expand without breaking anything</h2><p>Expansion means additive changes only: add a new nullable column, a new table, or a new index built in a way that does not lock writes for long. Adding a nullable column is fast in modern PostgreSQL and MySQL. Adding a column with a volatile default, or a NOT NULL constraint on a large table without preparation, can rewrite or scan the table and hold locks. Check your database version documentation before assuming an operation is online.</p><p>For a rename from customer_name to full_name, expansion adds full_name as nullable while customer_name stays untouched. Old code keeps working. New code can start writing both columns. Nobody reads full_name yet, so empty values are fine. The same pattern works for splitting a table, changing a data type, or moving from a status string to a status code: introduce the new shape beside the old one first.</p><p>Plan the expand step with deploy order in mind. The schema expansion should ship before code that depends on it, and it must be safe if the code deploy is rolled back. That usually means additive changes with no tight constraints, deployed and verified first. If your pipeline deploys code and migrations together, sequence them explicitly rather than hoping the order works out under pressure.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/442158/pexels-photo-442158.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Field engineer working on network cables with measuring tools indoors" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/442158/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Step two: backfill in batches you can monitor</h2><p>Backfilling copies existing data into the new shape. Do it in batches keyed by primary key range, for example updating rows where id is between a start and end value and the new column is still null. Commit each batch, log progress, and watch query latency and replication lag. One giant update on a million row table can lock rows for minutes, bloat transaction logs and delay replicas that your reads depend on.</p><p>Make the backfill resumable and idempotent. If the job crashes halfway, rerunning it should continue safely rather than corrupt data or start from zero. Keep a count of remaining rows and verify with spot checks: pick random records and compare old and new values. For a Pakistani ecommerce app migrating phone numbers to a normalised format, verification should include numbers with leading zeros, country codes and the messy formats real customers typed.</p><h2>Dual writes, reads switch and the messy middle</h2><p>While backfill runs, new and updated records must stay consistent. The common approach is dual writing: application code writes both old and new columns in the same transaction. Reads still use the old column until backfill is complete and verified. Then a release switches reads to the new column, while writes continue to update both for a safety window. Only after that window do you stop writing the old column.</p><p>Dual writing has failure modes, so test them. What happens if one write succeeds and the other fails outside a transaction? Use a database transaction where possible, or a sync job that reconciles differences and reports them. Also handle background workers, admin scripts and reporting queries, not just the main web app. Forgotten cron jobs writing only the old shape are a classic reason a migration looks complete but is not.</p><p>Verification queries should be written before the backfill starts, not invented afterwards. Counts of nulls in the new column, mismatch counts between old and new values, and checks on boundary records give a clear pass condition for switching reads. Save those queries in the migration pull request so reviewers can see how completion will be proven, and run them again immediately before the read switch.</p><h2>Constraints, indexes and locking traps</h2><p>Add NOT NULL, unique and foreign key constraints only after data is clean. A constraint added too early fails the migration or, worse, blocks writes while it validates. PostgreSQL lets you add some constraints as NOT VALID and validate them separately with less locking. MySQL online DDL supports many operations in place, but support varies by operation and version, so read the matrix for your exact release instead of trusting a blog post.</p><p>Indexes deserve the same care. Building an index on a large live table can lock writes unless you use the concurrent or online option your database provides. Plan index creation during lower traffic, monitor progress, and know how to cancel safely. Also check table size and disk space first. Migrations that copy a table need room for the copy, and running out of disk mid migration is an outage you chose.</p><h2>Step three: contract, then prove it</h2><p>Contraction removes the old column, table or code path in a separate release after the new shape has carried production traffic. Before dropping, search the codebase, workers and reports for references, confirm backups exist, and agree a rollback plan that does not depend on the dropped data. Many teams wait days or weeks between switching reads and contracting, because the old shape is their safety net if a subtle bug appears.</p><p>Finish by documenting the migration in the pull request: expand step, backfill method, verification query, read switch and contract date. That record helps the next developer who wonders why two columns existed. The real measure of migration safety is not speed. It is that customers never noticed, old and new code coexisted, and every step could be paused or reversed without a restore from backup.</p><p>Rollback thinking differs by step. Expansion is easy to abandon, backfill can pause, dual writing can be switched off, but contraction is the point of no return. Treat the contract migration with the ceremony of a production data deletion: backup confirmed, references searched, waiting period passed and approval recorded. Most migration disasters happen at the final cleanup step, not the careful beginning.</p><h2>Database Migration Safety: Expand, Migrate, Contract Without Downtime checklist</h2><ul><li>Write the expand step so old and new code both work against the schema</li><li>Backfill in small batches with progress checks, never one giant update</li><li>Dual write or sync until reads can switch to the new shape safely</li><li>Add constraints and indexes only after data is clean and verified</li><li>Contract last: remove old columns in a separate release after a waiting period</li></ul><p>Keep reading: <a href="/blog/supabase-vs-firebase-pakistan-developers.html">Supabase vs Firebase for Pakistani Developers: Free Tiers, Pause Rules and Bill Surprises</a> and <a href="/blog/redis-caching-patterns-cache-aside-ttl-and-stampede-protection.html">Redis Caching Patterns: Cache Aside, TTL and Stampede Protection</a>. More in <a href="/category/web-development.html">Web Development</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Can I just rename a column in one migration?</summary><p>Only if you can stop the app or deploy code and schema atomically, which most live systems cannot. During a rolling deploy, old code expects the old name and new code expects the new name. Expand, migrate, contract avoids that clash by keeping both shapes valid during the transition.</p></details><details><summary>How large should backfill batches be?</summary><p>Start with a few hundred to a few thousand rows per batch, measure lock time and replication lag, then adjust. The right size is the one that finishes in a reasonable window without slowing customer queries. Add a pause between batches on busy production databases.</p></details><details><summary>When is it safe to drop the old column?</summary><p>After new code is fully deployed, reads and writes use the new shape, backfill verification passes, and you have waited long enough to be sure no rollback to old code is planned. Dropping is the contract step and should be its own reviewed migration.</p></details></div><h2>Sources</h2><ul><li><a href="https://www.postgresql.org/docs/current/ddl-alter.html" target="_blank" rel="noopener">PostgreSQL ALTER TABLE documentation</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl.html" target="_blank" rel="noopener">MySQL InnoDB online DDL</a></li><li><a href="https://martinfowler.com/bliki/ParallelChange.html" target="_blank" rel="noopener">Martin Fowler on parallel change</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Database%20Migration%20Safety:%20Expand,%20Migrate,%20Contract%20Without%20Downtime&amp;url=https%3A//omiro.site.je/blog/database-migration-safety-expand-migrate-contract-without-downtime.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Database Migration Safety: Expand, Migrate, Contract Without Downtime%20https://omiro.site.je/blog/database-migration-safety-expand-migrate-contract-without-downtime.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/database-migration-safety-expand-migrate-contract-without-downtime.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

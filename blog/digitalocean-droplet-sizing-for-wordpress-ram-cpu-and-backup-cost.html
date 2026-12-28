@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigitalOcean Droplet Sizing for WordPress: RAM, CPU and Backup Cost | Omiro Blog</title>
+  <meta name="description" content="Size a DigitalOcean Droplet for WordPress by workload, not guesswork: RAM for PHP and database, CPU for uncached requests, disk growth and the real cost of backups and snapshots." />
+  <link rel="canonical" href="https://omiro.site.je/blog/digitalocean-droplet-sizing-for-wordpress-ram-cpu-and-backup-cost.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="DigitalOcean Droplet Sizing for WordPress: RAM, CPU and Backup Cost | Omiro Blog" />
+  <meta property="og:description" content="Size a DigitalOcean Droplet for WordPress by workload, not guesswork: RAM for PHP and database, CPU for uncached requests, disk growth and the real cost of backups and snapshots." />
+  <meta property="og:url" content="https://omiro.site.je/blog/digitalocean-droplet-sizing-for-wordpress-ram-cpu-and-backup-cost.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/5408005/pexels-photo-5408005.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DigitalOcean Droplet Sizing for WordPress: RAM, CPU and Backup Cost | Omiro Blog" />
+  <meta name="twitter:description" content="Size a DigitalOcean Droplet for WordPress by workload, not guesswork: RAM for PHP and database, CPU for uncached requests, disk growth and the real cost of backups and snapshots." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/5408005/pexels-photo-5408005.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/digitalocean-droplet-sizing-for-wordpress-ram-cpu-and-backup-cost.html#webpage", "url": "https://omiro.site.je/blog/digitalocean-droplet-sizing-for-wordpress-ram-cpu-and-backup-cost.html", "name": "DigitalOcean Droplet Sizing for WordPress: RAM, CPU and Backup Cost", "description": "Size a DigitalOcean Droplet for WordPress by workload, not guesswork: RAM for PHP and database, CPU for uncached requests, disk growth and the real cost of backups and snapshots.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/digitalocean-droplet-sizing-for-wordpress-ram-cpu-and-backup-cost.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/digitalocean-droplet-sizing-for-wordpress-ram-cpu-and-backup-cost.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/digitalocean-droplet-sizing-for-wordpress-ram-cpu-and-backup-cost.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/digitalocean-droplet-sizing-for-wordpress-ram-cpu-and-backup-cost.html#webpage"}, "headline": "DigitalOcean Droplet Sizing for WordPress: RAM, CPU and Backup Cost", "description": "Size a DigitalOcean Droplet for WordPress by workload, not guesswork: RAM for PHP and database, CPU for uncached requests, disk growth and the real cost of backups and snapshots.", "url": "https://omiro.site.je/blog/digitalocean-droplet-sizing-for-wordpress-ram-cpu-and-backup-cost.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Hosting", "image": "https://images.pexels.com/photos/5408005/pexels-photo-5408005.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 970}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/digitalocean-droplet-sizing-for-wordpress-ram-cpu-and-backup-cost.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Hosting", "item": "https://omiro.site.je/category/hosting.html"}, {"@type": "ListItem", "position": 4, "name": "DigitalOcean Droplet Sizing for WordPress: RAM, CPU and Backup Cost", "item": "https://omiro.site.je/blog/digitalocean-droplet-sizing-for-wordpress-ram-cpu-and-backup-cost.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Hosting" data-tags="DigitalOcean Droplet sizing, WordPress VPS RAM, Droplet backup cost, WooCommerce server size, cloud hosting Pakistan">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/hosting.html">Hosting</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Hosting</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>DigitalOcean Droplet Sizing for WordPress: RAM, CPU and Backup Cost</h1><p>Size a DigitalOcean Droplet for WordPress by workload, not guesswork: RAM for PHP and database, CPU for uncached requests, disk growth and the real cost of backups and snapshots.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/5408005/pexels-photo-5408005.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/5408005/pexels-photo-5408005.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/5408005/pexels-photo-5408005.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/5408005/pexels-photo-5408005.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/5408005/pexels-photo-5408005.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Aisle of tall black server racks inside a data centre" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/5408005/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Size for the workload, not the brochure</h2><p>A WordPress site is not one workload. A cached brochure site, a WooCommerce store with logged in customers, and a busy blog with search and comments stress a server differently. Page cache hides most traffic; checkout, admin, search and API requests hit PHP and MySQL directly and decide your size.</p><p>Write down monthly visits, peak concurrent users, number of products or posts, key plugins and whether email runs on the same server. A store selling to Pakistan with payment callbacks and order emails needs headroom that a static portfolio never will. Sizing starts with that honest inventory.</p><h2>RAM: where small Droplets struggle</h2><p>RAM is shared by the operating system, web server, PHP workers, MySQL, cache and security tools. Too little RAM shows up as slow admin, database restarts or the out of memory killer stopping services during traffic or updates. Each PHP worker can use a large slice, so worker count must match memory, not ambition.</p><p>As a planning approach, give small brochure sites modest memory with full page cache, and give WooCommerce or membership sites clearly more, then measure. Watch memory during a sale, a backup and a bulk update, not on a quiet afternoon. If swap is doing regular work, the Droplet is undersized or misconfigured.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/1181316/pexels-photo-1181316.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Woman holding a tablet in a data centre hallway beside server racks" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/1181316/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>CPU, disk and bandwidth reality</h2><p>CPU decides how fast uncached requests, image processing, imports and reports complete. Burstable shared CPU suits many small sites, while sustained busy stores may need dedicated CPU plans. Judge by response time under your real peak, and check current plan definitions on the pricing page before buying.</p><p>Disk fills quietly with uploads, backups stored on the same Droplet, logs, cache and old staging copies. Keep local backups short lived and move copies off server. Bandwidth is rarely the limit for a Pakistani business site, but large media, downloads and bot traffic can change that, so monitor rather than assume.</p><h2>Backups and snapshots cost extra</h2><p>Droplet backups and snapshots are separate from the server price and are commonly priced as a share of the Droplet cost, so resizing up also raises backup cost. Confirm the current percentage, retention and restore method in official documentation on the day you budget, and include it in the twelve month total.</p><p>Provider backups protect against server loss, not against every mistake. A hacked site faithfully backed up is still hacked, and a deleted product may need a point in time older than retention. Keep independent WordPress backups with files and database, stored outside DigitalOcean, and test restores.</p><h2>Region choice for Pakistani visitors</h2><p>Pick the region by measuring latency for your actual audience, not by habit. A nearby region generally helps uncached requests, while a CDN and full page cache reduce distance for static assets and anonymous pages. Test checkout and admin speed, because those cannot be cached away.</p><p>Also consider payment, email and support realities: keep DNS, backups and credentials documented, and know how you will pay renewal invoices from Pakistan without interruption. A perfectly sized Droplet that gets suspended over a failed card is still downtime.</p><h2>Resize with evidence</h2><p>Start with a sensible size, enable monitoring, then resize based on graphs: memory pressure, CPU during peaks, disk growth rate and slow query or PHP errors. Resizing up is usually easier than shrinking, and disk changes can be permanent, so grow deliberately and snapshot before major changes.</p><p>Review size quarterly and before campaigns. The cheapest Droplet that stays fast under peak, with backups you have restored in a test, beats an oversized server nobody monitors. Sizing is a routine, not a one time guess.</p><h2>A sizing worksheet you can reuse</h2><p>Record visits, peak concurrent users, product count, database size, media size, heavy plugins and email location. Then note current RAM, CPU and disk graphs during peak, backup and update windows. That one page prevents most sizing arguments.</p><p>Revisit the worksheet before Eid sales, campaigns or a catalogue expansion. Traffic patterns in Pakistan are seasonal for retail, and a Droplet sized for a quiet month can fail exactly when revenue peaks.</p><h2>Caching changes the size you need</h2><p>Full page cache, object cache and a CDN can let a smaller Droplet serve far more anonymous traffic, while checkout and admin still need real resources. Invest in caching before buying raw size, then measure again.</p><p>Cache must be tested with WooCommerce cart, account and checkout flows excluded correctly. A fast cached homepage hiding a broken checkout is not performance; it is lost orders with good scores.</p><h2>DigitalOcean Droplet Sizing for WordPress: RAM, CPU and Backup Cost checklist</h2><ul><li>Record visits, peak users, products and heavy plugins before choosing a size</li><li>Match PHP worker count to available RAM and watch memory under load</li><li>Budget backups and snapshots on top of the Droplet price for twelve months</li><li>Keep independent WordPress backups outside the provider and test a restore</li><li>Review CPU, memory and disk graphs quarterly and before campaigns</li></ul><p>Keep reading: <a href="/blog/shared-vs-vps-hosting-pakistan-small-business.html">Shared vs VPS Hosting in Pakistan for a Small Business Website</a> and <a href="/blog/cloudways-pakistan-woocommerce-hosting-cost-speed.html">Cloudways in Pakistan for WooCommerce: Cost, Speed and Card Reality</a> and <a href="/blog/wordpress-backup-guide-restore-checklist.html">WordPress Backup Guide: A Restore Checklist That Works</a>. More in <a href="/category/hosting.html">Hosting</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>How much RAM does WordPress need on a Droplet?</summary><p>A cached small site can run on modest memory, while WooCommerce and logged in traffic need more. Measure memory during peaks, backups and updates rather than trusting a universal number.</p></details><details><summary>Are Droplet backups included in the price?</summary><p>No, backups and snapshots are normally extra and scale with Droplet cost. Check current official pricing and retention before budgeting.</p></details><details><summary>Which region is best for Pakistan?</summary><p>Test latency from your audience locations and use caching plus a CDN. Judge checkout and admin speed, not only the homepage.</p></details></div><h2>Sources</h2><ul><li><a href="https://docs.digitalocean.com/products/droplets/details/pricing/" target="_blank" rel="noopener">DigitalOcean Droplet pricing details</a></li><li><a href="https://docs.digitalocean.com/products/backups/" target="_blank" rel="noopener">DigitalOcean Backups documentation</a></li><li><a href="https://www.digitalocean.com/pricing" target="_blank" rel="noopener">DigitalOcean pricing</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=DigitalOcean%20Droplet%20Sizing%20for%20WordPress:%20RAM,%20CPU%20and%20Backup%20Cost&amp;url=https%3A//omiro.site.je/blog/digitalocean-droplet-sizing-for-wordpress-ram-cpu-and-backup-cost.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=DigitalOcean Droplet Sizing for WordPress: RAM, CPU and Backup Cost%20https://omiro.site.je/blog/digitalocean-droplet-sizing-for-wordpress-ram-cpu-and-backup-cost.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/digitalocean-droplet-sizing-for-wordpress-ram-cpu-and-backup-cost.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

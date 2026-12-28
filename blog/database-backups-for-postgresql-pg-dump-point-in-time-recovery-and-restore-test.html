@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database Backups for PostgreSQL: pg_dump, Point in Time Recovery and Restore Test | Omiro Blog</title>
+  <meta name="description" content="PostgreSQL database backups that actually restore: pg_dump basics, point in time recovery with WAL archiving, retention, encryption and restore tests." />
+  <link rel="canonical" href="https://omiro.site.je/blog/database-backups-for-postgresql-pg-dump-point-in-time-recovery-and-restore-test.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Database Backups for PostgreSQL: pg_dump, Point in Time Recovery and Restore Test | Omiro Blog" />
+  <meta property="og:description" content="PostgreSQL database backups that actually restore: pg_dump basics, point in time recovery with WAL archiving, retention, encryption and restore tests." />
+  <meta property="og:url" content="https://omiro.site.je/blog/database-backups-for-postgresql-pg-dump-point-in-time-recovery-and-restore-test.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/5951742/pexels-photo-5951742.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Database Backups for PostgreSQL: pg_dump, Point in Time Recovery and Restore Test | Omiro Blog" />
+  <meta name="twitter:description" content="PostgreSQL database backups that actually restore: pg_dump basics, point in time recovery with WAL archiving, retention, encryption and restore tests." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/5951742/pexels-photo-5951742.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/database-backups-for-postgresql-pg-dump-point-in-time-recovery-and-restore-test.html#webpage", "url": "https://omiro.site.je/blog/database-backups-for-postgresql-pg-dump-point-in-time-recovery-and-restore-test.html", "name": "Database Backups for PostgreSQL: pg_dump, Point in Time Recovery and Restore Test", "description": "PostgreSQL database backups that actually restore: pg_dump basics, point in time recovery with WAL archiving, retention, encryption and restore tests.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/database-backups-for-postgresql-pg-dump-point-in-time-recovery-and-restore-test.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/database-backups-for-postgresql-pg-dump-point-in-time-recovery-and-restore-test.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/database-backups-for-postgresql-pg-dump-point-in-time-recovery-and-restore-test.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/database-backups-for-postgresql-pg-dump-point-in-time-recovery-and-restore-test.html#webpage"}, "headline": "Database Backups for PostgreSQL: pg_dump, Point in Time Recovery and Restore Test", "description": "PostgreSQL database backups that actually restore: pg_dump basics, point in time recovery with WAL archiving, retention, encryption and restore tests.", "url": "https://omiro.site.je/blog/database-backups-for-postgresql-pg-dump-point-in-time-recovery-and-restore-test.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Web Development", "image": "https://images.pexels.com/photos/5951742/pexels-photo-5951742.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 946}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/database-backups-for-postgresql-pg-dump-point-in-time-recovery-and-restore-test.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Web Development", "item": "https://omiro.site.je/category/web-development.html"}, {"@type": "ListItem", "position": 4, "name": "Database Backups for PostgreSQL: pg_dump, Point in Time Recovery and Restore Test", "item": "https://omiro.site.je/blog/database-backups-for-postgresql-pg-dump-point-in-time-recovery-and-restore-test.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Web Development" data-tags="PostgreSQL backup, pg_dump, point in time recovery, database restore test, web development">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/web-development.html">Web Development</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Web Development</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Database Backups for PostgreSQL: pg_dump, Point in Time Recovery and Restore Test</h1><p>PostgreSQL database backups that actually restore: pg_dump basics, point in time recovery with WAL archiving, retention, encryption and restore tests.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/5951742/pexels-photo-5951742.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/5951742/pexels-photo-5951742.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/5951742/pexels-photo-5951742.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/5951742/pexels-photo-5951742.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/5951742/pexels-photo-5951742.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="A person connecting an external hard drive to a laptop at a work desk" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/5951742/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>A backup you have not restored is a rumour</h2><p>Every backup strategy should start from the restore you need: how much data can you afford to lose, and how long can the service be down while you restore. Those two answers, recovery point and recovery time, decide whether nightly dumps are enough or you need continuous archiving. Write them down with the business owner, not only the developer.</p><p>Test restores on a separate machine or container with the same PostgreSQL major version. Time the restore. A backup that takes nine hours to restore is a different product than the team imagines during an incident.</p><p>Include the restore test in onboarding for whoever is on call. The person who has restored a backup in calm conditions will follow the runbook under pressure. The person meeting the process for the first time during an outage will improvise, and improvisation around data recovery is how a bad day becomes a lost database.</p><h2>pg_dump for logical backups</h2><p>pg_dump creates a logical backup of a database that can be restored with pg_restore when using custom format, which supports selective and parallel restore. It is portable across versions and useful for moving data, refreshing staging and protecting against accidental table drops, as long as the dump predates the mistake.</p><p>Schedule dumps with retention, compress them, encrypt them, and copy them off the database server. A backup on the same disk as the database dies with the disk. Protect backup files like production data, because they are production data, including password hashes and personal information.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/2148222/pexels-photo-2148222.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="A closed silver laptop and an orange rugged external hard drive on a wooden table" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/2148222/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Point in time recovery with WAL archiving</h2><p>Point in time recovery combines a base backup with archived write-ahead log files so you can restore to a moment just before a bad migration, accidental delete or corruption. It reduces data loss from hours to minutes or seconds, at the cost of more moving parts: base backups, WAL archiving, monitoring and practiced restore procedures.</p><p>Managed database services often provide this as automated backups with point in time restore. Even then, understand the retention window, test a restore to a new instance, and know who has permission to do it at 3 a.m. The feature existing in a console is not the same as your team being able to use it under pressure.</p><p>Encrypt backups and manage the keys separately from the backup storage. An encrypted backup whose key sits in the same bucket protects against very little, while a lost key turns a good backup into noise. Key custody is part of backup design, not an afterthought for the security team.</p><h2>Retention, copies and the 3-2-1 idea</h2><p>Keep multiple generations: recent backups for operational mistakes, older ones for slow-discovered corruption or legal needs. Apply the 3-2-1 idea in a form that fits your budget: multiple copies, on different storage, with at least one off-site or in a separate cloud account. Ransomware and compromised credentials should not be able to delete every copy.</p><p>Separate backup credentials from application credentials. The application user should not be able to delete backups, and backup deletion should require a different, tightly held permission. Test that separation before an attacker tests it for you.</p><h2>Restore runbook</h2><p>Write the restore steps in order: provision the target, restore base backup or dump, replay WAL to the target time if needed, run migrations only if the plan says so, verify row counts and key queries, repoint the application, and monitor errors. Include who decides the target restore time and who communicates with users.</p><p>Practise the runbook on a schedule and after major version upgrades. Update it when infrastructure changes. During an incident, people follow the document they trust, and trust comes from rehearsal.</p><p>After any restore, verify application-level truth, not only that PostgreSQL started. Check recent orders, user counts, sequence values and a few known records. Sequences and identity columns deserve special attention, because a restore that reuses primary keys creates confusing errors days later.</p><h2>Common failure cases</h2><p>Backups fail quietly: the cron job stopped months ago, the disk filled, credentials expired, dumps exclude a schema, or the backup contains an empty database because the connection pointed at staging. Monitor backup success and file size changes, and alert a human when a backup is missing or suspiciously small.</p><p>Also back up what surrounds the database: configuration, extensions list, roles where needed, and the application version that matches the schema. Restoring data into an application that expects a newer schema creates a second incident.</p><h2>Database Backups for PostgreSQL: pg_dump, Point in Time Recovery and Restore Test checklist</h2><ul><li>Define acceptable data loss and restore time with the business owner</li><li>Copy encrypted backups off the database server with retention</li><li>Test full restores on a separate machine and time them</li><li>Separate backup deletion credentials from application credentials</li><li>Monitor backup success and alert on missing or tiny backups</li></ul><p>Keep reading: <a href="/blog/backup-rule-3-2-1-small-business-pakistan.html">The 3-2-1 Backup Rule for a Pakistani Small Business: Copies, Offline Storage and Restore Tests</a> and <a href="/blog/wordpress-backup-guide-restore-checklist.html">WordPress Backup Guide: A Restore Checklist That Works</a> and <a href="/blog/supabase-vs-firebase-pakistan-developers.html">Supabase vs Firebase for Pakistani Developers: Free Tiers, Pause Rules and Bill Surprises</a>. More in <a href="/category/web-development.html">Web Development</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Is pg_dump enough for production PostgreSQL?</summary><p>It can be, if losing data since the last dump is acceptable and restore time fits your needs. For minimal data loss, add WAL archiving and point in time recovery.</p></details><details><summary>How often should I test restores?</summary><p>On a regular schedule and after major upgrades or infrastructure changes. Untested backups often fail when needed.</p></details><details><summary>Where should backups be stored?</summary><p>Off the database server, encrypted, with multiple generations and at least one copy protected from compromised application credentials.</p></details></div><h2>Sources</h2><ul><li><a href="https://www.postgresql.org/docs/current/backup.html" target="_blank" rel="noopener">PostgreSQL backup documentation</a></li><li><a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener">PostgreSQL documentation</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Database%20Backups%20for%20PostgreSQL:%20pg_dump,%20Point%20in%20Time%20Recovery%20and%20Restore%20Test&amp;url=https%3A//omiro.site.je/blog/database-backups-for-postgresql-pg-dump-point-in-time-recovery-and-restore-test.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Database Backups for PostgreSQL: pg_dump, Point in Time Recovery and Restore Test%20https://omiro.site.je/blog/database-backups-for-postgresql-pg-dump-point-in-time-recovery-and-restore-test.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/database-backups-for-postgresql-pg-dump-point-in-time-recovery-and-restore-test.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

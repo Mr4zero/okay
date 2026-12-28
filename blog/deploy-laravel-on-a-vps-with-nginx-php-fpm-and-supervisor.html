@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deploy Laravel on a VPS With Nginx, PHP FPM and Supervisor | Omiro Blog</title>
+  <meta name="description" content="Deploy Laravel on a VPS the repeatable way: Nginx and PHP FPM setup, environment and permissions, queues with Supervisor, scheduler, SSL and a rollback plan." />
+  <link rel="canonical" href="https://omiro.site.je/blog/deploy-laravel-on-a-vps-with-nginx-php-fpm-and-supervisor.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Deploy Laravel on a VPS With Nginx, PHP FPM and Supervisor | Omiro Blog" />
+  <meta property="og:description" content="Deploy Laravel on a VPS the repeatable way: Nginx and PHP FPM setup, environment and permissions, queues with Supervisor, scheduler, SSL and a rollback plan." />
+  <meta property="og:url" content="https://omiro.site.je/blog/deploy-laravel-on-a-vps-with-nginx-php-fpm-and-supervisor.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/4373997/pexels-photo-4373997.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Deploy Laravel on a VPS With Nginx, PHP FPM and Supervisor | Omiro Blog" />
+  <meta name="twitter:description" content="Deploy Laravel on a VPS the repeatable way: Nginx and PHP FPM setup, environment and permissions, queues with Supervisor, scheduler, SSL and a rollback plan." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/4373997/pexels-photo-4373997.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/deploy-laravel-on-a-vps-with-nginx-php-fpm-and-supervisor.html#webpage", "url": "https://omiro.site.je/blog/deploy-laravel-on-a-vps-with-nginx-php-fpm-and-supervisor.html", "name": "Deploy Laravel on a VPS With Nginx, PHP FPM and Supervisor", "description": "Deploy Laravel on a VPS the repeatable way: Nginx and PHP FPM setup, environment and permissions, queues with Supervisor, scheduler, SSL and a rollback plan.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/deploy-laravel-on-a-vps-with-nginx-php-fpm-and-supervisor.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/deploy-laravel-on-a-vps-with-nginx-php-fpm-and-supervisor.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/deploy-laravel-on-a-vps-with-nginx-php-fpm-and-supervisor.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/deploy-laravel-on-a-vps-with-nginx-php-fpm-and-supervisor.html#webpage"}, "headline": "Deploy Laravel on a VPS With Nginx, PHP FPM and Supervisor", "description": "Deploy Laravel on a VPS the repeatable way: Nginx and PHP FPM setup, environment and permissions, queues with Supervisor, scheduler, SSL and a rollback plan.", "url": "https://omiro.site.je/blog/deploy-laravel-on-a-vps-with-nginx-php-fpm-and-supervisor.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Hosting", "image": "https://images.pexels.com/photos/4373997/pexels-photo-4373997.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 912}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/deploy-laravel-on-a-vps-with-nginx-php-fpm-and-supervisor.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Hosting", "item": "https://omiro.site.je/category/hosting.html"}, {"@type": "ListItem", "position": 4, "name": "Deploy Laravel on a VPS With Nginx, PHP FPM and Supervisor", "item": "https://omiro.site.je/blog/deploy-laravel-on-a-vps-with-nginx-php-fpm-and-supervisor.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Hosting" data-tags="deploy Laravel VPS, Nginx PHP FPM Laravel, Supervisor queue worker, Laravel deployment Pakistan, VPS setup">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/hosting.html">Hosting</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Hosting</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Deploy Laravel on a VPS With Nginx, PHP FPM and Supervisor</h1><p>Deploy Laravel on a VPS the repeatable way: Nginx and PHP FPM setup, environment and permissions, queues with Supervisor, scheduler, SSL and a rollback plan.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/4373997/pexels-photo-4373997.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/4373997/pexels-photo-4373997.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/4373997/pexels-photo-4373997.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/4373997/pexels-photo-4373997.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/4373997/pexels-photo-4373997.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Fibre optic cables connected to equipment in a data centre" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/4373997/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Prepare the server before the code</h2><p>Start with a clean VPS, a non root deploy user, SSH keys, firewall rules for SSH, HTTP and HTTPS, automatic security updates where appropriate and a hostname that matches your domain. Install the PHP version your Laravel release supports, with the extensions your application and packages require, plus Composer, Git and your database and Redis if used.</p><p>Check Laravel deployment and server requirements for your exact version before installing. Version drift between local, staging and production is a common cause of works on my machine failures. Write the stack versions into a runbook so rebuilding the server is a procedure, not archaeology.</p><h2>Nginx and PHP FPM configuration</h2><p>Point the Nginx root at the Laravel public directory, never the project root, so environment files and vendor code are not web accessible. Route requests through index.php, set sensible upload limits, enable gzip or brotli where supported and pass PHP to the correct FPM socket or port.</p><p>Size PHP FPM workers against available RAM and test under load. Too many workers on a small VPS cause memory pressure and slow responses; too few queue requests during peaks. Reload Nginx after configuration tests, and keep the site config in version control or your runbook.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/325111/pexels-photo-325111.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="A laptop screen displaying JavaScript code in a text editor" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/325111/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Environment, permissions and storage</h2><p>Create the production environment file on the server, generate the application key, set the correct app URL, database, cache, queue and mail settings, and keep secrets out of Git. Run migrations deliberately, with a backup first and a plan for long running schema changes on busy tables.</p><p>Give the web server write access only where Laravel needs it, typically storage and bootstrap cache, and link public storage correctly. Permission errors after deployment usually come from files owned by root or the deploy user. Fix ownership systematically instead of opening permissions to everyone.</p><h2>Queues with Supervisor and the scheduler</h2><p>Run queue workers under Supervisor so they restart after crashes and deploys, with logs you can read and a sensible number of processes for your job volume. Configure failed job handling, retries and alerts; a silent queue means password resets, invoices and notifications quietly stop.</p><p>Add the Laravel scheduler to cron exactly once, and test a scheduled task end to end. After each deployment, restart queue workers so they run new code, and clear or rebuild config, route and view caches in the right order. Document the sequence in your deploy script.</p><h2>SSL, backups and monitoring</h2><p>Issue a certificate, force HTTPS, set secure cookies and test redirects from www and non www variants. Add uptime monitoring that alerts a human, log rotation, disk alerts and error tracking so failures surface before customers report them on WhatsApp.</p><p>Back up the database and uploaded files off server, and test restoring into a fresh environment. A VPS snapshot alone is not an application backup strategy. Know how long a rebuild takes and who holds registrar, DNS and server credentials.</p><h2>Deploy with rollback in mind</h2><p>Use a repeatable deploy process: pull or upload a tagged release, install dependencies, build assets, migrate, restart workers and verify key routes, login, checkout or forms and queue processing. Keep the previous release available so rollback is a switch, not a rescue.</p><p>Deploy first to staging that resembles production, especially PHP version, database and queue setup. For a Pakistani business app, schedule releases away from peak order hours and tell support what changed. Calm deployments are engineered, not lucky.</p><h2>Horizon, Telescope and observability</h2><p>Queue dashboards and application monitoring help diagnose slow jobs and errors, but protect them behind authentication and limit data retention. Observability tools exposed publicly leak routes, queries and user information.</p><p>Alert on failed jobs, queue wait time, error rate and disk space. A Laravel app can look up while queues silently stall invoices and notifications, so monitor the work, not only the homepage.</p><h2>Zero downtime habits for small teams</h2><p>Use maintenance mode sparingly, deploy during quiet hours, keep migrations backward compatible where possible and restart workers after release. Small teams gain more from a tested checklist than complex orchestration.</p><p>Record deploy time, version, migrations run and verification results. When an issue appears hours later, that log separates deploy causes from traffic or third party failures quickly.</p><h2>Deploy Laravel on a VPS With Nginx, PHP FPM and Supervisor checklist</h2><ul><li>Use a deploy user with SSH keys, firewall rules and documented stack versions</li><li>Point Nginx root at public and size PHP FPM workers to available RAM</li><li>Keep secrets in the server environment file and back up before migrations</li><li>Run queue workers under Supervisor and add the scheduler cron once</li><li>Test SSL, monitoring, off server backups and rollback before launch</li></ul><p>Keep reading: <a href="/blog/laravel-queues-with-redis-jobs-retries-and-failed-job-recovery.html">Laravel Queues With Redis: Jobs, Retries and Failed Job Recovery</a> and <a href="/blog/docker-compose-for-laravel-mysql-and-redis-on-a-local-machine.html">Docker Compose for Laravel, MySQL and Redis on a Local Machine</a> and <a href="/blog/vps-hardening-checklist-ssh-keys-firewall-fail2ban-and-updates.html">VPS Hardening Checklist: SSH Keys, Firewall, Fail2ban and Updates</a>. More in <a href="/category/hosting.html">Hosting</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Why must Nginx root point to public?</summary><p>So environment files, vendor code and application internals are not reachable from the web. Only the public directory should be served.</p></details><details><summary>Do I need Supervisor for Laravel queues?</summary><p>For production queues, yes or an equivalent process manager. Workers must restart after crashes and deploys and log failures visibly.</p></details><details><summary>How do I roll back a bad deploy?</summary><p>Keep the previous release, switch back, restart workers and check migrations. Rehearse this on staging before you need it live.</p></details></div><h2>Sources</h2><ul><li><a href="https://laravel.com/docs/deployment" target="_blank" rel="noopener">Laravel deployment documentation</a></li><li><a href="https://laravel.com/docs/queues" target="_blank" rel="noopener">Laravel queues documentation</a></li><li><a href="https://nginx.org/en/docs/" target="_blank" rel="noopener">Nginx documentation</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Deploy%20Laravel%20on%20a%20VPS%20With%20Nginx,%20PHP%20FPM%20and%20Supervisor&amp;url=https%3A//omiro.site.je/blog/deploy-laravel-on-a-vps-with-nginx-php-fpm-and-supervisor.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Deploy Laravel on a VPS With Nginx, PHP FPM and Supervisor%20https://omiro.site.je/blog/deploy-laravel-on-a-vps-with-nginx-php-fpm-and-supervisor.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/deploy-laravel-on-a-vps-with-nginx-php-fpm-and-supervisor.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
