@@ -87,7 +87,7 @@ details.ai-disclosure summary::-webkit-details-marker{display:none}
 
 /* ui84 live defects */
 .trend-marquee{overflow:visible!important;mask-image:none!important;-webkit-mask-image:none!important}
-.trend-track{animation:none!important;transform:none!important;display:block!important;width:auto!important}
+.trend-track{animation:none!important;display:block!important;width:auto!important}
 .trend-set{display:flex!important;flex-wrap:wrap!important;gap:10px;width:auto!important}
 .trend-set:nth-child(n+2){display:none!important}
 .trend-pill{white-space:normal!important;max-width:100%!important;overflow:visible!important;text-overflow:clip!important}
@@ -144,3 +144,27 @@ img{color:transparent}
 .portal-intro-side{display:flex!important;flex-direction:column!important}
 .archive-pagination{margin:28px auto 44px!important;justify-content:center!important}
 .trending-bar,.portal-trending{max-width:100%!important;overflow:hidden!important}
+
+/* ui89 restore original Trending carousel */
+.trend-marquee{overflow:hidden!important;max-width:1180px!important;margin:14px auto 0!important;padding:4px 0!important;box-sizing:border-box!important;mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)!important}
+.trend-track{display:flex!important;width:max-content!important;animation:trend-scroll 48s linear infinite!important;transform:translateX(0)}
+.trend-marquee:hover .trend-track,.trend-marquee:focus-within .trend-track,.trend-marquee:active .trend-track{animation-play-state:paused!important}
+.trend-set{display:flex!important;flex-wrap:nowrap!important;gap:10px!important;padding-right:10px!important;align-items:center!important;width:auto!important}
+.trend-set:nth-child(n+2){display:flex!important}
+.trend-pill{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;white-space:nowrap!important;max-width:min(520px,86vw)!important;min-height:44px!important;overflow:hidden!important;text-overflow:ellipsis!important;text-align:left!important}
+.trend-label{grid-column:auto!important;min-height:44px!important}
+.trend-set .trend-pill:nth-child(n+6){display:inline-flex!important}
+@media(max-width:760px){.trend-marquee{margin-top:10px!important;mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)!important}.trend-pill{max-width:86vw!important}}
+@media(prefers-reduced-motion:reduce){.trend-track{animation:none!important}.trend-marquee{overflow-x:auto!important}}
+
+/* ui89 Topics compact responsive chips, Trending remains carousel */
+.trend-marquee-topics{overflow:visible!important;mask-image:none!important;-webkit-mask-image:none!important;max-width:1180px!important;margin:18px auto!important;padding:0 14px!important}
+.trend-marquee-topics .trend-track{display:block!important;width:auto!important;animation:none!important;transform:none!important}
+.trend-marquee-topics .trend-set{display:flex!important;flex-wrap:wrap!important;gap:8px!important;width:auto!important;padding-right:0!important;align-items:center!important}
+.trend-marquee-topics .trend-set:nth-child(n+2){display:none!important}
+.trend-marquee-topics .trend-pill{display:inline-flex!important;flex:0 1 auto!important;width:auto!important;max-width:100%!important;min-height:40px!important;padding:8px 13px!important;font-size:12px!important;line-height:1.2!important;white-space:nowrap!important;justify-content:center!important;text-align:center!important}
+.trend-marquee-topics .trend-label{flex:0 0 auto!important}
+@media(max-width:760px){.trend-marquee-topics{margin:14px auto!important;padding:0 10px!important}.trend-marquee-topics .trend-set{gap:7px!important}.trend-marquee-topics .trend-pill{min-height:40px!important;padding:8px 11px!important;font-size:11.5px!important}}
+@keyframes ui89-trend-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#trendingMarquee .trend-track{animation:ui89-trend-scroll 48s linear infinite!important;will-change:transform}
+#trendingMarquee:hover .trend-track,#trendingMarquee:focus-within .trend-track,#trendingMarquee:active .trend-track{animation-play-state:paused!important}
