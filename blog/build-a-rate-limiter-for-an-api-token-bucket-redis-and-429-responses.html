@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build a Rate Limiter for an API: Token Bucket, Redis and 429 Responses | Omiro Blog</title>
+  <meta name="description" content="Build an API rate limiter with a token bucket and Redis: per user and per IP limits, atomic counters, correct 429 responses with Retry-After, and limits that do not punish shared networks." />
+  <link rel="canonical" href="https://omiro.site.je/blog/build-a-rate-limiter-for-an-api-token-bucket-redis-and-429-responses.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Build a Rate Limiter for an API: Token Bucket, Redis and 429 Responses | Omiro Blog" />
+  <meta property="og:description" content="Build an API rate limiter with a token bucket and Redis: per user and per IP limits, atomic counters, correct 429 responses with Retry-After, and limits that do not punish shared networks." />
+  <meta property="og:url" content="https://omiro.site.je/blog/build-a-rate-limiter-for-an-api-token-bucket-redis-and-429-responses.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/19226352/pexels-photo-19226352.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Build a Rate Limiter for an API: Token Bucket, Redis and 429 Responses | Omiro Blog" />
+  <meta name="twitter:description" content="Build an API rate limiter with a token bucket and Redis: per user and per IP limits, atomic counters, correct 429 responses with Retry-After, and limits that do not punish shared networks." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/19226352/pexels-photo-19226352.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/build-a-rate-limiter-for-an-api-token-bucket-redis-and-429-responses.html#webpage", "url": "https://omiro.site.je/blog/build-a-rate-limiter-for-an-api-token-bucket-redis-and-429-responses.html", "name": "Build a Rate Limiter for an API: Token Bucket, Redis and 429 Responses", "description": "Build an API rate limiter with a token bucket and Redis: per user and per IP limits, atomic counters, correct 429 responses with Retry-After, and limits that do not punish shared networks.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/build-a-rate-limiter-for-an-api-token-bucket-redis-and-429-responses.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/build-a-rate-limiter-for-an-api-token-bucket-redis-and-429-responses.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/build-a-rate-limiter-for-an-api-token-bucket-redis-and-429-responses.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/build-a-rate-limiter-for-an-api-token-bucket-redis-and-429-responses.html#webpage"}, "headline": "Build a Rate Limiter for an API: Token Bucket, Redis and 429 Responses", "description": "Build an API rate limiter with a token bucket and Redis: per user and per IP limits, atomic counters, correct 429 responses with Retry-After, and limits that do not punish shared networks.", "url": "https://omiro.site.je/blog/build-a-rate-limiter-for-an-api-token-bucket-redis-and-429-responses.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Web Development", "image": "https://images.pexels.com/photos/19226352/pexels-photo-19226352.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 987}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/build-a-rate-limiter-for-an-api-token-bucket-redis-and-429-responses.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Web Development", "item": "https://omiro.site.je/category/web-development.html"}, {"@type": "ListItem", "position": 4, "name": "Build a Rate Limiter for an API: Token Bucket, Redis and 429 Responses", "item": "https://omiro.site.je/blog/build-a-rate-limiter-for-an-api-token-bucket-redis-and-429-responses.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Web Development" data-tags="API rate limiter, token bucket Redis, 429 Too Many Requests, Retry-After">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/web-development.html">Web Development</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Web Development</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Build a Rate Limiter for an API: Token Bucket, Redis and 429 Responses</h1><p>Build an API rate limiter with a token bucket and Redis: per user and per IP limits, atomic counters, correct 429 responses with Retry-After, and limits that do not punish shared networks.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/19226352/pexels-photo-19226352.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/19226352/pexels-photo-19226352.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/19226352/pexels-photo-19226352.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/19226352/pexels-photo-19226352.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/19226352/pexels-photo-19226352.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Hand adjusting network equipment in a data center" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/19226352/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Choose limits from abuse cases, not vibes</h2><p>Rate limiting protects against credential stuffing, scraping, runaway clients and cost abuse. Different endpoints need different limits. Login and password reset deserve strict limits. Read heavy public endpoints can be generous. Expensive search or export endpoints need cost based limits, because one request is not equal to another.</p><p>Define the identity you limit by: API key, user account, IP address, or a combination. IP only limiting punishes offices, universities and mobile carrier NAT in Pakistan where many users share addresses. Account or key based limits are fairer for authenticated APIs, with IP limits as a backstop for unauthenticated abuse.</p><p>Allowlist and denylist controls complement rate limits. Trusted internal services may need higher limits with authentication, while known abusive networks may need stricter treatment. Review these lists regularly, because yesterday partner address can become tomorrow shared cloud range used by strangers.</p><h2>Token bucket in plain terms</h2><p>A token bucket holds up to a capacity of tokens and refills at a steady rate. Each request spends a token. Bursts are allowed up to capacity, sustained rate is limited by refill. That behaviour suits APIs better than fixed windows, where a client can send double the limit across a window boundary.</p><p>Tune capacity and refill separately. Capacity answers how big a burst is acceptable. Refill answers the sustained rate. A login endpoint might allow a small burst then a slow refill. A public read API might allow larger bursts for page loads that fetch several resources at once.</p><p>Client libraries should implement exponential backoff with jitter when they receive 429. Document that expectation and provide example code. Without jitter, many clients retry at the same moment and create a thundering herd that keeps the API saturated after the original spike passes.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/2881233/pexels-photo-2881233.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Ethernet cables connected to server ports in detailed close up" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/2881233/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Redis implementation without race conditions</h2><p>Store bucket state in Redis and update it atomically, ideally with a Lua script that reads tokens and last refill time, computes refill, decides allow or deny, writes back and sets expiry in one step. Non atomic read then write from multiple API servers lets clients exceed limits under concurrency, which is exactly when limiting matters.</p><p>Set key expiry so idle buckets clean themselves up. Use a consistent time source in the script, ideally Redis time, so API servers with skewed clocks do not refill buckets incorrectly. Keep the script small and tested, because it runs on every request and sits in your hot path.</p><h2>Return 429 like a professional</h2><p>When limited, return HTTP 429 Too Many Requests with a Retry-After header telling the client when to try again, and a clear error body. Include rate limit headers where your API style supports them, showing limit, remaining and reset. Good clients back off. Bad clients reveal themselves by ignoring Retry-After, which is useful signal for stricter controls.</p><p>Do not return 500 or silently drop requests. Clients cannot distinguish your limiter from an outage and will retry aggressively, making the incident worse. Document limits in your API docs, including burst behaviour and how to request higher limits for legitimate use.</p><p>Rate limits for webhooks and callbacks need separate thought. Limiting inbound webhook senders too aggressively can drop payment or delivery events that must not be lost. Queue, verify signatures and process asynchronously, with limits designed around provider retry behaviour.</p><h2>Fail open or fail closed</h2><p>Decide what happens when Redis is unavailable. Failing open keeps the API up but removes protection during an incident. Failing closed protects sensitive endpoints but can take the API down with Redis. A common split is fail closed for login and payment endpoints, fail open with alerting for low risk reads. Whatever you choose, choose before the outage and test it.</p><p>Monitor limiter decisions: allowed, denied, top limited identities and endpoints. A sudden denial spike can mean attack, a buggy client release, or your own limit set too low for a marketing launch. Dashboards turn that argument into data.</p><h2>Testing and tuning in production</h2><p>Test burst behaviour, refill timing, concurrent requests, clock handling and Redis failure in staging. Load test the limiter itself, because a Lua script or hot key can become a bottleneck. Shard keys by identity naturally, and avoid a single global counter key for all traffic.</p><p>Roll out new limits in observe mode first where possible, logging what would have been denied. Then enforce with communication to major API consumers. Rate limiting is a product policy expressed in code. Treat changes like API changes, with notice and measurement.</p><p>Communicate limit changes before enforcing them on paying customers. A silent limit reduction looks like an outage and breaks trust. Notice, observe mode data and a contact path for higher limits turn rate limiting into a managed product policy.</p><h2>Build a Rate Limiter for an API: Token Bucket, Redis and 429 Responses checklist</h2><ul><li>Limit by account or API key first, IP as backstop for shared networks</li><li>Use token bucket capacity for bursts and refill rate for sustained limits</li><li>Update Redis buckets atomically with a Lua script</li><li>Return 429 with Retry-After and document limits for clients</li><li>Decide fail open or fail closed per endpoint before Redis fails</li></ul><p>Keep reading: <a href="/blog/redis-caching-patterns-cache-aside-ttl-and-stampede-protection.html">Redis Caching Patterns: Cache Aside, TTL and Stampede Protection</a> and <a href="/blog/vps-hardening-checklist-ssh-keys-firewall-fail2ban-and-updates.html">VPS Hardening Checklist: SSH Keys, Firewall, Fail2ban and Updates</a>. More in <a href="/category/web-development.html">Web Development</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Token bucket or fixed window for APIs?</summary><p>Token bucket usually suits APIs better because it allows controlled bursts and limits sustained rate, without double allowance at window boundaries.</p></details><details><summary>Why not limit only by IP address?</summary><p>Many users share IPs through office networks and mobile carrier NAT, so IP only limits punish innocent users. Prefer account or API key identity with IP as backstop.</p></details><details><summary>What should a rate limited response contain?</summary><p>HTTP 429, a Retry-After header, a clear error body, and ideally rate limit headers showing limit, remaining and reset time.</p></details></div><h2>Sources</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc6585" target="_blank" rel="noopener">RFC 6585 429 status code</a></li><li><a href="https://redis.io/docs/latest/" target="_blank" rel="noopener">Redis documentation</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Build%20a%20Rate%20Limiter%20for%20an%20API:%20Token%20Bucket,%20Redis%20and%20429%20Responses&amp;url=https%3A//omiro.site.je/blog/build-a-rate-limiter-for-an-api-token-bucket-redis-and-429-responses.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Build a Rate Limiter for an API: Token Bucket, Redis and 429 Responses%20https://omiro.site.je/blog/build-a-rate-limiter-for-an-api-token-bucket-redis-and-429-responses.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/build-a-rate-limiter-for-an-api-token-bucket-redis-and-429-responses.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

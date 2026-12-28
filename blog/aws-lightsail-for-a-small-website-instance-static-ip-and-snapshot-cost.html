@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Lightsail for a Small Website: Instance, Static IP and Snapshot Cost | Omiro Blog</title>
+  <meta name="description" content="AWS Lightsail can host a small website with predictable bundles. Instance sizing, static IP, snapshots, data transfer and the costs people forget to budget." />
+  <link rel="canonical" href="https://omiro.site.je/blog/aws-lightsail-for-a-small-website-instance-static-ip-and-snapshot-cost.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="AWS Lightsail for a Small Website: Instance, Static IP and Snapshot Cost | Omiro Blog" />
+  <meta property="og:description" content="AWS Lightsail can host a small website with predictable bundles. Instance sizing, static IP, snapshots, data transfer and the costs people forget to budget." />
+  <meta property="og:url" content="https://omiro.site.je/blog/aws-lightsail-for-a-small-website-instance-static-ip-and-snapshot-cost.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/4597280/pexels-photo-4597280.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AWS Lightsail for a Small Website: Instance, Static IP and Snapshot Cost | Omiro Blog" />
+  <meta name="twitter:description" content="AWS Lightsail can host a small website with predictable bundles. Instance sizing, static IP, snapshots, data transfer and the costs people forget to budget." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/4597280/pexels-photo-4597280.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/aws-lightsail-for-a-small-website-instance-static-ip-and-snapshot-cost.html#webpage", "url": "https://omiro.site.je/blog/aws-lightsail-for-a-small-website-instance-static-ip-and-snapshot-cost.html", "name": "AWS Lightsail for a Small Website: Instance, Static IP and Snapshot Cost", "description": "AWS Lightsail can host a small website with predictable bundles. Instance sizing, static IP, snapshots, data transfer and the costs people forget to budget.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/aws-lightsail-for-a-small-website-instance-static-ip-and-snapshot-cost.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/aws-lightsail-for-a-small-website-instance-static-ip-and-snapshot-cost.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/aws-lightsail-for-a-small-website-instance-static-ip-and-snapshot-cost.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/aws-lightsail-for-a-small-website-instance-static-ip-and-snapshot-cost.html#webpage"}, "headline": "AWS Lightsail for a Small Website: Instance, Static IP and Snapshot Cost", "description": "AWS Lightsail can host a small website with predictable bundles. Instance sizing, static IP, snapshots, data transfer and the costs people forget to budget.", "url": "https://omiro.site.je/blog/aws-lightsail-for-a-small-website-instance-static-ip-and-snapshot-cost.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Hosting", "image": "https://images.pexels.com/photos/4597280/pexels-photo-4597280.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1081}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/aws-lightsail-for-a-small-website-instance-static-ip-and-snapshot-cost.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Hosting", "item": "https://omiro.site.je/category/hosting.html"}, {"@type": "ListItem", "position": 4, "name": "AWS Lightsail for a Small Website: Instance, Static IP and Snapshot Cost", "item": "https://omiro.site.je/blog/aws-lightsail-for-a-small-website-instance-static-ip-and-snapshot-cost.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Hosting" data-tags="AWS Lightsail, small website hosting, static IP, Lightsail snapshots, cloud hosting cost">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/hosting.html">Hosting</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Hosting</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>6 min read</span></p>
+        <h1>AWS Lightsail for a Small Website: Instance, Static IP and Snapshot Cost</h1><p>AWS Lightsail can host a small website with predictable bundles. Instance sizing, static IP, snapshots, data transfer and the costs people forget to budget.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/4597280/pexels-photo-4597280.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/4597280/pexels-photo-4597280.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/4597280/pexels-photo-4597280.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/4597280/pexels-photo-4597280.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/4597280/pexels-photo-4597280.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Interior of a data centre server room with rows of server racks" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/4597280/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>What Lightsail is good at</h2><p>AWS Lightsail packages compute, storage and a data transfer allowance into simple monthly bundles, with blueprints for common stacks such as WordPress and LAMP. For a small business website, portfolio or low traffic WooCommerce store, that simplicity is the point: you get a real Linux server without assembling VPCs, load balancers and storage services from the full AWS catalogue.</p><p>It is not the cheapest server on the internet, and it is not where a high traffic application should stay forever. Its value is predictable billing, AWS regions, snapshots and an upgrade path. If your site needs complex networking, autoscaling or managed databases at scale, plan to graduate to core AWS services rather than forcing Lightsail to be something it is not.</p><h2>Choosing an instance size without guessing</h2><p>Start from workload, not from the smallest price. A static site or small WordPress site with caching can run on a modest bundle, while WooCommerce, a busy database, image processing or several sites on one instance need more memory. RAM is usually the constraint that hurts first, showing up as slow admin screens and database restarts under load.</p><p>Pick the region closest to your audience that still meets your data needs, then load test with realistic pages. For a Pakistani audience, latency to the chosen region and the quality of your caching and CDN will matter more than a small CPU difference. Resize plans are not always in place, so check the current Lightsail documentation for how plan changes work before you depend on them.</p><p>Lightsail also suits staging servers, internal tools and small APIs that need a stable address and simple firewall rules. The same discipline applies: name instances clearly, tag by project and delete experiments. Cloud accounts fill with forgotten test servers that still bill every month because nobody remembers who created them or why.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/5480781/pexels-photo-5480781.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Row of black server racks in a data centre illustrating cloud infrastructure" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/5480781/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Static IP: small setting, big consequence</h2><p>Attach a static IP to the instance before you point DNS at it. A default public IP can change when an instance is stopped and started, which breaks DNS records, firewall allowlists and third party integrations that whitelist your server address. A static IP keeps the address stable while it remains attached according to Lightsail rules.</p><p>Remember the billing detail: static IPs are typically free while attached to a running instance and can be charged when left unattached. Check the current pricing page, and clean up unused static IPs, snapshots and disks after migrations. Forgotten resources are the quiet tax of every cloud account.</p><p>Benchmark with your heaviest real page, not the homepage. Product pages with filters, checkout, search and admin reports expose memory and database limits that a cached homepage hides. If those pages crawl on the chosen bundle, upgrade the instance or optimise queries and caching before customers discover the limit during a campaign.</p><h2>Snapshots are backups only if you test restore</h2><p>Lightsail snapshots capture the instance disk so you can create a new instance from a known state. Schedule automatic snapshots where available, keep manual snapshots before major updates, and label them with date and reason. A snapshot taken after a hack or a bad update faithfully preserves the problem, so retention matters.</p><p>Test restoration at least once. Create a temporary instance from a snapshot, check the site, database and cron jobs, then delete the test instance and note how long recovery took. Also keep an off AWS backup of files and database exports, because account lockout, billing failure or accidental deletion should not take every copy with it.</p><h2>The costs people forget</h2><p>Budget beyond the instance bundle: snapshots storage, extra block storage disks, load balancer if you add one, managed database if you separate it, data transfer beyond the allowance, domain and email services, and the exchange rate if you pay from Pakistan with a card that adds foreign transaction fees. Lightsail bundles include a data transfer allowance, but outbound overage is billed, so a viral download or uncompressed video can surprise you.</p><p>Set AWS billing alerts before launch, not after the first invoice. Tag resources by project, review the bill monthly and delete test instances the same day. Predictable pricing only stays predictable when someone owns cleanup.</p><p>Protect the AWS account itself with multi factor authentication, a strong root password stored safely and limited IAM users for daily work. A compromised cloud account can mine cryptocurrency, delete snapshots and run up bills faster than any hosting saving. Billing alerts are security controls as much as finance controls.</p><h2>A sensible setup for a small Pakistani website</h2><p>Use one right sized instance, static IP, automatic snapshots, HTTPS, a CDN such as Cloudflare in front for caching and protection, and offsite backups. Keep the operating system and application updated, disable password SSH login in favour of keys, and open only the ports you need in the Lightsail firewall.</p><p>Revisit the choice every six months. If traffic, orders or team size grow, the next step may be a larger instance, a separate database, or a move to managed hosting that removes server maintenance from your week. The cheapest server is expensive if it costs you a weekend during a sale.</p><h2>AWS Lightsail for a Small Website: Instance, Static IP and Snapshot Cost checklist</h2><ul><li>Choose instance size by memory and workload, then load test real pages</li><li>Attach a static IP before pointing DNS and clean up unattached IPs</li><li>Enable snapshots and test a full restore to a temporary instance</li><li>Set AWS billing alerts and budget snapshots, storage and data overage</li><li>Use SSH keys, HTTPS, firewall rules and offsite backups from day one</li></ul><p>Keep reading: <a href="/blog/hetzner-vs-digitalocean-pakistan-developers.html">Hetzner vs DigitalOcean for Pakistani Developers: Price, Regions and Card Payment Reality</a> and <a href="/blog/shared-vs-vps-hosting-pakistan-small-business.html">Shared vs VPS Hosting in Pakistan for a Small Business Website</a> and <a href="/blog/vps-hardening-checklist-ssh-keys-firewall-fail2ban-and-updates.html">VPS Hardening Checklist: SSH Keys, Firewall, Fail2ban and Updates</a>. More in <a href="/category/hosting.html">Hosting</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Is Lightsail good for WordPress?</summary><p>Yes for small to moderate sites, especially with caching and a CDN. Busy WooCommerce stores should size carefully and consider separating the database as they grow.</p></details><details><summary>Why do I need a static IP?</summary><p>So your DNS and allowlists keep working if the instance is stopped and started. Attach it before launch and delete unused static IPs.</p></details><details><summary>Are snapshots enough as backup?</summary><p>Only if restore is tested and you also keep an off AWS copy. Snapshots inside the same account do not protect against every failure.</p></details></div><h2>Sources</h2><ul><li><a href="https://aws.amazon.com/lightsail/" target="_blank" rel="noopener">AWS Lightsail official page</a></li><li><a href="https://aws.amazon.com/lightsail/pricing/" target="_blank" rel="noopener">AWS Lightsail pricing</a></li><li><a href="https://docs.aws.amazon.com/lightsail/" target="_blank" rel="noopener">AWS Lightsail documentation</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=AWS%20Lightsail%20for%20a%20Small%20Website:%20Instance,%20Static%20IP%20and%20Snapshot%20Cost&amp;url=https%3A//omiro.site.je/blog/aws-lightsail-for-a-small-website-instance-static-ip-and-snapshot-cost.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=AWS Lightsail for a Small Website: Instance, Static IP and Snapshot Cost%20https://omiro.site.je/blog/aws-lightsail-for-a-small-website-instance-static-ip-and-snapshot-cost.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/aws-lightsail-for-a-small-website-instance-static-ip-and-snapshot-cost.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

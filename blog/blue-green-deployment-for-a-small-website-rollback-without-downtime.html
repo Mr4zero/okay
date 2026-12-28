@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blue Green Deployment for a Small Website: Rollback Without Downtime | Omiro Blog</title>
+  <meta name="description" content="Blue green deployment on a small site: two versions, one traffic switch, database migration rules and a rollback you have actually tested before release day." />
+  <link rel="canonical" href="https://omiro.site.je/blog/blue-green-deployment-for-a-small-website-rollback-without-downtime.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Blue Green Deployment for a Small Website: Rollback Without Downtime | Omiro Blog" />
+  <meta property="og:description" content="Blue green deployment on a small site: two versions, one traffic switch, database migration rules and a rollback you have actually tested before release day." />
+  <meta property="og:url" content="https://omiro.site.je/blog/blue-green-deployment-for-a-small-website-rollback-without-downtime.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/37564550/pexels-photo-37564550.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Blue Green Deployment for a Small Website: Rollback Without Downtime | Omiro Blog" />
+  <meta name="twitter:description" content="Blue green deployment on a small site: two versions, one traffic switch, database migration rules and a rollback you have actually tested before release day." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/37564550/pexels-photo-37564550.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/blue-green-deployment-for-a-small-website-rollback-without-downtime.html#webpage", "url": "https://omiro.site.je/blog/blue-green-deployment-for-a-small-website-rollback-without-downtime.html", "name": "Blue Green Deployment for a Small Website: Rollback Without Downtime", "description": "Blue green deployment on a small site: two versions, one traffic switch, database migration rules and a rollback you have actually tested before release day.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/blue-green-deployment-for-a-small-website-rollback-without-downtime.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/blue-green-deployment-for-a-small-website-rollback-without-downtime.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/blue-green-deployment-for-a-small-website-rollback-without-downtime.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/blue-green-deployment-for-a-small-website-rollback-without-downtime.html#webpage"}, "headline": "Blue Green Deployment for a Small Website: Rollback Without Downtime", "description": "Blue green deployment on a small site: two versions, one traffic switch, database migration rules and a rollback you have actually tested before release day.", "url": "https://omiro.site.je/blog/blue-green-deployment-for-a-small-website-rollback-without-downtime.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Hosting", "image": "https://images.pexels.com/photos/37564550/pexels-photo-37564550.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1179}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/blue-green-deployment-for-a-small-website-rollback-without-downtime.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Hosting", "item": "https://omiro.site.je/category/hosting.html"}, {"@type": "ListItem", "position": 4, "name": "Blue Green Deployment for a Small Website: Rollback Without Downtime", "item": "https://omiro.site.je/blog/blue-green-deployment-for-a-small-website-rollback-without-downtime.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Hosting" data-tags="Blue green deployment, zero downtime deploy, rollback, release management, small website">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/hosting.html">Hosting</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Hosting</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>6 min read</span></p>
+        <h1>Blue Green Deployment for a Small Website: Rollback Without Downtime</h1><p>Blue green deployment on a small site: two versions, one traffic switch, database migration rules and a rollback you have actually tested before release day.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/37564550/pexels-photo-37564550.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/37564550/pexels-photo-37564550.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/37564550/pexels-photo-37564550.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/37564550/pexels-photo-37564550.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/37564550/pexels-photo-37564550.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Close-up of yellow fibre optic cables in a network server" width="1200" height="675" decoding="async"><figcaption>Photo: panumas nikhomkhai via Pexels (Pexels License). <a href="https://www.pexels.com/photo/37564550/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>What blue green actually buys you</h2><p>Blue green deployment keeps two versions of your site alive: blue serving visitors now, green holding the new release. You deploy to green, test it on a private URL, then switch traffic at the load balancer, reverse proxy or DNS. If anything misbehaves, you switch back to blue, which is still running the previous known good code. The switch is the deployment, and rollback is the same switch in reverse, measured in seconds instead of a frantic redeploy.</p><p>For a small website this does not require Kubernetes or a cloud bill with commas. Two directories and an Nginx upstream switch, two containers, or two small servers behind a load balancer all implement the pattern. The value is not sophistication; it is that release day stops being a cliff edge. You can deploy during business hours, watch real traffic, and retreat cleanly, which changes how confidently a small Pakistani team ships.</p><h2>The database is the hard part</h2><p>Code switches easily; data does not. If green writes orders, users or content into a shared database, switching back to blue means blue must read what green wrote. That forces a discipline: database migrations must be backward compatible for at least one release. Add new columns as nullable, write to both old and new shapes during transition, and remove old columns in a later release after blue is retired. Destructive migrations and blue green deployment cannot coexist in the same release.</p><p>Separate the question of schema from the question of data volume. For a mostly static site or a brochure site with a contact form, blue green is almost free. For a store or SaaS, plan migration phases explicitly: expand, migrate, contract, across separate deploys. Test the rollback with data created by green, not only with an empty database, because the failure you are protecting against includes green having already served real customers.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/12899188/pexels-photo-12899188.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Programmer pointing at a colourful code script on a laptop screen" width="1200" height="675" decoding="async"><figcaption>Photo: Mizuno K via Pexels (Pexels License). <a href="https://www.pexels.com/photo/12899188/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Switching traffic without fooling yourself</h2><p>Switch at the fastest layer you control. An Nginx or load balancer upstream change takes effect in seconds and affects everyone. DNS switching is slower and uneven because resolvers cache records, so some visitors see green while others see blue for longer than you expect. If DNS is your only switch, lower the TTL a day ahead and accept a mixed period, designing both versions to coexist safely while it drains.</p><p>Keep sessions and uploads in shared places. If login sessions live on one server&#x27;s disk, switching logs everyone out. If uploads land on green&#x27;s local disk, switching back makes those files vanish from the site. Shared database sessions, object storage for uploads, and configuration from environment variables are prerequisites, not enhancements. List every place state lives before the first switch, including cron jobs, queues and caches that both versions might run twice.</p><h2>Testing green before it meets customers</h2><p>Green needs a private way in: a staging hostname with access control, a header based route, or an IP allow list. Run smoke tests there against production like data: homepage, login, search, checkout in test mode, form submission and the admin. Check that green talks to the correct database and payment mode, because a green environment accidentally pointing at live payments or the wrong database is a classic self inflicted incident.</p><p>Then switch a small share first if your load balancer allows it, or switch fully during a quiet period with a human watching dashboards. Watch error rate, response time and one business metric such as completed checkouts for at least thirty minutes. Decide the rollback triggers in advance, in writing: error rate above a threshold, checkout failures, or a broken core page means switch back first and debug second.</p><h2>Cost and complexity honesty</h2><p>Blue green doubles the running cost of the app layer while both versions live, though for a small site that may mean a second directory on the same server, which costs nothing but discipline. Two servers also double patching, monitoring and certificate care. If you deploy twice a year, a maintenance window and a tested restore may be the proportionate answer. If you deploy weekly and downtime costs sales, blue green pays for itself in calm releases.</p><p>The pattern also does not protect against bad data, a compromised account, or a provider outage taking both colours down together. Backups, monitoring and access control remain separate duties. Be honest about which risk you are buying down: release risk. That is a real and common risk for small teams, and it is the one this pattern removes almost completely when migrations are handled with care.</p><h2>A rollback drill you can run this week</h2><p>Build green beside blue, deploy the current release to it, switch traffic to green and back during a quiet hour, and time the whole exercise. Then deploy a deliberately broken change to green, detect it with your smoke tests, and practise the decision to roll back. Record how long detection and switching took, who has access to the switch, and where the instructions live. A rollback that depends on one person&#x27;s memory is not a rollback plan.</p><p>Document the release checklist: migration compatibility, shared state check, smoke tests, switch, watch period, rollback triggers, and when blue gets updated to become the next green. After two or three calm releases the routine becomes boring, which is the point. Boring releases are how small teams ship often without breaking the store on a Friday evening.</p><p>Keep the old colour alive for a defined period after each switch, at least through one full business cycle, rather than immediately overwriting it with the next release. That retained version is your insurance against slow appearing defects such as a broken weekly report or a payment webhook that only fires on renewal. Once the watch period passes cleanly, blue becomes the target for the next green build and the cycle repeats with the same checklist.</p><h2>Blue Green Deployment for a Small Website: Rollback Without Downtime checklist</h2><ul><li>Migrations backward compatible for at least one release</li><li>Sessions, uploads, queues and cron in shared places, not local disk</li><li>Green tested on a private URL with production like data</li><li>Rollback triggers written down before the switch</li><li>Rollback drill timed, with access documented for more than one person</li></ul><p>Keep reading: <a href="/blog/github-actions-ci-for-a-node-app-test-build-and-cache-dependencies.html">GitHub Actions CI for a Node App: Test, Build and Cache Dependencies</a> and <a href="/blog/static-website-uptime-monitoring-checklist.html">Static Website Uptime Monitoring Checklist for Pakistani Businesses</a>. More in <a href="/category/hosting.html">Hosting</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Can a small site do blue green without Kubernetes?</summary><p>Yes. Two directories with an Nginx switch, two containers, or two small servers behind a load balancer all work. The pattern matters, not the platform.</p></details><details><summary>What breaks blue green deployments most often?</summary><p>Database migrations that old code cannot read, and state stored on one server such as sessions or uploads. Fix those two and the switch is easy.</p></details><details><summary>Is DNS switching good enough?</summary><p>It works but drains slowly and unevenly due to caching. A proxy or load balancer switch is faster and cleaner where available.</p></details></div><h2>Sources</h2><ul><li><a href="https://martinfowler.com/bliki/BlueGreenDeployment.html" target="_blank" rel="noopener">Martin Fowler: blue green deployment</a></li><li><a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" target="_blank" rel="noopener">Kubernetes deployments documentation</a></li><li><a href="https://docs.github.com/en/actions" target="_blank" rel="noopener">GitHub Actions documentation</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Blue%20Green%20Deployment%20for%20a%20Small%20Website:%20Rollback%20Without%20Downtime&amp;url=https%3A//omiro.site.je/blog/blue-green-deployment-for-a-small-website-rollback-without-downtime.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Blue Green Deployment for a Small Website: Rollback Without Downtime%20https://omiro.site.je/blog/blue-green-deployment-for-a-small-website-rollback-without-downtime.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/blue-green-deployment-for-a-small-website-rollback-without-downtime.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build a Dark Mode Toggle Without Flash: CSS Variables and Local Storage | Omiro Blog</title>
+  <meta name="description" content="Build a dark mode toggle with CSS variables, system preference detection and local storage, with an inline script that prevents the white flash on load." />
+  <link rel="canonical" href="https://omiro.site.je/blog/build-a-dark-mode-toggle-without-flash-css-variables-and-local-storage.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Build a Dark Mode Toggle Without Flash: CSS Variables and Local Storage | Omiro Blog" />
+  <meta property="og:description" content="Build a dark mode toggle with CSS variables, system preference detection and local storage, with an inline script that prevents the white flash on load." />
+  <meta property="og:url" content="https://omiro.site.je/blog/build-a-dark-mode-toggle-without-flash-css-variables-and-local-storage.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/842548/pexels-photo-842548.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Build a Dark Mode Toggle Without Flash: CSS Variables and Local Storage | Omiro Blog" />
+  <meta name="twitter:description" content="Build a dark mode toggle with CSS variables, system preference detection and local storage, with an inline script that prevents the white flash on load." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/842548/pexels-photo-842548.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/build-a-dark-mode-toggle-without-flash-css-variables-and-local-storage.html#webpage", "url": "https://omiro.site.je/blog/build-a-dark-mode-toggle-without-flash-css-variables-and-local-storage.html", "name": "Build a Dark Mode Toggle Without Flash: CSS Variables and Local Storage", "description": "Build a dark mode toggle with CSS variables, system preference detection and local storage, with an inline script that prevents the white flash on load.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/build-a-dark-mode-toggle-without-flash-css-variables-and-local-storage.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/build-a-dark-mode-toggle-without-flash-css-variables-and-local-storage.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/build-a-dark-mode-toggle-without-flash-css-variables-and-local-storage.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/build-a-dark-mode-toggle-without-flash-css-variables-and-local-storage.html#webpage"}, "headline": "Build a Dark Mode Toggle Without Flash: CSS Variables and Local Storage", "description": "Build a dark mode toggle with CSS variables, system preference detection and local storage, with an inline script that prevents the white flash on load.", "url": "https://omiro.site.je/blog/build-a-dark-mode-toggle-without-flash-css-variables-and-local-storage.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Web Development", "image": "https://images.pexels.com/photos/842548/pexels-photo-842548.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1140}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/build-a-dark-mode-toggle-without-flash-css-variables-and-local-storage.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Web Development", "item": "https://omiro.site.je/category/web-development.html"}, {"@type": "ListItem", "position": 4, "name": "Build a Dark Mode Toggle Without Flash: CSS Variables and Local Storage", "item": "https://omiro.site.je/blog/build-a-dark-mode-toggle-without-flash-css-variables-and-local-storage.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Web Development" data-tags="dark mode, CSS variables, local storage, prefers-color-scheme, theme toggle, web development">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/web-development.html">Web Development</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Web Development</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>6 min read</span></p>
+        <h1>Build a Dark Mode Toggle Without Flash: CSS Variables and Local Storage</h1><p>Build a dark mode toggle with CSS variables, system preference detection and local storage, with an inline script that prevents the white flash on load.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/842548/pexels-photo-842548.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/842548/pexels-photo-842548.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/842548/pexels-photo-842548.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/842548/pexels-photo-842548.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/842548/pexels-photo-842548.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Man working on a laptop in a warmly lit cafe at night holding a mug" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/842548/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Start with variables, not a second stylesheet</h2><p>A maintainable dark mode begins with semantic CSS variables. Instead of scattering hex values through components, define tokens such as --bg, --surface, --text, --muted, --border and --accent on the root element, then redefine them under a dark selector such as html[data-theme=&#x27;dark&#x27;]. Components reference the tokens and never need to know which theme is active. Adding a third theme later becomes a new token block, not a hunt through every file.</p><p>Name tokens by purpose rather than appearance. A variable called --white becomes a lie in dark mode, while --surface stays true. Keep brand colours separate from functional colours, and check that charts, badges and status colours still read clearly on dark surfaces. If your design system already has tokens, map the dark values there first and let components inherit the change for free.</p><h2>Decide the theme before first paint</h2><p>The white flash happens because the browser paints with default styles before your JavaScript bundle loads and applies the saved theme. The fix is a small blocking inline script in the head, before the stylesheet. It reads local storage, falls back to the prefers-color-scheme media query, and sets data-theme on the html element. Because it runs before rendering, the first frame is already correct and there is nothing to flash.</p><p>Keep that script tiny and dependency free. It should not import your framework, wait for the network or touch the body, which does not exist yet. Wrap storage access in a try block because local storage can throw in some privacy modes. If anything fails, defaulting to the system preference is a safe outcome. The same logic can be reused by your toggle component so the two never disagree about the rules.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/5473892/pexels-photo-5473892.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Person typing on a laptop in a dark room lit only by the screen" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/5473892/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Respect the system, remember the person</h2><p>Many users set dark mode once at the operating system level and expect every site to follow. If no saved choice exists, honour prefers-color-scheme and also listen for changes to it, so a phone that switches at sunset updates an open tab. The moment a user taps your toggle, their explicit choice wins over the system and should be saved to local storage under a clear key such as theme.</p><p>Offer a way back to system. A toggle that only flips between light and dark traps users who later change their device setting. A small menu with Light, Dark and System, or a toggle that cycles through the three, solves this. Show the current state with an icon and an accessible label, and keep the control in the same place on every page so it can be found without thinking.</p><h2>Make the toggle accessible and predictable</h2><p>The toggle is a real button, so give it a visible focus style, an aria-label that names the action, and aria-pressed or an equivalent state if it behaves as a switch. Do not rely on a sun or moon icon alone to communicate state. Keyboard users should reach it in a logical tab order, and the change should be instant rather than animated across the whole page, which can feel like a glitch and can trouble motion-sensitive users.</p><p>If you add a transition, scope it to background and colour on specific components and disable it during the initial load. A common trick is to add a class after first paint that enables transitions, so the first render never animates. Also set the color-scheme property for each theme. That tells the browser to render scrollbars, form controls and other built-in surfaces in matching tones instead of bright white.</p><h2>Images, shadows and the details people notice</h2><p>Dark mode exposes weak design details. Pure black backgrounds with pure white text create harsh contrast and halation for many readers, so use a very dark grey surface and slightly softened text. Shadows that worked on white disappear on dark surfaces; borders and slightly lighter raised surfaces communicate depth better. Check logos with transparent backgrounds, screenshots with white edges and charts whose gridlines were tuned for a light page.</p><p>Photographs usually need no change, but very bright images can glare in a dark interface. A slight brightness reduction for hero images in dark mode is a reasonable, reversible choice. Test form inputs, disabled states, placeholders, selection colour and focus rings in both themes, because these are the elements teams forget. Run a contrast check on muted text in particular; secondary text is where dark themes most often fall below readable levels.</p><h2>Test the states, not just the screenshot</h2><p>Verify four visits: first visit on a light system, first visit on a dark system, return visit with a saved choice that contradicts the system, and a visit with storage blocked. Each should render correctly with no flash. Reload with network throttling to confirm the inline script, not the bundle, is doing the early work. If you use server rendering, the server cannot read local storage, so the inline script approach is also what prevents a hydration mismatch flash.</p><p>Finally, decide what happens across devices. Local storage remembers a browser, not a person, so a signed-in product may also save the preference to the account and sync it. Keep the local value as the fast first paint source and reconcile after login. With tokens, an early script and respect for the system setting, dark mode becomes a small, robust feature instead of a recurring visual bug.</p><h2>Build a Dark Mode Toggle Without Flash: CSS Variables and Local Storage checklist</h2><ul><li>Define semantic colour variables for background, surface, text and borders</li><li>Read the saved theme in a small inline script before CSS paints</li><li>Fall back to prefers-color-scheme when the user has not chosen</li><li>Store only an explicit user choice, not the system default</li><li>Test contrast, images, form controls and focus states in both themes</li></ul><p>Keep reading: <a href="/blog/dark-mode-design-best-practices.html">Dark Mode Design: Rules for Readable, Beautiful Interfaces</a> and <a href="/blog/css-backdrop-filter-guide.html">CSS backdrop-filter: Complete Beginner Guide with Examples</a>. More in <a href="/category/web-development.html">Web Development</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Why does my page flash white before dark mode loads?</summary><p>The theme is probably applied by a script that runs after the first paint. Move theme detection into a tiny inline script in the document head, before your stylesheet renders the page, so the correct class is present from the first frame.</p></details><details><summary>Should the toggle store light and dark only?</summary><p>A three-way choice of light, dark and system is better. Store light or dark only when the user picks them, and store nothing, or an explicit system value, when they want the device setting to decide.</p></details><details><summary>Do CSS variables slow the page down?</summary><p>No, not at the scale of a theme. Custom properties are a normal CSS feature, and switching a class on the root element is far cheaper than loading a second stylesheet or repainting with JavaScript styles.</p></details></div><h2>Sources</h2><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme" target="_blank" rel="noopener">MDN prefers-color-scheme</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" target="_blank" rel="noopener">MDN Using CSS custom properties</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank" rel="noopener">MDN Window localStorage</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Build%20a%20Dark%20Mode%20Toggle%20Without%20Flash:%20CSS%20Variables%20and%20Local%20Storage&amp;url=https%3A//omiro.site.je/blog/build-a-dark-mode-toggle-without-flash-css-variables-and-local-storage.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Build a Dark Mode Toggle Without Flash: CSS Variables and Local Storage%20https://omiro.site.je/blog/build-a-dark-mode-toggle-without-flash-css-variables-and-local-storage.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/build-a-dark-mode-toggle-without-flash-css-variables-and-local-storage.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
