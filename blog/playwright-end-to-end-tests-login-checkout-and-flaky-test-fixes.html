@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playwright End to End Tests: Login, Checkout and Flaky Test Fixes | Omiro Blog</title>
+  <meta name="description" content="Playwright end to end tests for login and checkout: stable locators, test data, authentication state, traces and fixing flaky tests at the root cause." />
+  <link rel="canonical" href="https://omiro.site.je/blog/playwright-end-to-end-tests-login-checkout-and-flaky-test-fixes.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Playwright End to End Tests: Login, Checkout and Flaky Test Fixes | Omiro Blog" />
+  <meta property="og:description" content="Playwright end to end tests for login and checkout: stable locators, test data, authentication state, traces and fixing flaky tests at the root cause." />
+  <meta property="og:url" content="https://omiro.site.je/blog/playwright-end-to-end-tests-login-checkout-and-flaky-test-fixes.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/7682130/pexels-photo-7682130.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Playwright End to End Tests: Login, Checkout and Flaky Test Fixes | Omiro Blog" />
+  <meta name="twitter:description" content="Playwright end to end tests for login and checkout: stable locators, test data, authentication state, traces and fixing flaky tests at the root cause." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/7682130/pexels-photo-7682130.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/playwright-end-to-end-tests-login-checkout-and-flaky-test-fixes.html#webpage", "url": "https://omiro.site.je/blog/playwright-end-to-end-tests-login-checkout-and-flaky-test-fixes.html", "name": "Playwright End to End Tests: Login, Checkout and Flaky Test Fixes", "description": "Playwright end to end tests for login and checkout: stable locators, test data, authentication state, traces and fixing flaky tests at the root cause.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/playwright-end-to-end-tests-login-checkout-and-flaky-test-fixes.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/playwright-end-to-end-tests-login-checkout-and-flaky-test-fixes.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/playwright-end-to-end-tests-login-checkout-and-flaky-test-fixes.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/playwright-end-to-end-tests-login-checkout-and-flaky-test-fixes.html#webpage"}, "headline": "Playwright End to End Tests: Login, Checkout and Flaky Test Fixes", "description": "Playwright end to end tests for login and checkout: stable locators, test data, authentication state, traces and fixing flaky tests at the root cause.", "url": "https://omiro.site.je/blog/playwright-end-to-end-tests-login-checkout-and-flaky-test-fixes.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Web Development", "image": "https://images.pexels.com/photos/7682130/pexels-photo-7682130.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 942}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/playwright-end-to-end-tests-login-checkout-and-flaky-test-fixes.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Web Development", "item": "https://omiro.site.je/category/web-development.html"}, {"@type": "ListItem", "position": 4, "name": "Playwright End to End Tests: Login, Checkout and Flaky Test Fixes", "item": "https://omiro.site.je/blog/playwright-end-to-end-tests-login-checkout-and-flaky-test-fixes.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Web Development" data-tags="Playwright testing, end to end tests, flaky tests, checkout testing, web development">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/web-development.html">Web Development</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Web Development</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Playwright End to End Tests: Login, Checkout and Flaky Test Fixes</h1><p>Playwright end to end tests for login and checkout: stable locators, test data, authentication state, traces and fixing flaky tests at the root cause.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/7682130/pexels-photo-7682130.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/7682130/pexels-photo-7682130.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/7682130/pexels-photo-7682130.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/7682130/pexels-photo-7682130.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/7682130/pexels-photo-7682130.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Four office workers collaborating around a desk with laptops and headsets" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/7682130/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Test journeys that make or break the product</h2><p>End to end tests are expensive to run and maintain, so spend them on journeys that matter: login, signup, checkout, payment success and failure, and the core action your product exists for. Unit and integration tests should cover the long tail of logic. A suite of two hundred brittle browser tests helps nobody if the team ignores red builds.</p><p>Write tests from the user&#x27;s point of view: go to a page, fill a form, click a button, expect a visible outcome. Avoid asserting internal implementation details that change during refactors while user behaviour stays correct.</p><p>Keep test data creation fast through APIs or database seeding rather than clicking through setup screens in every test. Browser steps should test the journey under scrutiny, not re-test account creation fifty times. Faster setup means a faster suite, and a faster suite is one developers actually run.</p><h2>Stable locators beat clever selectors</h2><p>Prefer locators by role, label and text, which mirror how users and assistive technology find elements. A button found by its accessible name survives class name refactors. Deep CSS selectors tied to layout structure break when a designer moves a div, producing failures that teach the team to distrust the suite.</p><p>Where accessible names are ambiguous, improve the markup or add a dedicated test ID as a last resort, agreed with the team. Playwright&#x27;s auto-waiting handles much of the timing pain, but only if assertions wait for conditions instead of fixed sleeps. Ban arbitrary sleep calls in review.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/7652052/pexels-photo-7652052.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Four office workers doing a team hand-stack over a conference table" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/7652052/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Login once, reuse authentication state</h2><p>Logging in through the UI in every test is slow and multiplies failure points. Use Playwright&#x27;s storage state pattern: log in once in a setup project, save the authenticated state, and reuse it across tests that need a signed-in user. Keep separate states for roles such as customer, seller and admin, and test the login journey itself in a small number of dedicated tests.</p><p>Protect stored state files like credentials, because they contain session cookies. Generate them in CI from test accounts, never commit real user sessions, and use dedicated test data that can be reset.</p><p>Run tests against a build that resembles production, including environment configuration and feature flags. A suite that only passes on a developer laptop with special settings will fail in CI for reasons nobody trusts, and distrust is how suites get disabled.</p><h2>Checkout tests need controlled data</h2><p>Checkout flows touch inventory, pricing, payment providers and emails. Use test payment modes and seeded products with known stock and prices, and give each test its own data where parallel runs could collide. Assert the order confirmation and the resulting state, such as an order record or a success page with the correct total, not only that a button was clicked.</p><p>Test failure paths too: declined card, out of stock at payment time, expired session mid-checkout. Revenue bugs hide in failure handling, and a test suite that only walks the happy path gives false confidence.</p><h2>Fix flaky tests at the root cause</h2><p>A flaky test is a bug report about timing, data or the product itself. Use Playwright traces, screenshots and video on failure to see what actually happened. Common causes are shared test data mutated by parallel tests, animations, third-party scripts, network variability and assertions that run before the UI settles.</p><p>Quarantine a flaky test briefly with an owner and a fix deadline, not forever. Retries in CI can confirm flakiness but should not become the strategy. A suite that passes on retry trains everyone to ignore the first failure, including the real regression.</p><p>Assign ownership for the suite. Someone reviews flaky failures, updates tests when journeys change, and deletes obsolete coverage. Shared ownership with no named owner usually means the suite decays until a painful rewrite is proposed. Small weekly care prevents that cycle.</p><h2>Run it like production depends on it</h2><p>Run end to end tests in CI on pull requests for critical journeys and on a schedule for the full suite across browsers you support. Keep the suite fast enough that developers wait for it, parallelise where data isolation allows, and publish traces as build artefacts so failures are debuggable without rerunning locally.</p><p>Review test failures weekly as a team. Delete tests that no longer protect value, fix the flaky ones, and add coverage when a production bug escapes. The suite should earn its runtime every week.</p><h2>Playwright End to End Tests: Login, Checkout and Flaky Test Fixes checklist</h2><ul><li>Cover login, checkout and core journeys, not every page detail</li><li>Use role, label and text locators instead of brittle CSS selectors</li><li>Reuse authentication storage state instead of logging in per test</li><li>Seed isolated test data and use payment test modes for checkout</li><li>Debug flaky tests with traces and fix root causes, not retries</li></ul><p>Keep reading: <a href="/blog/ai-coding-tests-before-merge-pakistan-developers.html">AI Wrote the Code. Tests Decide Whether It Can Merge</a> and <a href="/blog/checkout-form-friction-pakistan-ecommerce.html">Checkout Form Friction: Why Pakistani Shoppers Drop Off</a> and <a href="/blog/accessible-form-validation-html-first-javascript-guide.html">How to Build Accessible Form Validation With HTML First and JavaScript Second</a>. More in <a href="/category/web-development.html">Web Development</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>How many end to end tests should a team have?</summary><p>Enough to cover critical journeys such as login and checkout, with unit and integration tests covering detailed logic. Quality and reliability beat count.</p></details><details><summary>Why are my Playwright tests flaky?</summary><p>Common causes are shared data, timing assumptions, animations and third-party scripts. Use traces to find the root cause and wait for conditions instead of fixed sleeps.</p></details><details><summary>Should every test log in through the UI?</summary><p>No. Log in once, save storage state, and reuse it. Keep dedicated tests for the login journey itself.</p></details></div><h2>Sources</h2><ul><li><a href="https://playwright.dev/docs/intro" target="_blank" rel="noopener">Playwright documentation</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Playwright%20End%20to%20End%20Tests:%20Login,%20Checkout%20and%20Flaky%20Test%20Fixes&amp;url=https%3A//omiro.site.je/blog/playwright-end-to-end-tests-login-checkout-and-flaky-test-fixes.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Playwright End to End Tests: Login, Checkout and Flaky Test Fixes%20https://omiro.site.je/blog/playwright-end-to-end-tests-login-checkout-and-flaky-test-fixes.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/playwright-end-to-end-tests-login-checkout-and-flaky-test-fixes.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
