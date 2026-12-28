@@ -223,3 +223,11 @@ img{color:transparent}
 @media(max-width:700px){#trendingMarquee .trend-viewport{mask-image:linear-gradient(90deg,transparent 0,transparent 46px,rgba(0,0,0,.04) 66px,rgba(0,0,0,.2) 88px,#000 116px,#000 calc(100% - 116px),rgba(0,0,0,.2) calc(100% - 88px),rgba(0,0,0,.04) calc(100% - 66px),transparent calc(100% - 46px),transparent 100%)!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 46px,rgba(0,0,0,.04) 66px,rgba(0,0,0,.2) 88px,#000 116px,#000 calc(100% - 116px),rgba(0,0,0,.2) calc(100% - 88px),rgba(0,0,0,.04) calc(100% - 66px),transparent calc(100% - 46px),transparent 100%)!important}}
 
 @media(max-width:700px){#trendingMarquee .trend-pill{max-width:196px!important}#trendingMarquee .trend-title{max-width:118px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}}
+
+/* ui95 stepped Trending carousel, fully visible pills only */
+#trendingMarquee .trend-viewport{overflow:hidden!important;mask-image:none!important;-webkit-mask-image:none!important;padding-left:0!important}
+#trendingMarquee .trend-track{animation:none!important;will-change:transform}
+#trendingMarquee .trend-set{gap:10px!important;padding-right:10px!important}
+#trendingMarquee .trend-pill{flex:0 0 auto!important}
+@media(max-width:700px){#trendingMarquee .trend-pill{max-width:min(220px,calc(100vw - 150px))!important}#trendingMarquee .trend-title{max-width:142px!important}}
+@media(prefers-reduced-motion:reduce){#trendingMarquee .trend-viewport{overflow-x:auto!important;mask-image:none!important;-webkit-mask-image:none!important}#trendingMarquee .trend-track{animation:none!important;transform:none!important;transition:none!important}#trendingMarquee .trend-pill{visibility:visible!important}}
