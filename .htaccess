@@ -4,6 +4,12 @@
   RewriteEngine On
   RewriteRule ^index\.html$ / [L,R=301]
   RewriteRule ^blog/?$ /blog.html [L,R=301]
+  # ui81 redirects: stale card hrefs and pretty pagination must land on real files
+  RewriteRule ^blog/nadra\-proof\-of\-life\-pak\-identity\-guide\.html$ /blog/nadra-proof-of-life-pakid-deadline-guide.html [L,R=301]
+  RewriteRule ^blog/nadra\-proof\-of\-life\-december\-31\-2026\-pensioners\.html$ /blog/nadra-proof-of-life-pakid-deadline-guide.html [L,R=301]
+  RewriteRule ^articles/nadra\-proof\-of\-life\-family\-guide\-pak\-identity\-december\-31\.html$ /blog/nadra-proof-of-life-pakid-deadline-guide.html [L,R=301]
+  RewriteRule ^blog/page/1(\.html)?$ /blog.html [L,R=301]
+  RewriteRule ^blog/page/([2-8])(\.html)?$ /blog-page-$1.html [L,R=301]
   RewriteRule ^blog/ai\-generated\-code\-tests\-before\-merge\.html$ /blog/ai-coding-tests-before-merge-pakistan-developers.html [L,R=301]
   RewriteRule ^blog/javascript\-form\-validation\-accessible\-errors\-code\.html$ /blog/accessible-form-validation-html-first-javascript-guide.html [L,R=301]
   RewriteRule ^blog/empty\-state\-design\-first\-run\-ux\.html$ /blog/design-empty-states-help-users-ui-guide.html [L,R=301]

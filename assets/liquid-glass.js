@@ -126,7 +126,7 @@
       var timeEl = el.querySelector("time");
       var imgEl = el.querySelector("img");
       var post = {
-        slug: slug, url: "/blog/" + slug + ".html",
+        slug: slug, url: "/blog/" + ({"nadra-proof-of-life-pak-identity-guide":"nadra-proof-of-life-pakid-deadline-guide","nadra-proof-of-life-december-31-2026-pensioners":"nadra-proof-of-life-pakid-deadline-guide"}[slug] || slug) + ".html", /* ui81 canonical slug aliases */
         title: el.getAttribute("data-title") || (titleEl ? titleEl.textContent.trim() : slug),
         excerpt: el.getAttribute("data-excerpt") || (excerptEl ? excerptEl.textContent.trim() : ""),
         category: el.getAttribute("data-category") || "",

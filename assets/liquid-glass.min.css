@@ -50,3 +50,6 @@ details.ai-disclosure p{margin:10px 0 0;line-height:1.65}
 .author-hero .omiro-logo-wrap{width:96px !important;height:96px !important;aspect-ratio:1/1;overflow:hidden;display:block;margin:0 auto}
 .author-hero .author-avatar{width:96px !important;height:96px !important;aspect-ratio:1/1;object-fit:contain !important;object-position:center;display:block}
 @media (min-width:1101px){.topbar{flex-wrap:wrap;border-radius:24px !important}.topbar .brand{margin-right:auto}.topbar .theme-toggle{margin-left:auto}.topbar .nav{order:3;flex:1 1 100%;justify-content:center;flex-wrap:wrap}}
+
+/* ui81 live defect fixes: cards render immediately, no empty placeholders until scroll */
+.blog-card,.side-story,.request-card,.card{content-visibility:visible !important;contain-intrinsic-size:none !important}
