@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi Agent Workflows: Planner, Worker, Reviewer and Cost Control | Omiro Blog</title>
+  <meta name="description" content="Design multi agent workflows with planner, worker and reviewer roles, clear handoffs, budgets and evaluation, and know when one agent is enough." />
+  <link rel="canonical" href="https://omiro.site.je/blog/multi-agent-workflows-planner-worker-reviewer-and-cost-control.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Multi Agent Workflows: Planner, Worker, Reviewer and Cost Control | Omiro Blog" />
+  <meta property="og:description" content="Design multi agent workflows with planner, worker and reviewer roles, clear handoffs, budgets and evaluation, and know when one agent is enough." />
+  <meta property="og:url" content="https://omiro.site.je/blog/multi-agent-workflows-planner-worker-reviewer-and-cost-control.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/39219950/pexels-photo-39219950.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Multi Agent Workflows: Planner, Worker, Reviewer and Cost Control | Omiro Blog" />
+  <meta name="twitter:description" content="Design multi agent workflows with planner, worker and reviewer roles, clear handoffs, budgets and evaluation, and know when one agent is enough." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/39219950/pexels-photo-39219950.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/multi-agent-workflows-planner-worker-reviewer-and-cost-control.html#webpage", "url": "https://omiro.site.je/blog/multi-agent-workflows-planner-worker-reviewer-and-cost-control.html", "name": "Multi Agent Workflows: Planner, Worker, Reviewer and Cost Control", "description": "Design multi agent workflows with planner, worker and reviewer roles, clear handoffs, budgets and evaluation, and know when one agent is enough.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/multi-agent-workflows-planner-worker-reviewer-and-cost-control.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/multi-agent-workflows-planner-worker-reviewer-and-cost-control.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/multi-agent-workflows-planner-worker-reviewer-and-cost-control.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/multi-agent-workflows-planner-worker-reviewer-and-cost-control.html#webpage"}, "headline": "Multi Agent Workflows: Planner, Worker, Reviewer and Cost Control", "description": "Design multi agent workflows with planner, worker and reviewer roles, clear handoffs, budgets and evaluation, and know when one agent is enough.", "url": "https://omiro.site.je/blog/multi-agent-workflows-planner-worker-reviewer-and-cost-control.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "AI Tools", "image": "https://images.pexels.com/photos/39219950/pexels-photo-39219950.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1056}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/multi-agent-workflows-planner-worker-reviewer-and-cost-control.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "AI Tools", "item": "https://omiro.site.je/category/ai-tools.html"}, {"@type": "ListItem", "position": 4, "name": "Multi Agent Workflows: Planner, Worker, Reviewer and Cost Control", "item": "https://omiro.site.je/blog/multi-agent-workflows-planner-worker-reviewer-and-cost-control.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="AI Tools" data-tags="multi agent workflows, AI agents, planner worker reviewer, cost control, AI Tools">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/ai-tools.html">AI Tools</a></nav>
+        <p class="blog-meta"><span class="blog-tag">AI Tools</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>6 min read</span></p>
+        <h1>Multi Agent Workflows: Planner, Worker, Reviewer and Cost Control</h1><p>Design multi agent workflows with planner, worker and reviewer roles, clear handoffs, budgets and evaluation, and know when one agent is enough.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/39219950/pexels-photo-39219950.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/39219950/pexels-photo-39219950.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/39219950/pexels-photo-39219950.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/39219950/pexels-photo-39219950.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/39219950/pexels-photo-39219950.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Team collaborating in an office using sticky notes for brainstorming" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/39219950/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>More agents, more failure modes</h2><p>Multi agent demos are seductive: a planner breaks down the goal, workers research and draft in parallel, a reviewer checks quality, and finished work appears. Real deployments discover the costs: agents misunderstanding handoffs, duplicating work, looping politely, and burning tokens while producing output a single well prompted agent would have matched. Complexity must earn its place.</p><p>Multi agent design works when roles genuinely differ and checks are independent. This guide covers the planner, worker, reviewer pattern, handoff contracts, cost control and evaluation, plus the honest test for when to stay with one agent.</p><h2>Start with one agent and find its real limit</h2><p>Build the single agent version first, with good tools, clear instructions and evaluation on real tasks. Note where it fails: context overload on long research, no independent check on its own output, serial work that could parallelise, or conflicting instructions for different phases. Those observed failures justify specific additional agents. Imagined benefits do not.</p><p>Many workflows marketed as multi agent are really pipelines: fixed steps with model calls at each stage. Pipelines are often better, because flow is deterministic and debuggable. Reserve autonomous agents for steps needing judgement, and keep routing, budgets and stop conditions in code you control.</p><p>Give workers the minimum tools and data access their task needs. Broad access multiplies risk when an agent misbehaves or is manipulated through its inputs. Least privilege applies to agents exactly as it applies to human accounts and services.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/39204844/pexels-photo-39204844.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Diverse group brainstorming with sticky notes in a modern office" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/39204844/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Planner, worker, reviewer with contracts</h2><p>The planner turns a goal into tasks with acceptance criteria, dependencies and budgets. Workers execute narrow tasks with defined inputs and outputs: research this question and return cited findings, draft this section from these notes, extract data into this schema. The reviewer checks output against criteria and either passes it, returns specific defects, or escalates. Vague roles produce vague handoffs.</p><p>Define handoff formats as structured data where possible, not free chat between agents. A worker returning findings with sources, confidence and open questions is usable by the next step. Agents debating in prose burn tokens and hide state. Keep a shared task record that humans can inspect, so a stalled workflow can be understood and resumed.</p><h2>Cost control is architecture, not accounting</h2><p>Set budgets before the run: maximum steps, wall clock time and model spend per task, with hard stops. Use smaller, cheaper models for classification, extraction and routine drafting, reserving frontier models for planning and review where judgement matters. Cache research results and reuse them across workers instead of letting each agent rediscover the same facts.</p><p>Measure cost per successful task, including failed runs and human correction time. A workflow that costs little per message but needs three retries and heavy editing is expensive. For Pakistani teams paying in dollars, cost discipline decides whether automation survives the first invoice. Report costs by role so optimisation targets the real spender.</p><p>Parallel workers need merge rules. Decide how conflicting findings are reconciled, who owns the final synthesis, and how duplicates are removed. Parallelism without merge design produces longer output, not better output, at higher cost.</p><h2>Reviewer independence and evaluation</h2><p>A reviewer using the same model, prompt style and context as the worker tends to approve its sibling. Give the reviewer the criteria, the output and the sources, but not the workers reasoning theatre. Ask for defect lists with severity, not scores alone. For factual work, reviewer checks should include opening citations and verifying claims, ideally with tools.</p><p>Evaluate the whole workflow on a fixed task set whenever models, prompts or roles change. Track success rate, cost, latency and human edit distance. Without evaluation, every change is a gamble and agent count creeps upward. With it, you can prove whether the reviewer catches real defects or merely adds ceremony.</p><p>Name an owner for the workflow, accountable for cost, quality and shutdown decisions. Agent systems without owners drift: prompts change without evaluation, budgets creep, and nobody can explain outputs to customers or management. Ownership sounds bureaucratic until the first incident, when it becomes the difference between a controlled fix and a room full of people discovering the system together.</p><h2>Failure handling and human control</h2><p>Design for partial failure: a worker times out, research finds nothing, reviewer rejects twice. The workflow should retry bounded times, degrade gracefully, or escalate to a human with context and partial results. Infinite agent conversation is a bug, not persistence. Humans need pause, cancel and override controls, especially where agents touch customers or money.</p><p>Log every handoff, tool call, budget consumption and decision. When output is wrong, you must be able to trace which role introduced the error. Multi agent systems built with contracts, budgets, independent review and evaluation can outperform single agents on complex work. Built as a chat room of personas, they mostly outperform at generating invoices.</p><p>Document the workflow so a new team member can run, debug and stop it. Agent systems that only their builder understands become operational liabilities. Runbooks, budgets and evaluation sets are part of the product.</p><h2>Multi Agent Workflows: Planner, Worker, Reviewer and Cost Control checklist</h2><ul><li>Prove one agent with good tools is insufficient before adding more</li><li>Give each agent a narrow role, inputs, outputs and stop condition</li><li>Put budgets on steps, time and cost for the whole workflow</li><li>Make the reviewer check against criteria, not general quality</li><li>Log every handoff so failures can be traced to a role</li></ul><p>Keep reading: <a href="/blog/ai-agents-explained.html">AI Agents Explained: How They Work and How to Build Your First One</a> and <a href="/blog/ai-agent-busywork-problem-productivity.html">The Agent Busywork Problem: More Agents, Not More Output</a>. More in <a href="/category/ai-tools.html">AI Tools</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>When do multi agent workflows beat a single agent?</summary><p>When work separates into distinct skills or checks, such as research, drafting and independent review, or when parallel workers save real time. For simple linear tasks, one agent with good tools is cheaper and more reliable.</p></details><details><summary>How do I control multi agent costs?</summary><p>Set per run budgets for tokens, steps and time, use smaller models for routine roles, cache repeated research, and stop workflows that loop. Measure cost per completed task, not per message.</p></details><details><summary>What should the reviewer agent check?</summary><p>Concrete criteria: facts cited, requirements met, format correct, risks flagged. A reviewer asked only whether output is good will approve almost anything.</p></details></div><h2>Sources</h2><ul><li><a href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener">LangGraph documentation</a></li><li><a href="https://microsoft.github.io/autogen/stable/" target="_blank" rel="noopener">AutoGen documentation</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Multi%20Agent%20Workflows:%20Planner,%20Worker,%20Reviewer%20and%20Cost%20Control&amp;url=https%3A//omiro.site.je/blog/multi-agent-workflows-planner-worker-reviewer-and-cost-control.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Multi Agent Workflows: Planner, Worker, Reviewer and Cost Control%20https://omiro.site.je/blog/multi-agent-workflows-planner-worker-reviewer-and-cost-control.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/multi-agent-workflows-planner-worker-reviewer-and-cost-control.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
