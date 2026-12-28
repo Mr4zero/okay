@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undo a Bad Git Commit Without Losing Work: Reset, Revert and Reflog | Omiro Blog</title>
+  <meta name="description" content="Undo a bad Git commit safely: choose reset, revert or reflog based on whether the commit is pushed, shared or already lost, without destroying work." />
+  <link rel="canonical" href="https://omiro.site.je/blog/undo-a-bad-git-commit-without-losing-work-reset-revert-and-reflog.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Undo a Bad Git Commit Without Losing Work: Reset, Revert and Reflog | Omiro Blog" />
+  <meta property="og:description" content="Undo a bad Git commit safely: choose reset, revert or reflog based on whether the commit is pushed, shared or already lost, without destroying work." />
+  <meta property="og:url" content="https://omiro.site.je/blog/undo-a-bad-git-commit-without-losing-work-reset-revert-and-reflog.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/34803978/pexels-photo-34803978.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Undo a Bad Git Commit Without Losing Work: Reset, Revert and Reflog | Omiro Blog" />
+  <meta name="twitter:description" content="Undo a bad Git commit safely: choose reset, revert or reflog based on whether the commit is pushed, shared or already lost, without destroying work." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/34803978/pexels-photo-34803978.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/undo-a-bad-git-commit-without-losing-work-reset-revert-and-reflog.html#webpage", "url": "https://omiro.site.je/blog/undo-a-bad-git-commit-without-losing-work-reset-revert-and-reflog.html", "name": "Undo a Bad Git Commit Without Losing Work: Reset, Revert and Reflog", "description": "Undo a bad Git commit safely: choose reset, revert or reflog based on whether the commit is pushed, shared or already lost, without destroying work.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/undo-a-bad-git-commit-without-losing-work-reset-revert-and-reflog.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/undo-a-bad-git-commit-without-losing-work-reset-revert-and-reflog.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/undo-a-bad-git-commit-without-losing-work-reset-revert-and-reflog.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/undo-a-bad-git-commit-without-losing-work-reset-revert-and-reflog.html#webpage"}, "headline": "Undo a Bad Git Commit Without Losing Work: Reset, Revert and Reflog", "description": "Undo a bad Git commit safely: choose reset, revert or reflog based on whether the commit is pushed, shared or already lost, without destroying work.", "url": "https://omiro.site.je/blog/undo-a-bad-git-commit-without-losing-work-reset-revert-and-reflog.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Web Development", "image": "https://images.pexels.com/photos/34803978/pexels-photo-34803978.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1005}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/undo-a-bad-git-commit-without-losing-work-reset-revert-and-reflog.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Web Development", "item": "https://omiro.site.je/category/web-development.html"}, {"@type": "ListItem", "position": 4, "name": "Undo a Bad Git Commit Without Losing Work: Reset, Revert and Reflog", "item": "https://omiro.site.je/blog/undo-a-bad-git-commit-without-losing-work-reset-revert-and-reflog.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Web Development" data-tags="Git undo commit, git reset, git revert, git reflog, developer tutorial">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/web-development.html">Web Development</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Web Development</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>6 min read</span></p>
+        <h1>Undo a Bad Git Commit Without Losing Work: Reset, Revert and Reflog</h1><p>Undo a bad Git commit safely: choose reset, revert or reflog based on whether the commit is pushed, shared or already lost, without destroying work.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/34803978/pexels-photo-34803978.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/34803978/pexels-photo-34803978.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/34803978/pexels-photo-34803978.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/34803978/pexels-photo-34803978.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/34803978/pexels-photo-34803978.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="A laptop open to code on a wooden desk in a developer workspace" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/34803978/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Ask one question first: has anyone else pulled it</h2><p>The safe way to undo a Git commit depends on whether the commit is only on your machine or already shared. If nobody else has it, you can rewrite local history with reset. If teammates have pulled it or it is on a shared branch, revert is safer because it adds a new commit that undoes the change instead of rewriting history everyone else based work on.</p><p>Before any undo, run git status and git log --oneline to see exactly where you are. Save uncommitted work with a commit on a scratch branch or a stash you label clearly. Most Git disasters happen when people run a destructive command while already confused about their state.</p><p>Make a habit of small, focused commits. Undoing one clear commit is easy. Undoing a giant commit that mixes a feature, a refactor and formatting is surgery. Small commits also make revert safe, because reversing one change does not drag unrelated work with it. Commit hygiene is undo insurance you buy in advance.</p><h2>Reset: move the branch pointer back</h2><p>git reset moves the current branch to an earlier commit. With --soft, your changes stay staged, ready to recommit. With --mixed, the default, changes stay in your working tree unstaged. With --hard, changes in tracked files are discarded to match the target commit, which is the dangerous one. Use --hard only when you are certain the work is disposable or saved elsewhere.</p><p>A typical local fix is git reset --soft HEAD~1 to undo the last commit but keep the changes staged, fix the problem, and commit again. If you committed to the wrong branch, reset soft, switch branch, and commit there. Check git status after every reset before doing anything else.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/1181471/pexels-photo-1181471.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Two developers collaborating at a computer in a modern office" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/1181471/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Revert: undo safely on shared branches</h2><p>git revert creates a new commit that reverses an earlier commit. History stays intact, teammates can pull normally, and the bad change and its undo are both visible, which auditors and future you will appreciate. For a merge commit, revert needs the -m option to say which parent is the mainline, so read the output carefully instead of guessing.</p><p>Revert is also the right tool when a bad commit is already deployed. You get a clean, reviewable change that can go through the same pull request process as any other fix, instead of a force push to a protected branch that your team may not even allow.</p><p>Use git diff and git show to inspect a commit before undoing it. Sometimes the bad commit also contains the one fix you need, and the right move is reverting part of it or cherry-picking the good change onto a clean branch. Reading the diff takes a minute and prevents undoing more than you intended.</p><h2>Reflog: recover commits you think you lost</h2><p>Git keeps a reflog of where HEAD and branch pointers have been, even after resets and rebases. If you reset too far or deleted a branch, git reflog shows recent positions with hashes. Find the state you want, then create a rescue branch from that hash with git branch rescue HASH. Inspect the rescue branch before merging or resetting anything.</p><p>Reflog entries expire over time and unreachable objects can eventually be pruned, so recover promptly. Uncommitted changes that were never committed or stashed are much harder to recover, which is why committing work in progress to a scratch branch is cheap insurance.</p><h2>Amend, interactive rebase and force push rules</h2><p>For fixing the last commit message or adding a forgotten file before pushing, git commit --amend is clean and simple. Interactive rebase can squash, reorder and edit commits on a private branch, but rewriting shared history forces everyone else to reconcile their copies. If your team allows force push on feature branches, use --force-with-lease instead of --force so you do not overwrite a teammate&#x27;s new work by accident.</p><p>Agree team rules in advance: protected main branch, no force push to shared branches, and revert for shared mistakes. The tool is rarely the problem. Unclear team conventions are.</p><p>If you are unsure, clone or copy the repository folder before experimenting. A duplicate directory is a crude but effective safety net while learning reset and rebase. Once the operation succeeds and tests pass, delete the copy. Confidence in Git comes from knowing recovery paths, not from memorising commands.</p><h2>Verify before you celebrate</h2><p>After any undo, run git log --oneline, git status and your test suite or build. Confirm the files you expected are present and the bad change is gone. If you rewrote a branch others use, tell them what changed and how to update their copy. A quiet history rewrite creates a week of confusing merge conflicts for everyone else.</p><h2>Undo a Bad Git Commit Without Losing Work: Reset, Revert and Reflog checklist</h2><ul><li>Check git status and git log before running any undo command</li><li>Use reset only for commits nobody else has pulled</li><li>Use revert for shared or deployed commits</li><li>Create a rescue branch from reflog before experimenting further</li><li>Use --force-with-lease, never plain --force, on shared feature branches</li></ul><p>Keep reading: <a href="/blog/github-actions-ci-for-a-node-app-test-build-and-cache-dependencies.html">GitHub Actions CI for a Node App: Test, Build and Cache Dependencies</a> and <a href="/blog/github-actions-cost-private-repositories-guide.html">GitHub Actions Cost for Private Repositories: Included Compute, Runner Rates and Bill Control</a> and <a href="/blog/ai-coding-tests-before-merge-pakistan-developers.html">AI Wrote the Code. Tests Decide Whether It Can Merge</a>. More in <a href="/category/web-development.html">Web Development</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>What is the difference between git reset and git revert?</summary><p>Reset moves the branch pointer and rewrites history, which suits local commits. Revert adds a new commit that undoes the change, which suits shared branches.</p></details><details><summary>Can I recover a commit after git reset --hard?</summary><p>Often yes, if the commit existed and reflog entries remain. Use git reflog, find the hash, and create a rescue branch from it promptly.</p></details><details><summary>When should I use git commit --amend?</summary><p>To fix the message or contents of the most recent commit before pushing it. After sharing, prefer a new commit or revert.</p></details></div><h2>Sources</h2><ul><li><a href="https://git-scm.com/doc" target="_blank" rel="noopener">Git documentation</a></li><li><a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">Pro Git book</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Undo%20a%20Bad%20Git%20Commit%20Without%20Losing%20Work:%20Reset,%20Revert%20and%20Reflog&amp;url=https%3A//omiro.site.je/blog/undo-a-bad-git-commit-without-losing-work-reset-revert-and-reflog.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Undo a Bad Git Commit Without Losing Work: Reset, Revert and Reflog%20https://omiro.site.je/blog/undo-a-bad-git-commit-without-losing-work-reset-revert-and-reflog.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/undo-a-bad-git-commit-without-losing-work-reset-revert-and-reflog.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

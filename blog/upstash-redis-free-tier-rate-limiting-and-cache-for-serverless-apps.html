@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upstash Redis Free Tier: Rate Limiting and Cache for Serverless Apps | Omiro Blog</title>
+  <meta name="description" content="Upstash free Redis gives 500K commands, 250 MB and 10 GB bandwidth a month. Rate limit and cache patterns, command budgeting and the USD 10 fixed plan break even." />
+  <link rel="canonical" href="https://omiro.site.je/blog/upstash-redis-free-tier-rate-limiting-and-cache-for-serverless-apps.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Upstash Redis Free Tier: Rate Limiting and Cache for Serverless Apps | Omiro Blog" />
+  <meta property="og:description" content="Upstash free Redis gives 500K commands, 250 MB and 10 GB bandwidth a month. Rate limit and cache patterns, command budgeting and the USD 10 fixed plan break even." />
+  <meta property="og:url" content="https://omiro.site.je/blog/upstash-redis-free-tier-rate-limiting-and-cache-for-serverless-apps.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/4330787/pexels-photo-4330787.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Upstash Redis Free Tier: Rate Limiting and Cache for Serverless Apps | Omiro Blog" />
+  <meta name="twitter:description" content="Upstash free Redis gives 500K commands, 250 MB and 10 GB bandwidth a month. Rate limit and cache patterns, command budgeting and the USD 10 fixed plan break even." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/4330787/pexels-photo-4330787.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/upstash-redis-free-tier-rate-limiting-and-cache-for-serverless-apps.html#webpage", "url": "https://omiro.site.je/blog/upstash-redis-free-tier-rate-limiting-and-cache-for-serverless-apps.html", "name": "Upstash Redis Free Tier: Rate Limiting and Cache for Serverless Apps", "description": "Upstash free Redis gives 500K commands, 250 MB and 10 GB bandwidth a month. Rate limit and cache patterns, command budgeting and the USD 10 fixed plan break even.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/upstash-redis-free-tier-rate-limiting-and-cache-for-serverless-apps.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/upstash-redis-free-tier-rate-limiting-and-cache-for-serverless-apps.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/upstash-redis-free-tier-rate-limiting-and-cache-for-serverless-apps.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/upstash-redis-free-tier-rate-limiting-and-cache-for-serverless-apps.html#webpage"}, "headline": "Upstash Redis Free Tier: Rate Limiting and Cache for Serverless Apps", "description": "Upstash free Redis gives 500K commands, 250 MB and 10 GB bandwidth a month. Rate limit and cache patterns, command budgeting and the USD 10 fixed plan break even.", "url": "https://omiro.site.je/blog/upstash-redis-free-tier-rate-limiting-and-cache-for-serverless-apps.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Hosting", "image": "https://images.pexels.com/photos/4330787/pexels-photo-4330787.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1201}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/upstash-redis-free-tier-rate-limiting-and-cache-for-serverless-apps.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Hosting", "item": "https://omiro.site.je/category/hosting.html"}, {"@type": "ListItem", "position": 4, "name": "Upstash Redis Free Tier: Rate Limiting and Cache for Serverless Apps", "item": "https://omiro.site.je/blog/upstash-redis-free-tier-rate-limiting-and-cache-for-serverless-apps.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Hosting" data-tags="Upstash Redis, free tier limits, rate limiting, serverless cache, Redis pricing">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/hosting.html">Hosting</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Hosting</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>7 min read</span></p>
+        <h1>Upstash Redis Free Tier: Rate Limiting and Cache for Serverless Apps</h1><p>Upstash free Redis gives 500K commands, 250 MB and 10 GB bandwidth a month. Rate limit and cache patterns, command budgeting and the USD 10 fixed plan break even.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/4330787/pexels-photo-4330787.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/4330787/pexels-photo-4330787.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/4330787/pexels-photo-4330787.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/4330787/pexels-photo-4330787.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/4330787/pexels-photo-4330787.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Network patch panel with connected cables in a data center" width="1200" height="675" decoding="async"><figcaption>Photo: Brett Sayles via Pexels (Pexels License). <a href="https://www.pexels.com/photo/4330787/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>What the free tier actually includes</h2><p>Upstash Redis is built for serverless apps that cannot hold a persistent connection open, because it speaks HTTP as well as the Redis protocol. The free tier checked in December 2026 includes one database, 250 MB data size, 500,000 commands a month, 10 GB monthly bandwidth and up to 10,000 commands a second. That is enough for a real small product: rate limiting an API, caching expensive queries, storing sessions or feature flags, and counting usage per user.</p><p>The limit that bites first is commands, not storage. Every GET, SET, INCR and EXPIRE counts, while operational commands such as AUTH and PING do not. A page that checks a rate limit, reads a cache key, writes a session and increments a counter spends four commands per visit, so 500,000 commands is about 125,000 such visits a month. Budget commands per request before you design the feature, not after the dashboard warns you.</p><h2>Rate limiting that survives serverless</h2><p>The classic pattern is a fixed or sliding window counter per user or IP address. Increment a key with an expiry, compare with the limit, and return a clear 429 response with retry guidance when exceeded. Upstash publishes rate limit libraries that implement sliding window and token bucket algorithms over Redis, which saves you from race conditions in hand rolled Lua or multi step logic. Put the limit check early in the request, before expensive database or AI work, so abusive traffic costs you one Redis command instead of a full application run.</p><p>Choose limits by endpoint value. Login and password reset need strict limits per account and per IP. Public search can be looser but still bounded. Webhooks from payment providers should not be rate limited the same way as browsers, or you will drop the event that marks an order paid. Log limit hits with the key pattern, because a sudden spike is either an attack, a bug in your own client retrying in a loop, or a customer who needs a higher plan.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/7109314/pexels-photo-7109314.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Open laptop displaying financial graphs with documents beside it" width="1200" height="675" decoding="async"><figcaption>Photo: Tiger Lily via Pexels (Pexels License). <a href="https://www.pexels.com/photo/7109314/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Caching without poisoning yourself</h2><p>Cache aside is the safe default: read Redis, on a miss load from the database, write the result with a time to live, and serve it. Set TTLs by how stale the data may be, minutes for product listings, seconds for stock counts, and never cache private per user responses under a shared key. Include a version in the key, such as products:v3, so a deploy can abandon old shapes instead of serving them until expiry.</p><p>Protect against stampedes when a popular key expires and a thousand requests rebuild it at once. A short lock, stale while revalidate behaviour, or simply jittered TTLs spread the load. Keep cached values small; storing a megabyte JSON blob per user burns the 250 MB free storage and bandwidth fast. Measure hit rate and commands per page in the Upstash console during the first week, then delete cache layers that do not earn their commands.</p><h2>What paid usage costs when you grow</h2><p>Pay as you go pricing checked in December 2026 is USD 0.20 per 100,000 commands, storage at USD 0.25 per GB month counted across replicas, and bandwidth free to 200 GB then USD 0.03 per GB. One million commands is USD 2, five million is USD 10, and ten million is USD 20, before storage. Upgrading removes the free allowance, so you pay from the first command; a budget cap is available on pay as you go and should be set on day one.</p><p>The fixed 250 MB plan at USD 10 a month with unlimited commands breaks even against pay as you go at about five million commands a month, ignoring storage differences. Steady traffic above that belongs on a fixed plan; spiky or low traffic belongs on pay as you go with a cap. Read regions add cost on fixed plans, so add them only when latency measurements from your users justify it. For most Pakistani apps serving regional users, one well placed region plus good TTLs beats three regions bought on hope.</p><h2>Region, latency and data safety</h2><p>Pick the Upstash region closest to your application functions, not closest to your office. A cache that adds a cross continent round trip to every request can be slower than the database query it replaces. If functions run in one cloud region, put Redis there; if they run at the edge everywhere, accept that some requests travel further and keep cache values worth the trip. Test p95 latency of a rate limit check from the deployed environment, because laptop tests flatter every provider.</p><p>Treat Redis as disposable. Cache and rate limit counters can be rebuilt, but if you store sessions, queues or the only copy of anything, enable the persistence and backup options your plan offers and test a restore. Keep tokens in environment variables, rotate them when a contractor leaves, and use separate databases or key prefixes for production and preview so a test script cannot flush real counters. The free tier allows one database, which is another reason to prefix keys carefully.</p><h2>A one week trial plan</h2><p>Day one, add rate limiting to login and the most expensive public endpoint, with logging. Day two, cache the single slowest read query and measure hit rate. Then watch commands per day against the 500,000 monthly budget: about 16,000 a day is the free ceiling, so a feature spending 50,000 a day needs a paid plan or a redesign. Decide with numbers from your own traffic, not from a pricing page example.</p><p>If the trial shows value, set a budget cap, alert on command usage, and write the break even point into your runbook so the next developer knows when to switch plans. Recheck upstash.com/pricing/redis before quoting costs to a client, because storage allowances changed during 2026. Used this way, the free tier is a production grade starting point for a small Pakistani SaaS, not a toy.</p><h2>Upstash Redis Free Tier: Rate Limiting and Cache for Serverless Apps checklist</h2><ul><li>Count commands per request and compare with 500,000 a month free</li><li>Rate limit login and expensive endpoints before doing costly work</li><li>Cache with TTLs, versioned keys and no private data under shared keys</li><li>Place Redis in the same region as your functions and measure p95 latency</li><li>Set a pay as you go budget cap before upgrading</li></ul><p>Keep reading: <a href="/blog/redis-caching-patterns-cache-aside-ttl-and-stampede-protection.html">Redis Caching Patterns: Cache Aside, TTL and Stampede Protection</a> and <a href="/blog/laravel-queues-with-redis-jobs-retries-and-failed-job-recovery.html">Laravel Queues With Redis: Jobs, Retries and Failed Job Recovery</a>. More in <a href="/category/hosting.html">Hosting</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>How far does 500,000 free commands go?</summary><p>At four commands per visit, about 125,000 visits a month. A single rate limit check per request stretches it to 500,000 requests. Count your own pattern.</p></details><details><summary>When is the USD 10 fixed plan cheaper?</summary><p>At roughly five million commands a month against pay as you go at USD 0.20 per 100,000, before storage. Steady traffic above that favours fixed.</p></details><details><summary>Can I use Upstash from edge functions?</summary><p>Yes. The HTTP based access model is designed for serverless and edge runtimes that cannot keep persistent Redis connections open.</p></details></div><h2>Sources</h2><ul><li><a href="https://upstash.com/pricing/redis" target="_blank" rel="noopener">Upstash Redis pricing</a></li><li><a href="https://upstash.com/docs/redis/overall/billing" target="_blank" rel="noopener">Upstash Redis billing documentation</a></li><li><a href="https://upstash.com/docs/redis/sdks/ratelimit-ts/overview" target="_blank" rel="noopener">Upstash rate limiting documentation</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Upstash%20Redis%20Free%20Tier:%20Rate%20Limiting%20and%20Cache%20for%20Serverless%20Apps&amp;url=https%3A//omiro.site.je/blog/upstash-redis-free-tier-rate-limiting-and-cache-for-serverless-apps.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Upstash Redis Free Tier: Rate Limiting and Cache for Serverless Apps%20https://omiro.site.je/blog/upstash-redis-free-tier-rate-limiting-and-cache-for-serverless-apps.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/upstash-redis-free-tier-rate-limiting-and-cache-for-serverless-apps.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

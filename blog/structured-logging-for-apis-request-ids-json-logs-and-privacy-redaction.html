@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Structured Logging for APIs: Request IDs, JSON Logs and Privacy Redaction | Omiro Blog</title>
+  <meta name="description" content="Structured API logs with request IDs, JSON fields and redaction rules that help you trace failures without storing passwords, tokens or customer data." />
+  <link rel="canonical" href="https://omiro.site.je/blog/structured-logging-for-apis-request-ids-json-logs-and-privacy-redaction.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Structured Logging for APIs: Request IDs, JSON Logs and Privacy Redaction | Omiro Blog" />
+  <meta property="og:description" content="Structured API logs with request IDs, JSON fields and redaction rules that help you trace failures without storing passwords, tokens or customer data." />
+  <meta property="og:url" content="https://omiro.site.je/blog/structured-logging-for-apis-request-ids-json-logs-and-privacy-redaction.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/4439901/pexels-photo-4439901.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Structured Logging for APIs: Request IDs, JSON Logs and Privacy Redaction | Omiro Blog" />
+  <meta name="twitter:description" content="Structured API logs with request IDs, JSON fields and redaction rules that help you trace failures without storing passwords, tokens or customer data." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/4439901/pexels-photo-4439901.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/structured-logging-for-apis-request-ids-json-logs-and-privacy-redaction.html#webpage", "url": "https://omiro.site.je/blog/structured-logging-for-apis-request-ids-json-logs-and-privacy-redaction.html", "name": "Structured Logging for APIs: Request IDs, JSON Logs and Privacy Redaction", "description": "Structured API logs with request IDs, JSON fields and redaction rules that help you trace failures without storing passwords, tokens or customer data.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/structured-logging-for-apis-request-ids-json-logs-and-privacy-redaction.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/structured-logging-for-apis-request-ids-json-logs-and-privacy-redaction.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/structured-logging-for-apis-request-ids-json-logs-and-privacy-redaction.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/structured-logging-for-apis-request-ids-json-logs-and-privacy-redaction.html#webpage"}, "headline": "Structured Logging for APIs: Request IDs, JSON Logs and Privacy Redaction", "description": "Structured API logs with request IDs, JSON fields and redaction rules that help you trace failures without storing passwords, tokens or customer data.", "url": "https://omiro.site.je/blog/structured-logging-for-apis-request-ids-json-logs-and-privacy-redaction.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Web Development", "image": "https://images.pexels.com/photos/4439901/pexels-photo-4439901.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1429}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/structured-logging-for-apis-request-ids-json-logs-and-privacy-redaction.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Web Development", "item": "https://omiro.site.je/category/web-development.html"}, {"@type": "ListItem", "position": 4, "name": "Structured Logging for APIs: Request IDs, JSON Logs and Privacy Redaction", "item": "https://omiro.site.je/blog/structured-logging-for-apis-request-ids-json-logs-and-privacy-redaction.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Web Development" data-tags="structured logging, API logs, request ID, JSON logs, privacy, web development">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/web-development.html">Web Development</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Web Development</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>8 min read</span></p>
+        <h1>Structured Logging for APIs: Request IDs, JSON Logs and Privacy Redaction</h1><p>Structured API logs with request IDs, JSON fields and redaction rules that help you trace failures without storing passwords, tokens or customer data.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/4439901/pexels-photo-4439901.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/4439901/pexels-photo-4439901.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/4439901/pexels-photo-4439901.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/4439901/pexels-photo-4439901.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/4439901/pexels-photo-4439901.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Detailed view of programming code displayed on a laptop screen in a tech workspace" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/4439901/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>Why plain text logs fail when you need them most</h2><p>A log line that reads only error saving order tells you almost nothing at 2 a.m. You cannot tell which customer was affected, whether the failure was a validation problem or a database timeout, or whether ten similar lines are one incident or ten. Structured logging fixes this by emitting each event as JSON with named fields, so your log tool can filter by status, route, tenant or duration instead of forcing you to grep free text and guess.</p><p>Structure also makes privacy control possible. When fields have names, you can allowlist what is recorded and redact the rest in one place. With free text, a developer can accidentally interpolate a whole request object into a message and leak a password reset token into a system that many staff can search. The goal is not more logs. It is fewer, consistent events that answer real incident questions.</p><h2>Design the event schema before writing code</h2><p>Start with a small schema and treat it like an API contract. Useful fields are ts for timestamp in ISO 8601 UTC, level, msg, service, env, request_id, route, method, status and duration_ms. Route should be the pattern, such as /orders/:id, not the raw URL with IDs and query strings, because raw URLs explode cardinality and can contain tokens in query parameters. Keep field names stable across services so one query works everywhere.</p><p>Decide levels with discipline. Debug is for local development, info for normal completed work, warn for recoverable problems such as a retry or a slow dependency, and error for failures a human may need to act on. If everything is error, alerts become noise. If client mistakes such as a 400 validation response are logged as errors, your error rate will reflect user input, not system health. Separate expected client errors from server failures.</p><p>A practical starting schema can be documented on one page and shared with every service owner. Include examples of a success event, a client error and a server failure, with each field explained. New services copy the examples instead of inventing variants, and code review checks log changes against the schema. That small governance step prevents the slow drift where one service logs userId, another logs user_id and a third logs email, making cross service queries unreliable exactly during incidents.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/29459444/pexels-photo-29459444.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Close-up of colourful code on a computer monitor used for web development" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/29459444/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Request IDs from edge to database</h2><p>Generate a request ID at the first entry point, or accept a valid incoming X-Request-Id header from a trusted gateway, then pass it through every internal call. Return it in the response header and, for user facing errors, show a short support reference in the error body. That one habit turns a vague complaint into a precise lookup: the customer quotes the reference, support finds the exact event, and engineering sees the route, status and duration without asking for screenshots.</p><p>Propagate the ID into background jobs and outbound API calls too. When a request enqueues a job, store the request ID on the job payload so the worker logs it when the job runs minutes later. If you use OpenTelemetry tracing, log the trace ID alongside the request ID. The W3C Trace Context standard defines how trace identity travels in headers, which keeps propagation compatible across frameworks and vendors.</p><h2>Redaction: the part teams skip and regret</h2><p>Never log passwords, OTP codes, session cookies, authorization headers, API keys, full card numbers, CNIC images or private keys. OWASP logging guidance is blunt about sensitive data in logs, and for good reason: log platforms are widely accessible, retained for months and often shipped to third parties. A token in a log is a credential in a second database with weaker controls. Redact by field name at the logger level so individual developers cannot forget.</p><p>Be careful with identifiers that look harmless. Email addresses, phone numbers, exact home addresses and health details are personal data. Prefer internal IDs, hash values when you only need correlation, and truncate where a prefix is enough. Also review error messages from third party APIs before logging them raw, because payment and messaging providers sometimes echo back customer details. Test redaction with a request that contains a fake password and confirm it never appears in output.</p><p>Redaction should also cover headers and URLs, not only bodies. Authorization and cookie headers must never be logged, and query strings should be dropped or allowlisted because password reset and magic login links travel there. Error tracking tools deserve the same rules as log platforms, since exceptions often capture request context automatically. Audit every place request data is stored, including analytics events and support tickets, with the same field level policy.</p><h2>What to log, and what to leave out</h2><p>One completion event per request is usually enough, plus targeted events for important state changes such as payment captured, order cancelled or permission denied. Include duration so slow routes stand out, and include dependency timings when a request calls a database or external API. Avoid logging inside tight loops, and sample high volume success events if cost becomes an issue, while keeping all errors and slow requests.</p><p>Write messages for humans but keep data in fields. A msg such as request completed with status and duration fields is searchable and readable. Do not build sentences with interpolated values, because that defeats filtering and risks leaking data. Also protect against log injection: user input containing newlines or fake JSON should be encoded by the logger, not pasted into a line where it can forge entries or break parsers.</p><h2>Retention, access and a verification test</h2><p>Set retention by purpose. Operational logs might live for 30 to 90 days, security audit events longer, and debug logs should not exist in production at all. Restrict who can search production logs, review access when staff leave, and know which country your log vendor stores data in. For a Pakistani business serving local customers, that data location question belongs in the privacy notice, not in an incident postmortem.</p><p>Finish with a drill. Send a request that fails validation, one that times out against a test dependency and one that succeeds slowly. Using only the request ID from the response, find each event, confirm the fields are present, confirm no secret values appear, and confirm the route pattern has no raw IDs. If that drill takes more than a few minutes, the schema needs work before the next real outage tests it for you.</p><p>Cost control belongs in the retention conversation. High volume info logs from health checks and static assets can dominate ingestion bills while adding little incident value. Exclude or sample those paths, keep errors and slow requests in full, and review log volume by service monthly. Good structured logging is cheaper than verbose text logging because fields allow sampling and filtering decisions that free text never supports.</p><h2>Structured Logging for APIs: Request IDs, JSON Logs and Privacy Redaction checklist</h2><ul><li>Generate or accept a request ID at the edge and return it in the response header</li><li>Log one JSON event per request with level, route, status, duration and request ID</li><li>Redact passwords, tokens, CNIC numbers, card data and full request bodies by default</li><li>Set log retention and access rules before turning on production logging</li><li>Test with a failed request and trace it from gateway to database using one ID</li></ul><p>Keep reading: <a href="/blog/file-upload-api-security-mime-checks-size-limits-and-virus-scanning.html">File Upload API Security: MIME Checks, Size Limits and Virus Scanning</a> and <a href="/blog/laravel-queues-with-redis-jobs-retries-and-failed-job-recovery.html">Laravel Queues With Redis: Jobs, Retries and Failed Job Recovery</a>. More in <a href="/category/web-development.html">Web Development</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>What fields should every API log line contain?</summary><p>At minimum: timestamp, level, service, environment, request ID, route pattern, method, status code and duration in milliseconds. Add a user or tenant ID only if your privacy policy allows it, and prefer an internal numeric ID over an email address or phone number.</p></details><details><summary>Should I log the full request body for debugging?</summary><p>No. Bodies routinely contain passwords, OTP codes, addresses and payment details. Log safe metadata such as content type, payload size and validation error field names. If you must capture a body in a short incident window, redact first, restrict access and delete it on a schedule.</p></details><details><summary>Is a request ID the same as a trace ID?</summary><p>Not exactly. A request ID identifies one incoming request, while a trace ID follows work across services. Many teams use the trace ID as the request ID, or log both, so a customer complaint can be matched to logs and to a distributed trace.</p></details></div><h2>Sources</h2><ul><li><a href="https://opentelemetry.io/docs/concepts/signals/logs/" target="_blank" rel="noopener">OpenTelemetry logs concepts</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Logging Cheat Sheet</a></li><li><a href="https://www.w3.org/TR/trace-context/" target="_blank" rel="noopener">W3C Trace Context</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Structured%20Logging%20for%20APIs:%20Request%20IDs,%20JSON%20Logs%20and%20Privacy%20Redaction&amp;url=https%3A//omiro.site.je/blog/structured-logging-for-apis-request-ids-json-logs-and-privacy-redaction.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Structured Logging for APIs: Request IDs, JSON Logs and Privacy Redaction%20https://omiro.site.je/blog/structured-logging-for-apis-request-ids-json-logs-and-privacy-redaction.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/structured-logging-for-apis-request-ids-json-logs-and-privacy-redaction.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
