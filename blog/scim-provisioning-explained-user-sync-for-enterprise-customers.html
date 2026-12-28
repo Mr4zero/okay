@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCIM Provisioning Explained: User Sync for Enterprise Customers | Omiro Blog</title>
+  <meta name="description" content="SCIM lets an enterprise identity provider create, update and deactivate your SaaS users automatically. Here is how provisioning works, what to build first and how to test deprovisioning safely." />
+  <link rel="canonical" href="https://omiro.site.je/blog/scim-provisioning-explained-user-sync-for-enterprise-customers.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="SCIM Provisioning Explained: User Sync for Enterprise Customers | Omiro Blog" />
+  <meta property="og:description" content="SCIM lets an enterprise identity provider create, update and deactivate your SaaS users automatically. Here is how provisioning works, what to build first and how to test deprovisioning safely." />
+  <meta property="og:url" content="https://omiro.site.je/blog/scim-provisioning-explained-user-sync-for-enterprise-customers.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/4716292/pexels-photo-4716292.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SCIM Provisioning Explained: User Sync for Enterprise Customers | Omiro Blog" />
+  <meta name="twitter:description" content="SCIM lets an enterprise identity provider create, update and deactivate your SaaS users automatically. Here is how provisioning works, what to build first and how to test deprovisioning safely." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/4716292/pexels-photo-4716292.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui100" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui5"></script>
+
+  
+  
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "email": "omiro.pk@aol.com", "sameAs": ["https://instagram.com/omiro.pk"], "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/scim-provisioning-explained-user-sync-for-enterprise-customers.html#webpage", "url": "https://omiro.site.je/blog/scim-provisioning-explained-user-sync-for-enterprise-customers.html", "name": "SCIM Provisioning Explained: User Sync for Enterprise Customers", "description": "SCIM lets an enterprise identity provider create, update and deactivate your SaaS users automatically. Here is how provisioning works, what to build first and how to test deprovisioning safely.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/scim-provisioning-explained-user-sync-for-enterprise-customers.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/scim-provisioning-explained-user-sync-for-enterprise-customers.html#article"}}, {"@type": "Blog", "@id": "https://omiro.site.je/blog.html#blog", "name": "Omiro Blog", "url": "https://omiro.site.je/blog.html", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/#website"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/scim-provisioning-explained-user-sync-for-enterprise-customers.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/scim-provisioning-explained-user-sync-for-enterprise-customers.html#webpage"}, "headline": "SCIM Provisioning Explained: User Sync for Enterprise Customers", "description": "SCIM lets an enterprise identity provider create, update and deactivate your SaaS users automatically. Here is how provisioning works, what to build first and how to test deprovisioning safely.", "url": "https://omiro.site.je/blog/scim-provisioning-explained-user-sync-for-enterprise-customers.html", "inLanguage": "en", "author": {"@id": "https://omiro.site.je/#organization"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "isPartOf": {"@id": "https://omiro.site.je/blog.html#blog"}, "datePublished": "2026-12-28", "dateModified": "2026-12-28", "articleSection": "Startups", "image": "https://images.pexels.com/photos/4716292/pexels-photo-4716292.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "wordCount": 1405}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/scim-provisioning-explained-user-sync-for-enterprise-customers.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Startups", "item": "https://omiro.site.je/category/startups.html"}, {"@type": "ListItem", "position": 4, "name": "SCIM Provisioning Explained: User Sync for Enterprise Customers", "item": "https://omiro.site.je/blog/scim-provisioning-explained-user-sync-for-enterprise-customers.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Startups" data-tags="SCIM provisioning, enterprise SaaS, user sync, Okta, Microsoft Entra, deprovisioning">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/startups.html">Startups</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Startups</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span> <time datetime="2026-12-28">28 December 2026</time><span aria-hidden="true">·</span><span>Updated 28 December 2026</span><span aria-hidden="true">·</span><span>8 min read</span></p>
+        <h1>SCIM Provisioning Explained: User Sync for Enterprise Customers</h1><p>SCIM lets an enterprise identity provider create, update and deactivate your SaaS users automatically. Here is how provisioning works, what to build first and how to test deprovisioning safely.</p><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/4716292/pexels-photo-4716292.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" srcset="https://images.pexels.com/photos/4716292/pexels-photo-4716292.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/4716292/pexels-photo-4716292.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720&amp;h=405&amp;fit=crop 720w, https://images.pexels.com/photos/4716292/pexels-photo-4716292.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=506&amp;fit=crop 900w, https://images.pexels.com/photos/4716292/pexels-photo-4716292.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width: 700px) 100vw, 1100px" alt="Blue ethernet cables plugged into a network patch panel in close-up" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/4716292/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure>
+        <div class="post-body"><h2>What SCIM actually does for a SaaS product</h2><p>SCIM, the System for Cross-domain Identity Management, is the standard an enterprise customer uses to push user accounts from its identity provider, such as Okta or Microsoft Entra ID, into your application. When IT assigns an employee to your app, the identity provider creates the account. When the employee changes department, it updates attributes. When the employee leaves, it deactivates access without anyone emailing your support team.</p><p>This matters because manual user management is where enterprise deals stall and where security reviews fail. A customer with 2,000 staff will not accept a spreadsheet of invites, and its auditors will ask how quickly a leaver loses access. SCIM answers both questions with a protocol defined in RFC 7643 for the user and group schema and RFC 7644 for the HTTP operations.</p><h2>The direction of the sync surprises most founders</h2><p>Your application is the server and the identity provider is the client. You expose endpoints such as /Users and /Groups, and the customer system calls them. That is the opposite of the import job many teams first imagine, where your code polls a directory. Because the customer drives every change, your endpoints must handle creates, updates, group membership changes and deactivation in whatever order the provider sends them.</p><p>Each user carries two identifiers. The externalId is the identity provider record for that person, while id is the identifier your application assigns and returns. Store both, index both, and never use email as the only key. People change names and email addresses, companies rebrand domains, and a sync keyed only on email will eventually create a duplicate account or, worse, hand one person&#x27;s data to another.</p><figure class="post-inline-img"><img loading="lazy" src="https://images.pexels.com/photos/34804001/pexels-photo-34804001.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Laptop displaying code on a wooden desk in a softly lit workspace" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). <a href="https://www.pexels.com/photo/34804001/" target="_blank" rel="noopener">Source</a>. Illustrative image.</figcaption></figure><h2>Create, update and deactivate: the three flows to get right</h2><p>A create arrives as a POST to /Users with attributes such as userName, name, email and active status. Validate the payload, create the account in the correct customer workspace, and return the full resource with your id. If the same userName already exists, return a 409 conflict with the uniqueness error type instead of creating a twin, because identity providers retry requests that time out and a retry must be safe.</p><p>Updates arrive as PUT for a full replacement or PATCH for partial changes, and deactivation is usually a PATCH that sets active to false rather than a DELETE. Treat deactivation as the most important operation in the whole integration. It should revoke sessions, API tokens and refresh tokens immediately, not just hide the user from a list. A deactivated user who can still call your API is a security incident waiting for an auditor to find it.</p><h2>Groups, roles and the mapping problem</h2><p>Enterprise customers rarely assign users one by one. They assign groups such as Sales, Finance or Contractors, and expect your product to map each group to a role or permission set. Your SCIM implementation therefore needs group endpoints, membership updates and an admin screen where the customer maps their group names to your roles. Without that mapping screen, every onboarding becomes a support ticket and a manual database edit.</p><p>Decide early what happens when a user belongs to two mapped groups with different roles, and when a user is removed from every group. The safe defaults are to grant the highest mapped role only when the customer expects it, and to deactivate or downgrade access when no mapped group remains. Write these rules down in your help centre, because the customer&#x27;s IT admin will test exactly these edge cases during a trial.</p><h2>Authentication, errors and audit logs</h2><p>RFC 7644 does not mandate one authentication scheme, and in practice most implementations use a long-lived bearer token that the customer admin generates inside your product. Scope that token to a single workspace, show it only once, allow rotation without downtime, and log every provisioning call with the workspace, the operation, the affected user and the result. When a sync fails at 2 a.m. in another timezone, that log is the difference between a five minute fix and a lost enterprise account.</p><p>Return proper SCIM error bodies with the correct HTTP status, not generic 500 responses. A malformed attribute, a duplicate userName and an unknown group are different problems and the identity provider surfaces your error text to the admin. Clear errors also protect you: they prove the failure sits in the customer&#x27;s configuration rather than in your product, which matters during a paid proof of concept.</p><h2>A practical build order and verification test</h2><p>Build in this order: user create and update, deactivation with session revocation, filtering by userName so the provider can check whether a user exists, then groups and role mapping, and finally bulk operations only if a customer asks. Filtering is not optional in practice, because providers look users up before creating them. Test against at least one real identity provider sandbox, not only your own unit tests, since each provider sends slightly different payloads.</p><p>Finish with an end-to-end verification you can repeat before every release. Assign a test user in the identity provider and confirm the account appears with the right role. Rename the user and confirm the same account updates instead of duplicating. Unassign the user and confirm login, existing sessions and API tokens all stop working within minutes. If any step needs a manual fix, the integration is not ready to sell.</p><h2>Testing with a real identity provider sandbox</h2><p>Do not declare SCIM done after unit tests. Create a sandbox tenant in Okta or Microsoft Entra ID, connect your staging workspace and run the full cycle: assign, rename, change group, unassign. Each provider sends slightly different attribute names and PATCH operations, and those differences only appear against the real thing. Record the payloads you receive and add them as regression tests so a future refactor cannot silently break a customer&#x27;s provisioning.</p><p>Also test failure behaviour. Send a duplicate user, a user with a missing required attribute and a group that does not exist, and confirm your error responses tell the admin what to fix. Enterprise trials are often judged by an IT admin working alone at night; clear errors and a visible provisioning log decide whether your product looks enterprise-ready or fragile.</p><p>Document the integration for the customer&#x27;s IT admin as carefully as you build it. A setup guide with screenshots for Okta and Entra, the exact endpoint URL format, how to generate and rotate the token, how group mapping works and how to read the provisioning log will save support tickets on every enterprise onboarding. Include a test checklist the admin can run before inviting real users, and a named support route for provisioning failures, because an identity problem during a trial is judged as a product problem even when the cause sits in the customer&#x27;s directory configuration.</p><h2>SCIM Provisioning Explained: User Sync for Enterprise Customers checklist</h2><ul><li>Expose /Users and /Groups endpoints with filtering by userName</li><li>Store externalId and your own id separately, never key only on email</li><li>Return 409 uniqueness on retried creates instead of duplicating users</li><li>Deactivation revokes sessions, refresh tokens and API tokens immediately</li><li>Customer admin can map identity provider groups to your roles</li><li>Log every provisioning call per workspace for support and audit</li></ul><p>Keep reading: <a href="/blog/saas-pricing-tiers-feature-gates-usage-limits-and-upgrade-triggers.html">SaaS Pricing Tiers: Feature Gates, Usage Limits and Upgrade Triggers</a> and <a href="/blog/saas-vs-custom-software-cost-comparison.html">SaaS vs Custom Software: 3 Year Cost Comparison</a> and <a href="/blog/vanta-layoffs-scaling-saas.html">Growing Sluggish: Scaling Pains Every SaaS Team Hits</a>. More in <a href="/category/startups.html">Startups</a>.</p><h2>Frequently asked questions</h2><div class="post-faq"><details><summary>Do I need SCIM before I have enterprise customers?</summary><p>No. Build it when a real prospect asks for it in a security review or when manual provisioning starts costing support time. But design your user model early with external identifiers and workspace roles so adding SCIM later is an integration project, not a data migration.</p></details><details><summary>Is SCIM the same as single sign-on?</summary><p>No. Single sign-on, usually SAML or OpenID Connect, proves who a user is at login. SCIM manages the account lifecycle before and after login: creation, attribute updates, group membership and deactivation. Enterprise customers often require both together.</p></details><details><summary>What happens when an employee leaves the customer company?</summary><p>The identity provider sends a deactivation, typically setting active to false. Your product should block login and revoke active sessions and tokens at once, while keeping the user&#x27;s historical data for audit and ownership transfer according to your retention policy.</p></details></div><h2>Sources</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc7644" target="_blank" rel="noopener">RFC 7644: SCIM Protocol</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc7643" target="_blank" rel="noopener">RFC 7643: SCIM Core Schema</a></li><li><a href="https://learn.microsoft.com/en-us/entra/identity/app-provisioning/use-scim-to-provision-users-and-groups" target="_blank" rel="noopener">Microsoft Entra SCIM provisioning</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=SCIM%20Provisioning%20Explained:%20User%20Sync%20for%20Enterprise%20Customers&amp;url=https%3A//omiro.site.je/blog/scim-provisioning-explained-user-sync-for-enterprise-customers.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=SCIM Provisioning Explained: User Sync for Enterprise Customers%20https://omiro.site.je/blog/scim-provisioning-explained-user-sync-for-enterprise-customers.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/scim-provisioning-explained-user-sync-for-enterprise-customers.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
