@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OMIRO Feedback</title><meta name="description" content="Share feedback to help OMIRO improve practical technology guidance for Pakistan.">
+<style>body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(150deg,#dbeafe,#f4f8ff);color:#172033}.wrap{max-width:760px;margin:auto;padding:24px 16px 40px}.card{background:rgba(255,255,255,.92);border:1px solid #c7ddfb;border-radius:24px;padding:26px;box-shadow:0 18px 45px rgba(11,59,143,.14)}h1{color:#071a38;margin:10px 0}.logo{width:64px;height:64px;border-radius:16px}.rating{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;margin:14px 0}.rating label{border:1px solid #c7ddfb;border-radius:12px;padding:12px 0;text-align:center;font-weight:700;cursor:pointer;background:#eff6ff}.rating input{display:none}.rating label:has(input:checked){background:#1767d8;color:white}label.field{display:block;font-weight:700;margin:18px 0 7px}input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{width:100%;box-sizing:border-box;border:1px solid #c7ddfb;border-radius:14px;padding:13px;font-size:16px;background:white}.checks{display:grid;gap:9px}.btn{margin-top:22px;border:0;border-radius:999px;padding:14px 26px;background:linear-gradient(135deg,#38bdf8,#1767d8);color:white;font-size:16px;font-weight:700;cursor:pointer}.note{font-size:13px;line-height:1.6;color:#64748b}@media(max-width:600px){.rating{grid-template-columns:repeat(6,1fr)}.card{padding:20px}}</style></head>
+<body><main class="wrap"><section class="card">
+<img class="logo" src="https://omiro.site.je/omiro-logo-animation-email.gif" alt="OMIRO animated logo">
+<h1>Help OMIRO serve you better</h1>
+<p>Your feedback helps us improve prices, payments, availability and tutorial guides for Pakistan readers.</p>
+<form action="https://formsubmit.co/omiro.pk@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New OMIRO feedback">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="source" id="source" value="website">
+<input type="hidden" name="guide_url" id="guide_url" value="">
+<label class="field">How likely are you to recommend OMIRO to a friend or colleague?</label>
+<div class="rating" id="rating"></div>
+<div class="note">0 means not likely at all. 10 means extremely likely.</div>
+<label class="field" for="business_name">Business name</label>
+<input id="business_name" name="business_name" type="text" placeholder="Your business or shop name" required>
+<label class="field" for="whatsapp">WhatsApp number</label>
+<input id="whatsapp" name="whatsapp" type="tel" placeholder="03xx xxxxxxx" required>
+<label class="field" for="city">City</label>
+<input id="city" name="city" type="text" placeholder="Example: Gujranwala, Lahore, Karachi" required>
+<label class="field" for="business_category">Business category</label>
+<select id="business_category" name="business_category" required><option value="">Select business category</option><option>Shop or retail</option><option>Restaurant or cafe</option><option>Clinic or health</option><option>Salon or beauty</option><option>Repair or services</option><option>Wholesale or manufacturing</option><option>Education or coaching</option><option>Real estate</option><option>Travel</option><option>Online store</option><option>Other</option></select>
+<label class="field" for="website_status">Do you have a website?</label>
+<select id="website_status" name="website_status" required><option value="">Select one</option><option>Yes, website hai</option><option>No, website nahi hai</option><option>Only Facebook Instagram WhatsApp</option><option>Website hai lekin improve karni hai</option></select>
+<label class="field" for="website_url">Website link, optional if no website</label>
+<input id="website_url" name="website_url" type="url" placeholder="https://yourwebsite.com">
+<label class="field" for="social_links">Facebook or Instagram link, optional</label>
+<input id="social_links" name="social_links" type="text" placeholder="Facebook or Instagram page link">
+<label class="field" for="services">Products or services</label>
+<textarea id="services" name="services" rows="3" placeholder="What do you sell or provide?" required></textarea>
+<label class="field" for="requirement">What do you need?</label>
+<div class="checks">
+<label><input type="checkbox" name="requirement[]" value="New website"> New website</label>
+<label><input type="checkbox" name="requirement[]" value="Website fix bugs"> Website mistakes or bugs fix</label>
+<label><input type="checkbox" name="requirement[]" value="SEO"> SEO and Google visibility</label>
+<label><input type="checkbox" name="requirement[]" value="WhatsApp orders"> WhatsApp orders setup</label>
+<label><input type="checkbox" name="requirement[]" value="Online store"> Online store</label>
+<label><input type="checkbox" name="requirement[]" value="Domain"> Domain registration</label>
+<label><input type="checkbox" name="requirement[]" value="Hosting"> Hosting setup</label>
+<label><input type="checkbox" name="requirement[]" value="Business email"> Business email</label>
+<label><input type="checkbox" name="requirement[]" value="Feedback only"> Feedback only</label>
+</div>
+<label class="field" for="budget">Budget range, optional</label>
+<select id="budget" name="budget"><option value="">Select budget</option><option>Under PKR 30,000</option><option>PKR 30,000 to 75,000</option><option>PKR 75,000 to 150,000</option><option>PKR 150,000 plus</option><option>Not decided</option></select>
+<label class="field" for="timeline">Timeline</label>
+<select id="timeline" name="timeline"><option value="">Select timeline</option><option>Urgent</option><option>Within 2 weeks</option><option>Within 1 month</option><option>Just exploring</option></select>
+<label class="field" for="category">Which topic did you read?</label>
+<select id="category" name="category" required><option value="">Select category</option><option>Prices and buying guides</option><option>Payments</option><option>Mobile and telecom</option><option>AI tools</option><option>Developer guides</option><option>Software tutorials</option><option>Other</option></select>
+<label class="field">What was useful?</label>
+<div class="checks">
+<label><input type="checkbox" name="useful[]" value="Clear price"> Clear price</label>
+<label><input type="checkbox" name="useful[]" value="Payment options"> Payment options</label>
+<label><input type="checkbox" name="useful[]" value="Availability"> Availability</label>
+<label><input type="checkbox" name="useful[]" value="Step by step tutorial"> Step by step tutorial</label>
+<label><input type="checkbox" name="useful[]" value="Checklist"> Checklist</label>
+</div>
+<label class="field" for="improve">What should OMIRO improve?</label>
+<textarea id="improve" name="improve" rows="4" placeholder="Tell us what was unclear or missing"></textarea>
+<label class="field" for="topic_request">Which topic should we cover next?</label>
+<input id="topic_request" name="topic_request" type="text" placeholder="Example: best budget phone under PKR 50,000">
+<label class="field" for="email">Email, optional</label>
+<input id="email" name="email" type="email" placeholder="you@example.com">
+<label class="field"><input type="checkbox" name="consent" value="yes" required> I agree OMIRO may use this feedback to improve its guides.</label>
+<button class="btn" type="submit">Send feedback</button>
+<p class="note">Feedback goes to OMIRO email for review. Do not send passwords, payment details or private documents.</p>
+</form></section></main>
+<script>
+const rating=document.getElementById('rating');
+for(let i=0;i<=10;i++){const l=document.createElement('label');l.innerHTML=`<input type="radio" name="nps_rating" value="${i}" required>${i}`;rating.appendChild(l)}
+const q=new URLSearchParams(location.search);
+const r=q.get('rating'); if(r!==null){const el=document.querySelector(`input[name="nps_rating"][value="${r}"]`); if(el) el.checked=true;}
+document.getElementById('source').value=q.get('source')||'website';
+document.getElementById('guide_url').value=q.get('guide')||document.referrer||'';
+</script></body></html>
