@@ -267,8 +267,9 @@
 
   /* ui68 portal homepage: hero 1+4, Latest grid with Show More, Top
      Headlines, Popular, category bands (featured + list) and In Brief.
-     Each section is allocated distinct articles so no thumbnail repeats
-     on the homepage. Synced from /blog.html, the single source of truth. */
+     Latest always starts with the newest articles (overlapping the
+     Top stories hero by design); every other section is allocated
+     distinct articles so no other thumbnail repeats on the homepage. Synced from /blog.html, the single source of truth. */
   function heroCardHTML(p, big) {
     return '<a class="portal-hero-card' + (big ? " portal-hero-big" : "") + '" href="' + escHtml(p.url) + '">' +
       "<img" + imgAttrs(p, true) + '><span class="portal-hero-shade" aria-hidden="true"></span>' +
@@ -300,7 +301,12 @@
       return out;
     }
     var hero = take(posts, 5);
-    var latestPosts = take(posts, 16);
+    /* Latest tab must always start with the newest articles, even though
+       Top stories (hero) shows the same newest five. Allocate Latest
+       independently from the date-sorted list, then mark its slugs used
+       so Headlines/Popular/bands/In Brief still never repeat a card. */
+    var latestPosts = posts.filter(function (p) { return p.img; }).slice(0, 16);
+    latestPosts.forEach(function (p) { used[p.slug] = true; });
     var headlinePosts = take(posts, 5);
     var popularPosts = take(posts, 4); /* Latest first. Old articles are promoted only with verified demand data, which is not available here. */
     var cats = ["AI", "Startups", "Hosting", "Web Development", "SEO", "Security"];
