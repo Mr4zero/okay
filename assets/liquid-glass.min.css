@@ -334,3 +334,30 @@ button.is-loading{pointer-events:none;opacity:.78}
 .app.dark .topbar{background:#0d1930 !important}
 .topbar .nav{background:#ffffff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 .app.dark .topbar .nav{background:#14203c !important}
+
+/* ===== mobile defects fix 2026-12-30: logo contain, table cards, pagination wrap, cookie overlap ===== */
+.post-body img[src*="bank-logos"],.post-body img[src*="logo"],.post-body img[alt*="logo" i],img.post-hero-photo[src*="bank-logos"]{object-fit:contain !important;background:#fff !important}
+@media (max-width:760px){
+  .post-body img[src*="bank-logos"],.post-body img[src*="logo"],.post-body img[alt*="logo" i]{width:100% !important;height:auto !important;max-height:300px;padding:18px;box-sizing:border-box}
+  .post-hero-img img[src*="bank-logos"]{height:auto !important;aspect-ratio:16/9}
+  /* tables become section block cards */
+  .table-scroll{overflow:visible !important;border:0 !important;background:transparent !important;box-shadow:none !important;border-radius:0}
+  .omiro-table-hint{display:none !important}
+  .post-body table,.table-scroll table{display:block !important;width:100% !important;min-width:0 !important;max-width:100% !important;overflow:visible !important;border:0 !important;background:transparent !important;box-shadow:none !important}
+  .post-body table thead,.table-scroll table thead{display:none !important}
+  .post-body table tbody,.table-scroll table tbody{display:block}
+  .post-body table tr,.table-scroll table tr{display:block;background:var(--lg-bg-strong,#fff);border:1px solid var(--lg-border,rgba(31,58,120,.16));border-radius:18px;padding:14px 16px;margin:0 0 14px;box-shadow:0 6px 18px rgba(2,6,23,.06)}
+  .post-body table td,.table-scroll table td{display:flex !important;justify-content:space-between;align-items:flex-start;gap:16px;width:auto !important;min-width:0 !important;max-width:none !important;position:static !important;padding:8px 0 !important;border:0 !important;border-bottom:1px solid rgba(31,58,120,.08) !important;background:transparent !important;text-align:right;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+  .post-body table td:last-child,.table-scroll table td:last-child{border-bottom:0 !important}
+  .post-body table td::before,.table-scroll table td::before{content:attr(data-label);font-weight:800;text-align:left;color:var(--lg-text,#0b1730);flex:0 0 38%}
+  .post-body table td:first-child,.table-scroll table td:first-child{font-size:16px;font-weight:800}
+  .post-body table caption,.table-scroll caption{display:block;position:static !important;max-width:100% !important;padding:0 0 10px}
+  /* pagination: wrap from 1, no horizontal scroll, no scrollbar line */
+  .archive-pagination{flex-wrap:wrap !important;overflow:visible !important;justify-content:center;gap:8px;padding:6px 2px 10px;scrollbar-width:none}
+  .archive-pagination::-webkit-scrollbar{display:none}
+  .archive-pagination .cat-pill{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 12px}
+  .archive-pagination .cat-pill.is-active{background:#1767d8 !important;color:#fff !important;border-color:#1767d8 !important;font-weight:800}
+  /* cookie settings: smaller, less overlap */
+  .omiro-cookie-settings{left:10px !important;bottom:10px !important;padding:7px 10px !important;font-size:12px !important;opacity:.94}
+  body{padding-bottom:0}
+}
