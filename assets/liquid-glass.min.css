@@ -328,3 +328,9 @@ button.is-loading{pointer-events:none;opacity:.78}
   button,[role="button"]{transition:none !important}
   button:active,[role="button"]:active{transform:none !important}
 }
+
+/* Day 2 fix 2026-12-29: sticky header fully opaque, no text show-through */
+.topbar{background:#ffffff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+.app.dark .topbar{background:#0d1930 !important}
+.topbar .nav{background:#ffffff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+.app.dark .topbar .nav{background:#14203c !important}
