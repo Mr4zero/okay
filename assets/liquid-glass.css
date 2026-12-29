@@ -3731,9 +3731,10 @@ button.is-loading{pointer-events:none;opacity:.78}
   .archive-pagination::-webkit-scrollbar{display:none}
   .archive-pagination .cat-pill{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 12px}
   .archive-pagination .cat-pill.is-active{background:#1767d8 !important;color:#fff !important;border-color:#1767d8 !important;font-weight:800}
-  /* cookie settings: smaller, less overlap */
-  .omiro-cookie-settings{left:10px !important;bottom:10px !important;padding:7px 10px !important;font-size:12px !important;opacity:.94}
-  body{padding-bottom:0}
+  /* cookie settings: 44px icon button in bottom safe area, no content overlap */
+  .omiro-cookie-settings{left:max(10px,env(safe-area-inset-left)) !important;bottom:calc(10px + env(safe-area-inset-bottom)) !important;width:44px !important;height:44px !important;min-height:44px;padding:0 !important;border-radius:50% !important;opacity:.97}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  html{scroll-padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 }
 
 /* ===== desktop article fix 2026-12-30: logo figure + table in article column ===== */
