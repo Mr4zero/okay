@@ -77,3 +77,12 @@
     anchor.parentNode.insertBefore(box, anchor);
   }
 })();
+
+/* mobile table cards: label each cell from its header (2026-12-30) */
+(function(){var tables=document.querySelectorAll(".post-body table");tables.forEach(function(tb){
+  var heads=Array.prototype.map.call(tb.querySelectorAll("thead th"),function(th){return th.textContent.trim();});
+  if(!heads.length){var fr=tb.querySelector("tr");if(fr)heads=Array.prototype.map.call(fr.querySelectorAll("th"),function(th){return th.textContent.trim();});}
+  tb.querySelectorAll("tbody tr, tr").forEach(function(tr){
+    Array.prototype.forEach.call(tr.querySelectorAll("td"),function(td,i){if(heads[i]&&!td.getAttribute("data-label"))td.setAttribute("data-label",heads[i]);});
+  });
+});})();

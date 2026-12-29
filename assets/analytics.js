@@ -239,7 +239,7 @@
       ".omiro-consent-options small{display:block;color:#52627a;margin-top:3px;line-height:1.4}.omiro-consent-options input{width:22px;height:22px;flex:0 0 auto}" +
       ".omiro-consent-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.omiro-consent-actions button{border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer;border:1px solid #1767d8}" +
       ".omiro-consent .omiro-consent-actions button.omiro-consent-reject,.omiro-consent .omiro-consent-actions button.omiro-consent-customize{background:#fff!important;color:#0b3b8f!important}.omiro-consent .omiro-consent-actions button.omiro-consent-accept{background:#1767d8!important;color:#fff!important}" +
-      ".omiro-cookie-settings{position:fixed;left:14px;bottom:14px;z-index:9998;border:1px solid #c7ddfb;background:#fff;color:#0b3b8f;border-radius:999px;padding:9px 13px;font:700 13px Arial,sans-serif;box-shadow:0 8px 24px rgba(2,6,23,.16);cursor:pointer}" +
+      ".omiro-cookie-settings{position:fixed;left:10px;bottom:10px;z-index:9998;border:1px solid #c7ddfb;background:#fff;color:#0b3b8f;border-radius:999px;padding:9px 13px;font:700 13px Arial,sans-serif;box-shadow:0 8px 24px rgba(2,6,23,.16);cursor:pointer}" +
       "@media(max-width:600px){.omiro-consent{inset:auto 10px 10px 10px}.omiro-consent-card{padding:16px;border-radius:16px}.omiro-consent-actions{display:grid}.omiro-consent-actions button{width:100%}}";
     document.head.appendChild(style);
   }
