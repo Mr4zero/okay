@@ -109,11 +109,12 @@ AddType text/plain .txt
   </FilesMatch>
 </IfModule>
 
-# ui83 cache: HTML CSS JS always revalidate
+# ui83 cache revised 2026-12-30: HTML revalidates; versioned CSS/JS (?v=) cache long
 <IfModule mod_headers.c>
-  <FilesMatch "\.(html|css|js)$">
-    Header set Cache-Control "no-cache, no-store, must-revalidate"
-    Header set Pragma "no-cache"
-    Header set Expires "0"
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 </IfModule>
