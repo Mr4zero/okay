@@ -357,13 +357,25 @@ radial-gradient(760px 480px at 90% 110%,rgba(13,148,136,.16),transparent 60%),#0
 .lock{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;
 background:rgba(79,70,229,.12);border:1px solid var(--border);margin-bottom:16px}
 .lock svg{width:25px;height:25px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round}
+.verdict{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+.verdict .big{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.priority{list-style:none}
+.priority li{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--border);font-size:14.5px;line-height:1.5}
+.priority li:last-child{border-bottom:0}
+.p-tag{flex:none;height:fit-content;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:750;
+background:rgba(180,35,24,.10);color:var(--bad);border:1px solid rgba(180,35,24,.32)}
+.p-tag.p1{background:rgba(180,83,9,.10);color:var(--warn);border-color:rgba(180,83,9,.32)}
+.p-tag.p2{background:rgba(79,70,229,.10);color:var(--accent);border-color:rgba(79,70,229,.28)}
 .mobile-nav{display:none}
 footer{color:var(--faint);font-size:12.5px;line-height:1.6;margin-top:8px}
 @media(max-width:900px){
   .layout{grid-template-columns:1fr}
   aside{display:none}
   main{padding:16px 14px calc(96px + env(safe-area-inset-bottom))}
-  .grid2,.grid3{grid-template-columns:1fr}
+  .grid2,.grid3,.verdict{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:13px}.kpi .v{font-size:25px}.card{padding:16px}
+  .funnel div{flex-wrap:wrap;padding:12px 13px}
   h1{font-size:23px}
   .search{min-width:0;width:100%}
   table,thead,tbody,tr,td{display:block;width:100%}
@@ -464,22 +476,58 @@ footer{color:var(--faint);font-size:12.5px;line-height:1.6;margin-top:8px}
   <p id="askmsg" class="small muted" role="status" style="margin-bottom:10px"></p>
 
 <?php if ($section === 'overview'): ?>
+  <div class="card verdict">
+    <div><h2>Executive verdict, 30 Dec 2026</h2>
+      <p class="big">Phase 1 publication active hai. Scale ready hai, proof abhi nahi.</p>
+      <p class="muted small" style="margin-top:8px;line-height:1.6">806 articles publish hain lekin
+      Search Console mein sirf 1 of 1,052 discovered indexed hai (0.1%). Outreach mein 7 contacted,
+      replies 0. Clients 0, revenue none recorded. Agla kaam volume nahi, indexing aur reply proof hai.</p>
+      <p style="margin-top:10px"><?php badge('Phase 1 active','ok'); ?> <?php badge('Phase 2/3 approval pending','warn'); ?>
+      <?php badge('Manual sync snapshot','warn'); ?></p></div>
+    <div><h2>Asal blocker</h2>
+      <?php bar('Indexed',1,1052,'1,051 discovered URLs indexed nahi. Impressions 17, clicks 0, position 13.1.','bad'); ?>
+      <?php bar('Reply rate',0,7,'0 of 7 contacted. Day 4 follow-up 2 Jan, exact approval lazmi.','bad'); ?>
+      <p class="small muted">Source: Search Console read 30 Dec, CRM ledger 29 Dec. Live API NOT CONNECTED.</p></div>
+    <div><h2>Aj ka faisla sirf owner ka</h2>
+      <ul class="plain">
+        <li>30 to 40 articles ka period confirm <?php badge('Pending','warn'); ?></li>
+        <li>Zero-cost SEO stack ya paid data <?php badge('Pending','warn'); ?></li>
+        <li>Day 4 follow-up exact text approval <?php badge('2 Jan','warn'); ?></li>
+      </ul></div>
+  </div>
   <section class="kpis">
-    <?php kpi('Articles','806','24 categories, 138 developer guides','latest first'); ?>
-    <?php kpi('Prospects','20','Contacted 7, suppressed 1','replies 0'); ?>
-    <?php kpi('Clients','0','Revenue none recorded','no fake data'); ?>
-    <?php kpi('Indexed','1','of 1,052 discovered, Search Console','main blocker'); ?>
-    <?php kpi('Outreach sent','7','of 8 attempted, 1 bounced','29 Dec'); ?>
-    <?php kpi('Templates','32','64 template mails in ledger','plain text ready'); ?>
+    <?php kpi('Articles','806','24 categories, 138 developer guides','site count 30 Dec'); ?>
+    <?php kpi('Prospects','20','Contacted 7 (35%), suppressed 1 (5%)','CRM records'); ?>
+    <?php kpi('Clients','0','Revenue none recorded','actual, no fake'); ?>
+    <?php kpi('Indexed','1','of 1,052 discovered (0.1%)','GSC 30 Dec'); ?>
+    <?php kpi('Outreach sent','7','of 8 attempted, 1 bounced, replies 0','ledger 29 Dec'); ?>
+    <?php kpi('Templates','32','64 template mails in ledger','delivery NOT proven'); ?>
   </section>
+  <div class="card"><h2>Next actions, priority order</h2>
+    <p class="muted small">Har action ka owner aur approval gate clear hai. Approval wala kaam confirm kiye baghair nahi hoga.</p>
+    <ul class="priority">
+      <li><span class="p-tag">P0</span><span><strong>Indexing evidence:</strong> sitemap children aur indexed URL verify karo,
+      internal linking se priority pages ko support do. Owner Muse + mimi. Resubmit ya request indexing sirf Usama approval se.</span></li>
+      <li><span class="p-tag">P0</span><span><strong>Day 4 follow-up, 2 Jan:</strong> 7 contacted prospects ke liye exact recipient,
+      subject aur body tayyar karke Usama approval lo. MM Bakery suppressed rahega, email nahi jayega.</span></li>
+      <li><span class="p-tag p1">P1</span><span><strong>Segment A gap:</strong> 10 prospects mein contacted 0 hai.
+      Pehle research aur exact problem evidence, phir outreach approval. Bookland aur Gujranwala Cheese WhatsApp route alag approval.</span></li>
+      <li><span class="p-tag p1">P1</span><span><strong>Measurement fresh check:</strong> GA4 current NOT TESTED, Bing sitemap Processing.
+      Signed-in evidence ke baghair traffic ya organic growth claim nahi.</span></li>
+      <li><span class="p-tag p2">P2</span><span><strong>Content pace faisla:</strong> 30 to 40 target ka period aur zero-cost ya paid
+      SEO data confirm karo, quality gates har surat barqarar.</span></li>
+    </ul>
+    <?php ask_btns('Executive Dashboard'); ?>
+  </div>
   <div class="grid2">
     <div class="card"><h2>Sales funnel, denominator har stage par</h2>
-      <p class="muted small">Actual CRM records. Drop-off yahi hai, contacted ke baad reply zero.</p>
+      <p class="muted small">Actual CRM records. Drop-off yahi hai, contacted ke baad reply zero.
+      Zero stages label parhne ke liye minimum width par hain, asal value 0 hai.</p>
       <div class="funnel">
-        <div style="background:#312e81;width:100%"><span>Prospects researched</span><span>20 / 20</span></div>
-        <div style="background:#4f46e5;width:72%"><span>Contacted</span><span>7 / 20 (35%)</span></div>
-        <div style="background:#0d9488;width:52%"><span>Replies</span><span>0 / 7 (0%)</span></div>
-        <div style="background:#64748b;width:40%"><span>Clients won</span><span>0 / 20</span></div>
+        <div style="background:#312e81;width:100%"><span>Prospects researched</span><span>20 / 20 (100%)</span></div>
+        <div style="background:#4f46e5;width:35%;min-width:190px"><span>Contacted</span><span>7 / 20 (35%)</span></div>
+        <div style="background:#b42318;width:35%;min-width:190px"><span>Replies</span><span>0 / 7 (0%)</span></div>
+        <div style="background:#64748b;width:35%;min-width:190px"><span>Clients won</span><span>0 / 20 (0%)</span></div>
       </div>
       <div class="insight"><strong>Insight:</strong> Segment A contacted 0 hai, saari outreach Segment B par gayi.
       Next action Day 4 follow-up 2 Jan, exact approval ke sath.</div>
@@ -489,7 +537,7 @@ footer{color:var(--faint);font-size:12.5px;line-height:1.6;margin-top:8px}
       <p class="muted small">Search Console read 30 Dec 2026. Live API NOT CONNECTED.</p>
       <?php bar('Discovered URLs',1052,1052,'Sitemap Success. Blog 803, categories 24, core 225 read time par.'); ?>
       <?php bar('Indexed',1,1052,'Indexing asal blocker hai, article volume nahi.','bad'); ?>
-      <?php bar('Impressions 28 days',17,17,'Clicks 0, CTR 0%, average position 13.1.','warn'); ?>
+      <?php bar('Impressions 28 days',17,1052,'17 impressions, clicks 0, CTR 0%, average position 13.1. Bar discovered ke against hai.','warn'); ?>
       <div class="insight"><strong>Insight:</strong> 806 articles ke against 1 indexed. Pehle indexing evidence,
       phir paid keyword data ka faisla.</div>
     </div>
@@ -501,13 +549,15 @@ footer{color:var(--faint);font-size:12.5px;line-height:1.6;margin-top:8px}
     <div class="card"><h2>Pipeline stages</h2>
       <?php foreach ($stageCounts as $stage=>$n) bar($stage,$n,20,'Stage conversion denominator 20.'); ?>
     </div>
-    <div class="card"><h2>Pending owner decisions</h2>
+    <div class="card"><h2>Data confidence</h2>
       <ul class="plain">
-        <li>30 to 40 articles weekly hai ya nahi <?php badge('Pending','warn'); ?></li>
-        <li>Zero-cost SEO stack ya paid data <?php badge('Pending','warn'); ?></li>
-        <li>Day 4 follow-up exact text approval <?php badge('2 Jan','warn'); ?></li>
-        <li>Bookland, Gujranwala Cheese WhatsApp route <?php badge('Approval','warn'); ?></li>
+        <li>Articles 806, prospects 20, ledger 8 <?php badge('Actual records','ok'); ?></li>
+        <li>Search Console 1,052 / 1 / 17 / 0 <?php badge('Read 30 Dec','warn'); ?></li>
+        <li>GA4 current, keyword volume <?php badge('NOT TESTED','bad'); ?></li>
+        <li>GSC, GA4, Bing API, direct send <?php badge('NOT CONNECTED','bad'); ?></li>
       </ul>
+      <div class="insight"><strong>Insight:</strong> Dashboard manual sync snapshot hai.
+      Fresh measurement ke baghair growth claim nahi banta.</div>
     </div>
   </div>
 
