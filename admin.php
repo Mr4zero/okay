@@ -1,23 +1,20 @@
 <?php
-// OMIRO Admin Panel — runs on omiro.site.je itself (InfinityFree PHP).
-// No doorway, no external redirect for the panel. Password is set by the
-// owner on first run; only its hash is stored server-side in admin-data/
-// (web-denied). No secret or contact detail lives in this file or the repo.
+// OMIRO Admin Panel, primary original panel on omiro.site.je/admin (PHP).
+// Same modules, data and charts as the Muse panel. Password set by owner
+// on first run, only hash stored in admin-data/ (web-denied). No secret or
+// contact detail in this file. Records snapshot labelled with sync date.
 declare(strict_types=1);
 
 $DATA_DIR = __DIR__ . '/admin-data';
 $CONFIG   = $DATA_DIR . '/config.php';
 $ATTEMPTS = $DATA_DIR . '/attempts.json';
-$IDLE_MAX = 1800; // 30 minutes
+$AUDIT    = $DATA_DIR . '/audit.json';
+$IDLE_MAX = 1800;
 
 header('X-Robots-Tag: noindex, nofollow, noarchive');
 header('Cache-Control: no-store, private');
 header('Referrer-Policy: no-referrer');
-
-session_set_cookie_params([
-    'lifetime' => 0, 'path' => '/', 'secure' => true,
-    'httponly' => true, 'samesite' => 'Lax',
-]);
+session_set_cookie_params(['lifetime'=>0,'path'=>'/','secure'=>true,'httponly'=>true,'samesite'=>'Lax']);
 session_name('omiro_admin');
 session_start();
 
@@ -27,8 +24,7 @@ function csrf(): string {
     return $_SESSION['csrf'];
 }
 function csrf_ok(): bool {
-    return isset($_POST['csrf'], $_SESSION['csrf'])
-        && hash_equals($_SESSION['csrf'], (string)$_POST['csrf']);
+    return isset($_POST['csrf'], $_SESSION['csrf']) && hash_equals($_SESSION['csrf'], (string)$_POST['csrf']);
 }
 function load_config(string $file): ?array {
     if (!is_file($file)) return null;
@@ -38,7 +34,7 @@ function load_config(string $file): ?array {
 function save_config(string $dir, string $file, string $hash): bool {
     if (!is_dir($dir)) @mkdir($dir, 0755, true);
     $body = "<?php\n// OMIRO admin password hash. Web access denied via .htaccess.\nreturn "
-        . var_export(['hash' => $hash, 'created' => gmdate('c')], true) . ";\n";
+        . var_export(['hash'=>$hash,'created'=>gmdate('c')], true) . ";\n";
     $tmp = $file . '.tmp-' . bin2hex(random_bytes(4));
     if (@file_put_contents($tmp, $body, LOCK_EX) === false) return false;
     @chmod($tmp, 0600);
@@ -49,24 +45,35 @@ function attempts(string $file): array {
     $a = $raw ? json_decode($raw, true) : null;
     return is_array($a) ? $a : [];
 }
-function attempt_key(): string {
-    return hash('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
-}
+function attempt_key(): string { return hash('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown')); }
 function locked_out(string $file): int {
     $a = attempts($file); $k = attempt_key();
     if (!isset($a[$k])) return 0;
-    [$count, $until] = [$a[$k]['c'] ?? 0, $a[$k]['u'] ?? 0];
-    return ($count >= 5 && $until > time()) ? (int)ceil(($until - time()) / 60) : 0;
+    return (($a[$k]['c'] ?? 0) >= 5 && ($a[$k]['u'] ?? 0) > time())
+        ? (int)ceil((($a[$k]['u']) - time()) / 60) : 0;
 }
 function record_fail(string $file): void {
     $a = attempts($file); $k = attempt_key();
     $c = ($a[$k]['c'] ?? 0) + 1;
-    $a[$k] = ['c' => $c, 'u' => $c >= 5 ? time() + 900 : 0];
+    $a[$k] = ['c'=>$c, 'u'=>$c >= 5 ? time() + 900 : 0];
     @file_put_contents($file, json_encode($a), LOCK_EX);
 }
 function clear_fails(string $file): void {
     $a = attempts($file); unset($a[attempt_key()]);
     @file_put_contents($file, json_encode($a), LOCK_EX);
+}
+function audit_log(string $file, array $entry): void {
+    $raw = @file_get_contents($file);
+    $rows = $raw ? json_decode($raw, true) : [];
+    if (!is_array($rows)) $rows = [];
+    array_unshift($rows, $entry);
+    $rows = array_slice($rows, 0, 300);
+    @file_put_contents($file, json_encode($rows), LOCK_EX);
+}
+function audit_rows(string $file): array {
+    $raw = @file_get_contents($file);
+    $rows = $raw ? json_decode($raw, true) : [];
+    return is_array($rows) ? $rows : [];
 }
 
 $config  = load_config($CONFIG);
@@ -84,8 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (strlen($p1) < 10) $error = 'Password must be at least 10 characters.';
         elseif (!hash_equals($p1, $p2)) $error = 'Passwords do not match.';
         elseif (!save_config($DATA_DIR, $CONFIG, password_hash($p1, PASSWORD_DEFAULT))) {
-            $error = 'Server could not save the password (admin-data not writable). '
-                   . 'Check hosting file permissions, then retry.';
+            $error = 'Server could not save the password (admin-data not writable). Check hosting permissions, then retry.';
         } else {
             session_regenerate_id(true);
             $_SESSION['admin'] = true; $_SESSION['seen'] = time();
@@ -101,13 +107,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['admin'] = true; $_SESSION['seen'] = time();
             $_SESSION['csrf'] = bin2hex(random_bytes(32));
             header('Location: /admin'); exit;
-        } else {
-            record_fail($ATTEMPTS);
-            $error = 'Wrong password.';
-        }
+        } else { record_fail($ATTEMPTS); $error = 'Wrong password.'; }
     } elseif ($action === 'logout' && $authed) {
-        $_SESSION = [];
-        session_destroy();
+        $_SESSION = []; session_destroy();
         header('Location: /admin'); exit;
     } elseif ($action === 'change' && $authed && !$isSetup) {
         $cur = (string)($_POST['current'] ?? '');
@@ -118,53 +120,58 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         elseif (!save_config($DATA_DIR, $CONFIG, password_hash($p1, PASSWORD_DEFAULT))) {
             $error = 'Server could not save the new password.';
         } else $notice = 'Password changed.';
+    } elseif ($action === 'dispatch' && $authed) {
+        $clean = function ($v, $max) { return mb_substr(trim(preg_replace('/[^\p{L}\p{N} .,_\/x+-]/u', '', (string)$v)), 0, $max); };
+        audit_log($AUDIT, [
+            'at' => gmdate('c'), 'actor' => 'Owner (website admin)',
+            'target' => $clean($_POST['target'] ?? '', 20),
+            'module' => $clean($_POST['module'] ?? '', 60),
+            'record' => $clean($_POST['record'] ?? '', 120),
+            'device' => $clean($_POST['device'] ?? '', 40),
+            'screen' => $clean($_POST['screen'] ?? '', 20),
+            'result' => 'Prompt copied, Muse opened by owner click. Direct send NOT CONNECTED.',
+        ]);
+        header('Content-Type: application/json');
+        echo json_encode(['ok' => true]); exit;
     }
     $config  = load_config($CONFIG);
     $isSetup = $config === null;
     $authed  = !empty($_SESSION['admin']);
 }
 
-// ---------- Actual records snapshot (synced 2026-12-30, labelled in UI) ----------
+// ---------- Actual records, same data as Muse panel, synced 2026-12-30 ----------
 $SNAPSHOT_DATE = '30 December 2026';
-$KPI = [
-    ['Articles published', '806', 'Live site count'],
-    ['Categories', '24', 'Developer guides 138'],
-    ['Prospects', '20', 'Contacted 7, suppressed 1'],
-    ['Replies', '0', 'Outreach ledger 8 attempted'],
-    ['Clients', '0', 'Revenue none recorded'],
-    ['Indexed pages', '1', 'of 1,052 discovered (Search Console)'],
+$PROSPECTS = [
+    ['Bookland Rahwali Cantt','Gujranwala','Books and uniforms','Research complete','Top 5 review','Segment A, no website'],
+    ['Awais Shopping Center','Gujranwala','Stationery','Research complete','Backlog','Segment A, no website'],
+    ['ZH Kitchen','Gujranwala','Homemade food','Research complete','Backlog','Segment A, no website'],
+    ['Ghazi Home Interior','Gujranwala','Home decor','Research complete','Backlog','Segment A, no website'],
+    ['Abdul Kabir Commission Shop','Gujranwala','Wholesale vegetables','Research complete','Backlog','Segment A, no website'],
+    ['WeDrink Gujranwala','Gujranwala','Beverages cafe','Research complete','Backlog','Segment A, no website'],
+    ['Gujranwala Cheese and Foods','Gujranwala / Lahore','Frozen food wholesale','Research complete','Top 5 review','Segment A, no website'],
+    ['United Gentlemen','Gujranwala','Men clothing','Research complete','Backlog','Segment A, no website'],
+    ['Like Me Beauty Saloon','Gujranwala','Salon and training','Research complete','Backlog','Segment A, no website'],
+    ['Shikarpur Swaad','Shikarpur','Pickle food brand','Research complete','Backlog','Segment A, no website'],
+    ['MM Bakery','Lahore','Bakery','Suppressed, bounced','Do not contact','Segment B, website audit'],
+    ['Sweet Cake House','Karachi','Custom cakes','Contacted 29 Dec','Top 5 review','Segment B, website audit'],
+    ['Rounaq Art','Lahore / Swat','Custom furniture','Contacted 29 Dec','Backlog','Segment B, website audit'],
+    ['Bella Care Salon','Lahore','Salon clinic','Contacted 29 Dec','Backlog','Segment B, website audit'],
+    ['Citi International Furniture','Gujranwala','Furniture manufacturer','Contacted 29 Dec','Top 5 review','Segment B, website audit'],
+    ['Cosmolux Clinic','Lahore','Hair and skin clinic','Contacted 29 Dec','Backlog','Segment B, website audit'],
+    ['Desi Table, Mall of Gujranwala','Gujranwala','Restaurant','Research complete','Backlog','Segment B, website audit'],
+    ['Multiwood','Lahore / Dubai','Office furniture','Contacted 29 Dec','Backlog','Segment B, website audit'],
+    ['The Oasis Academy','Gujranwala','Entry test academy','Contacted 29 Dec','Backlog','Segment B, website audit'],
+    ['Al.Falah Samosa Shop','Gujranwala','Snacks and tea','Research complete','Backlog','Segment B, website audit'],
 ];
-$PROSPECTS = [ // name, city, category, stage, priority — no contact details stored here
-    ['Bookland Rahwali Cantt', 'Gujranwala', 'Books and uniforms', 'Research complete', 'Top 5 review'],
-    ['Awais Shopping Center', 'Gujranwala', 'Stationery', 'Research complete', 'Backlog'],
-    ['ZH Kitchen', 'Gujranwala', 'Homemade food', 'Research complete', 'Backlog'],
-    ['Ghazi Home Interior', 'Gujranwala', 'Home decor', 'Research complete', 'Backlog'],
-    ['Abdul Kabir Commission Shop', 'Gujranwala', 'Wholesale vegetables', 'Research complete', 'Backlog'],
-    ['WeDrink Gujranwala', 'Gujranwala', 'Beverages cafe', 'Research complete', 'Backlog'],
-    ['Gujranwala Cheese and Foods', 'Gujranwala / Lahore', 'Frozen food wholesale', 'Research complete', 'Top 5 review'],
-    ['United Gentlemen', 'Gujranwala', 'Men clothing', 'Research complete', 'Backlog'],
-    ['Like Me Beauty Saloon', 'Gujranwala', 'Salon and training', 'Research complete', 'Backlog'],
-    ['Shikarpur Swaad', 'Shikarpur', 'Pickle food brand', 'Research complete', 'Backlog'],
-    ['MM Bakery', 'Lahore', 'Bakery', 'Suppressed, bounced', 'Do not contact'],
-    ['Sweet Cake House', 'Karachi', 'Custom cakes', 'Contacted 29 Dec', 'Top 5 review'],
-    ['Rounaq Art', 'Lahore / Swat', 'Custom furniture', 'Contacted 29 Dec', 'Backlog'],
-    ['Bella Care Salon', 'Lahore', 'Salon clinic', 'Contacted 29 Dec', 'Backlog'],
-    ['Citi International Furniture', 'Gujranwala', 'Furniture manufacturer', 'Contacted 29 Dec', 'Top 5 review'],
-    ['Cosmolux Clinic', 'Lahore', 'Hair and skin clinic', 'Contacted 29 Dec', 'Backlog'],
-    ['Desi Table, Mall of Gujranwala', 'Gujranwala', 'Restaurant', 'Research complete', 'Backlog'],
-    ['Multiwood', 'Lahore / Dubai', 'Office furniture', 'Contacted 29 Dec', 'Backlog'],
-    ['The Oasis Academy', 'Gujranwala', 'Entry test academy', 'Contacted 29 Dec', 'Backlog'],
-    ['Al.Falah Samosa Shop', 'Gujranwala', 'Snacks and tea', 'Research complete', 'Backlog'],
-];
-$LEDGER = [ // business, date, status
-    ['MM Bakery', '29 Dec 2026', 'Bounced, suppressed'],
-    ['Sweet Cake House', '29 Dec 2026', 'Sent, no bounce'],
-    ['Citi International Furniture', '29 Dec 2026', 'Sent, no bounce'],
-    ['Rounaq Art', '29 Dec 2026', 'Sent, no bounce'],
-    ['Multiwood', '29 Dec 2026', 'Sent, no bounce'],
-    ['The Oasis Academy', '29 Dec 2026', 'Sent, no bounce'],
-    ['Bella Care Salon', '29 Dec 2026', 'Sent, no bounce'],
-    ['Cosmolux Clinic', '29 Dec 2026', 'Sent, no bounce'],
+$LEDGER = [
+    ['MM Bakery','29 Dec 2026','Bounced, suppressed','No MX record on domain'],
+    ['Sweet Cake House','29 Dec 2026','Sent, no bounce','Delivery and reading not proven'],
+    ['Citi International Furniture','29 Dec 2026','Sent, no bounce','Delivery and reading not proven'],
+    ['Rounaq Art','29 Dec 2026','Sent, no bounce','Delivery and reading not proven'],
+    ['Multiwood','29 Dec 2026','Sent, no bounce','Delivery and reading not proven'],
+    ['The Oasis Academy','29 Dec 2026','Sent, no bounce','Delivery and reading not proven'],
+    ['Bella Care Salon','29 Dec 2026','Sent, no bounce','Delivery and reading not proven'],
+    ['Cosmolux Clinic','29 Dec 2026','Sent, no bounce','Delivery and reading not proven'],
 ];
 $TEMPLATES = ['Cold guest post','Cold partnership','Product review pitch','Resource link outreach',
 'Interview or podcast pitch','Warm introduction','Follow-up bump','Follow-up value add','Final follow-up',
@@ -173,18 +180,75 @@ $TEMPLATES = ['Cold guest post','Cold partnership','Product review pitch','Resou
 'Meeting request','Status update','Invoice or payment reminder','Feedback request','No-website business outreach',
 'Website audit outreach','Website service proposal','Hosting and domain offer','Hosting renewal reminder',
 'Hosting transfer proposal','Website plus hosting plus domain','First outreach light glass'];
-$SECTIONS = ['overview'=>'Overview','crm'=>'CRM','outreach'=>'Outreach','email'=>'Email',
-             'analytics'=>'Analytics','content'=>'Content','system'=>'System'];
+$NAV = [
+    'Command' => ['overview'=>'Executive Dashboard','analytics'=>'Deep Analytics','search'=>'Global Search'],
+    'Sales' => ['crm'=>'CRM Pipeline','clients'=>'Client 360','sales'=>'Sales and Deals','outreach'=>'Outreach Ledger'],
+    'Communication' => ['email'=>'Email System','forms'=>'Forms and Inquiries','support'=>'Support Desk'],
+    'Delivery' => ['projects'=>'Projects and Tasks','cms'=>'CMS Editorial','automation'=>'Automation'],
+    'Money and Services' => ['finance'=>'Finance','hosting'=>'Hosting','domains'=>'Domains and Renewals'],
+    'System' => ['audit'=>'Audit Log','database'=>'Database','settings'=>'Settings and Security'],
+];
+$ALL = [];
+foreach ($NAV as $group) foreach ($group as $k=>$v) $ALL[$k] = $v;
 $section = (string)($_GET['s'] ?? 'overview');
-if (!isset($SECTIONS[$section])) $section = 'overview';
+if (!isset($ALL[$section])) $section = 'overview';
 
-function bar(string $label, int $value, int $max, string $note): void {
+// CSV export, authed only, formula-safe, no contact details
+if ($authed && isset($_GET['export'])) {
+    $kind = (string)$_GET['export'];
+    $rows = [];
+    if ($kind === 'prospects') { $rows[] = ['Business','City','Category','Stage','Priority','Segment'];
+        foreach ($PROSPECTS as $p) $rows[] = $p; }
+    elseif ($kind === 'ledger') { $rows[] = ['Business','Date','Status','Note'];
+        foreach ($LEDGER as $r) $rows[] = $r; }
+    elseif ($kind === 'templates') { $rows[] = ['Number','Template'];
+        foreach ($TEMPLATES as $i=>$t) $rows[] = [$i+1,$t]; }
+    if ($rows) {
+        header('Content-Type: text/csv; charset=UTF-8');
+        header('Content-Disposition: attachment; filename="omiro-' . $kind . '-2026-12-30.csv"');
+        $out = fopen('php://output', 'w');
+        foreach ($rows as $r) {
+            $r = array_map(function($c){ $c=(string)$c;
+                return preg_match('/^[=+\-@]/', $c) ? "'" . $c : $c; }, $r);
+            fputcsv($out, $r);
+        }
+        fclose($out); exit;
+    }
+}
+
+function badge(string $text, string $kind=''): void {
+    echo '<span class="badge ' . e($kind) . '">' . e($text) . '</span>';
+}
+function bar(string $label, int $value, int $max, string $note, string $cls=''): void {
     $pct = $max > 0 ? round($value / $max * 100, 1) : 0;
-    echo '<div class="bar-row"><div class="bar-head"><span>' . e($label) . '</span>'
-       . '<strong>' . e($value) . ' <small>/ ' . e($max) . ' (' . e($pct) . '%)</small></strong></div>'
-       . '<div class="bar-track"><div class="bar-fill" style="width:' . e(max($pct, $value > 0 ? 2 : 0)) . '%"></div></div>'
+    echo '<div class="bar-row" data-search="' . e(strtolower($label)) . '"><div class="bar-head"><span>' . e($label)
+       . '</span><strong>' . e(number_format($value)) . ' <small>/ ' . e(number_format($max)) . ' (' . e($pct) . '%)</small></strong></div>'
+       . '<div class="bar-track"><div class="bar-fill ' . e($cls) . '" style="width:' . e(max($pct, $value>0?2:0)) . '%"></div></div>'
        . '<p class="muted small">' . e($note) . '</p></div>';
 }
+function kpi(string $label, string $value, string $note, string $trend=''): void {
+    echo '<div class="kpi" data-search="' . e(strtolower($label)) . '"><div class="kpi-top"><span>' . e($label)
+       . '</span>' . ($trend ? '<span class="trend">' . e($trend) . '</span>' : '') . '</div>'
+       . '<div class="v">' . e($value) . '</div><div class="n">' . e($note) . '</div></div>';
+}
+function zero_state(string $title, string $why, string $unlock): void {
+    echo '<div class="zero"><div class="zero-v">0</div><div><strong>' . e($title) . '</strong>'
+       . '<p class="muted small">' . e($why) . '</p><p class="small">' . e($unlock) . '</p></div></div>';
+}
+function ask_btns(string $module, string $record=''): void {
+    echo '<div class="ask-row"><button class="btn small" type="button" data-ask="Muse" data-module="'
+       . e($module) . '" data-record="' . e($record) . '">Ask Muse</button>'
+       . '<button class="btn ghost small" type="button" data-ask="mimi" data-module="'
+       . e($module) . '" data-record="' . e($record) . '">Ask mimi</button></div>';
+}
+function count_by(array $rows, int $idx): array {
+    $c = [];
+    foreach ($rows as $r) $c[$r[$idx]] = ($c[$r[$idx]] ?? 0) + 1;
+    arsort($c); return $c;
+}
+$cityCounts = count_by($PROSPECTS, 1);
+$stageCounts = count_by($PROSPECTS, 3);
+$auditRows = $authed ? audit_rows($AUDIT) : [];
 ?>
 <!doctype html>
 <html lang="en">
@@ -194,301 +258,519 @@ function bar(string $label, int $value, int $max, string $note): void {
 <title>OMIRO Admin Panel</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#0f172a">
 <link rel="icon" href="/omiro-mark.png">
 <style>
-:root{--bg:#0b1020;--panel:rgba(255,255,255,.045);--border:rgba(255,255,255,.10);
---text:#f4f6fb;--muted:#a7b0c4;--faint:#7c869c;--accent:#6d7cff;--accent2:#38d6c4;
---danger:#ff7a7a;--ok:#4ade80;--radius:16px}
+:root{--bg:#f6f7f9;--surface:#fff;--border:#e3e6ec;--text:#101828;--muted:#5b6577;--faint:#8a93a6;
+--accent:#4f46e5;--accent2:#0d9488;--warn:#b45309;--bad:#b42318;--ok:#027a48;--radius:14px;
+--side:#0f172a;--side-text:#cbd5e1;--shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.05)}
+body.dark{--bg:#0b1020;--surface:#121a2e;--border:#24304d;--text:#f2f5fb;--muted:#a7b0c4;--faint:#7c869c;
+--shadow:0 8px 24px rgba(0,0,0,.35)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;
-background:radial-gradient(900px 520px at 15% -10%,rgba(109,124,255,.25),transparent 60%),
-radial-gradient(760px 480px at 90% 110%,rgba(56,214,196,.15),transparent 60%),var(--bg);
-color:var(--text);-webkit-font-smoothing:antialiased;min-height:100vh}
-a{color:var(--accent2)}
-.muted{color:var(--muted)} .small{font-size:13px}
-.wrap{max-width:1120px;margin:0 auto;padding:20px 16px calc(28px + env(safe-area-inset-bottom))}
-.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.logo{height:34px;width:auto;max-width:140px;object-fit:contain}
-.wordmark{font-size:20px;font-weight:800;letter-spacing:.14em}
-.wordmark span{color:var(--accent2)}
-.topbar .spacer{flex:1}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;background:var(--bg);
+color:var(--text);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)} .muted{color:var(--muted)} .small{font-size:13px}
+.layout{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+aside{background:var(--side);color:var(--side-text);padding:18px 14px calc(18px + env(safe-area-inset-bottom));
+position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 16px;border-bottom:1px solid rgba(255,255,255,.09)}
+.brand img{height:32px;width:auto;max-width:110px;object-fit:contain}
+.wordmark{font-size:19px;font-weight:800;letter-spacing:.14em;color:#fff}
+.wordmark span{color:#2dd4bf}
+.brand-sub{font-size:11.5px;color:#94a3b8}
+.nav-group{margin-top:18px}
+.nav-group h4{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#7c8aa5;padding:0 10px 7px}
+.nav-group a{display:flex;align-items:center;gap:9px;min-height:42px;padding:9px 10px;border-radius:9px;
+color:var(--side-text);text-decoration:none;font-size:14.5px;font-weight:550}
+.nav-group a:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-group a.active{background:var(--accent);color:#fff}
+.nav-dot{width:7px;height:7px;border-radius:50%;background:#475569;flex:none}
+a.active .nav-dot{background:#5eead4}
+main{padding:20px 22px calc(34px + env(safe-area-inset-bottom));min-width:0}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.crumb{font-size:13px;color:var(--faint)}
+h1{font-size:26px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14.5px;margin:4px 0 18px;line-height:1.55;max-width:860px}
+.spacer{flex:1}
+.search{min-height:46px;min-width:230px;padding:11px 14px;border-radius:11px;border:1px solid var(--border);
+background:var(--surface);color:var(--text);font-size:15px}
 .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:650;
-background:rgba(109,124,255,.18);color:#c3caff;border:1px solid rgba(109,124,255,.35)}
-.badge.warn{background:rgba(255,190,80,.14);color:#ffd28a;border-color:rgba(255,190,80,.35)}
-.badge.bad{background:rgba(255,122,122,.14);color:#ffb3b3;border-color:rgba(255,122,122,.35)}
-.badge.ok{background:rgba(74,222,128,.14);color:#a7f3c4;border-color:rgba(74,222,128,.35)}
-nav.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none}
-nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs a{flex:none;min-height:44px;display:flex;align-items:center;padding:10px 16px;border-radius:999px;
-border:1px solid var(--border);background:var(--panel);color:var(--muted);text-decoration:none;font-weight:600;font-size:14.5px}
-nav.tabs a.active{background:linear-gradient(135deg,var(--accent),#5566e8);color:#fff;border-color:transparent}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
-padding:20px;margin-bottom:16px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
-.card h2{font-size:17px;margin-bottom:6px}
-.card h3{font-size:15px;margin:14px 0 8px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
-.kpi{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
-.kpi .v{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
-.kpi .l{font-size:13px;color:var(--muted);margin-top:2px}
-.kpi .n{font-size:12.5px;color:var(--faint);margin-top:6px}
-.bar-row{margin:14px 0}
+background:rgba(79,70,229,.10);color:var(--accent);border:1px solid rgba(79,70,229,.28);white-space:nowrap}
+.badge.warn{background:rgba(180,83,9,.10);color:var(--warn);border-color:rgba(180,83,9,.32)}
+.badge.bad{background:rgba(180,35,24,.09);color:var(--bad);border-color:rgba(180,35,24,.3)}
+.badge.ok{background:rgba(2,122,72,.10);color:var(--ok);border-color:rgba(2,122,72,.3)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:16.5px;margin-bottom:5px;letter-spacing:-.01em}
+.card h3{font-size:14.5px;margin:16px 0 8px}
+.insight{border-left:3px solid var(--accent2);padding:10px 14px;background:rgba(13,148,136,.07);
+border-radius:0 10px 10px 0;font-size:14px;line-height:1.55;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.kpi-top{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);font-weight:650;
+text-transform:uppercase;letter-spacing:.05em}
+.trend{color:var(--accent2);text-transform:none;letter-spacing:0}
+.kpi .v{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:5px}
+.kpi .n{font-size:12.5px;color:var(--faint);margin-top:5px;line-height:1.45}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bar-row{margin:15px 0}
 .bar-head{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;margin-bottom:6px}
 .bar-head small{color:var(--faint);font-weight:500}
-.bar-track{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar-track{height:10px;border-radius:999px;background:rgba(120,130,150,.18);overflow:hidden}
 .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.bar-fill.warn{background:linear-gradient(90deg,#d97706,#f59e0b)}
+.bar-fill.bad{background:linear-gradient(90deg,#b42318,#f04438)}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
-th,td{text-align:left;padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
-th{color:var(--faint);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
-padding:12px 20px;border-radius:12px;border:0;cursor:pointer;font-size:15.5px;font-weight:650;
-background:linear-gradient(135deg,var(--accent),#5566e8);color:#fff;text-decoration:none}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--faint);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+tr[data-search]:hover td{background:rgba(79,70,229,.035)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;
+border-radius:11px;border:0;cursor:pointer;font-size:15px;font-weight:650;background:var(--accent);
+color:#fff;text-decoration:none}
 .btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
 .btn.small{min-height:44px;padding:9px 14px;font-size:14px}
-input[type=password]{width:100%;min-height:52px;padding:13px 15px;border-radius:12px;
-border:1px solid var(--border);background:rgba(0,0,0,.25);color:var(--text);font-size:16px;margin:6px 0 14px}
+.ask-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+input[type=password]{width:100%;min-height:52px;padding:13px 15px;border-radius:11px;border:1px solid var(--border);
+background:var(--surface);color:var(--text);font-size:16px;margin:6px 0 14px}
 label{font-size:14px;color:var(--muted);font-weight:600}
-.alert{padding:13px 15px;border-radius:12px;margin-bottom:16px;font-size:14.5px;line-height:1.5}
-.alert.err{background:rgba(255,122,122,.13);border:1px solid rgba(255,122,122,.4);color:#ffd7d7}
-.alert.ok{background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.4);color:#d3f8e0}
-.login{max-width:430px;margin:8vh auto 0}
-.login .card{padding:34px 28px 26px;text-align:left}
+.alert{padding:13px 15px;border-radius:11px;margin-bottom:16px;font-size:14.5px;line-height:1.5}
+.alert.err{background:rgba(180,35,24,.09);border:1px solid rgba(180,35,24,.35);color:var(--bad)}
+.alert.ok{background:rgba(2,122,72,.09);border:1px solid rgba(2,122,72,.35);color:var(--ok)}
+ul.plain{list-style:none} ul.plain li{padding:9px 0;border-bottom:1px solid var(--border);font-size:14.5px;line-height:1.5}
+.zero{display:flex;gap:16px;align-items:flex-start;padding:8px 0}
+.zero-v{font-size:40px;font-weight:800;color:var(--faint);line-height:1}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.heat div{aspect-ratio:1.5;border-radius:7px;background:rgba(120,130,150,.16);display:flex;align-items:center;
+justify-content:center;font-size:11.5px;color:var(--muted);font-weight:650}
+.heat div.hot{background:rgba(79,70,229,.75);color:#fff}
+.heat div.mid{background:rgba(13,148,136,.45);color:#fff}
+.funnel{display:grid;gap:8px;margin-top:12px}
+.funnel div{border-radius:10px;padding:13px 16px;color:#fff;font-weight:650;display:flex;
+justify-content:space-between;gap:10px;font-size:14.5px}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px 16px;
+background:radial-gradient(900px 520px at 15% -10%,rgba(79,70,229,.22),transparent 60%),
+radial-gradient(760px 480px at 90% 110%,rgba(13,148,136,.16),transparent 60%),#0f172a}
+.login{width:100%;max-width:440px}
+.login .card{padding:34px 28px 26px}
+.login-brand{text-align:center;color:#fff;margin-bottom:18px}
 .lock{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;
-background:linear-gradient(145deg,rgba(109,124,255,.22),rgba(56,214,196,.14));
-border:1px solid rgba(255,255,255,.12);margin-bottom:16px}
-.lock svg{width:25px;height:25px;stroke:var(--text);fill:none;stroke-width:1.8;stroke-linecap:round}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-ul.plain{list-style:none} ul.plain li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14.5px}
-footer{color:var(--faint);font-size:12.5px;text-align:center;padding:10px 0 4px;line-height:1.6}
-@media(max-width:760px){
-  .grid2{grid-template-columns:1fr}
+background:rgba(79,70,229,.12);border:1px solid var(--border);margin-bottom:16px}
+.lock svg{width:25px;height:25px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round}
+.mobile-nav{display:none}
+footer{color:var(--faint);font-size:12.5px;line-height:1.6;margin-top:8px}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside{display:none}
+  main{padding:16px 14px calc(96px + env(safe-area-inset-bottom))}
+  .grid2,.grid3{grid-template-columns:1fr}
+  h1{font-size:23px}
+  .search{min-width:0;width:100%}
   table,thead,tbody,tr,td{display:block;width:100%}
   thead{display:none}
-  tr{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+  tr[data-search]{border:1px solid var(--border);border-radius:12px;padding:9px 13px;margin-bottom:10px}
   td{border:0;padding:5px 0;display:flex;justify-content:space-between;gap:14px}
-  td::before{content:attr(data-label);color:var(--faint);font-size:12.5px;font-weight:650;
-  text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
-  .kpi .v{font-size:24px}
+  td::before{content:attr(data-label);color:var(--faint);font-size:12px;font-weight:650;
+  text-transform:uppercase;letter-spacing:.05em;padding-top:2px;flex:none}
+  .mobile-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--side);
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px;overflow-x:auto;scrollbar-width:none}
+  .mobile-nav::-webkit-scrollbar{display:none}
+  .mobile-nav a{flex:none;min-height:48px;display:flex;align-items:center;padding:10px 15px;border-radius:999px;
+  color:var(--side-text);text-decoration:none;font-size:14px;font-weight:600}
+  .mobile-nav a.active{background:var(--accent);color:#fff}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
 <?php if (!$authed): ?>
-  <main class="login">
-    <div class="topbar" style="justify-content:center">
-      <img class="logo" src="/omiro-logo.png" alt="OMIRO" onerror="this.remove()">
-      <div class="wordmark">OMIR<span>O</span></div>
-    </div>
-    <div class="card">
-      <div class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="2.5"></rect><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"></path><circle cx="12" cy="15.5" r="1.6"></circle></svg></div>
-      <?php if ($error): ?><div class="alert err"><?= e($error) ?></div><?php endif; ?>
-      <?php if ($isSetup): ?>
-        <h2 style="font-size:21px;margin-bottom:8px">Set your admin password</h2>
-        <p class="muted" style="line-height:1.55;margin-bottom:18px">First time setup. Choose the password for
-        <strong style="color:var(--text)">omiro.site.je/admin</strong>. Only a secure hash is stored on the
-        server. Set it now, before anyone else opens this page.</p>
-        <form method="post" action="/admin" autocomplete="off">
-          <input type="hidden" name="csrf" value="<?= e(csrf()) ?>">
-          <input type="hidden" name="action" value="setup">
-          <label for="p1">New password (minimum 10 characters)</label>
-          <input type="password" id="p1" name="password" required minlength="10" autocomplete="new-password">
-          <label for="p2">Repeat password</label>
-          <input type="password" id="p2" name="password2" required minlength="10" autocomplete="new-password">
-          <button class="btn" type="submit" style="width:100%">Set password and open panel</button>
-        </form>
-      <?php else: ?>
-        <h2 style="font-size:21px;margin-bottom:8px">Admin Panel</h2>
-        <p class="muted" style="line-height:1.55;margin-bottom:18px">Enter your admin password.
-        The panel opens here on omiro.site.je.</p>
-        <form method="post" action="/admin" autocomplete="off">
-          <input type="hidden" name="csrf" value="<?= e(csrf()) ?>">
-          <input type="hidden" name="action" value="login">
-          <label for="p1">Password</label>
-          <input type="password" id="p1" name="password" required autocomplete="current-password" autofocus>
-          <button class="btn" type="submit" style="width:100%">Unlock panel</button>
-        </form>
-      <?php endif; ?>
-      <p class="small muted" style="margin-top:18px;line-height:1.6">Authorised access only.
-      5 wrong attempts lock sign in for 15 minutes. Panel locks after 30 minutes idle.</p>
-    </div>
-    <footer><a href="/">Back to omiro.site.je</a></footer>
-  </main>
+<div class="login-wrap"><main class="login">
+  <div class="login-brand">
+    <img src="/omiro-logo.png" alt="OMIRO" style="height:38px;max-width:150px;object-fit:contain" onerror="this.remove()">
+    <div class="wordmark">OMIR<span>O</span></div>
+    <div class="small" style="color:#94a3b8">Primary Admin Panel · omiro.site.je/admin</div>
+  </div>
+  <div class="card">
+    <div class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="2.5"></rect><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"></path><circle cx="12" cy="15.5" r="1.6"></circle></svg></div>
+    <?php if ($error): ?><div class="alert err"><?= e($error) ?></div><?php endif; ?>
+    <?php if ($isSetup): ?>
+      <h2 style="font-size:21px;margin-bottom:8px">Set your admin password</h2>
+      <p class="muted" style="line-height:1.55;margin-bottom:18px">First time setup for the primary
+      OMIRO panel at <strong>omiro.site.je/admin</strong>. Only a secure hash is stored on the server.
+      Set it now, before anyone else opens this page.</p>
+      <form method="post" action="/admin" autocomplete="off">
+        <input type="hidden" name="csrf" value="<?= e(csrf()) ?>">
+        <input type="hidden" name="action" value="setup">
+        <label for="p1">New password (minimum 10 characters)</label>
+        <input type="password" id="p1" name="password" required minlength="10" autocomplete="new-password">
+        <label for="p2">Repeat password</label>
+        <input type="password" id="p2" name="password2" required minlength="10" autocomplete="new-password">
+        <button class="btn" type="submit" style="width:100%">Set password and open panel</button>
+      </form>
+    <?php else: ?>
+      <h2 style="font-size:21px;margin-bottom:8px">Admin Panel</h2>
+      <p class="muted" style="line-height:1.55;margin-bottom:18px">Enter your admin password.
+      The full panel opens here on omiro.site.je.</p>
+      <form method="post" action="/admin" autocomplete="off">
+        <input type="hidden" name="csrf" value="<?= e(csrf()) ?>">
+        <input type="hidden" name="action" value="login">
+        <label for="p1">Password</label>
+        <input type="password" id="p1" name="password" required autocomplete="current-password" autofocus>
+        <button class="btn" type="submit" style="width:100%">Unlock panel</button>
+      </form>
+    <?php endif; ?>
+    <p class="small muted" style="margin-top:18px;line-height:1.6">Authorised access only.
+    5 wrong attempts lock sign in for 15 minutes. Panel locks after 30 minutes idle.</p>
+  </div>
+</main></div>
 <?php else: ?>
-  <header class="topbar">
-    <img class="logo" src="/omiro-logo.png" alt="OMIRO" onerror="this.remove()">
+<div class="layout">
+<aside>
+  <div class="brand">
+    <img src="/omiro-logo.png" alt="OMIRO" onerror="this.remove()">
+    <div><div class="wordmark">OMIR<span>O</span></div>
+    <div class="brand-sub">Primary Admin Panel</div></div>
+  </div>
+  <?php foreach ($NAV as $group => $items): ?>
+    <nav class="nav-group"><h4><?= e($group) ?></h4>
+    <?php foreach ($items as $key => $label): ?>
+      <a href="/admin?s=<?= e($key) ?>" class="<?= $section===$key?'active':'' ?>">
+      <span class="nav-dot"></span><?= e($label) ?></a>
+    <?php endforeach; ?></nav>
+  <?php endforeach; ?>
+  <div class="nav-group"><h4>Session</h4>
+    <a href="#" id="themeToggle"><span class="nav-dot"></span>Dark / Light</a>
+  </div>
+</aside>
+<main>
+  <div class="topbar">
     <div>
-      <div class="wordmark">OMIR<span>O</span></div>
-      <div class="small muted">Admin Panel · omiro.site.je/admin</div>
+      <div class="crumb">OMIRO Business Operating System / <?= e($ALL[$section]) ?></div>
+      <h1><?= e($ALL[$section]) ?></h1>
     </div>
     <div class="spacer"></div>
-    <span class="badge">Snapshot <?= e($SNAPSHOT_DATE) ?></span>
+    <input class="search" id="globalSearch" type="search" placeholder="Search this page records" aria-label="Search records">
+    <?php badge('Data synced ' . $SNAPSHOT_DATE); ?>
     <form method="post" action="/admin" style="display:inline">
       <input type="hidden" name="csrf" value="<?= e(csrf()) ?>">
       <input type="hidden" name="action" value="logout">
       <button class="btn ghost small" type="submit">Lock / Logout</button>
     </form>
-  </header>
-
-  <nav class="tabs" aria-label="Admin sections">
-    <?php foreach ($SECTIONS as $key => $label): ?>
-      <a href="/admin?s=<?= e($key) ?>" class="<?= $section === $key ? 'active' : '' ?>"><?= e($label) ?></a>
-    <?php endforeach; ?>
-  </nav>
-
+  </div>
+  <p class="sub">Primary original panel, same modules, same data and same charts as the Muse panel.
+  Records snapshot synced <?= e($SNAPSHOT_DATE) ?>, manual sync label clear hai. Zero, NOT TESTED aur
+  NOT CONNECTED values honest dikhte hain, demo data kabhi nahi.</p>
   <?php if ($error): ?><div class="alert err"><?= e($error) ?></div><?php endif; ?>
   <?php if ($notice): ?><div class="alert ok"><?= e($notice) ?></div><?php endif; ?>
+  <p id="askmsg" class="small muted" role="status" style="margin-bottom:10px"></p>
 
-  <?php if ($section === 'overview'): ?>
-    <section class="kpis">
-      <?php foreach ($KPI as $k): ?>
-        <div class="kpi"><div class="v"><?= e($k[1]) ?></div><div class="l"><?= e($k[0]) ?></div>
-        <div class="n"><?= e($k[2]) ?></div></div>
-      <?php endforeach; ?>
-    </section>
-    <div class="grid2">
-      <div class="card">
-        <h2>Sales funnel</h2>
-        <p class="muted small">Actual CRM records, denominator shown on every bar.</p>
-        <?php bar('Prospects researched', 20, 20, 'Segment A no website 10, Segment B website audit 10.'); ?>
-        <?php bar('Contacted', 7, 20, 'Segment B outreach sent 29 Dec. Segment A contacted 0.'); ?>
-        <?php bar('Replies', 0, 7, 'Reply rate 0 of 7. Follow-ups Day 4, Day 11, Day 18.'); ?>
-        <?php bar('Clients won', 0, 20, 'No client or revenue recorded yet. Nothing invented.'); ?>
+<?php if ($section === 'overview'): ?>
+  <section class="kpis">
+    <?php kpi('Articles','806','24 categories, 138 developer guides','latest first'); ?>
+    <?php kpi('Prospects','20','Contacted 7, suppressed 1','replies 0'); ?>
+    <?php kpi('Clients','0','Revenue none recorded','no fake data'); ?>
+    <?php kpi('Indexed','1','of 1,052 discovered, Search Console','main blocker'); ?>
+    <?php kpi('Outreach sent','7','of 8 attempted, 1 bounced','29 Dec'); ?>
+    <?php kpi('Templates','32','64 template mails in ledger','plain text ready'); ?>
+  </section>
+  <div class="grid2">
+    <div class="card"><h2>Sales funnel, denominator har stage par</h2>
+      <p class="muted small">Actual CRM records. Drop-off yahi hai, contacted ke baad reply zero.</p>
+      <div class="funnel">
+        <div style="background:#312e81;width:100%"><span>Prospects researched</span><span>20 / 20</span></div>
+        <div style="background:#4f46e5;width:72%"><span>Contacted</span><span>7 / 20 (35%)</span></div>
+        <div style="background:#0d9488;width:52%"><span>Replies</span><span>0 / 7 (0%)</span></div>
+        <div style="background:#64748b;width:40%"><span>Clients won</span><span>0 / 20</span></div>
       </div>
-      <div class="card">
-        <h2>Search visibility</h2>
-        <p class="muted small">Search Console last read 30 Dec 2026. Live API NOT CONNECTED.</p>
-        <?php bar('Discovered URLs', 1052, 1052, 'Sitemap Success. Blog 803, categories 24, core 225 at read time.'); ?>
-        <?php bar('Indexed', 1, 1052, 'Indexing is the main blocker, not article volume.'); ?>
-        <?php bar('Impressions, 28 days', 17, 17, 'Clicks 0, CTR 0%, average position 13.1.'); ?>
+      <div class="insight"><strong>Insight:</strong> Segment A contacted 0 hai, saari outreach Segment B par gayi.
+      Next action Day 4 follow-up 2 Jan, exact approval ke sath.</div>
+      <?php ask_btns('Executive Dashboard'); ?>
+    </div>
+    <div class="card"><h2>Search visibility funnel</h2>
+      <p class="muted small">Search Console read 30 Dec 2026. Live API NOT CONNECTED.</p>
+      <?php bar('Discovered URLs',1052,1052,'Sitemap Success. Blog 803, categories 24, core 225 read time par.'); ?>
+      <?php bar('Indexed',1,1052,'Indexing asal blocker hai, article volume nahi.','bad'); ?>
+      <?php bar('Impressions 28 days',17,17,'Clicks 0, CTR 0%, average position 13.1.','warn'); ?>
+      <div class="insight"><strong>Insight:</strong> 806 articles ke against 1 indexed. Pehle indexing evidence,
+      phir paid keyword data ka faisla.</div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h2>Prospects by city</h2>
+      <?php foreach ($cityCounts as $city=>$n) bar($city,$n,20,'CRM records se computed.'); ?>
+    </div>
+    <div class="card"><h2>Pipeline stages</h2>
+      <?php foreach ($stageCounts as $stage=>$n) bar($stage,$n,20,'Stage conversion denominator 20.'); ?>
+    </div>
+    <div class="card"><h2>Pending owner decisions</h2>
+      <ul class="plain">
+        <li>30 to 40 articles weekly hai ya nahi <?php badge('Pending','warn'); ?></li>
+        <li>Zero-cost SEO stack ya paid data <?php badge('Pending','warn'); ?></li>
+        <li>Day 4 follow-up exact text approval <?php badge('2 Jan','warn'); ?></li>
+        <li>Bookland, Gujranwala Cheese WhatsApp route <?php badge('Approval','warn'); ?></li>
+      </ul>
+    </div>
+  </div>
+
+<?php elseif ($section === 'analytics'): ?>
+  <section class="kpis">
+    <?php kpi('Discovered','1,052','Search Console 30 Dec','sitemap success'); ?>
+    <?php kpi('Indexed','1','0.1% of discovered','blocker'); ?>
+    <?php kpi('Impressions','17','28 days, clicks 0','position 13.1'); ?>
+    <?php kpi('GA4 views','70','29 Dec, sessions 8','organic 0'); ?>
+    <?php kpi('Reply rate','0%','0 of 7 contacted','follow-up due'); ?>
+    <?php kpi('Articles','806','Crypto 68, Security 87','24 categories'); ?>
+  </section>
+  <div class="grid2">
+    <div class="card"><h2>CRM cohort analysis</h2>
+      <?php bar('Contacted cohort',7,20,'29 Dec outreach, replies 0, bounce 1 alag suppressed.'); ?>
+      <?php bar('Not contacted',12,20,'Segment A 10 plus Segment B 2 research complete.','warn'); ?>
+      <?php bar('Suppressed',1,20,'MM Bakery, do not contact by email.','bad'); ?>
+      <?php bar('Top 5 review priority',5,20,'Backlog 15 of 20.'); ?>
+      <div class="insight"><strong>Insight:</strong> Backlog 75% hai. Volume se pehle reply aur indexing proof chahiye.</div>
+    </div>
+    <div class="card"><h2>Follow-up aging heatmap</h2>
+      <p class="muted small">Contacted 7 prospects, har cell ek follow-up window. Dark cell matlab due action.</p>
+      <div class="heat">
+        <div>29 Dec sent</div><div>Day 1</div><div>Day 2</div><div>Day 3</div>
+        <div class="hot">Day 4 due</div><div>Day 11</div><div>Day 18</div>
+        <div class="mid">7 sent</div><div>0 reply</div><div>0 reply</div><div>0 reply</div>
+        <div class="hot">2 Jan</div><div>9 Jan</div><div>16 Jan</div>
       </div>
+      <div class="insight"><strong>Action:</strong> Day 4 follow-up exact recipient, subject, body approval ke baghair send nahi.</div>
     </div>
-    <div class="card">
-      <h2>Pending owner decisions</h2>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>GA4 snapshot comparison, labelled</h2>
+      <p class="muted small">Daily series ka jhoota claim nahi, sirf do dated snapshots.</p>
+      <?php bar('Views 28 Dec',558,558,'Active 7, new 4, sessions 23, engaged 20, key events 0.'); ?>
+      <?php bar('Views 29 Dec',70,558,'Active 3, new 1, sessions 8, organic 0.','warn'); ?>
+      <?php bar('Organic sessions 29 Dec',0,8,'Organic growth proven nahi.','bad'); ?>
+    </div>
+    <div class="card"><h2>Content concentration</h2>
+      <?php bar('Security',87,806,'Defensive banking security included.'); ?>
+      <?php bar('Crypto and Fintech',68,806,'JazzCash, Easypaisa, banks coverage.'); ?>
+      <?php bar('Other categories combined',651,806,'22 remaining categories, developer guides 138 alag count.'); ?>
+      <p style="margin-top:12px"><?php badge('Bing sitemap Processing','warn'); ?>
+      <?php badge('Keyword volume NOT TESTED','bad'); ?> <?php badge('Current GA4 NOT TESTED','bad'); ?></p>
+    </div>
+  </div>
+  <div class="card"><h2>Export actual records</h2>
+    <p class="muted small" style="margin-bottom:14px">CSV formula-safe hai, contact details included nahi.</p>
+    <a class="btn small" href="/admin?export=prospects">Prospects CSV</a>
+    <a class="btn ghost small" href="/admin?export=ledger">Ledger CSV</a>
+    <a class="btn ghost small" href="/admin?export=templates">Templates CSV</a>
+    <?php ask_btns('Deep Analytics'); ?>
+  </div>
+
+<?php elseif ($section === 'crm' || $section === 'clients' || $section === 'sales'): ?>
+  <section class="kpis">
+    <?php kpi('Prospects','20','Segment A 10, Segment B 10'); ?>
+    <?php kpi('Contacted','7','All Segment B, 29 Dec'); ?>
+    <?php kpi('Replies','0','Reply rate 0 of 7'); ?>
+    <?php kpi('Clients','0','Client 360 unlocks on first won deal'); ?>
+    <?php kpi('Deals','0','No proposal or quotation sent'); ?>
+    <?php kpi('Suppressed','1','MM Bakery do not contact'); ?>
+  </section>
+  <div class="card"><h2>CRM Pipeline, 20 prospects</h2>
+    <p class="muted small" style="margin-bottom:14px">Contact details public-hosted snapshot mein nahi rakhe.
+    Har record par Ask Muse / mimi dispatch hai.</p>
+    <table><thead><tr><th>Business</th><th>City</th><th>Category</th><th>Stage</th><th>Priority</th><th>Segment</th><th>Dispatch</th></tr></thead><tbody>
+    <?php foreach ($PROSPECTS as $p): ?>
+      <tr data-search="<?= e(strtolower(implode(' ',$p))) ?>">
+        <td data-label="Business"><strong><?= e($p[0]) ?></strong></td>
+        <td data-label="City"><?= e($p[1]) ?></td><td data-label="Category"><?= e($p[2]) ?></td>
+        <td data-label="Stage"><?= e($p[3]) ?></td><td data-label="Priority"><?= e($p[4]) ?></td>
+        <td data-label="Segment"><?= e($p[5]) ?></td>
+        <td data-label="Dispatch"><?php ask_btns('CRM Pipeline', $p[0]); ?></td>
+      </tr>
+    <?php endforeach; ?>
+    </tbody></table>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>Client 360</h2>
+      <?php zero_state('Clients','Abhi koi client won nahi, is liye Client 360 profile empty hai, fake client nahi dala.',
+      'Pehla won deal ate hi projects, invoices, hosting, domains, emails aur timeline yahan connect honge.'); ?>
+    </div>
+    <div class="card"><h2>Sales pipeline stages</h2>
+      <?php bar('Research complete',12,20,'Next step outreach approval ya WhatsApp route.'); ?>
+      <?php bar('Contacted',7,20,'Follow-up Day 4, 11, 18.'); ?>
+      <?php bar('Qualified / Meeting / Proposal',0,20,'Reply ke baghair stage aage nahi barhega.','warn'); ?>
+      <?php bar('Won',0,20,'Revenue none recorded.','bad'); ?>
+    </div>
+  </div>
+
+<?php elseif ($section === 'outreach'): ?>
+  <div class="card"><h2>Outreach send ledger, 8 attempted</h2>
+    <p class="muted small">29 Dec 2026, owner approval ke sath bheje gaye. Delivery aur reading proven nahi.</p>
+    <?php bar('Sent, no bounce',7,8,'MX verified. Inbox placement NOT TESTED.'); ?>
+    <?php bar('Bounced, suppressed',1,8,'MM Bakery no MX. Email route closed.','bad'); ?>
+    <?php bar('Replies',0,7,'Hourly Gmail watch running hai.','warn'); ?>
+    <table style="margin-top:14px"><thead><tr><th>Business</th><th>Date</th><th>Status</th><th>Note</th><th>Dispatch</th></tr></thead><tbody>
+    <?php foreach ($LEDGER as $r): ?>
+      <tr data-search="<?= e(strtolower(implode(' ',$r))) ?>">
+        <td data-label="Business"><strong><?= e($r[0]) ?></strong></td>
+        <td data-label="Date"><?= e($r[1]) ?></td><td data-label="Status"><?= e($r[2]) ?></td>
+        <td data-label="Note"><?= e($r[3]) ?></td>
+        <td data-label="Dispatch"><?php ask_btns('Outreach Ledger', $r[0]); ?></td></tr>
+    <?php endforeach; ?>
+    </tbody></table>
+    <h3>Follow-up schedule</h3>
+    <ul class="plain">
+      <li>Day 4, 2 January 2027 <?php badge('Exact approval needed','warn'); ?></li>
+      <li>Day 11, 9 January 2027</li><li>Day 18, 16 January 2027</li>
+      <li>64 template mails ledger, 32 plus 32, delivery/read not proven.</li>
+    </ul>
+  </div>
+
+<?php elseif ($section === 'email'): ?>
+  <section class="kpis">
+    <?php kpi('Templates','32','Plain text fallback 32'); ?>
+    <?php kpi('Template mails','64','32 plus 32 ledger'); ?>
+    <?php kpi('Outreach replies','0','Of 7 sent'); ?>
+    <?php kpi('Bounces','1','Suppressed'); ?>
+  </section>
+  <div class="card"><h2>Email System</h2>
+    <p><?php badge('SPF NOT TESTED','bad'); ?> <?php badge('DKIM NOT TESTED','bad'); ?>
+    <?php badge('DMARC NOT TESTED','bad'); ?> <?php badge('Direct send NOT CONNECTED','warn'); ?>
+    <?php badge('Open/click NOT TESTED','bad'); ?></p>
+    <?php bar('Templates ready',32,32,'Har template apna purpose, CTA, form link, follow-up logic.'); ?>
+    <?php bar('Unsubscribe footer',32,32,'Complete static logo, partial first frame fix ho gaya.'); ?>
+    <table style="margin-top:12px"><thead><tr><th>#</th><th>Template</th><th>Dispatch</th></tr></thead><tbody>
+    <?php foreach ($TEMPLATES as $i=>$t): ?>
+      <tr data-search="<?= e(strtolower($t)) ?>"><td data-label="Number"><?= e($i+1) ?></td>
+      <td data-label="Template"><strong><?= e($t) ?></strong></td>
+      <td data-label="Dispatch"><?php ask_btns('Email System', $t); ?></td></tr>
+    <?php endforeach; ?>
+    </tbody></table>
+  </div>
+
+<?php elseif ($section === 'forms' || $section === 'support'): ?>
+  <div class="grid2">
+    <div class="card"><h2>Forms and Inquiries</h2>
       <ul class="plain">
-        <li>Article target 30 to 40: weekly or another period? <span class="badge warn">Confirmation pending</span></li>
-        <li>SEO data: zero-cost stack or paid keyword data? <span class="badge warn">Decision pending</span></li>
-        <li>Deep Analytics panel verdict. <span class="badge warn">Verdict pending</span></li>
-        <li>Follow-up emails Day 4 (2 Jan), Day 11 (9 Jan), Day 18 (16 Jan) need exact approval before sending.</li>
+        <li>Feedback form live, Web3Forms to OMIRO Gmail <?php badge('Verified desktop','ok'); ?></li>
+        <li>Service inquiry form live, separate client database purpose <?php badge('Verified desktop','ok'); ?></li>
+        <li>Real client inquiries <?php badge('0'); ?> test record flagged hai.</li>
+        <li>Automatic Gmail to admin ingestion <?php badge('NOT CONNECTED','bad'); ?></li>
+        <li>Mobile form layout <?php badge('NOT TESTED','warn'); ?></li>
       </ul>
-      <h3>Ask Muse / mimi</h3>
-      <p class="muted small" style="margin-bottom:12px">Copies a task prompt with panel context, then opens
-      Muse. On mobile the app opens if installed. Direct sending is NOT CONNECTED, this is copy plus open.</p>
-      <button class="btn small" type="button" onclick="askAgent('Muse')">Ask Muse</button>
-      <button class="btn ghost small" type="button" onclick="askAgent('mimi')">Ask mimi</button>
-      <span id="askmsg" class="small muted" role="status"></span>
+      <?php ask_btns('Forms and Inquiries'); ?>
     </div>
-
-  <?php elseif ($section === 'crm'): ?>
-    <div class="card">
-      <h2>CRM prospects (20)</h2>
-      <p class="muted small" style="margin-bottom:14px">Contact details are kept out of this public-hosted
-      snapshot. Full records live in the Muse panel database.</p>
-      <table><thead><tr><th>Business</th><th>City</th><th>Category</th><th>Stage</th><th>Priority</th></tr></thead>
-      <tbody>
-      <?php foreach ($PROSPECTS as $p): ?>
-        <tr>
-          <td data-label="Business"><strong><?= e($p[0]) ?></strong></td>
-          <td data-label="City"><?= e($p[1]) ?></td>
-          <td data-label="Category"><?= e($p[2]) ?></td>
-          <td data-label="Stage"><?= e($p[3]) ?></td>
-          <td data-label="Priority"><?= e($p[4]) ?></td>
-        </tr>
-      <?php endforeach; ?>
-      </tbody></table>
+    <div class="card"><h2>Support Desk</h2>
+      <?php zero_state('Support tickets','Koi client nahi, ticket bhi 0. Fake ticket nahi dala.',
+      'Pehla client ate hi Open, Assigned, In Progress, Waiting, Resolved, Closed workflow yahan chalega.'); ?>
     </div>
+  </div>
 
-  <?php elseif ($section === 'outreach'): ?>
-    <div class="card">
-      <h2>Outreach send ledger (8)</h2>
-      <p class="muted small" style="margin-bottom:14px">Sent 29 Dec 2026 from OMIRO Gmail with owner approval.
-      Delivery and reading are not proven. Replies 0.</p>
-      <?php bar('Sent, no bounce', 7, 8, 'MX verified before sending. Inbox placement NOT TESTED.'); ?>
-      <?php bar('Bounced and suppressed', 1, 8, 'MM Bakery domain had no MX record. Do not contact by email.'); ?>
-      <?php bar('Replies', 0, 7, 'Hourly Gmail watch is running.'); ?>
-      <table style="margin-top:16px"><thead><tr><th>Business</th><th>Date</th><th>Status</th></tr></thead><tbody>
-      <?php foreach ($LEDGER as $row): ?>
-        <tr><td data-label="Business"><strong><?= e($row[0]) ?></strong></td>
-        <td data-label="Date"><?= e($row[1]) ?></td><td data-label="Status"><?= e($row[2]) ?></td></tr>
-      <?php endforeach; ?>
-      </tbody></table>
-      <h3>Follow-up schedule</h3>
+<?php elseif ($section === 'projects' || $section === 'cms' || $section === 'automation'): ?>
+  <div class="grid2">
+    <div class="card"><h2>Projects and Tasks</h2>
+      <?php zero_state('Active projects','Client projects 0 hain. Internal OMIRO work daily agency tasks mein chalta hai.',
+      'Won deal ke baad project, milestones, tasks, deadlines aur client approvals yahan connect honge.'); ?>
+      <h3>Daily internal work</h3>
       <ul class="plain">
-        <li>Day 4 follow-up: 2 January 2027 <span class="badge warn">Exact approval needed</span></li>
-        <li>Day 11 follow-up: 9 January 2027</li>
-        <li>Day 18 follow-up: 16 January 2027</li>
-        <li>Bookland and Gujranwala Cheese: WhatsApp route <span class="badge warn">Separate approval needed</span></li>
+        <li>Daily trending blog, keyword, SEO <?php badge('Mandatory','ok'); ?></li>
+        <li>ProPakistani original coverage, source credit <?php badge('Daily','ok'); ?></li>
+        <li>Banks, JazzCash, Easypaisa, banking security <?php badge('Daily','ok'); ?></li>
       </ul>
     </div>
+    <div class="card"><h2>CMS Editorial</h2>
+      <?php bar('Articles published',806,806,'Latest first homepage, blog, Top stories sync.'); ?>
+      <?php bar('Security',87,806,'Defensive only.'); ?>
+      <?php bar('Crypto and Fintech',68,806,'Brand logo clear visual rule.'); ?>
+      <h3>Latest, 30 Dec 2026</h3>
+      <ul class="plain"><li>JazzCash to Easypaisa Transfer Stuck</li>
+      <li>Pakistan Bank Deposits Are Safe</li>
+      <li>Pakistan Cybersecurity Task Force Meets Today</li></ul>
+    </div>
+  </div>
+  <div class="card"><h2>Automation</h2>
+    <ul class="plain">
+      <li>Hourly Gmail reply, inquiry, bounce watch <?php badge('Running','ok'); ?></li>
+      <li>Daily agency tasks, morning report <?php badge('Running','ok'); ?></li>
+      <li>Ask Muse / mimi dispatch, copy plus open, device audit <?php badge('Copy only','warn'); ?></li>
+      <li>Direct external sending from panel <?php badge('NOT CONNECTED','bad'); ?></li>
+      <li>Renewal, invoice, payment automations <?php badge('Waiting for records','warn'); ?></li>
+    </ul>
+    <?php ask_btns('Automation'); ?>
+  </div>
 
-  <?php elseif ($section === 'email'): ?>
-    <div class="card">
-      <h2>Email system</h2>
-      <p class="muted small">32 templates, each with plain-text fallback and unsubscribe footer.
-      64 template mails sent in official style, delivery and reading not proven.</p>
-      <?php bar('Templates ready', 32, 32, 'Cold, follow-up, proposal, hosting and domain templates.'); ?>
-      <?php bar('Template mails in ledger', 64, 64, '32 plus 32 to two owner-named addresses.'); ?>
-      <p style="margin:14px 0">
-        <span class="badge bad">SPF NOT TESTED</span>
-        <span class="badge bad">DKIM NOT TESTED</span>
-        <span class="badge bad">DMARC NOT TESTED</span>
-        <span class="badge warn">Direct send NOT CONNECTED</span>
-      </p>
-      <h3>Templates</h3>
+<?php elseif ($section === 'finance' || $section === 'hosting' || $section === 'domains'): ?>
+  <section class="kpis">
+    <?php kpi('Revenue','None','No payment received'); ?>
+    <?php kpi('Invoices','0','Outstanding 0'); ?>
+    <?php kpi('Expenses recorded','0','No expense record yet'); ?>
+    <?php kpi('Hosting accounts','0','Phase 2 not activated'); ?>
+    <?php kpi('Domains managed','0','Renewals 0'); ?>
+    <?php kpi('MRR','0','Recurring revenue none'); ?>
+  </section>
+  <div class="grid3">
+    <div class="card"><h2>Finance</h2>
+      <?php zero_state('Income and expenses','Double-entry structure ready hai, actual transactions 0.',
+      'Pehli payment par invoice, partial payment, P and L, cash flow yahan real numbers se bane ga.'); ?>
+    </div>
+    <div class="card"><h2>Hosting</h2>
+      <?php zero_state('Hosting accounts','Phase 1 publication active hai, hosting selling Phase 2 mein owner authorization ke baad.',
+      'Fake server usage ya status kabhi nahi dikhega, provider API connect hone par real data ayega.'); ?>
+    </div>
+    <div class="card"><h2>Domains and Renewals</h2>
+      <?php zero_state('Domains','Managed domains 0, upcoming renewals 0.',
+      'Domain record ate hi 30, 15, 7, 3, 1 day reminder engine chalega. Auto charge kabhi nahi.'); ?>
+    </div>
+  </div>
+
+<?php elseif ($section === 'audit'): ?>
+  <div class="card"><h2>Audit Log, device-aware dispatch</h2>
+    <p class="muted small" style="margin-bottom:14px">Har Ask Muse / mimi action server timestamp, device,
+    screen, module aur record ke sath yahan save hota hai. Raw IP store nahi hota.</p>
+    <?php if (!$auditRows): ?>
+      <p class="muted">Abhi is website panel se koi dispatch action record nahi hua. Kisi module mein
+      Ask Muse ya Ask mimi dabao, entry yahan ayegi.</p>
+    <?php else: ?>
+    <table><thead><tr><th>Time UTC</th><th>Target</th><th>Module</th><th>Record</th><th>Device</th><th>Screen</th><th>Result</th></tr></thead><tbody>
+    <?php foreach ($auditRows as $r): ?>
+      <tr data-search="<?= e(strtolower(implode(' ', array_map('strval',$r)))) ?>">
+        <td data-label="Time"><?= e($r['at'] ?? '') ?></td><td data-label="Target"><?= e($r['target'] ?? '') ?></td>
+        <td data-label="Module"><?= e($r['module'] ?? '') ?></td><td data-label="Record"><?= e($r['record'] ?? '') ?></td>
+        <td data-label="Device"><?= e($r['device'] ?? '') ?></td><td data-label="Screen"><?= e($r['screen'] ?? '') ?></td>
+        <td data-label="Result"><?= e($r['result'] ?? '') ?></td></tr>
+    <?php endforeach; ?>
+    </tbody></table>
+    <?php endif; ?>
+    <h3>Milestones</h3>
+    <ul class="plain">
+      <li>29 Dec 2026, outreach 8 sent, 1 bounce suppressed, replies 0.</li>
+      <li>30 Dec 2026, articles 806, Search Console 1,052 discovered, 1 indexed.</li>
+      <li>30 Dec 2026, website admin primary panel live at /admin.</li>
+    </ul>
+  </div>
+
+<?php elseif ($section === 'database' || $section === 'settings'): ?>
+  <section class="kpis">
+    <?php kpi('Database tables','37','Client inquiries migrated'); ?>
+    <?php kpi('Panel records','400','Muse panel records'); ?>
+    <?php kpi('Prospects','20','CRM snapshot'); ?>
+    <?php kpi('Visitors collected','0','Collector NOT CONNECTED'); ?>
+  </section>
+  <div class="grid2">
+    <div class="card"><h2>Database and sync truth</h2>
       <ul class="plain">
-        <?php foreach ($TEMPLATES as $i => $t): ?>
-          <li><?= e($i + 1) ?>. <?= e($t) ?></li>
-        <?php endforeach; ?>
+        <li>Website panel data snapshot synced <?= e($SNAPSHOT_DATE) ?> <?php badge('Manual sync','warn'); ?></li>
+        <li>Muse panel same data, same modules, same charts <?php badge('Same level','ok'); ?></li>
+        <li>First-party visitor collector <?php badge('NOT CONNECTED','bad'); ?></li>
+        <li>Search Console, GA4, Bing APIs <?php badge('NOT CONNECTED','bad'); ?></li>
+        <li>Password hash server-side only, repo mein secret nahi <?php badge('Secure','ok'); ?></li>
       </ul>
+      <?php ask_btns('Database'); ?>
     </div>
-
-  <?php elseif ($section === 'analytics'): ?>
-    <div class="card">
-      <h2>Analytics evidence</h2>
-      <p class="muted small">Last known snapshots with dates. Current live values are NOT TESTED
-      until a signed-in check or API connection exists. No fake series.</p>
-      <h3>Search Console, read 30 Dec 2026</h3>
-      <?php bar('Discovered', 1052, 1052, 'Sitemap Success.'); ?>
-      <?php bar('Indexed', 1, 1052, 'Impressions 17, clicks 0, CTR 0%, average position 13.1.'); ?>
-      <h3>GA4, 29 Dec 2026</h3>
-      <?php bar('Views', 70, 558, 'Compared with 28 Dec views 558. Active users 3, sessions 8, organic 0.'); ?>
-      <?php bar('Organic sessions', 0, 8, 'Organic growth not proven yet.'); ?>
-      <h3>Bing</h3>
-      <p class="muted" style="line-height:1.6">Verified. Sitemap resubmitted, status Processing.
-      Old discovered count 179 URLs, clicks 0, impressions 0. Current count NOT TESTED.</p>
-    </div>
-
-  <?php elseif ($section === 'content'): ?>
-    <div class="card">
-      <h2>Content operations</h2>
-      <?php bar('Articles published', 806, 806, 'Latest first on homepage and blog. Categories 24, developer guides 138.'); ?>
-      <?php bar('Crypto and Fintech', 68, 806, 'Includes JazzCash, Easypaisa and banking coverage.'); ?>
-      <?php bar('Security', 87, 806, 'Defensive banking security only, no hacking instructions.'); ?>
-      <h3>Latest articles, 30 Dec 2026</h3>
+    <div class="card"><h2>Settings and Security</h2>
       <ul class="plain">
-        <li>JazzCash to Easypaisa Transfer Stuck</li>
-        <li>Pakistan Bank Deposits Are Safe</li>
-        <li>Pakistan Cybersecurity Task Force Meets Today</li>
-      </ul>
-      <p class="muted small" style="margin-top:12px">Daily trending, ProPakistani original coverage with source
-      credit, Pakistani banks, JazzCash and Easypaisa topics are mandatory daily work.
-      Keyword volume, difficulty and CPC are NOT TESTED.</p>
-    </div>
-
-  <?php else: ?>
-    <div class="card">
-      <h2>System status</h2>
-      <ul class="plain">
-        <li>Panel host: omiro.site.je/admin, PHP server session <span class="badge ok">Live here</span></li>
-        <li>Records snapshot: <?= e($SNAPSHOT_DATE) ?>, manual sync <span class="badge warn">Not live database</span></li>
-        <li>Direct email sending from panel <span class="badge bad">NOT CONNECTED</span></li>
-        <li>Search Console / GA4 / Bing APIs <span class="badge bad">NOT CONNECTED</span></li>
-        <li>First-party visitor collector <span class="badge bad">NOT CONNECTED</span></li>
-        <li>Social accounts <span class="badge warn">Unconfirmed</span></li>
-        <li>Live mobile inspection <span class="badge warn">NOT TESTED</span></li>
+        <li>Session idle lock 30 minutes, lockout 5 attempts 15 minutes.</li>
+        <li>CSRF protection har form par, HttpOnly SameSite cookie.</li>
+        <li>Approval, finance, suppression decisions owner only.</li>
       </ul>
       <h3>Change admin password</h3>
-      <form method="post" action="/admin?s=system" autocomplete="off" style="max-width:430px">
+      <form method="post" action="/admin?s=settings" autocomplete="off" style="max-width:430px">
         <input type="hidden" name="csrf" value="<?= e(csrf()) ?>">
         <input type="hidden" name="action" value="change">
         <label for="cur">Current password</label>
@@ -500,29 +782,100 @@ footer{color:var(--faint);font-size:12.5px;text-align:center;padding:10px 0 4px;
         <button class="btn" type="submit">Change password</button>
       </form>
     </div>
-  <?php endif; ?>
+  </div>
 
-  <footer>OMIRO Admin Panel · Actual records snapshot <?= e($SNAPSHOT_DATE) ?> ·
-  Zero and NOT TESTED values are shown honestly, never filled with demo data.</footer>
+<?php elseif ($section === 'search'): ?>
+  <div class="card"><h2>Global Search, all records</h2>
+    <p class="muted small" style="margin-bottom:14px">Upar search box mein likho, prospects, ledger,
+    templates aur modules filter honge.</p>
+    <table><thead><tr><th>Record</th><th>Type</th><th>Detail</th><th>Open</th></tr></thead><tbody>
+    <?php foreach ($ALL as $key=>$label): ?>
+      <tr data-search="<?= e(strtolower($label)) ?>"><td data-label="Record"><strong><?= e($label) ?></strong></td>
+      <td data-label="Type">Module</td><td data-label="Detail">Admin section</td>
+      <td data-label="Open"><a href="/admin?s=<?= e($key) ?>">Open</a></td></tr>
+    <?php endforeach; ?>
+    <?php foreach ($PROSPECTS as $p): ?>
+      <tr data-search="<?= e(strtolower(implode(' ',$p))) ?>"><td data-label="Record"><strong><?= e($p[0]) ?></strong></td>
+      <td data-label="Type">Prospect</td><td data-label="Detail"><?= e($p[1]) ?>, <?= e($p[3]) ?></td>
+      <td data-label="Open"><a href="/admin?s=crm">CRM</a></td></tr>
+    <?php endforeach; ?>
+    <?php foreach ($TEMPLATES as $t): ?>
+      <tr data-search="<?= e(strtolower($t)) ?>"><td data-label="Record"><strong><?= e($t) ?></strong></td>
+      <td data-label="Type">Email template</td><td data-label="Detail">32 template system</td>
+      <td data-label="Open"><a href="/admin?s=email">Email</a></td></tr>
+    <?php endforeach; ?>
+    </tbody></table>
+  </div>
+<?php endif; ?>
+
+  <footer>OMIRO Primary Admin Panel · omiro.site.je/admin · Data synced <?= e($SNAPSHOT_DATE) ?> manual sync ·
+  Same original level as Muse panel · Zero aur NOT TESTED honest, demo data kabhi nahi.</footer>
+</main>
 </div>
+<nav class="mobile-nav" aria-label="Admin mobile navigation">
+  <?php foreach (['overview'=>'Dashboard','analytics'=>'Analytics','crm'=>'CRM','outreach'=>'Outreach',
+  'email'=>'Email','finance'=>'Finance','cms'=>'CMS','audit'=>'Audit','search'=>'Search','settings'=>'Settings'] as $key=>$label): ?>
+    <a href="/admin?s=<?= e($key) ?>" class="<?= $section===$key?'active':'' ?>"><?= e($label) ?></a>
+  <?php endforeach; ?>
+</nav>
 <script>
-function askAgent(who){
-  var device = /Android/i.test(navigator.userAgent) ? 'Android phone'
-    : /iPhone|iPad/i.test(navigator.userAgent) ? 'iPhone or iPad'
-    : 'laptop or desktop';
-  var prompt = 'OMIRO admin panel se task hai. Section: <?= e($SECTIONS[$section]) ?>. '
-    + 'Device: ' + device + ', screen ' + screen.width + 'x' + screen.height + '. '
-    + 'Snapshot <?= e($SNAPSHOT_DATE) ?>: articles 806, prospects 20, contacted 7, suppressed 1, '
-    + 'replies 0, clients 0, revenue none, indexed 1 of 1052 discovered. '
-    + 'Is data par kaam karo, actual records use karo, fake numbers nahi, approval wale kaam pehle confirm karo.';
-  var done = function(){
-    document.getElementById('askmsg').textContent = ' Prompt copy ho gaya, Muse khul raha hai.';
-    window.open('https://muse.ai', '_blank', 'noopener');
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(prompt).then(done, done);
-  } else { done(); }
-}
+(function(){
+  var saved = localStorage.getItem('omiro-admin-theme');
+  if (saved === 'dark') document.body.classList.add('dark');
+  var t = document.getElementById('themeToggle');
+  if (t) t.addEventListener('click', function(ev){ ev.preventDefault();
+    document.body.classList.toggle('dark');
+    localStorage.setItem('omiro-admin-theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+  });
+  var search = document.getElementById('globalSearch');
+  if (search) search.addEventListener('input', function(){
+    var q = search.value.trim().toLowerCase();
+    document.querySelectorAll('[data-search]').forEach(function(el){
+      el.style.display = (!q || el.getAttribute('data-search').indexOf(q) !== -1) ? '' : 'none';
+    });
+  });
+  document.addEventListener('keydown', function(ev){
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
+      ev.preventDefault(); if (search) search.focus();
+    }
+  });
+  function deviceName(){
+    var ua = navigator.userAgent;
+    if (/Android/i.test(ua)) return 'Android phone';
+    if (/iPhone/i.test(ua)) return 'iPhone';
+    if (/iPad/i.test(ua)) return 'iPad tablet';
+    return 'Laptop or desktop';
+  }
+  document.querySelectorAll('[data-ask]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var who = btn.getAttribute('data-ask');
+      var module = btn.getAttribute('data-module') || 'Admin Panel';
+      var record = btn.getAttribute('data-record') || '';
+      var device = deviceName();
+      var prompt = 'OMIRO primary admin panel (omiro.site.je/admin) se task hai. '
+        + 'Target: ' + who + '. Module: ' + module + (record ? '. Record: ' + record : '') + '. '
+        + 'Device: ' + device + ', screen ' + screen.width + 'x' + screen.height + '. '
+        + 'Data synced 30 December 2026: articles 806, prospects 20, contacted 7, suppressed 1, '
+        + 'replies 0, clients 0, revenue none, indexed 1 of 1052 discovered. '
+        + 'Actual records par kaam karo, fake numbers nahi, approval wale kaam pehle confirm karo, '
+        + 'result website admin aur Muse panel dono mein same update karo.';
+      var fd = new FormData();
+      fd.append('csrf', '<?= e(csrf()) ?>');
+      fd.append('action', 'dispatch');
+      fd.append('target', who); fd.append('module', module); fd.append('record', record);
+      fd.append('device', device); fd.append('screen', screen.width + 'x' + screen.height);
+      fetch('/admin', {method:'POST', body:fd, credentials:'same-origin'}).catch(function(){});
+      var open = function(){
+        var msg = document.getElementById('askmsg');
+        if (msg) msg.textContent = 'Prompt copy ho gaya, device audit log mein save ho gaya, Muse khul raha hai. Panel yahi /admin par rehta hai.';
+        window.open('https://muse.ai', '_blank', 'noopener');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(prompt).then(open, open);
+      } else { open(); }
+    });
+  });
+})();
 </script>
 <?php endif; ?>
 </body>
