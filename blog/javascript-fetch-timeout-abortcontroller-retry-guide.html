@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Fetch Timeout AbortController Guide | Omiro</title>
+  <meta name="description" content="Add a timeout to JavaScript fetch with AbortController, handle aborts cleanly, and retry only safe requests. Copy-ready code for real web apps." />
+  <link rel="canonical" href="https://omiro.site.je/blog/javascript-fetch-timeout-abortcontroller-retry-guide.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="JavaScript Fetch Timeout with AbortController: A Practical Guide | Omiro Blog" />
+  <meta property="og:description" content="Add a timeout to JavaScript fetch with AbortController, handle aborts cleanly, and retry only safe requests. Copy-ready code for real web apps." />
+  <meta property="og:url" content="https://omiro.site.je/blog/javascript-fetch-timeout-abortcontroller-retry-guide.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/4578665/pexels-photo-4578665.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JavaScript Fetch Timeout with AbortController: A Practical Guide | Omiro Blog" />
+  <meta name="twitter:description" content="Add a timeout to JavaScript fetch with AbortController, handle aborts cleanly, and retry only safe requests. Copy-ready code for real web apps." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/4578665/pexels-photo-4578665.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui105" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui10"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/javascript-fetch-timeout-abortcontroller-retry-guide.html#article", "mainEntityOfPage": "https://omiro.site.je/blog/javascript-fetch-timeout-abortcontroller-retry-guide.html", "headline": "JavaScript Fetch Timeout with AbortController: A Practical Guide", "description": "Add a timeout to JavaScript fetch with AbortController, handle aborts cleanly, and retry only safe requests. Copy-ready code for real web apps.", "url": "https://omiro.site.je/blog/javascript-fetch-timeout-abortcontroller-retry-guide.html", "image": "https://images.pexels.com/photos/4578665/pexels-photo-4578665.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "articleSection": "Web Development", "keywords": "javascript fetch timeout abortcontroller retry guide", "inLanguage": "en"}, {"@type": "FAQPage", "@id": "https://omiro.site.je/blog/javascript-fetch-timeout-abortcontroller-retry-guide.html#faq", "mainEntity": [{"@type": "Question", "name": "Does fetch time out by itself?", "acceptedAnswer": {"@type": "Answer", "text": "No. Browsers wait a long time by default, so use AbortController with setTimeout to enforce your own limit."}}, {"@type": "Question", "name": "Why does fetch not throw on a 404?", "acceptedAnswer": {"@type": "Answer", "text": "Fetch rejects only on network failure or abort. Check response.ok and throw your own error for bad HTTP status."}}, {"@type": "Question", "name": "Should I retry a failed POST?", "acceptedAnswer": {"@type": "Answer", "text": "Only if the server supports an idempotency key. Otherwise a retry can create duplicate orders or payments."}}]}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/javascript-fetch-timeout-abortcontroller-retry-guide.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Web Development", "item": "https://omiro.site.je/category/web-development.html"}, {"@type": "ListItem", "position": 4, "name": "JavaScript Fetch Timeout with AbortController: A Practical Guide", "item": "https://omiro.site.je/blog/javascript-fetch-timeout-abortcontroller-retry-guide.html"}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Web Development" data-tags="Web Development, javascript fetch timeout abortcontroller retry guide">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/web-development.html">Web Development</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Web Development</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span><time datetime="2026-12-30">30 December 2026</time><span aria-hidden="true">·</span><span>Updated 30 December 2026</span><span aria-hidden="true">·</span><span>4 min read</span></p>
+        <h1>JavaScript Fetch Timeout with AbortController: A Practical Guide</h1><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/4578665/pexels-photo-4578665.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Close-up of JavaScript code on a laptop screen" width="1200" height="675" decoding="async"><figcaption>Photo by Markus Winkler on Pexels, free licence.</figcaption></figure>
+        <div class="post-body"><p>A fetch request without a timeout can hang your interface forever on a slow network. AbortController is the standard way to cancel fetch in modern browsers and Node. This guide builds a small helper you can paste into a project, then explains when retrying is safe and when it creates duplicate orders.</p>
+<h2>The timeout helper</h2>
+<pre><code>async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() =&gt; controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, { ...options, signal: controller.signal });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    return await response.json();
+  } catch (error) {
+    if (error.name === "AbortError") throw new Error("Request timed out");
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}</code></pre>
+<p>Three details matter. First, clear the timer in finally so a fast response does not abort later work. Second, fetch does not reject on HTTP 404 or 500, so check response.ok yourself. Third, an abort is not a server error, so show the user a timeout message instead of a generic failure.</p>
+<h2>Retry only safe requests</h2>
+<table><thead><tr><th>Request</th><th>Retry?</th><th>Reason</th></tr></thead><tbody>
+<tr><td>GET product list</td><td>Yes, with backoff</td><td>Reading twice changes nothing</td></tr>
+<tr><td>POST create order</td><td>Only with an idempotency key</td><td>Otherwise the order may be created twice</td></tr>
+<tr><td>POST payment</td><td>No blind retry</td><td>Check payment status first</td></tr></tbody></table>
+<pre><code>async function getJsonWithRetry(url, attempts = 3) {
+  let delay = 500;
+  for (let i = 0; i &lt; attempts; i++) {
+    try { return await fetchWithTimeout(url); }
+    catch (e) {
+      if (i === attempts - 1) throw e;
+      await new Promise(r =&gt; setTimeout(r, delay));
+      delay *= 2;
+    }
+  }
+}</code></pre>
+<p>Combine this with the error message rules in our <a href="/blog/write-error-messages-users-can-act-on-ux-guide.html">error messages guide</a> so a timeout tells the user what to do next, and validate API responses before trusting them.</p>
+<h2>Common mistakes</h2>
+<ul><li>Setting a timeout so short that slow Pakistani mobile networks always fail. Start at 8 seconds for normal APIs.</li>
+<li>Retrying every failure, including 400 validation errors that will never succeed.</li>
+<li>Forgetting to cancel when a component unmounts, which causes state updates on dead screens.</li></ul>
+<h2>Cancel when the user leaves</h2><p>In a single page app, a slow request can finish after the user has moved to another screen and overwrite fresh data with stale results. Keep the controller with the view and abort it on unmount or route change. In React, create the controller inside the effect and return a cleanup function that aborts it. Ignore the resulting AbortError in that case, because the user caused the cancellation and needs no error message.</p><p>Also separate timeout values by job. A search suggestion request should fail fast, around three seconds, while a report export may need thirty. One global timeout for every endpoint either breaks slow jobs or leaves the interface hanging.</p>
+<h2>Quick answer</h2><p><strong>Does fetch time out by itself?</strong> No. Browsers wait a long time by default, so use AbortController with setTimeout to enforce your own limit.</p><p><strong>Why does fetch not throw on a 404?</strong> Fetch rejects only on network failure or abort. Check response.ok and throw your own error for bad HTTP status.</p><p><strong>Should I retry a failed POST?</strong> Only if the server supports an idempotency key. Otherwise a retry can create duplicate orders or payments.</p>
+<h2>References</h2><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortController" target="_blank" rel="noopener">MDN AbortController documentation</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API" target="_blank" rel="noopener">MDN Fetch API documentation</a></li></ul>
+<div class="post-share"><span>Share this guide</span><a href="https://wa.me/?text=JavaScript Fetch Timeout with AbortController: A Practical Guide%20https://omiro.site.je/blog/javascript-fetch-timeout-abortcontroller-retry-guide.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/javascript-fetch-timeout-abortcontroller-retry-guide.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</div></article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"><article class="blog-card" data-post-card data-slug="mock-apis-for-frontend-development-msw-fixtures-and-error-states" data-category="Web Development" data-date="2026-12-28" data-reading="6 min read" data-title="Mock APIs for Frontend Development: MSW, Fixtures and Error States" data-excerpt="Use MSW to mock APIs at the network layer, keep fixtures realistic, and test loading, empty, error and slow states before the real backend is ready."><a class="card-thumb" href="/blog/mock-apis-for-frontend-development-msw-fixtures-and-error-states.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://images.pexels.com/photos/574071/pexels-photo-574071.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Mock APIs for Frontend Development: MSW, Fixtures and Error States" width="1200" height="675" loading="lazy" decoding="async"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/web-development.html">Web Development</a><time datetime="2026-12-28">2026-12-28</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/mock-apis-for-frontend-development-msw-fixtures-and-error-states.html">Mock APIs for Frontend Development: MSW, Fixtures and Error States</a></h2><p>Use MSW to mock APIs at the network layer, keep fixtures realistic, and test loading, empty, error and slow states before the real backend is ready.</p><a class="blog-read" href="/blog/mock-apis-for-frontend-development-msw-fixtures-and-error-states.html">Read guide →</a></div></article><article class="blog-card" data-post-card data-slug="build-a-dark-mode-toggle-without-flash-css-variables-and-local-storage" data-category="Web Development" data-date="2026-12-28" data-reading="6 min read" data-title="Build a Dark Mode Toggle Without Flash: CSS Variables and Local Storage" data-excerpt="Build a dark mode toggle with CSS variables, system preference detection and local storage, with an inline script that prevents the white flash on load."><a class="card-thumb" href="/blog/build-a-dark-mode-toggle-without-flash-css-variables-and-local-storage.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://images.pexels.com/photos/842548/pexels-photo-842548.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Build a Dark Mode Toggle Without Flash: CSS Variables and Local Storage" width="1200" height="675" loading="lazy" decoding="async"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/web-development.html">Web Development</a><time datetime="2026-12-28">2026-12-28</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/build-a-dark-mode-toggle-without-flash-css-variables-and-local-storage.html">Build a Dark Mode Toggle Without Flash: CSS Variables and Local Storage</a></h2><p>Build a dark mode toggle with CSS variables, system preference detection and local storage, with an inline script that prevents the white flash on load.</p><a class="blog-read" href="/blog/build-a-dark-mode-toggle-without-flash-css-variables-and-local-storage.html">Read guide →</a></div></article><article class="blog-card" data-post-card data-slug="web-push-notifications-permission-ux-vapid-keys-and-unsubscribe-flow" data-category="Web Development" data-date="2026-12-28" data-reading="6 min read" data-title="Web Push Notifications: Permission UX, VAPID Keys and Unsubscribe Flow" data-excerpt="Web push done properly: ask permission at the right moment, manage VAPID keys and subscriptions, handle expiry, and make unsubscribing easy."><a class="card-thumb" href="/blog/web-push-notifications-permission-ux-vapid-keys-and-unsubscribe-flow.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://images.pexels.com/photos/5077054/pexels-photo-5077054.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Web Push Notifications: Permission UX, VAPID Keys and Unsubscribe Flow" width="1200" height="675" loading="lazy" decoding="async"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/web-development.html">Web Development</a><time datetime="2026-12-28">2026-12-28</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/web-push-notifications-permission-ux-vapid-keys-and-unsubscribe-flow.html">Web Push Notifications: Permission UX, VAPID Keys and Unsubscribe Flow</a></h2><p>Web push done properly: ask permission at the right moment, manage VAPID keys and subscriptions, handle expiry, and make unsubscribing easy.</p><a class="blog-read" href="/blog/web-push-notifications-permission-ux-vapid-keys-and-unsubscribe-flow.html">Read guide →</a></div></article><article class="blog-card" data-post-card data-slug="bundle-size-audit-code-splitting-tree-shaking-and-dynamic-imports" data-category="Web Development" data-date="2026-12-28" data-reading="6 min read" data-title="Bundle Size Audit: Code Splitting, Tree Shaking and Dynamic Imports" data-excerpt="Audit your JavaScript bundle with visualisers, split routes and heavy features, fix tree shaking blockers, and set budgets that keep size down."><a class="card-thumb" href="/blog/bundle-size-audit-code-splitting-tree-shaking-and-dynamic-imports.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://images.pexels.com/photos/113850/pexels-photo-113850.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Bundle Size Audit: Code Splitting, Tree Shaking and Dynamic Imports" width="1200" height="675" loading="lazy" decoding="async"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/web-development.html">Web Development</a><time datetime="2026-12-28">2026-12-28</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/bundle-size-audit-code-splitting-tree-shaking-and-dynamic-imports.html">Bundle Size Audit: Code Splitting, Tree Shaking and Dynamic Imports</a></h2><p>Audit your JavaScript bundle with visualisers, split routes and heavy features, fix tree shaking blockers, and set budgets that keep size down.</p><a class="blog-read" href="/blog/bundle-size-audit-code-splitting-tree-shaking-and-dynamic-imports.html">Read guide →</a></div></article><article class="blog-card" data-post-card data-slug="error-tracking-with-sentry-release-tags-breadcrumbs-and-alert-noise" data-category="Web Development" data-date="2026-12-28" data-reading="6 min read" data-title="Error Tracking With Sentry: Release Tags, Breadcrumbs and Alert Noise" data-excerpt="Set up Sentry with release tags, source maps, useful breadcrumbs and alert rules that page you for real problems, not noise."><a class="card-thumb" href="/blog/error-tracking-with-sentry-release-tags-breadcrumbs-and-alert-noise.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://images.pexels.com/photos/943096/pexels-photo-943096.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop" alt="Error Tracking With Sentry: Release Tags, Breadcrumbs and Alert Noise" width="1200" height="675" loading="lazy" decoding="async"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/web-development.html">Web Development</a><time datetime="2026-12-28">2026-12-28</time><span aria-hidden="true">·</span><span>6 min read</span></p><h2><a href="/blog/error-tracking-with-sentry-release-tags-breadcrumbs-and-alert-noise.html">Error Tracking With Sentry: Release Tags, Breadcrumbs and Alert Noise</a></h2><p>Set up Sentry with release tags, source maps, useful breadcrumbs and alert rules that page you for real problems, not noise.</p><a class="blog-read" href="/blog/error-tracking-with-sentry-release-tags-breadcrumbs-and-alert-noise.html">Read guide →</a></div></article></div><p class="post-all"><a href="/blog.html">← All blog posts</a></p></section>
+</main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui69"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
