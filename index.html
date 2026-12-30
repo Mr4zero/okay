@@ -171,7 +171,7 @@ button.dev-copy{justify-content:center}
         <aside class="portal-intro-side" aria-label="Start here">
           <p class="portal-side-title">Start here</p>
           <div class="portal-side-stats">
-            <div class="portal-side-stat"><strong>806</strong> <span>articles published</span></div>
+            <div class="portal-side-stat"><strong data-article-count>816</strong> <span>articles published</span></div>
             <div class="portal-side-stat"><strong>138</strong> <span>developer guides</span></div>
           </div>
           <p class="portal-side-note">Confirmed facts and company promises are labelled separately. Read <a href="/methodology.html">how we work</a>.</p>
@@ -397,5 +397,5 @@ root.classList.add('trend-stepped-ready');reset();})();</script><div class="tren
       }
     })();
   </script>
-<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script><script data-article-count-sync>(function(){fetch("/sitemap-blog.xml").then(function(r){return r.text()}).then(function(x){var n=(x.match(/<loc>/g)||[]).length;if(n>0){document.querySelectorAll("[data-article-count]").forEach(function(e){e.textContent=n})}}).catch(function(){})})();</script></body>
 </html>
