@@ -2,109 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OMIRO Admin, Secure Entry</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0b1020">
-<link rel="icon" href="/omiro-mark.png">
-<style>
-  :root{
-    --bg:#0b1020; --panel:rgba(255,255,255,.045); --panel-border:rgba(255,255,255,.10);
-    --text:#f4f6fb; --muted:#a7b0c4; --faint:#7c869c;
-    --accent:#6d7cff; --accent-2:#38d6c4; --radius:20px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
-    background:
-      radial-gradient(900px 520px at 15% -10%, rgba(109,124,255,.28), transparent 60%),
-      radial-gradient(760px 480px at 90% 110%, rgba(56,214,196,.18), transparent 60%),
-      var(--bg);
-    color:var(--text);
-    display:flex;align-items:center;justify-content:center;
-    padding:24px 16px calc(24px + env(safe-area-inset-bottom));
-    -webkit-font-smoothing:antialiased;
-  }
-  .card{
-    width:100%;max-width:420px;
-    background:var(--panel);border:1px solid var(--panel-border);
-    border-radius:var(--radius);
-    padding:40px 34px 30px;
-    box-shadow:0 24px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    text-align:center;
-  }
-  .logo{height:44px;width:auto;max-width:180px;object-fit:contain;margin:0 auto 6px;display:block}
-  .wordmark{font-size:26px;font-weight:800;letter-spacing:.14em;margin-bottom:6px}
-  .wordmark span{color:var(--accent-2)}
-  .lock{
-    width:56px;height:56px;margin:18px auto 16px;border-radius:16px;
-    display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(145deg, rgba(109,124,255,.22), rgba(56,214,196,.14));
-    border:1px solid rgba(255,255,255,.12);
-  }
-  .lock svg{width:26px;height:26px;stroke:var(--text);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  h1{font-size:22px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
-  .sub{font-size:14.5px;line-height:1.55;color:var(--muted);margin-bottom:24px}
-  .btn{
-    display:flex;align-items:center;justify-content:center;gap:9px;
-    width:100%;min-height:52px;padding:14px 20px;border-radius:13px;
-    background:linear-gradient(135deg,var(--accent),#5566e8);
-    color:#fff;font-size:16px;font-weight:650;text-decoration:none;
-    box-shadow:0 10px 26px rgba(85,102,232,.38);
-    transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
-  }
-  .btn:hover{filter:brightness(1.07);box-shadow:0 12px 30px rgba(85,102,232,.45)}
-  .btn:active{transform:translateY(1px)}
-  .btn:focus-visible{outline:3px solid rgba(56,214,196,.65);outline-offset:3px}
-  .btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-  .note{
-    margin-top:22px;padding:14px 16px;border-radius:12px;text-align:left;
-    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);
-    font-size:13px;line-height:1.6;color:var(--muted);
-  }
-  .note strong{color:var(--text);font-weight:650}
-  .steps{list-style:none;margin-top:8px}
-  .steps li{display:flex;gap:9px;padding:3px 0}
-  .steps .n{
-    flex:none;width:19px;height:19px;margin-top:1px;border-radius:50%;
-    background:rgba(109,124,255,.20);color:#c3caff;
-    font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;
-  }
-  .back{display:inline-block;margin-top:20px;font-size:13.5px;color:var(--faint);text-decoration:none}
-  .back:hover{color:var(--muted)}
-  .back:focus-visible{outline:2px solid rgba(56,214,196,.65);outline-offset:3px;border-radius:4px}
-  @media (max-width:420px){
-    .card{padding:32px 22px 24px;border-radius:18px}
-    h1{font-size:20px}
-  }
-  @media (prefers-reduced-motion:reduce){.btn{transition:none}}
-</style>
+<meta http-equiv="refresh" content="0; url=/admin">
+<title>OMIRO Admin</title>
 </head>
 <body>
-<main class="card">
-  <img class="logo" src="/omiro-logo.png" alt="OMIRO" onerror="this.remove()">
-  <div class="wordmark">OMIR<span>O</span></div>
-  <div class="lock" aria-hidden="true">
-    <svg viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="2.5"></rect><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"></path><circle cx="12" cy="15.5" r="1.6"></circle></svg>
-  </div>
-  <h1>Admin Panel</h1>
-  <p class="sub">Secure entry for the OMIRO Business Operating System. Authorised access only.</p>
-  <a class="btn" href="https://muse.ai/space/omiro-admin-panel" rel="nofollow noopener">
-    Open Admin Panel
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
-  </a>
-  <div class="note">
-    <strong>How sign in works</strong>
-    <ol class="steps">
-      <li><span class="n">1</span><span>Tap Open Admin Panel. Muse sign in opens first if you are not already signed in.</span></li>
-      <li><span class="n">2</span><span>Inside the panel, the admin password lock protects the dashboard.</span></li>
-    </ol>
-    <p style="margin-top:8px">This page is only a secure doorway. No password is entered or stored here.</p>
-  </div>
-  <a class="back" href="/">Back to omiro.site.je</a>
-</main>
+<p><a href="/admin">Open OMIRO Admin Panel</a></p>
 </body>
 </html>
