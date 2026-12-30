@@ -5,6 +5,8 @@
   RewriteEngine On
   RewriteRule ^index\.html$ / [L,R=301]
   RewriteRule ^blog/?$ /blog.html [L,R=301]
+  # Admin secure entry: clean /admin URL serves the entry page, URL stays /admin
+  RewriteRule ^admin/?$ /admin.html [L]
   # ui81 redirects: stale card hrefs and pretty pagination must land on real files
   RewriteRule ^blog/nadra\-proof\-of\-life\-pak\-identity\-guide\.html$ /blog/nadra-proof-of-life-pakid-deadline-guide.html [L,R=301]
   RewriteRule ^blog/nadra\-proof\-of\-life\-december\-31\-2026\-pensioners\.html$ /blog/nadra-proof-of-life-pakid-deadline-guide.html [L,R=301]
@@ -50,7 +52,7 @@ RedirectMatch 301 ^/blog/things-app-mcp-chatgpt-claude\.html$ /blog/todo-app-ai-
 <FilesMatch "^GA4-SETUP\.txt$">
   Require all denied
 </FilesMatch>
-<FilesMatch "^(admin|admin-tool\.local)\.html$">
+<FilesMatch "^admin-tool\.local\.html$">
   Require all denied
 </FilesMatch>
 
