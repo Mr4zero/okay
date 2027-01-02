@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Python Type Hints in Practice: TypedDict, Protocol and Runtime Checks | Omiro Developers</title>
+<meta name="description" content="Use Python type hints where they prevent real bugs: TypedDict for JSON shapes, Protocol for flexible interfaces, and runtime validation at the edges." />
+<link rel="canonical" href="https://omiro.site.je/tutorial-python-type-hints-typeddict-protocol.html" />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Omiro" />
+<meta name="theme-color" content="#dbeafe" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Omiro.pk" />
+<meta property="og:title" content="Python Type Hints in Practice: TypedDict, Protocol and Runtime Checks" />
+<meta property="og:description" content="Use Python type hints where they prevent real bugs: TypedDict for JSON shapes, Protocol for flexible interfaces, and runtime validation at the edges." />
+<meta property="og:url" content="https://omiro.site.je/tutorial-python-type-hints-typeddict-protocol.html" />
+<meta property="og:image" content="https://images.pexels.com/photos/19805876/pexels-photo-19805876.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Python Type Hints in Practice: TypedDict, Protocol and Runtime Checks" />
+<meta name="twitter:description" content="Use Python type hints where they prevent real bugs: TypedDict for JSON shapes, Protocol for flexible interfaces, and runtime validation at the edges." />
+<meta name="twitter:image" content="https://images.pexels.com/photos/19805876/pexels-photo-19805876.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop" />
+<link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+<link rel="icon" href="/omiro-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+<link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui86" />
+<script src="/assets/site-config.js?v=ui2"></script>
+<script defer src="/assets/analytics.js?v=ui5"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "url": "https://omiro.site.je/"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "url": "https://omiro.site.je/", "inLanguage": "en"}, {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-python-type-hints-typeddict-protocol.html#webpage", "url": "https://omiro.site.je/tutorial-python-type-hints-typeddict-protocol.html", "name": "Python Type Hints in Practice: TypedDict, Protocol and Runtime Checks", "description": "Use Python type hints where they prevent real bugs: TypedDict for JSON shapes, Protocol for flexible interfaces, and runtime validation at the edges.", "inLanguage": "en"}, {"@type": "Article", "headline": "Python Type Hints in Practice: TypedDict, Protocol and Runtime Checks", "description": "Use Python type hints where they prevent real bugs: TypedDict for JSON shapes, Protocol for flexible interfaces, and runtime validation at the edges.", "image": "https://images.pexels.com/photos/19805876/pexels-photo-19805876.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "author": {"@type": "Organization", "name": "Omiro"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "mainEntityOfPage": "https://omiro.site.je/tutorial-python-type-hints-typeddict-protocol.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do type hints slow Python down?", "acceptedAnswer": {"@type": "Answer", "text": "Annotations are mostly evaluated at definition time and do not add per-call checks. The runtime cost is negligible for normal application code; the real cost is maintaining hints that no longer match the code."}}, {"@type": "Question", "name": "TypedDict or dataclass?", "acceptedAnswer": {"@type": "Answer", "text": "Use TypedDict when the data must stay a plain dictionary, such as JSON you pass through. Use a dataclass when you want behaviour, defaults or validation attached to the object."}}, {"@type": "Question", "name": "When is Protocol better than a base class?", "acceptedAnswer": {"@type": "Answer", "text": "When several unrelated classes already provide the same methods, or when test doubles should not inherit production code. If you need shared implementation, a base class or plain functions may fit better."}}, {"@type": "Question", "name": "Can I skip runtime validation if I use hints everywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Hints are not enforced at runtime. External data still needs explicit checks before your typed code trusts it."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Developers", "item": "https://omiro.site.je/developers.html"}, {"@type": "ListItem", "position": 3, "name": "Languages", "item": "https://omiro.site.je/developers-languages.html"}, {"@type": "ListItem", "position": 4, "name": "Python Type Hints in Practice: TypedDict, Protocol and Runtime Checks", "item": "https://omiro.site.je/tutorial-python-type-hints-typeddict-protocol.html"}]}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+    <main id="main-content" tabindex="-1" class="dev-main"><article class="dev-card" data-category="Languages">
+<nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/developers.html">Developers</a> <span aria-hidden="true">›</span> <a href="/developers-languages.html">Languages</a> <span aria-hidden="true">›</span> <span aria-current="page">Python Type Hints in Practice: TypedDict, Protocol and Runtime Checks</span></nav>
+<p class="blog-meta"><span class="blog-tag">Languages</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span><time datetime="2027-01-02">2 January 2027</time></p>
+<h1>Python Type Hints in Practice: TypedDict, Protocol and Runtime Checks</h1><figure class="dev-hero-media"><img loading="lazy" src="https://images.pexels.com/photos/19805876/pexels-photo-19805876.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop" alt="Developer working with Python code on a laptop and monitor" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). Illustrative image.</figcaption></figure>
+<p class="dev-lead">Type hints earn their keep when they describe the shapes your program actually passes around: a JSON response with fixed keys, a payment gateway you might swap, a config object that must not miss a field. This guide shows where TypedDict and Protocol help, and where only a runtime check can protect you.</p>
+<div class="dev-meta"><p><strong>Difficulty:</strong> Intermediate <span aria-hidden="true">·</span> <strong>Reading time:</strong> 11 min read <span aria-hidden="true">·</span> <strong>Published:</strong> 2 January 2027 <span aria-hidden="true">·</span> <strong>Last reviewed:</strong> 2 January 2027</p></div>
+<nav class="dev-toc" aria-label="Table of contents"><p><strong>On this page</strong></p><ol><li><a href="#s0">What type hints can and cannot promise</a></li><li><a href="#s1">TypedDict for JSON shapes with fixed keys</a></li><li><a href="#s2">Protocol for interfaces without inheritance</a></li><li><a href="#s3">Runtime checks at the edges</a></li><li><a href="#s4">Running a checker without drowning in errors</a></li><li><a href="#s5">At a glance</a></li><li><a href="#practice">Practice checklist</a></li><li><a href="#sources">Sources and free course</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></nav>
+<div class="post-body">
+<h2 id="s0">What type hints can and cannot promise</h2><p>Python does not enforce annotations while your program runs. The official typing documentation is clear about this: hints are for type checkers, editors and readers. That sounds weak until you see the daily value. Your editor can autocomplete dictionary keys, warn when a function receives text where a number belongs, and flag a renamed field across the whole project before you deploy.</p><p>The limit matters just as much. Data from an API, a form, a file or a database is untrusted until your code checks it. A hint on a variable does not clean that data. Treat hints as a contract inside your codebase and validation as the guard at the border where outside data enters.</p><h2 id="s1">TypedDict for JSON shapes with fixed keys</h2><p>Plain <code>dict</code> tells a reader almost nothing. When a dictionary always carries the same keys, <code>TypedDict</code> names them and types each value. It is still a normal dictionary at runtime, so JSON code keeps working without conversion.</p><pre><code>from typing import TypedDict, NotRequired
+
+class OrderSummary(TypedDict):
+    order_id: str
+    total_pkr: int
+    paid: bool
+    note: NotRequired[str]
+
+def receipt_line(order: OrderSummary) -&gt; str:
+    status = "paid" if order["paid"] else "pending"
+    return f"{order['order_id']}: Rs {order['total_pkr']} ({status})"</code></pre><p>Now a typo such as <code>order["totla_pkr"]</code> is caught by the checker and often by the editor as you type. <code>NotRequired</code> marks keys that may be absent, which matches real API responses better than pretending every field always arrives.</p><h2 id="s2">Protocol for interfaces without inheritance</h2><p>Sometimes you do not care what class an object is. You care that it can do a job. A <code>Protocol</code> describes that job structurally: any object with matching methods fits, with no shared base class and no registration step.</p><pre><code>from typing import Protocol
+
+class MessageSender(Protocol):
+    def send(self, to: str, text: str) -&gt; bool: ...
+
+class ConsoleSender:
+    def send(self, to: str, text: str) -&gt; bool:
+        print(to, text)
+        return True
+
+def notify(sender: MessageSender, phone: str) -&gt; bool:
+    return sender.send(phone, "Your order is confirmed")</code></pre><p>This is the practical side of duck typing. Tests can pass a fake sender, production can pass a WhatsApp or SMS client, and <code>notify</code> never imports either one. Keep protocols small. A protocol with twelve methods is usually a class design problem wearing a typing costume.</p><h2 id="s3">Runtime checks at the edges</h2><p>Hints stop at the border. When JSON arrives, check the fields you depend on and fail with a clear message instead of a confusing error deep in the code.</p><pre><code>def parse_order(raw: object) -&gt; OrderSummary:
+    if not isinstance(raw, dict):
+        raise ValueError("order must be an object")
+    order_id = raw.get("order_id")
+    total = raw.get("total_pkr")
+    paid = raw.get("paid")
+    if not isinstance(order_id, str) or not order_id:
+        raise ValueError("order_id is required")
+    if not isinstance(total, int) or total &lt; 0:
+        raise ValueError("total_pkr must be a non-negative integer")
+    if not isinstance(paid, bool):
+        raise ValueError("paid must be true or false")
+    return {"order_id": order_id, "total_pkr": total, "paid": paid}</code></pre><p>Notice the pattern: validate once, then let the rest of the program trust the typed value. Scattering <code>isinstance</code> checks through every function is slower to read and easier to forget.</p><h2 id="s4">Running a checker without drowning in errors</h2><p>Start where the value is highest: new modules, shared utilities and the functions other code calls most. Run the checker in your editor first, then in continuous integration once the existing errors are under control. A common path is <code>python -m mypy your_package</code> with a small config that grows stricter over time.</p><p>Avoid two traps. First, do not annotate every local variable; inference handles most of them and noise hides the important hints. Second, do not silence errors with blanket ignores. Each ignore should name the error code and carry a short reason, or it becomes a hiding place for the next bug.</p><h2 id="s5">At a glance</h2><ul><li><strong>TypedDict</strong> for dictionaries with fixed keys, especially JSON shapes.</li><li><strong>Protocol</strong> for behaviour you depend on, without forcing inheritance.</li><li><strong>Runtime validation</strong> for anything arriving from outside the process.</li><li><strong>Checker in CI</strong> once the codebase is clean enough to keep it green.</li></ul><p>Related Omiro guides: <a href="/tutorial-python-dataclasses-validation.html">Validate Data with Python Dataclasses</a>, <a href="/tutorial-python-pytest-fixtures-mocking.html">pytest Fixtures, Parametrize and Monkeypatch</a> and the <a href="/developers-python.html">Python Path</a>.</p>
+<h2 id="practice">Practice checklist</h2><ul><li>Pick one JSON shape in your project and write it as a TypedDict.</li><li>Replace one base class or mock-heavy interface with a small Protocol.</li><li>Add one parse function at an input border and test its error cases.</li><li>Run a type checker on one package and fix the first five real errors.</li></ul>
+<h2 id="sources">Sources and free course</h2><ul><li><a href="https://docs.python.org/release/3.12.2/library/typing.html" target="_blank" rel="noopener">Python typing documentation</a>, reviewed 2 January 2027</li><li><a href="https://typing.python.org/en/latest/spec/typeddict.html" target="_blank" rel="noopener">Typed dictionaries, typing specification</a>, reviewed 2 January 2027</li></ul>
+<h2 id="faq">Frequently asked questions</h2><h3>Do type hints slow Python down?</h3><p>Annotations are mostly evaluated at definition time and do not add per-call checks. The runtime cost is negligible for normal application code; the real cost is maintaining hints that no longer match the code.</p><h3>TypedDict or dataclass?</h3><p>Use TypedDict when the data must stay a plain dictionary, such as JSON you pass through. Use a dataclass when you want behaviour, defaults or validation attached to the object.</p><h3>When is Protocol better than a base class?</h3><p>When several unrelated classes already provide the same methods, or when test doubles should not inherit production code. If you need shared implementation, a base class or plain functions may fit better.</p><h3>Can I skip runtime validation if I use hints everywhere?</h3><p>No. Hints are not enforced at runtime. External data still needs explicit checks before your typed code trusts it.</p>
+<h2>Keep learning</h2><ul><li>Category: <a href="/developers-languages.html">Languages guides</a></li><li><a href="/developers.html">Omiro Developer Hub</a></li></ul>
+</div>
+<div class="dev-cta"><h2>Want this built for your business?</h2><p>Omiro builds software, websites and automations with a written quote before work starts. See <a href="/services.html">Omiro services</a>.</p><p><a class="dev-btn" href="/services.html">See Omiro services</a></p></div>
+</article></main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script>
+    document.querySelectorAll("[data-copy-code]").forEach(function (btn) {
+      if (btn.dataset.copyBound) return;
+      btn.dataset.copyBound = "1";
+      btn.addEventListener("click", function () {
+        var block = btn.closest(".dev-code");
+        var code = block ? block.querySelector("pre code") : null;
+        if (!code) return;
+        function done() {
+          var old = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = old; }, 1800);
+          if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "tutorial_code" });
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code.textContent).then(done).catch(done);
+        } else { done(); }
+      });
+    });
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

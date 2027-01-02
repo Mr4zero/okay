@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Content Security Policy for Static Sites: Report Only to Enforced | Omiro Developers</title>
+<meta name="description" content="Roll out a Content Security Policy on a static site safely: inventory resources, start report only, fix violations, then enforce without breaking pages." />
+<link rel="canonical" href="https://omiro.site.je/tutorial-web-content-security-policy-static-sites.html" />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Omiro" />
+<meta name="theme-color" content="#dbeafe" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Omiro.pk" />
+<meta property="og:title" content="Content Security Policy for Static Sites: Report Only to Enforced" />
+<meta property="og:description" content="Roll out a Content Security Policy on a static site safely: inventory resources, start report only, fix violations, then enforce without breaking pages." />
+<meta property="og:url" content="https://omiro.site.je/tutorial-web-content-security-policy-static-sites.html" />
+<meta property="og:image" content="https://images.pexels.com/photos/4973899/pexels-photo-4973899.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Content Security Policy for Static Sites: Report Only to Enforced" />
+<meta name="twitter:description" content="Roll out a Content Security Policy on a static site safely: inventory resources, start report only, fix violations, then enforce without breaking pages." />
+<meta name="twitter:image" content="https://images.pexels.com/photos/4973899/pexels-photo-4973899.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop" />
+<link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+<link rel="icon" href="/omiro-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+<link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui86" />
+<script src="/assets/site-config.js?v=ui2"></script>
+<script defer src="/assets/analytics.js?v=ui5"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "url": "https://omiro.site.je/"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "url": "https://omiro.site.je/", "inLanguage": "en"}, {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-web-content-security-policy-static-sites.html#webpage", "url": "https://omiro.site.je/tutorial-web-content-security-policy-static-sites.html", "name": "Content Security Policy for Static Sites: Report Only to Enforced", "description": "Roll out a Content Security Policy on a static site safely: inventory resources, start report only, fix violations, then enforce without breaking pages.", "inLanguage": "en"}, {"@type": "Article", "headline": "Content Security Policy for Static Sites: Report Only to Enforced", "description": "Roll out a Content Security Policy on a static site safely: inventory resources, start report only, fix violations, then enforce without breaking pages.", "image": "https://images.pexels.com/photos/4973899/pexels-photo-4973899.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "author": {"@type": "Organization", "name": "Omiro"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "mainEntityOfPage": "https://omiro.site.je/tutorial-web-content-security-policy-static-sites.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will CSP stop all cross site scripting?", "acceptedAnswer": {"@type": "Answer", "text": "No. It limits what injected markup can load and run, which reduces impact, but you still must escape output and fix injection bugs at the source."}}, {"@type": "Question", "name": "Can I put CSP in a meta tag?", "acceptedAnswer": {"@type": "Answer", "text": "An enforcing policy can be delivered in a meta element with limits, but report only cannot. Headers are the reliable route when your host allows them."}}, {"@type": "Question", "name": "What breaks most often when enforcing?", "acceptedAnswer": {"@type": "Answer", "text": "Inline scripts, forgotten image or font hosts, analytics endpoints and old embeds on long tail pages. Report only mode exists to find these before visitors do."}}, {"@type": "Question", "name": "Is unsafe-inline ever acceptable?", "acceptedAnswer": {"@type": "Answer", "text": "It weakens the main protection CSP offers for scripts. Prefer external files or hashes. If a third party widget forces it, isolate that page and document the exception."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Developers", "item": "https://omiro.site.je/developers.html"}, {"@type": "ListItem", "position": 3, "name": "Web", "item": "https://omiro.site.je/developers-web.html"}, {"@type": "ListItem", "position": 4, "name": "Content Security Policy for Static Sites: Report Only to Enforced", "item": "https://omiro.site.je/tutorial-web-content-security-policy-static-sites.html"}]}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+    <main id="main-content" tabindex="-1" class="dev-main"><article class="dev-card" data-category="Web">
+<nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/developers.html">Developers</a> <span aria-hidden="true">›</span> <a href="/developers-web.html">Web</a> <span aria-hidden="true">›</span> <span aria-current="page">Content Security Policy for Static Sites: Report Only to Enforced</span></nav>
+<p class="blog-meta"><span class="blog-tag">Web</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span><time datetime="2027-01-02">2 January 2027</time></p>
+<h1>Content Security Policy for Static Sites: Report Only to Enforced</h1><figure class="dev-hero-media"><img loading="lazy" src="https://images.pexels.com/photos/4973899/pexels-photo-4973899.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop" alt="Laptop showing a secured padlock graphic for website security" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). Illustrative image.</figcaption></figure>
+<p class="dev-lead">A Content Security Policy tells the browser which scripts, styles, images and connections a page may load. Done well, it limits the damage if an attacker ever injects markup. Done in a hurry, it breaks your own site. The safe path is report only first, enforce second.</p>
+<div class="dev-meta"><p><strong>Difficulty:</strong> Intermediate <span aria-hidden="true">·</span> <strong>Reading time:</strong> 11 min read <span aria-hidden="true">·</span> <strong>Published:</strong> 2 January 2027 <span aria-hidden="true">·</span> <strong>Last reviewed:</strong> 2 January 2027</p></div>
+<nav class="dev-toc" aria-label="Table of contents"><p><strong>On this page</strong></p><ol><li><a href="#s0">What CSP actually controls</a></li><li><a href="#s1">Inventory before you write the policy</a></li><li><a href="#s2">Start in report only mode</a></li><li><a href="#s3">Fix violations by cause, not by loosening</a></li><li><a href="#s4">Enforce, then keep reporting</a></li><li><a href="#s5">At a glance</a></li><li><a href="#practice">Practice checklist</a></li><li><a href="#sources">Sources and free course</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></nav>
+<div class="post-body">
+<h2 id="s0">What CSP actually controls</h2><p>CSP is a response header made of directives. <code>script-src</code> controls JavaScript, <code>img-src</code> controls images, <code>connect-src</code> controls fetch and similar connections, and <code>default-src</code> is the fallback for directives you did not name. MDN describes the main job plainly: control which resources a document is allowed to load, with JavaScript first in line.</p><p>CSP is not a substitute for escaping output or fixing an injection bug. It is a second wall. If injected markup tries to load a script from an attacker domain, a strict policy refuses it and reports the attempt.</p><h2 id="s1">Inventory before you write the policy</h2><p>Open your busiest pages and list every external origin they use: fonts, analytics, image hosts, embedded video, payment widgets and API endpoints. Browser developer tools network panels make this quick. For a static publication, the list is usually short, which is exactly why static sites can afford a strict policy.</p><p>Pay special attention to inline scripts and inline event handlers. A policy with <code>script-src 'self'</code> blocks inline JavaScript unless you add a hash or nonce. Moving small inline scripts into files is usually cleaner than weakening the policy with <code>'unsafe-inline'</code>.</p><h2 id="s2">Start in report only mode</h2><p>Send the policy with the <code>Content-Security-Policy-Report-Only</code> header first. Nothing is blocked, but violations are reported, so you can see what enforcement would break. MDN notes two details people miss: report only cannot be delivered in a meta element, and you need a reporting directive for reports to be sent anywhere.</p><pre><code>Reporting-Endpoints: csp-endpoint="https://example.com/csp-reports"
+Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self'; img-src 'self' https://images.pexels.com https://images.unsplash.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'; report-to csp-endpoint</code></pre><p>Leave report only running through real traffic, not just your own clicks. A page type you forgot, such as a checkout or an old landing page, is where surprise violations live.</p><h2 id="s3">Fix violations by cause, not by loosening</h2><p>Group reports by blocked origin and directive. Most groups have boring causes: a forgotten image host, a font file, an analytics endpoint. Add the exact origin to the exact directive. Resist wildcards such as <code>img-src *</code> unless the page genuinely displays arbitrary user images, and even then keep scripts strict.</p><p>Inline script violations deserve a decision each time. Move the code to a file, or add a hash for a small fixed snippet. A nonce must be fresh and unpredictable per response, which static hosting usually cannot do, so hashes and external files are the realistic tools for static sites.</p><h2 id="s4">Enforce, then keep reporting</h2><p>When reports stay clean through a normal traffic cycle, move the same policy to the enforcing <code>Content-Security-Policy</code> header and keep the reporting endpoint attached. Enforcement without reporting is flying blind: the next third party change will break silently for visitors instead of showing up in your reports.</p><p>Test the pages that make money or collect data first after enforcement: forms, search, checkout, login and any embedded tool. Then check a long tail article page, because old embeds hide there.</p><h2 id="s5">At a glance</h2><ul><li><strong>Inventory</strong> every origin your pages load.</li><li><strong>Report only</strong> with a real reporting endpoint before enforcing.</li><li><strong>Fix by cause</strong> with exact origins, not wildcards.</li><li><strong>Enforce and keep reporting</strong> so future breakage is visible.</li></ul><p>Related Omiro guides: <a href="/tutorial-web-cache-headers.html">Cache Headers: max-age, ETag and Revalidation</a>, <a href="/tutorial-web-http-status-codes.html">HTTP Status Codes Every Developer Should Know</a> and <a href="/developers-web.html">Web Development guides</a>.</p>
+<h2 id="practice">Practice checklist</h2><ul><li>List every external origin on your top five pages.</li><li>Send a report only policy with a reporting endpoint.</li><li>Group violations and fix each cause with an exact origin.</li><li>Enforce the policy and retest forms, search and checkout.</li></ul>
+<h2 id="sources">Sources and free course</h2><ul><li><a href="https://github.com/mdn/content/blob/main/files/en-us/web/http/guides/csp/index.md" target="_blank" rel="noopener">MDN Content Security Policy guide</a>, reviewed 2 January 2027</li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy-Report-Only" target="_blank" rel="noopener">MDN Content-Security-Policy-Report-Only header</a>, reviewed 2 January 2027</li></ul>
+<h2 id="faq">Frequently asked questions</h2><h3>Will CSP stop all cross site scripting?</h3><p>No. It limits what injected markup can load and run, which reduces impact, but you still must escape output and fix injection bugs at the source.</p><h3>Can I put CSP in a meta tag?</h3><p>An enforcing policy can be delivered in a meta element with limits, but report only cannot. Headers are the reliable route when your host allows them.</p><h3>What breaks most often when enforcing?</h3><p>Inline scripts, forgotten image or font hosts, analytics endpoints and old embeds on long tail pages. Report only mode exists to find these before visitors do.</p><h3>Is unsafe-inline ever acceptable?</h3><p>It weakens the main protection CSP offers for scripts. Prefer external files or hashes. If a third party widget forces it, isolate that page and document the exception.</p>
+<h2>Keep learning</h2><ul><li>Category: <a href="/developers-web.html">Web guides</a></li><li><a href="/developers.html">Omiro Developer Hub</a></li></ul>
+</div>
+<div class="dev-cta"><h2>Want this built for your business?</h2><p>Omiro builds software, websites and automations with a written quote before work starts. See <a href="/services.html">Omiro services</a>.</p><p><a class="dev-btn" href="/services.html">See Omiro services</a></p></div>
+</article></main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script>
+    document.querySelectorAll("[data-copy-code]").forEach(function (btn) {
+      if (btn.dataset.copyBound) return;
+      btn.dataset.copyBound = "1";
+      btn.addEventListener("click", function () {
+        var block = btn.closest(".dev-code");
+        var code = block ? block.querySelector("pre code") : null;
+        if (!code) return;
+        function done() {
+          var old = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = old; }, 1800);
+          if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "tutorial_code" });
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code.textContent).then(done).catch(done);
+        } else { done(); }
+      });
+    });
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

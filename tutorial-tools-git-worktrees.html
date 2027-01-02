@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Git Worktrees: Work on Two Branches Without Stashing | Omiro Developers</title>
+<meta name="description" content="Use git worktree to keep a hotfix, a review and your feature branch open at once, with clean setup, naming and removal habits." />
+<link rel="canonical" href="https://omiro.site.je/tutorial-tools-git-worktrees.html" />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Omiro" />
+<meta name="theme-color" content="#dbeafe" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Omiro.pk" />
+<meta property="og:title" content="Git Worktrees: Work on Two Branches Without Stashing" />
+<meta property="og:description" content="Use git worktree to keep a hotfix, a review and your feature branch open at once, with clean setup, naming and removal habits." />
+<meta property="og:url" content="https://omiro.site.je/tutorial-tools-git-worktrees.html" />
+<meta property="og:image" content="https://images.pexels.com/photos/4974914/pexels-photo-4974914.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Git Worktrees: Work on Two Branches Without Stashing" />
+<meta name="twitter:description" content="Use git worktree to keep a hotfix, a review and your feature branch open at once, with clean setup, naming and removal habits." />
+<meta name="twitter:image" content="https://images.pexels.com/photos/4974914/pexels-photo-4974914.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop" />
+<link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+<link rel="icon" href="/omiro-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+<link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui86" />
+<script src="/assets/site-config.js?v=ui2"></script>
+<script defer src="/assets/analytics.js?v=ui5"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "url": "https://omiro.site.je/"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "url": "https://omiro.site.je/", "inLanguage": "en"}, {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-tools-git-worktrees.html#webpage", "url": "https://omiro.site.je/tutorial-tools-git-worktrees.html", "name": "Git Worktrees: Work on Two Branches Without Stashing", "description": "Use git worktree to keep a hotfix, a review and your feature branch open at once, with clean setup, naming and removal habits.", "inLanguage": "en"}, {"@type": "Article", "headline": "Git Worktrees: Work on Two Branches Without Stashing", "description": "Use git worktree to keep a hotfix, a review and your feature branch open at once, with clean setup, naming and removal habits.", "image": "https://images.pexels.com/photos/4974914/pexels-photo-4974914.jpeg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "author": {"@type": "Organization", "name": "Omiro"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "mainEntityOfPage": "https://omiro.site.je/tutorial-tools-git-worktrees.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do worktrees duplicate the repository history?", "acceptedAnswer": {"@type": "Answer", "text": "No. History and objects are shared. Each worktree has its own checked out files and index, so disk use grows by the working files, not by another full clone."}}, {"@type": "Question", "name": "Can two worktrees use the same branch?", "acceptedAnswer": {"@type": "Answer", "text": "Git prevents checking out the same branch in two worktrees. Create a separate branch per folder, even for a quick experiment."}}, {"@type": "Question", "name": "What about node_modules and env files?", "acceptedAnswer": {"@type": "Answer", "text": "Ignored files are per folder. Install dependencies and copy env examples in each worktree, and use different ports when servers run at the same time."}}, {"@type": "Question", "name": "When is a separate clone better?", "acceptedAnswer": {"@type": "Answer", "text": "When you need fully separate remotes, credentials or repository settings. For branches of the same project, worktrees are lighter and faster."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Developers", "item": "https://omiro.site.je/developers.html"}, {"@type": "ListItem", "position": 3, "name": "Tools and Career", "item": "https://omiro.site.je/developers-tools-career.html"}, {"@type": "ListItem", "position": 4, "name": "Git Worktrees: Work on Two Branches Without Stashing", "item": "https://omiro.site.je/tutorial-tools-git-worktrees.html"}]}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+    <main id="main-content" tabindex="-1" class="dev-main"><article class="dev-card" data-category="Tools and Career">
+<nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/developers.html">Developers</a> <span aria-hidden="true">›</span> <a href="/developers-tools-career.html">Tools and Career</a> <span aria-hidden="true">›</span> <span aria-current="page">Git Worktrees: Work on Two Branches Without Stashing</span></nav>
+<p class="blog-meta"><span class="blog-tag">Tools and Career</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span><time datetime="2027-01-02">2 January 2027</time></p>
+<h1>Git Worktrees: Work on Two Branches Without Stashing</h1><figure class="dev-hero-media"><img loading="lazy" src="https://images.pexels.com/photos/4974914/pexels-photo-4974914.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop" alt="Developer working across two laptops and a monitor with code" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). Illustrative image.</figcaption></figure>
+<p class="dev-lead">The stash dance is familiar: half finished feature, urgent hotfix arrives, stash everything, switch branch, fix, switch back, pop the stash and pray. Git worktrees remove the dance. One repository, several working folders, each on its own branch, all sharing the same history.</p>
+<div class="dev-meta"><p><strong>Difficulty:</strong> Intermediate <span aria-hidden="true">·</span> <strong>Reading time:</strong> 9 min read <span aria-hidden="true">·</span> <strong>Published:</strong> 2 January 2027 <span aria-hidden="true">·</span> <strong>Last reviewed:</strong> 2 January 2027</p></div>
+<nav class="dev-toc" aria-label="Table of contents"><p><strong>On this page</strong></p><ol><li><a href="#s0">What a worktree is</a></li><li><a href="#s1">Create your first worktrees</a></li><li><a href="#s2">Naming and layout that scale</a></li><li><a href="#s3">Review and hotfix workflows</a></li><li><a href="#s4">Remove cleanly, prune when needed</a></li><li><a href="#s5">At a glance</a></li><li><a href="#practice">Practice checklist</a></li><li><a href="#sources">Sources and free course</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></nav>
+<div class="post-body">
+<h2 id="s0">What a worktree is</h2><p>A linked worktree is an extra checkout attached to the same repository. The official Git documentation puts it simply: a repository can support multiple working trees, allowing you to check out more than one branch at a time. Commits, branches and remotes are shared. Files, index and HEAD are separate per folder.</p><p>That separation is the value. Your feature folder keeps its uncommitted edits and running dev server while the hotfix folder builds the release branch. No stash, no branch switching, no rebuilding dependencies because the folder changed under you.</p><h2 id="s1">Create your first worktrees</h2><pre><code>git worktree add ../shop-hotfix -b hotfix/payment-timeout main
+git worktree add ../shop-review origin/feature/search
+git worktree list</code></pre><p>The first command creates a new branch and a folder for it. The second checks out an existing branch for review. <code>git worktree list</code> shows every folder and branch, which becomes your map when three terminals are open and memory gets fuzzy.</p><p>One rule prevents most confusion: the same branch cannot be checked out in two worktrees at once. Git refuses, because two folders editing one branch would fight over the index. Create a branch per task instead.</p><h2 id="s2">Naming and layout that scale</h2><p>Put worktrees beside the main checkout with predictable names: project, then purpose. Names such as <code>shop-hotfix</code>, <code>shop-review</code> and <code>shop-experiment</code> read well in terminal tabs and editor windows. Avoid nesting worktrees inside the main repository folder, where tooling may scan them as part of the project.</p><p>Each worktree needs its own environment file and dependency install, because ignored files are not shared. Copy <code>.env.example</code> deliberately, set different ports per folder, and write the port in the folder name or a note if you run several servers at once.</p><h2 id="s3">Review and hotfix workflows</h2><p>For code review, add a worktree for the pull request branch, run the app and tests there, and leave your own work untouched. For a hotfix, branch from the release tag in a fresh folder, fix, test and push, then remove the folder. Your feature branch never moved, so there is nothing to restore.</p><p>Worktrees also suit long running experiments. Try the risky refactor in its own folder for a week. If it fails, delete the folder and branch. If it works, it is already a normal branch ready for a pull request.</p><h2 id="s4">Remove cleanly, prune when needed</h2><pre><code>git worktree remove ../shop-hotfix
+git worktree prune</code></pre><p>Remove refuses when the folder has uncommitted changes, which is the safety you want. If you deleted a worktree folder by hand, <code>git worktree prune</code> cleans the stale administrative entries. Lock a worktree only when it lives on a drive that is not always mounted, so Git does not prune it by mistake.</p><h2 id="s5">At a glance</h2><ul><li><strong>One repository</strong>, several folders, one branch each.</li><li><strong>No stash dance</strong> for hotfixes and reviews.</li><li><strong>Separate env and ports</strong> per folder.</li><li><strong>Remove with Git</strong>, prune only stale entries.</li></ul><p>Related Omiro guides: <a href="/tutorial-tools-git-branches.html">Git Branches Without Fear</a>, <a href="/tutorial-tools-terminal-workflow.html">A Calm Terminal Workflow for Developers</a> and <a href="/developers-tools-career.html">Tools and Career</a>.</p>
+<h2 id="practice">Practice checklist</h2><ul><li>Add a worktree for a review or hotfix branch beside your main checkout.</li><li>Give it its own env file and port, then run the project there.</li><li>List your worktrees and remove one you no longer need.</li><li>Try the next urgent fix without stashing your current work.</li></ul>
+<h2 id="sources">Sources and free course</h2><ul><li><a href="https://git-scm.com/docs/git-worktree/2.52.0.html" target="_blank" rel="noopener">Git worktree documentation</a>, reviewed 2 January 2027</li></ul>
+<h2 id="faq">Frequently asked questions</h2><h3>Do worktrees duplicate the repository history?</h3><p>No. History and objects are shared. Each worktree has its own checked out files and index, so disk use grows by the working files, not by another full clone.</p><h3>Can two worktrees use the same branch?</h3><p>Git prevents checking out the same branch in two worktrees. Create a separate branch per folder, even for a quick experiment.</p><h3>What about node_modules and env files?</h3><p>Ignored files are per folder. Install dependencies and copy env examples in each worktree, and use different ports when servers run at the same time.</p><h3>When is a separate clone better?</h3><p>When you need fully separate remotes, credentials or repository settings. For branches of the same project, worktrees are lighter and faster.</p>
+<h2>Keep learning</h2><ul><li>Category: <a href="/developers-tools-career.html">Tools and Career guides</a></li><li><a href="/developers.html">Omiro Developer Hub</a></li></ul>
+</div>
+<div class="dev-cta"><h2>Want this built for your business?</h2><p>Omiro builds software, websites and automations with a written quote before work starts. See <a href="/services.html">Omiro services</a>.</p><p><a class="dev-btn" href="/services.html">See Omiro services</a></p></div>
+</article></main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script>
+    document.querySelectorAll("[data-copy-code]").forEach(function (btn) {
+      if (btn.dataset.copyBound) return;
+      btn.dataset.copyBound = "1";
+      btn.addEventListener("click", function () {
+        var block = btn.closest(".dev-code");
+        var code = block ? block.querySelector("pre code") : null;
+        if (!code) return;
+        function done() {
+          var old = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = old; }, 1800);
+          if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "tutorial_code" });
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code.textContent).then(done).catch(done);
+        } else { done(); }
+      });
+    });
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>

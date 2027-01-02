@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Developer Documentation Template: README, Setup and Decisions | Omiro Developers</title>
+<meta name="description" content="A practical documentation template for small teams: a README that gets people running, setup notes that stay true, and decision records that explain why." />
+<link rel="canonical" href="https://omiro.site.je/tutorial-resources-developer-documentation-template.html" />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Omiro" />
+<meta name="theme-color" content="#dbeafe" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Omiro.pk" />
+<meta property="og:title" content="Developer Documentation Template: README, Setup and Decisions" />
+<meta property="og:description" content="A practical documentation template for small teams: a README that gets people running, setup notes that stay true, and decision records that explain why." />
+<meta property="og:url" content="https://omiro.site.je/tutorial-resources-developer-documentation-template.html" />
+<meta property="og:image" content="https://images.pexels.com/photos/34601/pexels-photo.jpg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Developer Documentation Template: README, Setup and Decisions" />
+<meta name="twitter:description" content="A practical documentation template for small teams: a README that gets people running, setup notes that stay true, and decision records that explain why." />
+<meta name="twitter:image" content="https://images.pexels.com/photos/34601/pexels-photo.jpg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop" />
+<link rel="alternate" type="application/rss+xml" title="Omiro Blog RSS" href="/feed.xml" />
+<link rel="icon" href="/omiro-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+<link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui86" />
+<script src="/assets/site-config.js?v=ui2"></script>
+<script defer src="/assets/analytics.js?v=ui5"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "url": "https://omiro.site.je/"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "url": "https://omiro.site.je/", "inLanguage": "en"}, {"@type": "WebPage", "@id": "https://omiro.site.je/tutorial-resources-developer-documentation-template.html#webpage", "url": "https://omiro.site.je/tutorial-resources-developer-documentation-template.html", "name": "Developer Documentation Template: README, Setup and Decisions", "description": "A practical documentation template for small teams: a README that gets people running, setup notes that stay true, and decision records that explain why.", "inLanguage": "en"}, {"@type": "Article", "headline": "Developer Documentation Template: README, Setup and Decisions", "description": "A practical documentation template for small teams: a README that gets people running, setup notes that stay true, and decision records that explain why.", "image": "https://images.pexels.com/photos/34601/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=900&h=720&fit=crop", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "author": {"@type": "Organization", "name": "Omiro"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "mainEntityOfPage": "https://omiro.site.je/tutorial-resources-developer-documentation-template.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long should a README be?", "acceptedAnswer": {"@type": "Answer", "text": "Long enough to start, short enough to trust. If readers must scroll past history and architecture to find install commands, move the deep material into docs and link to it."}}, {"@type": "Question", "name": "Where do decision records live?", "acceptedAnswer": {"@type": "Answer", "text": "In the repository, usually docs/decisions, numbered in order. Keeping them with the code means they are reviewed and versioned with the changes they explain."}}, {"@type": "Question", "name": "Who should write documentation?", "acceptedAnswer": {"@type": "Answer", "text": "The person who changed the behaviour, in the same pull request. A later documentation pass rarely happens and misses the reasoning that mattered."}}, {"@type": "Question", "name": "What if the project is tiny?", "acceptedAnswer": {"@type": "Answer", "text": "Keep the README and skip the rest until a second person joins or you return after a break. The template scales down: five questions answered honestly beat an empty docs folder."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Developers", "item": "https://omiro.site.je/developers.html"}, {"@type": "ListItem", "position": 3, "name": "Resources", "item": "https://omiro.site.je/developers-resources.html"}, {"@type": "ListItem", "position": 4, "name": "Developer Documentation Template: README, Setup and Decisions", "item": "https://omiro.site.je/tutorial-resources-developer-documentation-template.html"}]}]}</script>
+</head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+    <main id="main-content" tabindex="-1" class="dev-main"><article class="dev-card" data-category="Resources">
+<nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/developers.html">Developers</a> <span aria-hidden="true">›</span> <a href="/developers-resources.html">Resources</a> <span aria-hidden="true">›</span> <span aria-current="page">Developer Documentation Template: README, Setup and Decisions</span></nav>
+<p class="blog-meta"><span class="blog-tag">Resources</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span><time datetime="2027-01-02">2 January 2027</time></p>
+<h1>Developer Documentation Template: README, Setup and Decisions</h1><figure class="dev-hero-media"><img loading="lazy" src="https://images.pexels.com/photos/34601/pexels-photo.jpg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=720&amp;fit=crop" alt="Notebook and pen beside a laptop showing code, for developer documentation" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels (Pexels License). Illustrative image.</figcaption></figure>
+<p class="dev-lead">Most project documentation fails in one of two ways: nothing is written, or everything is written in one giant file nobody trusts. This template splits the job into three small pieces that stay useful: a README for starting, setup notes for reproducing, and decision records for remembering why.</p>
+<div class="dev-meta"><p><strong>Difficulty:</strong> Beginner <span aria-hidden="true">·</span> <strong>Reading time:</strong> 9 min read <span aria-hidden="true">·</span> <strong>Published:</strong> 2 January 2027 <span aria-hidden="true">·</span> <strong>Last reviewed:</strong> 2 January 2027</p></div>
+<nav class="dev-toc" aria-label="Table of contents"><p><strong>On this page</strong></p><ol><li><a href="#s0">The README answers five questions</a></li><li><a href="#s1">Setup notes that survive a new laptop</a></li><li><a href="#s2">Decision records: the why, in one page each</a></li><li><a href="#s3">Sort pages by reader job</a></li><li><a href="#s4">Keep it true with small habits</a></li><li><a href="#s5">At a glance</a></li><li><a href="#practice">Practice checklist</a></li><li><a href="#sources">Sources and free course</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></nav>
+<div class="post-body">
+<h2 id="s0">The README answers five questions</h2><p>GitHub guidance for READMEs comes down to a short list: what the project does, why it is useful, how to get started, where to get help and who maintains it. Put those answers near the top, in that order, and move deep detail into a docs folder. A README is a doorway, not the whole house.</p><pre><code># Project name
+One sentence: what it does and who it is for.
+
+## Quick start
+Requirements: Node 20, Python 3.12
+
+    cp .env.example .env
+    npm install
+    npm run dev
+
+Open http://localhost:3000 and sign in with the demo account in .env.example.
+
+## Help
+Issues: link. Maintainer: name. Licence: MIT, see LICENSE.</code></pre><p>The quick start must be copy and paste true. Test it in a clean folder whenever setup changes. A broken first command teaches new readers that the rest of the document is also stale.</p><h2 id="s1">Setup notes that survive a new laptop</h2><p>Separate the happy path from the traps. Setup notes should record exact versions, required accounts, environment variables with safe example values, database seeding, and the two or three errors every new developer hits. Write the fix next to the error message text, because that is what people search for at midnight.</p><p>Never paste real secrets into documentation. Name the variable, show a fake value, and say where the real one lives, such as a password manager or the hosting dashboard. Documentation with a live key in it is an incident waiting for a date.</p><h2 id="s2">Decision records: the why, in one page each</h2><p>Code shows what was built. It rarely shows what was rejected and why. A short architecture decision record fixes that with four headings: context, decision, alternatives considered and consequences. One page is enough. Date it, number it, and never edit history: if the decision changes, write a new record that supersedes the old one.</p><pre><code># 004: Use SQLite for the first release
+Date: 2027-01-02
+Status: Accepted
+
+## Context
+One shop, low write volume, no database server budget yet.
+
+## Decision
+SQLite on a persistent disk, nightly file backup.
+
+## Alternatives
+Hosted Postgres: better scaling, extra cost and operations now.
+
+## Consequences
+Revisit if concurrent writers or multi shop support arrive.</code></pre><h2 id="s3">Sort pages by reader job</h2><p>The Diataxis framework, used by Canonical and others, separates documentation into tutorials, how to guides, reference and explanation. You do not need the full system to benefit from the idea. Label each page by the job it does. A tutorial teaches by doing. A how to guide solves one task. Reference lists exact options. Explanation discusses trade offs.</p><p>Mixing jobs is why documents feel muddy. A setup page that stops to debate architecture loses the reader who just wants the server running. Link between pages instead of blending them.</p><h2 id="s4">Keep it true with small habits</h2><p>Documentation rots when updates are a separate project. Attach tiny habits to work you already do: a pull request that changes setup updates the README in the same change; a decision made in chat becomes a decision record before the meeting ends; a repeated support question becomes a how to guide with the exact error text in the heading.</p><p>Review the quick start on a schedule, such as each release. Delete pages that no longer describe the product. Wrong documentation is worse than missing documentation because it spends the reader trust you need for the pages that are right.</p><h2 id="s5">At a glance</h2><ul><li><strong>README</strong> for the first ten minutes.</li><li><strong>Setup notes</strong> for reproducing the environment, traps included.</li><li><strong>Decision records</strong> for why, one page each, never rewritten.</li><li><strong>One job per page</strong>: tutorial, how to, reference or explanation.</li></ul><p>Related Omiro guides: <a href="/developers-resources.html">Developer Resources You Can Trust</a>, <a href="/tutorial-career-portfolio-case-study.html">Write a Portfolio Case Study That Gets Replies</a> and <a href="/tutorial-tools-code-review.html">Code Review That Helps</a>.</p>
+<h2 id="practice">Practice checklist</h2><ul><li>Rewrite your README top section to answer the five questions.</li><li>Test the quick start in a clean folder and fix every stale step.</li><li>Write one decision record for a choice your team keeps re-arguing.</li><li>Label three existing docs pages by reader job and split one mixed page.</li></ul>
+<h2 id="sources">Sources and free course</h2><ul><li><a href="https://github.com/github/docs/blob/main/content/repositories/creating-and-managing-repositories/best-practices-for-repositories.md" target="_blank" rel="noopener">GitHub best practices for repositories</a>, reviewed 2 January 2027</li><li><a href="https://ubuntu.com/blog/diataxis-a-new-foundation-for-canonical-documentation" target="_blank" rel="noopener">Diataxis at Canonical</a>, reviewed 2 January 2027</li></ul>
+<h2 id="faq">Frequently asked questions</h2><h3>How long should a README be?</h3><p>Long enough to start, short enough to trust. If readers must scroll past history and architecture to find install commands, move the deep material into docs and link to it.</p><h3>Where do decision records live?</h3><p>In the repository, usually docs/decisions, numbered in order. Keeping them with the code means they are reviewed and versioned with the changes they explain.</p><h3>Who should write documentation?</h3><p>The person who changed the behaviour, in the same pull request. A later documentation pass rarely happens and misses the reasoning that mattered.</p><h3>What if the project is tiny?</h3><p>Keep the README and skip the rest until a second person joins or you return after a break. The template scales down: five questions answered honestly beat an empty docs folder.</p>
+<h2>Keep learning</h2><ul><li>Category: <a href="/developers-resources.html">Resources guides</a></li><li><a href="/developers.html">Omiro Developer Hub</a></li></ul>
+</div>
+<div class="dev-cta"><h2>Want this built for your business?</h2><p>Omiro builds software, websites and automations with a written quote before work starts. See <a href="/services.html">Omiro services</a>.</p><p><a class="dev-btn" href="/services.html">See Omiro services</a></p></div>
+</article></main>
+    <footer>
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" width="32" height="32" decoding="async"></span><b>omiro.pk</b></a>
+      <span>© 2026 Omiro.pk. Tech news and analysis for builders.</span>
+      <a href="mailto:omiro.pk@aol.com">Message Omiro</a>
+      <a href="/blog.html">Blog</a>
+      <a class="support-button" href="/support.html">Support</a>
+      <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      <nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script>
+    document.querySelectorAll("[data-copy-code]").forEach(function (btn) {
+      if (btn.dataset.copyBound) return;
+      btn.dataset.copyBound = "1";
+      btn.addEventListener("click", function () {
+        var block = btn.closest(".dev-code");
+        var code = block ? block.querySelector("pre code") : null;
+        if (!code) return;
+        function done() {
+          var old = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = old; }, 1800);
+          if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "tutorial_code" });
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code.textContent).then(done).catch(done);
+        } else { done(); }
+      });
+    });
+  </script>
+  <script defer src="/assets/article.js?v=ui68"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
