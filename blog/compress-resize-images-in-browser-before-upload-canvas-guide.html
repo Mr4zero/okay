@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compress and Resize Images in the Browser Before Upload With Canvas | Omiro Blog</title>
+  <meta name="description" content="Resize and compress a selected photo in the browser with createImageBitmap and canvas before upload, with size comparison, preview and server side security notes." />
+  <link rel="canonical" href="https://omiro.site.je/blog/compress-resize-images-in-browser-before-upload-canvas-guide.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Omiro" />
+  <meta name="theme-color" content="#dbeafe" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Omiro.pk" />
+  <meta property="og:title" content="Compress and Resize Images in the Browser Before Upload With Canvas | Omiro Blog" />
+  <meta property="og:description" content="Resize and compress a selected photo in the browser with createImageBitmap and canvas before upload, with size comparison, preview and server side security notes." />
+  <meta property="og:url" content="https://omiro.site.je/blog/compress-resize-images-in-browser-before-upload-canvas-guide.html" />
+  <meta property="og:image" content="https://images.pexels.com/photos/4549406/pexels-photo-4549406.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Compress and Resize Images in the Browser Before Upload With Canvas | Omiro Blog" />
+  <meta name="twitter:description" content="Resize and compress a selected photo in the browser with createImageBitmap and canvas before upload, with size comparison, preview and server side security notes." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/4549406/pexels-photo-4549406.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" />
+  <link rel="icon" href="/omiro-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/index-C5Qay4Zy.css?v=final3" />
+  <link rel="stylesheet" href="/assets/liquid-glass.min.css?v=ui105" />
+  <script src="/assets/site-config.js?v=ui2"></script>
+  <script defer src="/assets/analytics.js?v=ui10"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://omiro.site.je/#organization", "name": "Omiro", "alternateName": "omiro.pk", "url": "https://omiro.site.je/", "publishingPrinciples": "https://omiro.site.je/editorial-policy.html"}, {"@type": "WebSite", "@id": "https://omiro.site.je/#website", "name": "Omiro", "url": "https://omiro.site.je/", "inLanguage": "en", "publisher": {"@id": "https://omiro.site.je/#organization"}}, {"@type": "WebPage", "@id": "https://omiro.site.je/blog/compress-resize-images-in-browser-before-upload-canvas-guide.html#webpage", "url": "https://omiro.site.je/blog/compress-resize-images-in-browser-before-upload-canvas-guide.html", "name": "Compress and Resize Images in the Browser Before Upload With Canvas", "description": "Resize and compress a selected photo in the browser with createImageBitmap and canvas before upload, with size comparison, preview and server side security notes.", "inLanguage": "en", "isPartOf": {"@id": "https://omiro.site.je/#website"}, "breadcrumb": {"@id": "https://omiro.site.je/blog/compress-resize-images-in-browser-before-upload-canvas-guide.html#breadcrumb"}, "mainEntity": {"@id": "https://omiro.site.je/blog/compress-resize-images-in-browser-before-upload-canvas-guide.html#article"}}, {"@type": "BlogPosting", "@id": "https://omiro.site.je/blog/compress-resize-images-in-browser-before-upload-canvas-guide.html#article", "mainEntityOfPage": {"@id": "https://omiro.site.je/blog/compress-resize-images-in-browser-before-upload-canvas-guide.html#webpage"}, "headline": "Compress and Resize Images in the Browser Before Upload With Canvas", "description": "Resize and compress a selected photo in the browser with createImageBitmap and canvas before upload, with size comparison, preview and server side security notes.", "url": "https://omiro.site.je/blog/compress-resize-images-in-browser-before-upload-canvas-guide.html", "image": "https://images.pexels.com/photos/4549406/pexels-photo-4549406.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "author": {"@type": "Organization", "name": "Omiro", "url": "https://omiro.site.je/author/omiro.html"}, "publisher": {"@id": "https://omiro.site.je/#organization"}, "articleSection": "Web Development", "keywords": "compress image before upload, createImageBitmap, canvas toBlob, browser image resize, FormData upload", "inLanguage": "en"}, {"@type": "BreadcrumbList", "@id": "https://omiro.site.je/blog/compress-resize-images-in-browser-before-upload-canvas-guide.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omiro.site.je/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omiro.site.je/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Web Development", "item": "https://omiro.site.je/category/web-development.html"}, {"@type": "ListItem", "position": 4, "name": "Compress and Resize Images in the Browser Before Upload With Canvas", "item": "https://omiro.site.je/blog/compress-resize-images-in-browser-before-upload-canvas-guide.html"}]}, {"@type": "FAQPage", "@id": "https://omiro.site.je/blog/compress-resize-images-in-browser-before-upload-canvas-guide.html#faq", "mainEntity": [{"@type": "Question", "name": "Will canvas resizing remove photo metadata?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, re-encoding through canvas generally drops EXIF metadata such as location. That can be a privacy benefit, but tell users if your product depends on that metadata."}}, {"@type": "Question", "name": "Why did my compressed file become larger?", "acceptedAnswer": {"@type": "Answer", "text": "The original may already be well optimised, or the source may be a small PNG that JPEG handles poorly. Compare sizes and upload the smaller file, as the helper does."}}, {"@type": "Question", "name": "Can I output WebP instead of JPEG?", "acceptedAnswer": {"@type": "Answer", "text": "Where the browser supports WebP canvas export, yes. Check the returned blob type, because a browser that cannot encode the requested format may fall back to PNG."}}, {"@type": "Question", "name": "Does this replace server side image processing?", "acceptedAnswer": {"@type": "Answer", "text": "No. Keep server validation and any thumbnail generation you need. Browser resizing simply avoids uploading pixels that will be discarded anyway."}}]}]}</script></head>
+<body>
+  <div class="app" id="app">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar blog-topbar">
+      <a class="brand" href="/"><span class="omiro-logo-wrap"><video class="omiro-logo-anim brand-logo-anim" autoplay muted loop playsinline preload="none" poster="/omiro-logo-poster-v3.png" width="32" height="32" aria-hidden="true" tabindex="-1"><source src="/omiro-logo-animation-v3.webm" type="video/webm"></video><img loading="eager" fetchpriority="high" class="omiro-logo-fallback brand-logo-anim" src="/omiro-logo-poster-v3.png" alt="Omiro logo" aria-hidden="true" width="32" height="32" decoding="async"></span><b>Omiro</b></a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="/blog.html">Latest</a>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/developers.html">Developers</a>
+        <a class="support-button" href="/support.html">Support</a>
+        <a class="coffee-button" href="/support.html">☕ Coffee</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme"><span id="themeLabel">Dark</span></button>
+    </header>
+        <main id="main-content" tabindex="-1" class="post-wrap">
+      <article class="post-panel" data-category="Web Development" data-tags="Web Development, compress image before upload, createImageBitmap, canvas toBlob, browser image resize, FormData upload">
+        <nav class="post-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/blog.html">Blog</a> <span aria-hidden="true">›</span> <a href="/category/web-development.html">Web Development</a></nav>
+        <p class="blog-meta"><span class="blog-tag">Web Development</span> <span>By <a href="/author/omiro.html">Omiro</a></span><span aria-hidden="true">·</span><time datetime="2027-01-02">2 January 2027</time><span aria-hidden="true">·</span><span>Updated 2 January 2027</span><span aria-hidden="true">·</span><span>5 min read</span></p>
+        <h1>Compress and Resize Images in the Browser Before Upload With Canvas</h1><p class="news-note"><a href="/editorial-policy.html">AI-assisted, owner oversight</a></p>
+        <figure class="post-hero-img"><img loading="eager" fetchpriority="high" class="post-hero-photo" src="https://images.pexels.com/photos/4549406/pexels-photo-4549406.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop" alt="Person holding a smartphone displaying a photo gallery beside an open laptop on a white surface" width="1200" height="675" decoding="async"><figcaption>Photo via Pexels, free licence. Illustrative real photo.</figcaption></figure>
+        <div class="post-body">
+<p>Phone photos are often several megabytes, yet most websites display them at a fraction of that size. Uploading the original file wastes a visitor data allowance, slows the form, and leaves your server storing pixels nobody will ever see. You can resize and re-encode the image in the browser before upload, using built in APIs and no library. The server must still validate the file. This guide builds a small helper that takes a selected file, limits its longest side, and returns a smaller JPEG or WebP blob ready for <code>FormData</code>.</p>
+<h2>What the helper does</h2>
+<p>The flow has four steps. Read the file the user picked, decode it into a bitmap, draw it onto a canvas at the target size, then export the canvas as a blob. Each step uses a standard API documented by MDN, so the code works in modern browsers without a build step.</p>
+<h2>Step 1: Accept the file and check the basics</h2>
+<p>Start with a normal file input and a preview area. Check the type and size before decoding so an obvious mistake fails fast with a clear message. Good upload feedback is its own topic, and our guide to <a href="/blog/file-upload-ux-patterns.html">file upload UX patterns</a> covers progress, errors and retry states. The <a href="https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications">MDN guide to using files from web applications</a> explains the input, <code>FileList</code> and <code>File</code> objects used here.</p>
+<pre><code>&lt;label for="photo"&gt;Choose a product photo&lt;/label&gt;
+&lt;input id="photo" type="file" accept="image/*"&gt;
+&lt;img id="preview" alt="" width="320"&gt;
+&lt;p id="status" role="status"&gt;&lt;/p&gt;</code></pre>
+<h2>Step 2: Decode with createImageBitmap</h2>
+<p><code>createImageBitmap</code> decodes the file without forcing you to manage an object URL for an image element first. It returns a promise, so the helper is an async function. Some older browsers may not support it for every format, so wrap the call in a try block and fall back to uploading the original file when decoding fails. The <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap">MDN createImageBitmap reference</a> lists the accepted sources and options.</p>
+<pre><code>async function resizeImage(file, maxSide = 1600, quality = 0.82) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+  const width = Math.round(bitmap.width * scale);
+  const height = Math.round(bitmap.height * scale);
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(bitmap, 0, 0, width, height);
+  bitmap.close();
+  return canvas;
+}</code></pre>
+<p>If the image is already smaller than the limit, the scale stays at 1, so you never upscale a small image into a blurry large one.</p>
+<h2>Step 3: Export a blob and compare sizes</h2>
+<p><code>canvas.toBlob</code> is asynchronous and gives you a <code>Blob</code> you can append to <code>FormData</code>. Wrap it in a promise for cleaner code. Then keep whichever file is smaller. The <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob">MDN toBlob reference</a> documents the type and quality arguments.</p>
+<pre><code>function canvasToBlob(canvas, type, quality) {
+  return new Promise((resolve) =&gt; canvas.toBlob(resolve, type, quality));
+}
+
+async function prepareUpload(file) {
+  if (!file.type.startsWith("image/")) return file;
+  try {
+    const canvas = await resizeImage(file);
+    const blob = await canvasToBlob(canvas, "image/jpeg", 0.82);
+    if (!blob || blob.size &gt;= file.size) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"),
+      { type: "image/jpeg" });
+  } catch {
+    return file;
+  }
+}</code></pre>
+<h2>Step 4: Preview and upload</h2>
+<p>Show the prepared file in the preview so the user sees what will be sent, and report both sizes in plain language. Then append the prepared file to <code>FormData</code> and post it as usual. Remember to revoke the object URL when you replace the preview, otherwise repeated selections leak memory in a long session.</p>
+<pre><code>let previewUrl = "";
+document.querySelector("#photo").addEventListener("change", async (event) =&gt; {
+  const original = event.target.files[0];
+  if (!original) return;
+  const prepared = await prepareUpload(original);
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = URL.createObjectURL(prepared);
+  document.querySelector("#preview").src = previewUrl;
+  document.querySelector("#status").textContent =
+    "Ready: " + Math.round(prepared.size / 1024) + " KB to upload.";
+
+  const formData = new FormData();
+  formData.append("photo", prepared);
+  await fetch("/api/photos", { method: "POST", body: formData });
+});</code></pre>
+<h2>Decisions you still need to make</h2>
+<table>
+<thead><tr><th>Choice</th><th>Practical starting point</th><th>Watch out for</th></tr></thead>
+<tbody>
+<tr><td>Longest side</td><td>1600 pixels for product or article images</td><td>Zoom features may need a larger copy</td></tr>
+<tr><td>Format</td><td>JPEG for photos, PNG for logos with transparency</td><td>Canvas JPEG export removes transparency</td></tr>
+<tr><td>Quality</td><td>0.8 to 0.85 for photos</td><td>Text in screenshots turns muddy at low quality</td></tr>
+<tr><td>Animated images</td><td>Upload the original GIF</td><td>Canvas keeps only one frame</td></tr>
+</tbody>
+</table>
+<p>Transparency deserves special care. If a user uploads a PNG logo, drawing it on a canvas and exporting JPEG fills transparent areas, usually with black or white depending on the path. Check the file type and skip re-encoding for images that need an alpha channel, or export PNG instead. The same caution applies to screenshots with small text, where a lower quality setting can make the result unreadable.</p>
+<h2>Security stays on the server</h2>
+<p>Client side resizing is a performance feature, not a security control. An attacker can send any file directly to your endpoint, so the server must verify the real file type, enforce size limits and store uploads safely. Our checklist for <a href="/blog/file-upload-api-security-mime-checks-size-limits-and-virus-scanning.html">file upload API security</a> covers those server side steps. For images you publish yourself, a tool based workflow like the one in our <a href="/blog/compress-website-images-free-squoosh-pakistan-guide.html">Squoosh compression guide</a> and delivery through a <a href="/blog/cdn-image-optimization-resize-webp-and-cache-invalidation-costs.html">CDN image optimisation setup</a> complete the picture.</p>
+<h2>Test with real files</h2>
+<p>Try a large phone photo, a small logo, a screenshot with text, an animated GIF and a file that is not an image at all. Confirm the preview matches the uploaded copy, the reported size is honest, and the fallback path still uploads when decoding fails. Test on a mid range Android phone, because canvas work on a very large image uses memory and can fail on constrained devices.</p>
+<h2>Frequently asked questions</h2>
+<h3>Will canvas resizing remove photo metadata?</h3>
+<p>Yes, re-encoding through canvas generally drops EXIF metadata such as location. That can be a privacy benefit, but tell users if your product depends on that metadata.</p>
+<h3>Why did my compressed file become larger?</h3>
+<p>The original may already be well optimised, or the source may be a small PNG that JPEG handles poorly. Compare sizes and upload the smaller file, as the helper does.</p>
+<h3>Can I output WebP instead of JPEG?</h3>
+<p>Where the browser supports WebP canvas export, yes. Check the returned blob type, because a browser that cannot encode the requested format may fall back to PNG.</p>
+<h3>Does this replace server side image processing?</h3>
+<p>No. Keep server validation and any thumbnail generation you need. Browser resizing simply avoids uploading pixels that will be discarded anyway.</p>
+<div class="post-share"><span>Share this guide</span><a href="https://twitter.com/intent/tweet?text=Compress%20and%20Resize%20Images%20in%20the%20Browser%20Before%20Upload%20With%20Canvas&amp;url=https%3A%2F%2Fomiro.site.je%2Fblog%2Fcompress-resize-images-in-browser-before-upload-canvas-guide.html" target="_blank" rel="noopener">Share on X</a><a href="https://wa.me/?text=Compress%20and%20Resize%20Images%20in%20the%20Browser%20Before%20Upload%20With%20Canvas%20https%3A//omiro.site.je/blog/compress-resize-images-in-browser-before-upload-canvas-guide.html" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-copy-link="https://omiro.site.je/blog/compress-resize-images-in-browser-before-upload-canvas-guide.html">Copy link</button></div>
+<aside class="post-coffee"><div class="coffee-cup" aria-hidden="true">☕</div><h2>Enjoying the guides?</h2><p>Omiro articles are free for everyone. If this guide saved you time, a small coffee helps us keep creating more.</p><a class="coffee-button" href="/support.html">☕ Buy us a coffee</a></aside>
+<p class="author-box-links post-trust" style="max-width:920px;margin:18px auto 0">How we work: <a href="/methodology.html">Methodology and corrections</a> · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/author/omiro.html">About the author</a></p>
+</div></article>
+<section class="post-more" aria-label="More guides"><h2>More stories from Omiro</h2><div class="blog-grid blog-grid-5"><article class="blog-card" data-post-card data-slug="plaud-ai-recorder-breach-recordings-transcripts-accessed-what-users-check" data-category="Security" data-date="2027-01-02" data-reading="5 min read" data-title="Plaud breach: AI recorder recordings and transcripts were accessed, here is what users should check" data-excerpt="Plaud confirmed on 31 December 2026 that recordings, transcripts and AI summaries from some customers were accessed in its cloud storage. Here is the timeline, what is still unknown, and what users should check today."><a class="card-thumb" href="/blog/plaud-ai-recorder-breach-recordings-transcripts-accessed-what-users-check.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://images.pexels.com/photos/164938/pexels-photo-164938.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=450&amp;fit=crop" alt="A studio microphone in close-up, representing voice recordings stored by AI note-taking services" width="1200" height="675" loading="lazy" decoding="async" srcset="https://images.pexels.com/photos/164938/pexels-photo-164938.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/164938/pexels-photo-164938.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640&amp;h=360&amp;fit=crop 640w, https://images.pexels.com/photos/164938/pexels-photo-164938.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=450&amp;fit=crop 800w, https://images.pexels.com/photos/164938/pexels-photo-164938.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width:760px) calc(100vw - 48px), (max-width:1200px) 33vw, 400px"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/security.html" aria-label="Category: Security">Security</a><time datetime="2027-01-02">2 January 2027</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/plaud-ai-recorder-breach-recordings-transcripts-accessed-what-users-check.html">Plaud breach: AI recorder recordings and transcripts were accessed, here is what users should check</a></h2><p>Plaud confirmed on 31 December 2026 that recordings, transcripts and AI summaries from some customers were accessed in its cloud storage. Here is the timeline, what is still unknown, and what users should check today.</p><a class="blog-read" href="/blog/plaud-ai-recorder-breach-recordings-transcripts-accessed-what-users-check.html">Read guide →</a></div></article><article class="blog-card" data-post-card data-slug="pakistan-startup-funding-2026-11-8-million-deals-held-cheques-shrank" data-category="Startups" data-date="2027-01-02" data-reading="5 min read" data-title="Pakistan startup funding fell to 11.8 million dollars in 2026, and the missing Series A is the real story" data-excerpt="Data Darbar counted just 11.8 million dollars in disclosed equity for Pakistan-based startups in 2026, down 68 percent, with no Series A round all year. The detail shows where the money stopped."><a class="card-thumb" href="/blog/pakistan-startup-funding-2026-11-8-million-deals-held-cheques-shrank.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=450&amp;fit=crop" alt="A laptop showing business growth charts and graphs on a desk" width="1200" height="675" loading="lazy" decoding="async" srcset="https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640&amp;h=360&amp;fit=crop 640w, https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=450&amp;fit=crop 800w, https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width:760px) calc(100vw - 48px), (max-width:1200px) 33vw, 400px"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/startups.html" aria-label="Category: Startups">Startups</a><time datetime="2027-01-02">2 January 2027</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/pakistan-startup-funding-2026-11-8-million-deals-held-cheques-shrank.html">Pakistan startup funding fell to 11.8 million dollars in 2026, and the missing Series A is the real story</a></h2><p>Data Darbar counted just 11.8 million dollars in disclosed equity for Pakistan-based startups in 2026, down 68 percent, with no Series A round all year. The detail shows where the money stopped.</p><a class="blog-read" href="/blog/pakistan-startup-funding-2026-11-8-million-deals-held-cheques-shrank.html">Read guide →</a></div></article><article class="blog-card" data-post-card data-slug="pakistan-bank-branches-reopen-4-january-2027-what-still-works-weekend" data-category="Crypto/Fintech" data-date="2027-01-02" data-reading="5 min read" data-title="Pakistan bank branches reopen 4 January: what still works this weekend for sellers and account holders" data-excerpt="After the 1 January 2027 bank holiday and the weekend, most Pakistan bank branches reopen on Monday 4 January. ATMs, apps and Raast keep working; here is a weekend checklist for sellers and freelancers."><a class="card-thumb" href="/blog/pakistan-bank-branches-reopen-4-january-2027-what-still-works-weekend.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://images.pexels.com/photos/4481259/pexels-photo-4481259.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=450&amp;fit=crop" alt="A customer paying with a bank card at a payment terminal" width="1200" height="675" loading="lazy" decoding="async" srcset="https://images.pexels.com/photos/4481259/pexels-photo-4481259.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/4481259/pexels-photo-4481259.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640&amp;h=360&amp;fit=crop 640w, https://images.pexels.com/photos/4481259/pexels-photo-4481259.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=450&amp;fit=crop 800w, https://images.pexels.com/photos/4481259/pexels-photo-4481259.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width:760px) calc(100vw - 48px), (max-width:1200px) 33vw, 400px"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/crypto-fintech.html" aria-label="Category: Crypto/Fintech">Crypto/Fintech</a><time datetime="2027-01-02">2 January 2027</time><span aria-hidden="true">·</span><span>5 min read</span></p><h2><a href="/blog/pakistan-bank-branches-reopen-4-january-2027-what-still-works-weekend.html">Pakistan bank branches reopen 4 January: what still works this weekend for sellers and account holders</a></h2><p>After the 1 January 2027 bank holiday and the weekend, most Pakistan bank branches reopen on Monday 4 January. ATMs, apps and Raast keep working; here is a weekend checklist for sellers and freelancers.</p><a class="blog-read" href="/blog/pakistan-bank-branches-reopen-4-january-2027-what-still-works-weekend.html">Read guide →</a></div></article><article class="blog-card" data-post-card data-slug="etisalat-pakistan-ufone-telenor-single-brand-pta-approval-pending" data-category="Policy" data-date="2027-01-01" data-reading="4 min read" data-title="Etisalat Pakistan: Ufone and Telenor Could Share One Brand if PTA Approves" data-excerpt="Ufone and Telenor Pakistan could operate under one Etisalat Pakistan brand, but the PTA decision is still pending. Here is what is confirmed, what is not, and what subscribers should watch."><a class="card-thumb" href="/blog/etisalat-pakistan-ufone-telenor-single-brand-pta-approval-pending.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://images.pexels.com/photos/336948/pexels-photo-336948.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=450&amp;fit=crop" alt="Etisalat Pakistan: Ufone and Telenor Could Share One Brand if PTA Approves" width="1200" height="675" loading="lazy" decoding="async" srcset="https://images.pexels.com/photos/336948/pexels-photo-336948.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/336948/pexels-photo-336948.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640&amp;h=360&amp;fit=crop 640w, https://images.pexels.com/photos/336948/pexels-photo-336948.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=450&amp;fit=crop 800w, https://images.pexels.com/photos/336948/pexels-photo-336948.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width:760px) calc(100vw - 48px), (max-width:1200px) 33vw, 400px"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/policy.html" aria-label="Category: Policy">Policy</a><time datetime="2027-01-01">2027-01-01</time><span aria-hidden="true">·</span><span>4 min read</span></p><h2><a href="/blog/etisalat-pakistan-ufone-telenor-single-brand-pta-approval-pending.html">Etisalat Pakistan: Ufone and Telenor Could Share One Brand if PTA Approves</a></h2><p>Ufone and Telenor Pakistan could operate under one Etisalat Pakistan brand, but the PTA decision is still pending. Here is what is confirmed, what is not, and what subscribers should watch.</p><a class="blog-read" href="/blog/etisalat-pakistan-ufone-telenor-single-brand-pta-approval-pending.html">Read guide →</a></div></article><article class="blog-card" data-post-card data-slug="ai-tools-shutting-down-january-2027-anything-mem-export-data" data-category="AI Tools" data-date="2027-01-01" data-reading="4 min read" data-title="AI Tools Are Shutting Down in January 2027: Export Your Data Before the Deadlines" data-excerpt="Anything takes hosted apps offline on 4 January 2027 and Mem is closing its notes service. Here are the confirmed dates and a practical export checklist for Pakistani users and founders."><a class="card-thumb" href="/blog/ai-tools-shutting-down-january-2027-anything-mem-export-data.html" aria-hidden="true" tabindex="-1"><img class="card-thumb-img" src="https://images.pexels.com/photos/574073/pexels-photo-574073.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=450&amp;fit=crop" alt="AI Tools Are Shutting Down in January 2027: Export Your Data Before the Deadlines" width="1200" height="675" loading="lazy" decoding="async" srcset="https://images.pexels.com/photos/574073/pexels-photo-574073.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480&amp;h=270&amp;fit=crop 480w, https://images.pexels.com/photos/574073/pexels-photo-574073.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640&amp;h=360&amp;fit=crop 640w, https://images.pexels.com/photos/574073/pexels-photo-574073.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=450&amp;fit=crop 800w, https://images.pexels.com/photos/574073/pexels-photo-574073.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=675&amp;fit=crop 1200w" sizes="(max-width:760px) calc(100vw - 48px), (max-width:1200px) 33vw, 400px"></a><div class="blog-card-body"><p class="blog-meta"><a class="blog-tag" href="/category/ai-tools.html" aria-label="Category: AI Tools">AI Tools</a><time datetime="2027-01-01">2027-01-01</time><span aria-hidden="true">·</span><span>4 min read</span></p><h2><a href="/blog/ai-tools-shutting-down-january-2027-anything-mem-export-data.html">AI Tools Are Shutting Down in January 2027: Export Your Data Before the Deadlines</a></h2><p>Anything takes hosted apps offline on 4 January 2027 and Mem is closing its notes service. Here are the confirmed dates and a practical export checklist for Pakistani users and founders.</p><a class="blog-read" href="/blog/ai-tools-shutting-down-january-2027-anything-mem-export-data.html">Read guide →</a></div></article></div></section>
+<nav class="footer-extra" aria-label="Trending topics">
+        <span class="footer-trending">Trending Topics:</span>
+        <a href="/category/ai-tools.html">AI Tools</a>
+        <a href="/category/ui-design.html">UI Design</a>
+        <a href="/category/web-development.html">Web Development</a>
+        <a href="/category/seo.html">SEO</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="/hosting-domain-price-tracker.html">Price Tracker</a>
+        <a href="/security-checklist.html">Security Checklist</a>
+        <a href="/website-cost-calculator-pakistan.html">Cost Calculator</a>
+        <a href="/get-featured.html">Get Featured</a>
+        <a href="/services.html">Services</a>
+        <a href="/tech-buy-sell.html">Buy &amp; Sell</a>
+        <a href="/about.html">About</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <nav class="footer-secondary" aria-label="Secondary">
+        <a href="/about.html">About</a>
+        <a href="mailto:omiro.pk@aol.com">Contact / Message Omiro</a>
+        <a href="/author/omiro.html">Author</a>
+        <a href="/editorial-policy.html">Editorial Policy</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var app = document.getElementById("app");
+      var label = document.getElementById("themeLabel");
+      function apply(dark) {
+        app.classList.toggle("dark", dark);
+        label.textContent = dark ? "Light" : "Dark";
+      }
+      apply(localStorage.getItem("omiro-theme") === "dark");
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var dark = !app.classList.contains("dark");
+        localStorage.setItem("omiro-theme", dark ? "dark" : "light");
+        apply(dark);
+        if (window.omiroTrack) window.omiroTrack("theme_toggle", { theme: dark ? "dark" : "light" });
+      });
+      var menuBtn = document.getElementById("menuToggle");
+      var nav = document.getElementById("siteNav");
+      if (menuBtn && nav) {
+        menuBtn.addEventListener("click", function () {
+          var open = nav.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+        });
+      }
+      document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy-link");
+          function done() {
+            var old = btn.textContent;
+            btn.textContent = "Link copied ✓";
+            setTimeout(function () { btn.textContent = old; }, 1800);
+            if (window.omiroTrack) window.omiroTrack("copy_details", { detail: "blog_share_link" });
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(done);
+          } else { done(); }
+        });
+      });
+    })();
+  </script>
+  <script defer src="/assets/article.js?v=ui69"></script>
+<script data-ui71-a11y>(function(){var t=document.getElementById("themeToggle"),a=document.getElementById("app");function sync(){if(t&&a)t.setAttribute("aria-pressed",a.classList.contains("dark")?"true":"false");}sync();if(t)t.addEventListener("click",function(){setTimeout(sync,0);});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var nav=document.getElementById("siteNav"),btn=document.getElementById("menuToggle");if(nav&&btn&&nav.classList.contains("open")){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open menu");btn.focus();}});})();</script></body>
+</html>
